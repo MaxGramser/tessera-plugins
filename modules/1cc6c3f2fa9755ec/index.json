@@ -1,6 +1,6 @@
 {
  "abi": "1cc6c3f2fa9755ec",
- "built": "2026-11-26T07:45:49Z",
+ "built": "2026-11-29T21:51:14Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -152,6 +152,10 @@
    "0.3.1": {
     "bytes": 48802,
     "sha256": "586aa9546d454a9f9d1061e04d3729e74a2faeb333da476825a654dd545bbb5b"
+   },
+   "0.4.0": {
+    "bytes": 76439,
+    "sha256": "74671efd1b7b3d60f9ad2e955c558d15136f9ba6199a142ac1358ce70d23dd3b"
    }
   },
   "toothbrush": {
@@ -221,5 +225,5 @@
    "0.4.0": "world_clock has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   }
  },
- "tessera": "237a2299c38c1584f8931137f4df8a2de3a76756"
+ "tessera": "b9c6a491e8ef4b2c1cfc3a4e9fa301d614af7095"
 }
