@@ -1,6 +1,6 @@
 {
  "abi": "1cc6c3f2fa9755ec",
- "built": "2026-11-29T21:51:14Z",
+ "built": "2026-11-30T07:44:38Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -192,7 +192,8 @@
    "1.0.0": "scmt has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   },
   "screen_camera": {
-   "0.7.3": "screen_camera needs or brings hardware (camera, camera_sensor): it shows on a screen only."
+   "0.7.3": "screen_camera needs or brings hardware (camera, camera_sensor): it shows on a screen only.",
+   "0.7.4": "screen_camera needs or brings hardware (camera, camera_sensor): it shows on a screen only."
   },
   "tankerkoenig": {
    "1.1.7": "tankerkoenig has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."

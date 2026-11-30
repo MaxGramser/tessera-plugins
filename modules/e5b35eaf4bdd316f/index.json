@@ -1,6 +1,6 @@
 {
  "abi": "e5b35eaf4bdd316f",
- "built": "2026-11-29T21:53:05Z",
+ "built": "2026-11-30T07:44:51Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -152,6 +152,10 @@
    "0.3.1": {
     "bytes": 48979,
     "sha256": "3bb823e83748e283595f3e60a6404e17f2e039e00858df2ab796f46b9f4c5a6b"
+   },
+   "0.4.0": {
+    "bytes": 76889,
+    "sha256": "fed33b5188cb07b5a0997fdd2d41a40feb030bb54d69ce7b746a7d6eaefffe0c"
    }
   },
   "toothbrush": {
