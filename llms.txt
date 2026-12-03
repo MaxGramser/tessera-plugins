@@ -2,7 +2,7 @@
 
 > Plugins for Tessera, the ESP32 touch screens for Home Assistant. A plugin is an ESPHome component (C++) built into a
 > screen's firmware plus a manifest the Tessera app reads; the app fetches web data for it. It adds tiles, cards, top bar
-> items, tap actions, settings rows, (0.14) screensavers and (0.18) popups. The plugin API is 0.29 now (on Tessera's dev; the release has an older one until the next);
+> items, tap actions, settings rows, (0.14) screensavers and (0.18) popups. The plugin API is 0.30 now (on Tessera's dev; the release has an older one until the next);
 > a plugin builds on the same major from its own minor up, unless a listed minor after it changed a name (only 0.4).
 > Home Assistant is the backend: no plugin code runs in the app.
 
@@ -12,7 +12,7 @@ Start with AGENTS.md (rules for AI assistants), then docs/MAKING_A_PLUGIN.md.
 - [AGENTS.md](AGENTS.md): rules, the reading order, what "done" means
 - [docs/MAKING_A_PLUGIN.md](docs/MAKING_A_PLUGIN.md): files, steps, the changelog (CHANGELOG.md, a heading per version, shown with an update), how the pieces meet, common mistakes
 - [docs/MANIFEST.md](docs/MANIFEST.md): every field of tessera-plugin.yaml as the check reads it (required fields, types, allowed values, defaults, limits), savers with an example of each kind, a real example, which minor brought a field
-- [docs/FIRMWARE_API.md](docs/FIRMWARE_API.md): tessera::Plugin, tessera::Tile, cards, pictures, screensavers (tessera::Saver, the contract of each step, ui::takes_taps, tessera::wish, what a saver cannot do), popups (tessera::Popup, show_popup, the close key, ui::animate), drawing helpers, sounds, rules, versions (which plugin fits which core, what each minor brought)
+- [docs/FIRMWARE_API.md](docs/FIRMWARE_API.md): tessera::Plugin, tessera::Tile, cards, pictures, screensavers (tessera::Saver, the contract of each step, ui::takes_taps, tessera::wish, what a saver cannot do), popups (tessera::Popup, show_popup, the close key, ui::animate), drawing helpers (a line that rolls: ui::marquee, 0.30), sounds, rules, versions (which plugin fits which core, what each minor brought)
 - [docs/FETCH.md](docs/FETCH.md): data from a web service, the map language
 - [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md): screen and app texts, plurals
 - [docs/PREVIEW.md](docs/PREVIEW.md): the bench, tools/preview.py: every tile at every size, cards, top bar, screensavers and settings on every kind of screen (boards, a glass of your own, grids), light and dark, on the real firmware built for your computer, with a check of what it draws; preview.yaml gives the data

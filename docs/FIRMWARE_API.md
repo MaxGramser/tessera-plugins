@@ -1,4 +1,4 @@
-# The firmware API (plugin API 0.29)
+# The firmware API (plugin API 0.30)
 
 A plugin's code runs on the screen as an ESPHome component. It talks to Tessera's core through one header:
 
@@ -9,8 +9,8 @@ A plugin's code runs on the screen as an ESPHome component. It talks to Tessera'
 The header lives in the Tessera repository at `components/smart_display/plugin_api.h`; it is the reference, and this
 page explains it. Everything is in namespace `tessera`.
 
-A manifest names the plugin API it was written for: `api: "0.8"`, or `"0.9"` up to `"0.29"` for the parts those
-brought; the plugin API 0.29 is the one the core offers now (on Tessera's dev branch; the release has 0.24 until the next). Which cores a plugin builds on is under "Versions" at the end of this page.
+A manifest names the plugin API it was written for: `api: "0.8"`, or `"0.9"` up to `"0.30"` for the parts those
+brought; the plugin API 0.30 is the one the core offers now (on Tessera's dev branch; the release has 0.29 until the next). Which cores a plugin builds on is under "Versions" at the end of this page.
 
 A plugin adds to the screen in a few kinds of parts: tiles on a page, cards over the page, tap actions for Tessera's own
 tiles, items in the top bar, rows on the settings page, (0.14) screensavers, which the screen shows over the whole
@@ -778,6 +778,7 @@ The screen's look is the same on every tile, so a plugin draws with the core's s
 | `ui::set_fill(block, Tone, Role)` (0.9) | A block's fill (a bar, a dot) in a tone's colour, or the role for `NORMAL`; only when it differs. |
 | `ui::tone_color(Tone, Role)` (0.9) | A tone's colour in this look, for a part the two above do not reach. |
 | `ui::text(parent, Font, Role)` | A label of several lines (0.10): wraps at its width, ends in dots at its height (two lines to start with; set your own). For a description, a title that may take two lines. |
+| `ui::marquee(label, on)` (0.30) | A label whose text rolls by when it is too long for its width, and stands still when it fits ("A line that rolls", below). |
 | `ui::block(parent, Role)` | A rounded block with the radius of a key (a badge, a bar). |
 | `ui::set_card_color(CardColor)`, `ui::card_color()`, `ui::card_color(CardColor)` (0.26) | The tile's card in one of the screen's card colours, and the colour of the card as it is drawn ("The card's own colour", below). |
 | `ui::picture(parent)`, `ui::set_picture(place, url, fit)`, `ui::pictures()`, `ui::slide_pictures(dx, ms)` | Pictures on a tile (0.10), on a card (0.13) and on a screensaver (0.14), above. |
@@ -876,6 +877,30 @@ void on_state(JsonObjectConst data) override {
   card's colour is another in the other look.
 - **Use it for meaning, sparingly.** A page of cards that are all coloured says nothing. One colour per meaning, the
   same on every size of the tile, and a word or an icon that says it too: a colour alone does not reach everyone.
+
+### A line that rolls
+
+`ui::marquee(label)` (0.30) lets a text too long for its label roll by, as a tile's long name and a player's title do on
+Tessera's own cards: it stands still for a moment so it can be read, rolls round once, and stands still again, with ends
+that fade. A text that fits never moves. For a title, a song, a street name: a line someone wants to read whole.
+
+```cpp
+title_ = ui::label(c.parent, Font::TITLE, theme::INK);
+lv_obj_set_width(title_, c.width);      // a width of its own: a label as wide as its text has nothing to roll
+ui::marquee(title_);                    // once, in create() or open()
+// later, in on_state: ui::set_text(title_, title);
+```
+
+- **One line.** Use it on a label of `ui::label`, with a width. Keep `ui::text` for what may take several lines.
+- **Set the text with `ui::set_text`.** It writes only a text that changed; one written again starts from its first letter.
+- **On and off.** `ui::marquee(label, false)` gives the label its dots back, for a tile with a setting for it. The same
+  call again costs nothing and does not disturb a roll under way.
+- **A few at a time.** A line that rolls is drawn again in every frame: one or two on a tile, not every row of a list,
+  and none on a screensaver, which stands there all night.
+- **What it stands on.** The ends fade into the plain colour under the line: the card, a `ui::block`. Over a picture or
+  a gradient, or where the label reaches into a block's rounded corner, the line is cut clean instead: keep a label
+  on a block a little narrower than the block.
+- **On a glass of ink** nothing rolls: the text ends in dots, with nothing for the plugin to do.
 
 ### A part turned along a course
 
@@ -1017,7 +1042,7 @@ readout by it, so the pictures, a video and whatever reads the frames all stand 
 
 ## Versions
 
-A manifest names the plugin API it was written for: `api: "0.8"` up to `"0.29"`; the plugin API 0.29 is the one the core offers now (on Tessera's dev branch; the release has 0.24 until the next). When a
+A manifest names the plugin API it was written for: `api: "0.8"` up to `"0.30"`; the plugin API 0.30 is the one the core offers now (on Tessera's dev branch; the release has 0.29 until the next). When a
 screen is built, `smart_display.register_plugin()` compares it with the core's and stops the build with one sentence
 when it does not fit. A plugin fits a core when all three hold:
 
@@ -1080,6 +1105,7 @@ brought:
 | 0.27 | Pictures in a popup (`show_popup(plugin, id, make, width)`, the manifest's `popups`, `Popup::on_picture`); `ui::rotate`, a part turned along a course; the roles of an instrument that stays dark in both looks (`theme::INSTRUMENT`, `INSTRUMENT_LINE`, `INSTRUMENT_INK`, `INSTRUMENT_MUTED`, `INSTRUMENT_GLOW`). The app's side: a fetch that uses an attribute of an entity a person chose (`{place.latitude:2}`), a fetch the screen asks for (`asked`, `tessera::send` with `fetch:<id>`), an entity option's `default`, and 12 fields of a mapped item. `tools/check.py` refuses the C++ parts in a plugin of an older `api`. |
 | 0.28 | A card that is an instrument's face: `ui::set_card_color(CardColor::INSTRUMENT)`, the tile's card in the instrument roles' ground in both looks, so a radar, a night sky or a clock face reaches every edge. `tools/check.py` refuses it in a plugin of an older `api`. |
 | 0.29 | The clocks' digits: `Font::DIGITS_LARGE` and `Font::DIGITS_PAGE`, a clock as large as its tile at no cost in flash. A sound louder than the screen: `tessera::audio::raise_volume` and `restore_volume`. And a fix: a tile renamed in the editor is made again, so `TileContext::name` is the new name (before, it kept the old one until something else of the tile changed). `tools/check.py` refuses the new parts in a plugin of an older `api`. |
+| 0.30 | A line that rolls: `ui::marquee(label, on)`, a text too long for its line rolls by as on Tessera's own cards. `tools/check.py` refuses it in a plugin of an older `api`. |
 
 A minor of the app's or the manifest's side only still counts: a plugin that uses what it brought needs an app that
 knows it ([MANIFEST.md](MANIFEST.md), "Which minor brought a field").

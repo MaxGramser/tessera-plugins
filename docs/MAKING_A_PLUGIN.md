@@ -124,7 +124,21 @@ and the plugin registers it:
 void MyIdea::setup() { add_tile("next", [this]() { return new NextTile(this); }); }
 ```
 
-[FIRMWARE_API.md](FIRMWARE_API.md) has the whole API and the rules for drawing.
+A text that may be too long for its line ends in dots. To let it roll by instead, as a long name does on Tessera's own
+tiles, name `api: "0.30"` in the manifest and add one call:
+
+```cpp
+void NextTile::create(const tessera::TileContext &c) {
+  title_ = ui::label(c.parent, Font::TITLE, theme::INK);
+  lv_obj_set_width(title_, c.width);                        // it rolls when its text is wider than this
+  ui::marquee(title_, c.options["scroll"] | true);          // an option of your own, a toggle "scroll"; or just ui::marquee(title_)
+}
+void NextTile::on_state(JsonObjectConst data) {
+  ui::set_text(title_, data["title"] | "");                 // nothing more: it rolls when it must, stands when it fits
+}
+```
+
+[FIRMWARE_API.md](FIRMWARE_API.md) has the whole API and the rules for drawing ("A line that rolls" for this one).
 
 ### 5. Give it settings, if a person should change something
 
@@ -408,7 +422,7 @@ came along is offered to go as well.
 | What happens | Why | Fix |
 |---|---|---|
 | The build says "No tessera-plugin.yaml above ..." | The component is not in `components/<id>/` next to the manifest. | Keep the folder layout of the template. |
-| The build says the plugin wants another plugin API | `api:` in the manifest is newer than the screen's core. | Name the lowest API whose parts you use; the core offers plugin API 0.29 now (on Tessera's dev branch; the release has an older one until the next). Or update the screen's firmware. |
+| The build says the plugin wants another plugin API | `api:` in the manifest is newer than the screen's core. | Name the lowest API whose parts you use; the core offers plugin API 0.30 now (on Tessera's dev branch; the release has an older one until the next). Or update the screen's firmware. |
 | The build says a newer API "changed a name it may use" | `api:` is from before a minor that renamed something (0.4: `Plugin::on_tick` became `on_interval`). | Move the code to the new name and raise `api` ([FIRMWARE_API.md](FIRMWARE_API.md), "Versions"). |
 | `check.py` says a key "belongs to the core" or "opens the screen" | `plugin.yaml` sets something a plugin never sets, such as `wifi:` or `http_request:`. | Leave it to the core; data comes through a `fetch` ([LIMITS.md](LIMITS.md), "plugin.yaml"). |
 | `check.py` says "provides speaker, so it makes a speaker: with id: ts_speaker" | The plugin promises a feature it does not make, or gives it another id. | Give the component the feature's id. |
@@ -426,5 +440,7 @@ came along is offered to go as well.
 | A picture from a fetch never shows, while the bench draws one | Its address went as a text field, cut at 48 bytes into an address of nothing; the bench draws a stand-in whatever the address. | Map it with `as: url` (0.28), which keeps it whole ([FETCH.md](FETCH.md), "A field"). |
 | A part jumps to the top left when the tile moves it | `lv_obj_get_x`/`_y` read 0 before LVGL lays out. | Keep the coordinates you set in members and move from those. |
 | Something comes and goes every second | A choice by a threshold without a margin, with a value at the edge. | Keep what is shown until it is a little beyond the threshold. |
-| Text cut with dots | The label is wider than its room. | Take a smaller font from `tessera::Font`, or give the label more width. |
+| Text cut with dots | The label is wider than its room. | Take a smaller font from `tessera::Font`, give the label more width, or let it roll with `ui::marquee` (0.30, [FIRMWARE_API.md](FIRMWARE_API.md), "A line that rolls"). |
+| A line with `ui::marquee` does not roll | The label has no width of its own, so it is as wide as its text; or the text fits; or the glass is e-paper, where it ends in dots. | `lv_obj_set_width(label, width)`. |
+| A line with `ui::marquee` starts again every second | The text changes every second (a countdown in it), and a new text starts from its first letter. | Put the part that changes in a label of its own. |
 | Squares instead of letters or icons | A character or icon the screen's fonts do not have. | Use plain text, and icons from Tessera's set only. |
