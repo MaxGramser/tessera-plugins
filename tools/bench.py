@@ -468,9 +468,11 @@ def adds(entry, folder):
     if API_0_14.search(code) and api < (0, 14):
         out['mismatches'].append(f'the code uses a part of plugin API 0.14 (a screensaver: add_saver, Saver, ui::takes_taps, '
                                  f'tessera::wish): the manifest says api "{manifest["api"]}"')
-    if re.search(r'\bui::takes_taps\s*\(', code) and not any(v['taps'] for v in manifest.get('savers') or []):
+    if manifest.get('savers') and not manifest['tiles'] and re.search(r'\bui::takes_taps\s*\(', code) and not any(v['taps'] for v in manifest.get('savers') or []):
         out['mismatches'].append('the code makes a part with ui::takes_taps, but no saver of the manifest says taps: true: '
                                  'say it there, so the app and a person know a tap on the saver may do something')
+    if manifest['tiles'] and api < (0, 31) and not manifest.get('savers') and re.search(r'\bui::takes_taps\s*\(', code):
+        out['mismatches'].append(f'ui::takes_taps on a tile, a card or a popup is plugin API 0.31: the manifest says api "{manifest["api"]}"')
     return out
 
 

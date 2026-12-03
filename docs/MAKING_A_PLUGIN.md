@@ -447,6 +447,7 @@ came along is offered to go as well.
 | The tile stays empty | `on_state` got `{"wait": ...}`: the fetch is not filled in or failed. | Show the reason (see the bus plugin); check the options. |
 | The screensaver shows Tessera's own face, not yours | The screen was not built with the plugin, the saver's id differs from `add_saver("...")`, or its step differs from the manifest's. | Build again; make the ids and the step match (the bench says so in its findings). |
 | The screen wakes when a key of the screensaver is tapped | The key was not made with `ui::takes_taps`, or not in a call of the saver. | Call `ui::takes_taps(key)` in `show()`, and say `taps: true` in the manifest. |
+| Pressing a key lights the whole tile | The key is only a drawn block, so the tile takes the press. | `ui::takes_taps(key)` in `create()` (0.31). |
 | A key on a tile shows the new value only after Home Assistant's answer | It calls `tessera::action`; or the tile does not hear the value (its attribute is not in the manifest); or `api` is below 0.31. | `tessera::wish()`, the attribute under `attributes`, `api: "0.31"`. |
 | A value flips to the old one and back after a tap | `on_tap` set the member or the label itself, and the next `on_state` had the older value. | Only `tessera::wish()` in `on_tap`; paint in `on_state`. |
 | Fast taps on + add up to one step | A second tap within 600 ms is a bounce; or each tap counts from a value kept by the plugin. | `tap_repeats()` true on the key; count from the value the last `on_state` gave, the wish is in it. |

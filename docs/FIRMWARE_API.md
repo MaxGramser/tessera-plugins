@@ -293,6 +293,21 @@ What happens after the call:
 - `false` means it was not sent: no such field or value for that domain, or the app is not there. A repeat of the value
   that shows already sends nothing.
 
+### Keys on a tile
+
+A tile lights under a finger, as every tile does. A key drawn on it should light by itself instead: make it one with
+`ui::takes_taps` (0.31, also on a card and in a popup).
+
+```cpp
+plus_ = ui::block(c.parent, theme::KEY);      // at least ui::mm(7) across
+ui::takes_taps(plus_);                        // in create() or open(): lights when pressed, the tile does not
+```
+
+- Its tap comes in `on_tap()` with `tessera::tap_point()`, as every tap: there is no second call to write.
+- A press shows as a shade of the key's own colour (nothing to set); on a glass of ink a press shows nothing.
+- A tap beside the keys is the tile's own, and lights the tile. Do not make the whole tile one key.
+- A label on the key needs nothing: it takes no taps.
+
 ## A card
 
 A card is a screen of its own over the page, opened by a tile's `on_tap`, a tap action or a settings row. Tessera draws
@@ -852,7 +867,7 @@ The screen's look is the same on every tile, so a plugin draws with the core's s
 | `tessera::squeeze(Work)` (0.21) | How much of its work a busy screen asks the plugin to give up now: 0 none, 1 half, 2 three quarters, for `Work::OWN_CAMERA` (the screen's own camera's video), `Work::SENSING` (a light level, motion) and `Work::BACKGROUND` (work done ahead). Any task may ask; the screen sets it while a finger is on the glass and from what it measures, and it goes back by itself. |
 | `tessera::offer_own_frames()`, `own_tile_wants()`, `own_frame(OwnFrame)` (0.22) | The screen's own camera on a live tile of its own: a plugin with the camera offers its frames once in its setup (the hello then says `own_camera`, and the app answers such a tile `own:` instead of a link); while a tile of it is on the glass, `own_tile_wants()` is true and the plugin hands each frame, RGB565 or the P4's YUV420 as the camera gave it, to `own_frame()` on its camera's task. The core copies what it shows into the tile's card at its pace and returns at once; a frame it cannot take goes by. |
 | `tessera::camera_turn()` (0.19) | How far the screen's own camera turns its picture to stand upright, 0 or 180 ("The screen's own camera", below). |
-| `ui::takes_taps(part)` (0.14) | A part of a screensaver a finger may tap without waking the screen ("A screensaver", above). |
+| `ui::takes_taps(part)` (0.14) | On a tile, a card and a popup (0.31) a key: pressed, the key lights and the tile around it does not ("Keys on a tile", above). On a screensaver a part a finger may tap without waking the screen ("A screensaver", above). |
 | `ui::rotate(part, degrees)` (0.27) | A part turned clockwise around its middle: an icon along a course, a needle, a wind arrow ("A part turned along a course", below). |
 | `ui::animate(part, Motion, period_ms, delay_ms)`, `ui::still(part)` (0.18) | A part of a popup that pulses, spins or ripples while something goes on, and stops ("A popup", above). Only in a popup. |
 | `ui::color(Role)` | A colour by its role. |
@@ -1171,7 +1186,7 @@ brought:
 | 0.28 | A card that is an instrument's face: `ui::set_card_color(CardColor::INSTRUMENT)`, the tile's card in the instrument roles' ground in both looks, so a radar, a night sky or a clock face reaches every edge. `tools/check.py` refuses it in a plugin of an older `api`. |
 | 0.29 | The clocks' digits: `Font::DIGITS_LARGE` and `Font::DIGITS_PAGE`, a clock as large as its tile at no cost in flash. A sound louder than the screen: `tessera::audio::raise_volume` and `restore_volume`. And a fix: a tile renamed in the editor is made again, so `TileContext::name` is the new name (before, it kept the old one until something else of the tile changed). `tools/check.py` refuses the new parts in a plugin of an older `api`. |
 | 0.30 | A line that rolls: `ui::marquee(label, on)`, a text too long for its line rolls by as on Tessera's own cards. `tools/check.py` refuses it in a plugin of an older `api`. |
-| 0.31 | Values a finger changes on tiles, cards and popups: `tessera::wish` shows its value in the `on_state` of every plugin tile that hears of the entity, of its open card and of its popup (`Popup::on_state`, new), and knows ten more fields (`SHUFFLE`, `REPEAT`, `VOLUME`, `OPTION`, `NUMBER`, `TEMPERATURE`, `HVAC_MODE`, `FAN_MODE`, `SWING_MODE`, `HUMIDIFIER_MODE`); `tap_repeats()` of a tile, a card and a popup, for keys that take fast taps. `tools/check.py` refuses the new fields in a plugin of an older `api`. |
+| 0.31 | Values a finger changes on tiles, cards and popups: `tessera::wish` shows its value in the `on_state` of every plugin tile that hears of the entity, of its open card and of its popup (`Popup::on_state`, new), and knows ten more fields (`SHUFFLE`, `REPEAT`, `VOLUME`, `OPTION`, `NUMBER`, `TEMPERATURE`, `HVAC_MODE`, `FAN_MODE`, `SWING_MODE`, `HUMIDIFIER_MODE`); `tap_repeats()` of a tile, a card and a popup, for keys that take fast taps; `ui::takes_taps` on them, for a key that lights by itself. `tools/check.py` refuses the new fields in a plugin of an older `api`. |
 
 A minor of the app's or the manifest's side only still counts: a plugin that uses what it brought needs an app that
 knows it ([MANIFEST.md](MANIFEST.md), "Which minor brought a field").
