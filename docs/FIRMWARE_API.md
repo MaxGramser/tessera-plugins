@@ -241,6 +241,7 @@ void RoomTile::on_state(JsonObjectConst data) {             // the only place th
   target_ = data["attributes"]["temperature"] | NAN;
   ui::set_text(number_, std::isfinite(target_) ? tenths(target_) : "-");
 }
+bool RoomTile::tap_repeats() { return true; }                // every clean tap counts, however fast they come
 void RoomTile::on_tap() {                                    // the right half is +, the left half is -
   if (!std::isfinite(target_)) return;
   const float next = target_ + (tessera::tap_point().x > width_ / 2 ? 0.5f : -0.5f);
@@ -281,6 +282,9 @@ What happens after the call:
   ahead. When no tile on the screen knows the value, the action still goes out and the change shows when Home Assistant
   reports it.
 - **Paint from `on_state` alone.** A value written into a member in `on_tap` is what flips back and forth.
+- **Fast taps.** A second tap on a tile within 600 ms is taken for a bounce, unless the tile says that a tap there may
+  follow another: `bool tap_repeats() override { return tessera::tap_point().y >= keys_y_; }` (also of a card and a
+  popup, `tap_point()` is set). Say true only where `on_tap` wishes, never where it opens or runs something.
 - **Keep a range yourself.** Wish for a value the entity can take (its `min`, `max`, `min_temp`, `max_temp`): the screen
   shows what was wished.
 - **Not for** a value of a `fetch` (no entity stands behind it), a lock or an alarm (their end state never shows ahead), a
@@ -1167,7 +1171,7 @@ brought:
 | 0.28 | A card that is an instrument's face: `ui::set_card_color(CardColor::INSTRUMENT)`, the tile's card in the instrument roles' ground in both looks, so a radar, a night sky or a clock face reaches every edge. `tools/check.py` refuses it in a plugin of an older `api`. |
 | 0.29 | The clocks' digits: `Font::DIGITS_LARGE` and `Font::DIGITS_PAGE`, a clock as large as its tile at no cost in flash. A sound louder than the screen: `tessera::audio::raise_volume` and `restore_volume`. And a fix: a tile renamed in the editor is made again, so `TileContext::name` is the new name (before, it kept the old one until something else of the tile changed). `tools/check.py` refuses the new parts in a plugin of an older `api`. |
 | 0.30 | A line that rolls: `ui::marquee(label, on)`, a text too long for its line rolls by as on Tessera's own cards. `tools/check.py` refuses it in a plugin of an older `api`. |
-| 0.31 | Values a finger changes on tiles, cards and popups: `tessera::wish` shows its value in the `on_state` of every plugin tile that hears of the entity, of its open card and of its popup (`Popup::on_state`, new), and knows ten more fields (`SHUFFLE`, `REPEAT`, `VOLUME`, `OPTION`, `NUMBER`, `TEMPERATURE`, `HVAC_MODE`, `FAN_MODE`, `SWING_MODE`, `HUMIDIFIER_MODE`). `tools/check.py` refuses the new fields in a plugin of an older `api`. |
+| 0.31 | Values a finger changes on tiles, cards and popups: `tessera::wish` shows its value in the `on_state` of every plugin tile that hears of the entity, of its open card and of its popup (`Popup::on_state`, new), and knows ten more fields (`SHUFFLE`, `REPEAT`, `VOLUME`, `OPTION`, `NUMBER`, `TEMPERATURE`, `HVAC_MODE`, `FAN_MODE`, `SWING_MODE`, `HUMIDIFIER_MODE`); `tap_repeats()` of a tile, a card and a popup, for keys that take fast taps. `tools/check.py` refuses the new fields in a plugin of an older `api`. |
 
 A minor of the app's or the manifest's side only still counts: a plugin that uses what it brought needs an app that
 knows it ([MANIFEST.md](MANIFEST.md), "Which minor brought a field").

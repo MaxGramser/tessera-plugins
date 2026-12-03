@@ -125,7 +125,7 @@ pictures, every board), [`plugins/vinyl_deck/`](plugins/vinyl_deck) (a face of t
   tile, none on a screensaver.
 - **A value of an entity a finger changes goes through `tessera::wish()`** (0.31 on a tile, a card and a popup): call it in
   `on_tap`, name the attribute under the tile's `attributes` and the action under `home_assistant_actions`, and paint from
-  `on_state` alone. Never set a member or a label to the new value in `on_tap`, and never `tessera::action` for a field
+  `on_state` alone; a key that takes fast taps (- and +) says so with `tap_repeats()`. Never set a member or a label to the new value in `on_tap`, and never `tessera::action` for a field
   that `Wish` has. Wait for Home Assistant (`tessera::action`) for a lock, an alarm, a next track, a scene, a button.
 - **Name what the plugin may do** in `permissions`: every host a fetch reaches in `network`, every Home Assistant entity
   the screen reads in `read_entities`, every action it calls in `home_assistant_actions`. A plugin with `network` has
