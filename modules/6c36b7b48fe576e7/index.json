@@ -1,6 +1,6 @@
 {
  "abi": "6c36b7b48fe576e7",
- "built": "2026-12-02T04:41:10Z",
+ "built": "2026-12-03T05:14:14Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -66,6 +66,10 @@
    "2.3.0": {
     "bytes": 57337,
     "sha256": "12072faf2e3c2bd3a943f014781b0b3ff7c06b5f576e3c19d1c40a0464a14fe8"
+   },
+   "2.4.1": {
+    "bytes": 59314,
+    "sha256": "48fbd697aed496726276e3dae0ccab341966b1cdbbf1983a281760c821dd14b1"
    }
   },
   "film_stasera": {
@@ -138,6 +142,10 @@
    "1.2.2": {
     "bytes": 37562,
     "sha256": "611a8aa2592d8a02b743d0f95635b4442e7678db90d0566e88f51debd5fc1541"
+   },
+   "1.2.3": {
+    "bytes": 37263,
+    "sha256": "5cf38c67b8a315d73bac0080e825783354b595651f49459400aa466adc423b20"
    }
   },
   "sweden_public_transport": {
@@ -224,5 +232,5 @@
    "0.4.0": "world_clock has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   }
  },
- "tessera": "5c19cc58b30ed30b482f4dcd9c04851d437ad00d"
+ "tessera": "7fedd8509aa0a653bdfe4542b7ec194c8eff7d22"
 }
