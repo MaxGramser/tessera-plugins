@@ -16,7 +16,7 @@ plugin is done.
    carries out the plugin's `fetch` (JSON from a web service) with its own code.
 4. A tile of a plugin is `plugin:<plugin id>.<tile id>` in a screen's layout. The core gives it a card's drawing area
    while its page is on the glass, hands it the data the app sent (`on_state`), and ticks it once a second (`on_tick`).
-5. The plugin API is 0.30 on Tessera's dev branch; the release has 0.29. A manifest names the lowest minor whose
+5. The plugin API is 0.31 on Tessera's dev branch; the release has 0.29. A manifest names the lowest minor whose
    parts it uses: `api: "0.8"`, `"0.9"` for `Font::DIGITS`, `ui::covers`, `Tone::GOOD`, `ui::set_fill` and
    `ui::tone_color`, `"0.10"` for pictures on a tile, `ui::text` and `tap_point()`, `"0.11"` for `on_press` and
    `on_step`, `"0.12"` for options that keep lists (`multiple`, `search`), a fetch with `each` or `{name|,}`,
@@ -35,7 +35,8 @@ plugin is done.
    attribute (`{place.latitude:2}`) and a fetch the screen asks for (`asked`, `fetch:<id>`), and `"0.28"` for a card that is an
    instrument's face (`CardColor::INSTRUMENT`) and a picture's address whole in a fetch (`as: url`), and `"0.29"` for the
    clocks' digits (`Font::DIGITS_LARGE`, `DIGITS_PAGE`) and a sound louder than the screen (`audio::raise_volume`), and `"0.30"` for a line
-   that rolls (`ui::marquee`). A plugin builds on a core with the
+   that rolls (`ui::marquee`), and `"0.31"` for `tessera::wish` on a tile, a card or a popup, its fields besides
+   `PLAYING`, `MUTED` and `ON_OFF`, and `Popup::on_state`. A plugin builds on a core with the
    same major and at least its minor, unless a minor after its own is listed as a break: while the major is 0 a name may
    change its meaning, and the core lists those minors (only 0.4 so far); a form a minor takes away fails in the
    compiler at its call instead. So a plugin of 0.7 builds on a core of 0.24, one of 0.3
@@ -51,6 +52,7 @@ plugin is done.
 | Data from a web service | A `fetch` the app carries out, mapped to fields | docs/FETCH.md |
 | Data Home Assistant already has (a sensor, a calendar, prices in attributes) | A tile of an entity: `domains`, `attributes`, `fields`, `has_attributes` | docs/MANIFEST.md, "Tiles" |
 | Pictures on a tile (posters, a photo, a logo) | `ui::picture` and `ui::set_picture` with the tile's `pictures` in the manifest; the app fetches them from a host of `permissions.network` or from Home Assistant | docs/FIRMWARE_API.md, "Pictures on a tile" |
+| A key that changes a value of an entity and shows it at once (on and off, play, a setpoint, an option, a volume) | `tessera::wish` (0.31 on tiles, cards and popups), painted from `on_state` | docs/FIRMWARE_API.md, "Values a finger changes" |
 | A title, a song, a name that may be longer than its line | `ui::marquee(label)` (0.30) on a label with a width: the text rolls by as on Tessera's own tiles; no animation of your own | docs/FIRMWARE_API.md, "A line that rolls" |
 | The answer of a Home Assistant action (`calendar.get_events`, `nordpool.get_prices_for_date`) | `permissions.ha_commands`, `tessera::send`, and `answers` to map it | docs/MANIFEST.md, "Answers"; docs/FIRMWARE_API.md |
 | To do something in Home Assistant | `tessera::action`, named in `permissions.home_assistant_actions` | docs/FIRMWARE_API.md |
@@ -121,6 +123,10 @@ pictures, every board), [`plugins/vinyl_deck/`](plugins/vinyl_deck) (a face of t
   in `create()` or `open()`, then only `ui::set_text`. Never `lv_label_set_long_mode(..., LV_LABEL_LONG_SCROLL...)` or an
   animation of your own: those miss the reading pause, the soft ends and the still glass of e-paper. One or two on a
   tile, none on a screensaver.
+- **A value of an entity a finger changes goes through `tessera::wish()`** (0.31 on a tile, a card and a popup): call it in
+  `on_tap`, name the attribute under the tile's `attributes` and the action under `home_assistant_actions`, and paint from
+  `on_state` alone. Never set a member or a label to the new value in `on_tap`, and never `tessera::action` for a field
+  that `Wish` has. Wait for Home Assistant (`tessera::action`) for a lock, an alarm, a next track, a scene, a button.
 - **Name what the plugin may do** in `permissions`: every host a fetch reaches in `network`, every Home Assistant entity
   the screen reads in `read_entities`, every action it calls in `home_assistant_actions`. A plugin with `network` has
   the attribute `cloud` and a `privacy` link.

@@ -1,4 +1,4 @@
-# The firmware API (plugin API 0.30)
+# The firmware API (plugin API 0.31)
 
 A plugin's code runs on the screen as an ESPHome component. It talks to Tessera's core through one header:
 
@@ -9,8 +9,8 @@ A plugin's code runs on the screen as an ESPHome component. It talks to Tessera'
 The header lives in the Tessera repository at `components/smart_display/plugin_api.h`; it is the reference, and this
 page explains it. Everything is in namespace `tessera`.
 
-A manifest names the plugin API it was written for: `api: "0.8"`, or `"0.9"` up to `"0.30"` for the parts those
-brought; the plugin API 0.30 is the one the core offers now (on Tessera's dev branch; the release has 0.29 until the next). Which cores a plugin builds on is under "Versions" at the end of this page.
+A manifest names the plugin API it was written for: `api: "0.8"`, or `"0.9"` up to `"0.31"` for the parts those
+brought; the plugin API 0.31 is the one the core offers now (on Tessera's dev branch; the release has 0.29 until the next). Which cores a plugin builds on is under "Versions" at the end of this page.
 
 A plugin adds to the screen in a few kinds of parts: tiles on a page, cards over the page, tap actions for Tessera's own
 tiles, items in the top bar, rows on the settings page, (0.14) screensavers, which the screen shows over the whole
@@ -196,7 +196,7 @@ the entity, as a tap on one of Tessera's tiles would:
 
 ```cpp
 tessera::action("light.toggle", entity_);                                   // returns false when it was not sent
-tessera::action("climate.set_temperature", entity_, "temperature", "21");
+tessera::wish(entity_, tessera::Wish::TEMPERATURE, "21");                   // a value the tile shows: at once ("Values a finger changes")
 ```
 
 The screen must be allowed to perform actions, and the manifest names each action under
@@ -228,6 +228,66 @@ after 0.56.0: up to 0.56.0 the tile gets that entity's state, name and attribute
 `tessera::action` on it returns false. The fix is on Tessera's dev branch until its next release. To try it now, build
 the preview with `TESSERA_REF=dev` ([PREVIEW.md](PREVIEW.md)) and a screen from the dev app (the repository URL with
 `#dev` at the end). `tessera::send` to the app works with any entity on every firmware.
+
+### Values a finger changes: `wish()`
+
+A key that changes a value of an entity (on and off, play, a setpoint, an option) calls `tessera::wish()`, so the person
+sees it at once instead of after Home Assistant's answer. On a tile, a card and a popup it needs `api: "0.31"`.
+
+```cpp
+// tessera-plugin.yaml, the tile:   domains: [climate]   attributes: [temperature]
+// and:   permissions: { home_assistant_actions: [climate.set_temperature] }
+void RoomTile::on_state(JsonObjectConst data) {             // the only place that paints the value
+  target_ = data["attributes"]["temperature"] | NAN;
+  ui::set_text(number_, std::isfinite(target_) ? tenths(target_) : "-");
+}
+void RoomTile::on_tap() {                                    // the right half is +, the left half is -
+  if (!std::isfinite(target_)) return;
+  const float next = target_ + (tessera::tap_point().x > width_ / 2 ? 0.5f : -0.5f);
+  char value[16];
+  snprintf(value, sizeof(value), "%.1f", next);
+  tessera::wish(entity_, tessera::Wish::TEMPERATURE, value); // not target_ = next, and no set_text here
+}
+```
+
+What happens after the call:
+
+1. **At once** every tile and card of Tessera's own that shows the entity has the value, and every plugin tile whose own
+   entity or entity option (`data["entities"]["<option>"]`) it is gets an `on_state` with the value in it, in the next
+   pass. Its open card hears it too, and a popup shown from a call of the tile or of its card (`Popup::on_state`). Never
+   inside the call that wished.
+2. **The action goes out**: a choice at once, and taps while it is on its way fold into one. A step (`TEMPERATURE`,
+   `NUMBER`, `VOLUME`) waits until the finger rested 700 ms, so four taps on + are one action. Read the value for the
+   next step from what `on_state` gave last, as above, and the steps add up.
+3. **Home Assistant decides**: its report of the value ends it, another value shows in its place, and a refusal or no
+   answer puts the old value back. Each is an `on_state` like any other; there is nothing to handle.
+
+| `Wish` | Value | Where `on_state` has it | Domains | The action to name |
+|---|---|---|---|---|
+| `ON_OFF` (0.14) | `"on"`, `"off"` | `state` | any with `turn_on` and `turn_off` | `<domain>.turn_on`, `.turn_off` |
+| `PLAYING` (0.14) | `"1"`, `"0"` | `state` (`playing`, `paused`) | `media_player` | `media_player.media_play_pause` |
+| `MUTED` (0.14) | `"1"`, `"0"` | `attributes.is_volume_muted` | `media_player` | `media_player.volume_mute` |
+| `SHUFFLE` | `"1"`, `"0"` | `attributes.shuffle` | `media_player` | `media_player.shuffle_set` |
+| `REPEAT` | `"off"`, `"all"`, `"one"` | `attributes.repeat` | `media_player` | `media_player.repeat_set` |
+| `VOLUME`, a step | percent, `"0"` to `"100"` | `attributes.volume_level` (0 to 1) | `media_player` | `media_player.volume_set` |
+| `OPTION` | the option | `state` | `select`, `input_select` | `<domain>.select_option` |
+| `NUMBER`, a step | the number | `state` | `number`, `input_number` | `<domain>.set_value` |
+| `TEMPERATURE`, a step | degrees | `attributes.temperature` | `climate`, `water_heater` | `<domain>.set_temperature` |
+| `HVAC_MODE` | the mode | `state` | `climate` | `climate.set_hvac_mode` |
+| `FAN_MODE`, `SWING_MODE` | the mode | `attributes.fan_mode`, `.swing_mode` | `climate` | `climate.set_fan_mode`, `.set_swing_mode` |
+| `HUMIDIFIER_MODE` | the mode | `attributes.mode` | `humidifier` | `humidifier.set_mode` |
+
+- **Name the attribute** in the tile's (or the option's) `attributes`: a value the tile does not hear cannot be shown
+  ahead. When no tile on the screen knows the value, the action still goes out and the change shows when Home Assistant
+  reports it.
+- **Paint from `on_state` alone.** A value written into a member in `on_tap` is what flips back and forth.
+- **Keep a range yourself.** Wish for a value the entity can take (its `min`, `max`, `min_temp`, `max_temp`): the screen
+  shows what was wished.
+- **Not for** a value of a `fetch` (no entity stands behind it), a lock or an alarm (their end state never shows ahead), a
+  next track, a scene or a button (nothing to show), and a thermostat's range of two temperatures. Those are a
+  `tessera::action`.
+- `false` means it was not sent: no such field or value for that domain, or the app is not there. A repeat of the value
+  that shows already sends nothing.
 
 ## A card
 
@@ -600,8 +660,8 @@ shows at once, on the saver (its `on_state` gets it: the music's `state` and `mu
 entity; the action goes out at once, taps while it is on its way fold into one, and Home Assistant's report, answer or
 silence squares it: a refusal or no answer puts the old value back. It is the rule every control of the screen follows
 (Tessera's docs/OPTIMISTIC.md), so a key of a plugin never shows something the screen cannot know and never holds a
-value of its own. Paint the key from `on_state`, never from the tap. A step that has nothing to show (volume up and
-down) goes as an action: `tessera::action("media_player.volume_up", entity)`. Name every action the saver calls under
+value of its own. Paint the key from `on_state`, never from the tap. The fields and their
+actions are under "Values a finger changes" above. A step that has nothing to show (volume up and down) goes as an action: `tessera::action("media_player.volume_up", entity)`. Name every action the saver calls under
 `permissions.home_assistant_actions` (the wish's too: `media_player.media_play_pause` for `PLAYING`,
 `media_player.volume_mute` for `MUTED`, the entity's own `turn_on` and `turn_off` for `ON_OFF`, such as
 `light.turn_on`). Where the wish shows at once: for the player of the music step on the glass, on the saver itself;
@@ -685,6 +745,7 @@ tessera::show_popup(this, []() { return new Asked(); });
 | `open(context)` | Make every part in `context.parent`. `context.width` is the room's width, `context.height` the most it may grow to on this glass, `context.key` the close key's size (give a first part of yours, a disc or an icon in the room's top left corner, that size: it then stands on one line with the key, as far from the card's top and side), `context.corner` how far the first row keeps from the right for the key. |
 | `on_interval(now_ms)`, `on_tick(epoch)`, `on_theme()` | Every 250 ms (words that come one by one), once a second, and when the look changes. |
 | `on_tap()` | A tap on the card, through the touch filter; `tap_point()` in the room's pixels. |
+| `on_state(data)` (0.31) | The data of the tile it was shown from, or of the card's tile: right after `open()` and whenever it changed, also by a wish. Nothing for a popup shown from elsewhere (`on_message`, `on_interval`). |
 | `on_dismiss()` | It goes by itself: its close key, a tap beside the card, the screen going dark, an update, an alert, another plugin's popup. The last call before it is deleted. |
 | `ui::animate(part, Motion, period_ms, delay_ms)`, `ui::still(part)` | A part that pulses (`Motion::PULSE`, its opacity), spins (`SPIN`, around its middle) or ripples (`RIPPLE`, growing by half while it fades), again and again, until `still` or until it is deleted. A delay makes parts move one after another. |
 
@@ -933,7 +994,7 @@ ui::rotate(plane_, track - 45);   // in on_tick: the same angle again costs noth
 | `tessera::days_text(days)` | "Tomorrow", "In 3 days" in the screen's language; `""` for today (bring your own word) and the past. |
 | `tessera::action(service, entity, fields)` | A Home Assistant action on an entity, its fields a JSON object or none (see "A tile of an entity"). |
 | `tessera::action(service, entity, fields)` | The same with a JSON object of fields of any type (0.12, "Actions"). |
-| `tessera::wish(entity, field, value)` | A value a finger changed (0.14): it shows at once and Home Assistant squares it ("A screensaver", "Values a finger changes"). |
+| `tessera::wish(entity, field, value)` | A value a finger changed (0.14): it shows at once and Home Assistant squares it ("Values a finger changes"); on tiles, cards and popups since 0.31. |
 | `tessera::open_card(plugin_id, card, entity, tile, title)`, `close_card()` | Open or close a card. |
 | `tessera::show_popup(plugin, make, width)`, `close_popup(plugin)`, `popup_shown(plugin)` | Show, close or ask after a popup (0.18, "A popup"). |
 | `tessera::tap_point()` | Where the finger of the tile's `on_tap` was (0.10), or of a card's (0.12), in its own pixels; `-1,-1` when unknown. Valid during `on_tap`. |
@@ -1042,7 +1103,7 @@ readout by it, so the pictures, a video and whatever reads the frames all stand 
 
 ## Versions
 
-A manifest names the plugin API it was written for: `api: "0.8"` up to `"0.30"`; the plugin API 0.30 is the one the core offers now (on Tessera's dev branch; the release has 0.29 until the next). When a
+A manifest names the plugin API it was written for: `api: "0.8"` up to `"0.31"`; the plugin API 0.31 is the one the core offers now (on Tessera's dev branch; the release has 0.29 until the next). When a
 screen is built, `smart_display.register_plugin()` compares it with the core's and stops the build with one sentence
 when it does not fit. A plugin fits a core when all three hold:
 
@@ -1106,6 +1167,7 @@ brought:
 | 0.28 | A card that is an instrument's face: `ui::set_card_color(CardColor::INSTRUMENT)`, the tile's card in the instrument roles' ground in both looks, so a radar, a night sky or a clock face reaches every edge. `tools/check.py` refuses it in a plugin of an older `api`. |
 | 0.29 | The clocks' digits: `Font::DIGITS_LARGE` and `Font::DIGITS_PAGE`, a clock as large as its tile at no cost in flash. A sound louder than the screen: `tessera::audio::raise_volume` and `restore_volume`. And a fix: a tile renamed in the editor is made again, so `TileContext::name` is the new name (before, it kept the old one until something else of the tile changed). `tools/check.py` refuses the new parts in a plugin of an older `api`. |
 | 0.30 | A line that rolls: `ui::marquee(label, on)`, a text too long for its line rolls by as on Tessera's own cards. `tools/check.py` refuses it in a plugin of an older `api`. |
+| 0.31 | Values a finger changes on tiles, cards and popups: `tessera::wish` shows its value in the `on_state` of every plugin tile that hears of the entity, of its open card and of its popup (`Popup::on_state`, new), and knows ten more fields (`SHUFFLE`, `REPEAT`, `VOLUME`, `OPTION`, `NUMBER`, `TEMPERATURE`, `HVAC_MODE`, `FAN_MODE`, `SWING_MODE`, `HUMIDIFIER_MODE`). `tools/check.py` refuses the new fields in a plugin of an older `api`. |
 
 A minor of the app's or the manifest's side only still counts: a plugin that uses what it brought needs an app that
 knows it ([MANIFEST.md](MANIFEST.md), "Which minor brought a field").

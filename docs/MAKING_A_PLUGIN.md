@@ -138,7 +138,21 @@ void NextTile::on_state(JsonObjectConst data) {
 }
 ```
 
-[FIRMWARE_API.md](FIRMWARE_API.md) has the whole API and the rules for drawing ("A line that rolls" for this one).
+A key that changes a value of an entity shows it at once, without waiting for Home Assistant, with one call and
+`api: "0.31"`:
+
+```cpp
+void NextTile::on_tap() {
+  tessera::wish(entity_, tessera::Wish::ON_OFF, on_ ? "off" : "on");   // the screen sends it, shows it, and takes it back if refused
+}
+void NextTile::on_state(JsonObjectConst data) {
+  on_ = std::string(data["state"] | "") == "on";                       // the new value comes here at once: paint from here alone
+  ui::set_text(word_, plugin_->text(on_ ? "on" : "off"));
+}
+```
+
+[FIRMWARE_API.md](FIRMWARE_API.md) has the whole API and the rules for drawing ("A line that rolls" and "Values a finger
+changes" for these two).
 
 ### 5. Give it settings, if a person should change something
 
@@ -422,7 +436,7 @@ came along is offered to go as well.
 | What happens | Why | Fix |
 |---|---|---|
 | The build says "No tessera-plugin.yaml above ..." | The component is not in `components/<id>/` next to the manifest. | Keep the folder layout of the template. |
-| The build says the plugin wants another plugin API | `api:` in the manifest is newer than the screen's core. | Name the lowest API whose parts you use; the core offers plugin API 0.30 now (on Tessera's dev branch; the release has an older one until the next). Or update the screen's firmware. |
+| The build says the plugin wants another plugin API | `api:` in the manifest is newer than the screen's core. | Name the lowest API whose parts you use; the core offers plugin API 0.31 now (on Tessera's dev branch; the release has an older one until the next). Or update the screen's firmware. |
 | The build says a newer API "changed a name it may use" | `api:` is from before a minor that renamed something (0.4: `Plugin::on_tick` became `on_interval`). | Move the code to the new name and raise `api` ([FIRMWARE_API.md](FIRMWARE_API.md), "Versions"). |
 | `check.py` says a key "belongs to the core" or "opens the screen" | `plugin.yaml` sets something a plugin never sets, such as `wifi:` or `http_request:`. | Leave it to the core; data comes through a `fetch` ([LIMITS.md](LIMITS.md), "plugin.yaml"). |
 | `check.py` says "provides speaker, so it makes a speaker: with id: ts_speaker" | The plugin promises a feature it does not make, or gives it another id. | Give the component the feature's id. |
@@ -433,6 +447,9 @@ came along is offered to go as well.
 | The tile stays empty | `on_state` got `{"wait": ...}`: the fetch is not filled in or failed. | Show the reason (see the bus plugin); check the options. |
 | The screensaver shows Tessera's own face, not yours | The screen was not built with the plugin, the saver's id differs from `add_saver("...")`, or its step differs from the manifest's. | Build again; make the ids and the step match (the bench says so in its findings). |
 | The screen wakes when a key of the screensaver is tapped | The key was not made with `ui::takes_taps`, or not in a call of the saver. | Call `ui::takes_taps(key)` in `show()`, and say `taps: true` in the manifest. |
+| A key on a tile shows the new value only after Home Assistant's answer | It calls `tessera::action`; or the tile does not hear the value (its attribute is not in the manifest); or `api` is below 0.31. | `tessera::wish()`, the attribute under `attributes`, `api: "0.31"`. |
+| A value flips to the old one and back after a tap | `on_tap` set the member or the label itself, and the next `on_state` had the older value. | Only `tessera::wish()` in `on_tap`; paint in `on_state`. |
+| Fast taps on + add up to one step | Each tap counts from a value kept by the plugin. | Count from the value the last `on_state` gave; the wish is in it. |
 | A key of the screensaver shows the old value for a moment, or flips back | The key was painted from the tap, or the action went out without `wish()`. | Call `tessera::wish()` and paint the key from `on_state` alone. |
 | A tap on a row, a marker or an item opens the card, or the card and that item | `on_tap` opens the card for every tap on the tile. | Read `tessera::tap_point()`, open what is under the finger, the card only for a tap elsewhere ([FIRMWARE_API.md](FIRMWARE_API.md), "A tile: `tessera::Tile`"). |
 | The tile says nothing is chosen while the fetch works, or a chosen entity is `{"wait": "too_large"}` | The tile's data and the entities its options chose share one message of about 2.6 KB. | Map fewer fields, lower the fetch's `limit`; since 0.27 the app gives a chosen entity up to half of it. Bench with an answer as long as the `limit`. |
