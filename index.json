@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-03T05:13:18Z",
+ "generated": "2026-12-04T15:01:42Z",
  "plugin_api": "0.29",
  "blocked": [],
  "featured": [
@@ -7331,14 +7331,14 @@
    "label": "community",
    "status": "ok",
    "release": {
-    "version": "2.4.1",
-    "sha": "063b6fc785a3b5739ca07949310cc15ac59dae21",
-    "date": "2026-12-02",
-    "tag": "2.4.1"
+    "version": "2.5.1",
+    "sha": "59bac88437b4ad6cb8098ec48252f3e70270497a",
+    "date": "2026-12-04",
+    "tag": "2.5.1"
    },
    "manifest": {
     "id": "energy_flow",
-    "version": "2.4.1",
+    "version": "2.5.1",
     "api": "0.26",
     "icon": "solar-power",
     "maintainer": "hflocki",
@@ -7517,6 +7517,106 @@
         "default": true,
         "label": "today",
         "hint": "today_hint"
+       },
+       {
+        "id": "color_solar",
+        "kind": "choice",
+        "default": "amber",
+        "label": "color_solar",
+        "hint": "color_solar_hint",
+        "choices": [
+         {
+          "value": "green",
+          "label": "c_green"
+         },
+         {
+          "value": "amber",
+          "label": "c_amber"
+         },
+         {
+          "value": "blue",
+          "label": "c_blue"
+         },
+         {
+          "value": "purple",
+          "label": "c_purple"
+         }
+        ]
+       },
+       {
+        "id": "color_import",
+        "kind": "choice",
+        "default": "blue",
+        "label": "color_import",
+        "hint": "color_import_hint",
+        "choices": [
+         {
+          "value": "green",
+          "label": "c_green"
+         },
+         {
+          "value": "amber",
+          "label": "c_amber"
+         },
+         {
+          "value": "blue",
+          "label": "c_blue"
+         },
+         {
+          "value": "purple",
+          "label": "c_purple"
+         }
+        ]
+       },
+       {
+        "id": "color_export",
+        "kind": "choice",
+        "default": "green",
+        "label": "color_export",
+        "hint": "color_export_hint",
+        "choices": [
+         {
+          "value": "green",
+          "label": "c_green"
+         },
+         {
+          "value": "amber",
+          "label": "c_amber"
+         },
+         {
+          "value": "blue",
+          "label": "c_blue"
+         },
+         {
+          "value": "purple",
+          "label": "c_purple"
+         }
+        ]
+       },
+       {
+        "id": "color_battery",
+        "kind": "choice",
+        "default": "green",
+        "label": "color_battery",
+        "hint": "color_battery_hint",
+        "choices": [
+         {
+          "value": "green",
+          "label": "c_green"
+         },
+         {
+          "value": "amber",
+          "label": "c_amber"
+         },
+         {
+          "value": "blue",
+          "label": "c_blue"
+         },
+         {
+          "value": "purple",
+          "label": "c_purple"
+         }
+        ]
        }
       ]
      }
@@ -7601,7 +7701,19 @@
       "opt_grid_import": "Netzbezug",
       "opt_grid_import_hint": "Nur wenn dein Zähler getrennte Sensoren hat: Leistung aus dem Netz jetzt, in W oder kW. Ersetzt die Netzleistung; darf leer bleiben.",
       "opt_grid_export": "Einspeisung",
-      "opt_grid_export_hint": "Nur wenn dein Zähler getrennte Sensoren hat: Leistung ins Netz jetzt, in W oder kW. Darf leer bleiben."
+      "opt_grid_export_hint": "Nur wenn dein Zähler getrennte Sensoren hat: Leistung ins Netz jetzt, in W oder kW. Darf leer bleiben.",
+      "color_solar": "Farbe Solar",
+      "color_solar_hint": "Icon, Pfeil und Balken der Sonne, solange sie liefert.",
+      "color_import": "Farbe Netzbezug",
+      "color_import_hint": "Icon, Pfeil und Balken des Netzes, solange Strom daraus kommt.",
+      "color_export": "Farbe Einspeisung",
+      "color_export_hint": "Icon und Pfeil des Netzes, solange Strom ins Netz geht.",
+      "color_battery": "Farbe Akku",
+      "color_battery_hint": "Das Icon des Akkus, solange er lädt oder entlädt.",
+      "c_green": "Grün",
+      "c_amber": "Amber",
+      "c_blue": "Blau",
+      "c_purple": "Lila"
      }
     },
     "en": {
@@ -7675,15 +7787,27 @@
       "opt_grid_import": "Grid import",
       "opt_grid_import_hint": "Only if your meter has separate sensors: power from the grid now, in W or kW. Takes the place of Grid power; may stay empty.",
       "opt_grid_export": "Grid export",
-      "opt_grid_export_hint": "Only if your meter has separate sensors: power to the grid now, in W or kW. May stay empty."
+      "opt_grid_export_hint": "Only if your meter has separate sensors: power to the grid now, in W or kW. May stay empty.",
+      "color_solar": "Solar colour",
+      "color_solar_hint": "The sun's icon, arrow and bar while it gives.",
+      "color_import": "Grid import colour",
+      "color_import_hint": "The grid's icon, arrow and bar while power comes from it.",
+      "color_export": "Grid export colour",
+      "color_export_hint": "The grid's icon and arrow while power goes back to it.",
+      "color_battery": "Battery colour",
+      "color_battery_hint": "The battery's icon while it charges or discharges.",
+      "c_green": "Green",
+      "c_amber": "Amber",
+      "c_blue": "Blue",
+      "c_purple": "Purple"
      }
     }
    },
    "readme": {
-    "en": "# Energy flow\n\nElectricity at home with solar panels on one tile, in the spirit of Home Assistant's energy dashboard.\n\n**The tile** shows the sun, the house and the grid side by side: what the panels make now, what the house uses, and\nwhat comes from the grid or goes back to it. Arrows show where the power flows; a circle takes its colour while power\nflows there (amber for the sun, blue for power from the grid, green for power to it). Under them, when there is room:\n\n- a bar of the house's use, amber as far as the sun covers it, blue for the rest (\"Solar covers 46 %\");\n- the day so far (\"Today: solar 3.4 kWh · from the grid 5.2 kWh\");\n- what the panels made against today's forecast, as a bar.\n\nIt fits any size from 1 x 1 to 6 x 3: on a narrow tile it shows the grid and, under it, the sun. Each part shows\nonly while there is room for it and a sensor for it. **A tap** opens a card: at the left the flow as in Home Assistant's energy card, the sun above, the grid and the\nhouse below, joined by lines that take their colour and a dot where power flows; at the right every chosen sensor in\na row of its own (grid, solar, house, coverage, solar today, forecast with how much of it is made, grid today).\n\n## Set up\n\n1. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen and build it once.\n2. In **Layout**, place the **Energy** tile and choose its sensors in the tile's settings:\n   - **Grid power** (needed): your meter's power now in W or kW, positive while power comes from the grid and\n     negative while it goes back. A meter that counts the other way round: switch on **Invert the grid**. A kWh\n     counter does not work here; the tile says so.\n   - **Solar power**: what the panels make now.\n   - **House power**: what the house uses now, if you have such a sensor. Without it the house is grid + solar.\n   - **Solar coverage**: a sensor in % if you have one; without it the share is worked out from solar and the house.\n   - **Solar today**, **Grid today**: today's energy in kWh, for the day so far.\n   - **Forecast today**: today's solar forecast in kWh (Forecast.Solar, Solcast).\n   - **Grid import** and **Grid export**: only for a meter with two separate sensors (for example a three-phase house\n     where one phase exports while the others import). When set they take the place of **Grid power**.\n   - **Battery power**: the battery's power now in W or kW, positive while it discharges, negative while it charges.\n     Turn on **Invert the battery** if your sensor counts charging as positive.\n   - **Battery charge**: the battery's state of charge in %.\n\n   Leave empty what you do not have. Another choice needs no new build: the tile shows it at once.\n\n## Good to know\n\n- Without a **House power** sensor the house's use is grid + solar + battery (what the battery gives, less what it\n  takes). With one, that sensor's value is used as it is.\n- With a battery a wide tile shows it as a fourth column beside solar, house and grid; a narrower one a battery icon\n  and a line such as \"64 % · charging 450 W\" where there is room; a tall tile\n  (such as 2x4) has room for everything.\n- W and kW, Wh and kWh are both understood: the plugin reads each sensor's unit.\n- From 2.0.0 the sensors are chosen per tile, not under **When building**: after the update, choose them again in\n  the tile's settings.\n\n## A hobby project\n\nThis plugin is a private, non-commercial hobby project. I build and maintain it in my spare time and share it\nfree of charge as open source under the [MIT License](LICENSE). It is free and will stay free: there is no paid\nversion, no paid feature and no paid support.\n\nBug reports and ideas are welcome, but please keep in mind:\n\n- There is no support and no guaranteed response time. I answer when I find the time, which can take days or weeks.\n- Not every request gets built. I add what fits the plugin and what I can keep working over time.\n- Pull requests are welcome; for a larger change, open an issue first so we can agree on the way.\n\n### No warranty, no liability\n\nThe plugin is provided \"as is\", without any warranty and without guaranteed support, updates or fixes. You use it at\nyour own risk. To the extent permitted by law, I accept no liability for any damage or data loss resulting from its\nuse. The full terms are in the [MIT License](LICENSE).\n\n### Buy me a coffee\n\nIf the plugin is useful to you and you would like to say thanks, you are welcome to buy me a coffee. A donation is\nentirely voluntary: it is a thank-you, not a payment. It does not buy support, features, a response time or any other\nservice, and the plugin stays exactly the same for everyone, whether they donate or not.\n\n[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=hflocki&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/hflocki)\n\n☕ [buymeacoffee.com/hflocki](https://www.buymeacoffee.com/hflocki)\n"
+    "en": "# Energy flow\n\nElectricity at home with solar panels on one tile, in the spirit of Home Assistant's energy dashboard.\n\n**The tile** shows the sun, the house and the grid side by side: what the panels make now, what the house uses, and\nwhat comes from the grid or goes back to it, each as an icon over its value in the middle of its column. Arrows between\nthem show where the power flows; an icon takes its colour while power flows there (amber for the sun, blue for power\nfrom the grid, green for power to it; each can be changed in the tile's settings) and stays grey otherwise. Under them, when there is room:\n\n- a thin bar of the house's use, amber as far as the sun covers it, blue for the rest, with one caption\n  (\"Solar covers 46 %\");\n- the day so far (\"Today: solar 3.4 kWh · from the grid 5.2 kWh\");\n- what the panels made against today's forecast, as a bar.\n\nIt fits any size from 1 x 1 to 6 x 3: on a narrow tile it shows the grid and, under it, the sun. Each part shows\nonly while there is room for it and a sensor for it. **A tap** opens a card: at the left the flow as in Home Assistant's energy card, the sun above, the grid and the\nhouse below, joined by lines that take their colour and a dot where power flows; at the right every chosen sensor in\na row of its own (grid, solar, house, coverage, solar today, forecast with how much of it is made, grid today).\n\n## Set up\n\n1. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen and build it once.\n2. In **Layout**, place the **Energy** tile and choose its sensors in the tile's settings:\n   - **Grid power** (needed): your meter's power now in W or kW, positive while power comes from the grid and\n     negative while it goes back. A meter that counts the other way round: switch on **Invert the grid**. A kWh\n     counter does not work here; the tile says so.\n   - **Solar power**: what the panels make now.\n   - **House power**: what the house uses now, if you have such a sensor. Without it the house is grid + solar.\n   - **Solar coverage**: a sensor in % if you have one; without it the share is worked out from solar and the house.\n   - **Solar today**, **Grid today**: today's energy in kWh, for the day so far.\n   - **Forecast today**: today's solar forecast in kWh (Forecast.Solar, Solcast).\n   - **Grid import** and **Grid export**: only for a meter with two separate sensors (for example a three-phase house\n     where one phase exports while the others import). When set they take the place of **Grid power**.\n   - **Battery power**: the battery's power now in W or kW, positive while it discharges, negative while it charges.\n     Turn on **Invert the battery** if your sensor counts charging as positive.\n   - **Battery charge**: the battery's state of charge in %.\n   - **Solar colour**, **Grid import colour**, **Grid export colour**, **Battery colour**: green, amber, blue or\n     purple each. Without a choice: amber for solar, blue for import, green for export and the battery.\n\n   Leave empty what you do not have. Another choice needs no new build: the tile shows it at once.\n\n## Good to know\n\n- Without a **House power** sensor the house's use is grid + solar + battery (what the battery gives, less what it\n  takes). With one, that sensor's value is used as it is.\n- With a battery a wide tile shows it as a fourth column beside solar, house and grid; a narrower one a battery icon\n  and a line such as \"64 % · charging 450 W\" where there is room; a tall tile\n  (such as 2x4) has room for everything.\n- W and kW, Wh and kWh are both understood: the plugin reads each sensor's unit.\n- From 2.0.0 the sensors are chosen per tile, not under **When building**: after the update, choose them again in\n  the tile's settings.\n\n## A hobby project\n\nThis plugin is a private, non-commercial hobby project. I build and maintain it in my spare time and share it\nfree of charge as open source under the [MIT License](LICENSE). It is free and will stay free: there is no paid\nversion, no paid feature and no paid support.\n\nBug reports and ideas are welcome, but please keep in mind:\n\n- There is no support and no guaranteed response time. I answer when I find the time, which can take days or weeks.\n- Not every request gets built. I add what fits the plugin and what I can keep working over time.\n- Pull requests are welcome; for a larger change, open an issue first so we can agree on the way.\n\n### No warranty, no liability\n\nThe plugin is provided \"as is\", without any warranty and without guaranteed support, updates or fixes. You use it at\nyour own risk. To the extent permitted by law, I accept no liability for any damage or data loss resulting from its\nuse. The full terms are in the [MIT License](LICENSE).\n\n### Buy me a coffee\n\nIf the plugin is useful to you and you would like to say thanks, you are welcome to buy me a coffee. A donation is\nentirely voluntary: it is a thank-you, not a payment. It does not buy support, features, a response time or any other\nservice, and the plugin stays exactly the same for everyone, whether they donate or not.\n\n[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=hflocki&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/hflocki)\n\n☕ [buymeacoffee.com/hflocki](https://www.buymeacoffee.com/hflocki)\n"
    },
    "changelog": {
-    "en": "# Changelog\n\n## 2.4.1\n- The tile's row uses its width better: without a solar value there is no empty column, the others share the width;\n  each icon with its value sits in the middle of its column and the arrows halfway between.\n- The values are larger where the tile has the room, so they stand out from their names.\n- The bar has one caption: the solar share while the sun covers something, else the grid's.\n\n## 2.4.0\n- Where the tile is wide enough the battery is a fourth column beside solar, house and grid: its icon shows the\n  charge, above the power \"25 % · discharging\" and \"423 W\". Narrower tiles keep the battery line.\n- The tile's icons stand plain, without the round background behind them.\n- The battery reads \"discharging\" instead of \"gives\" (German: \"entlädt\").\n\n## 2.3.0\n- Grid import and grid export can come from two separate sensors, for a house whose phases are not netted and that\n  takes from and gives to the grid at once. The house counts import less export; the card lists both. Without them\n  everything works as before, the settings you have stay as they are.\n- Needs plugin API 0.26 (Tessera firmware from that API on) for the extra settings.\n\n## 2.2.0\n- The tile's battery line starts with a battery icon that shows the charge in steps of ten (and a plug while it\n  charges) instead of the word \"Battery\", so it is shorter: \"64 % · charging 450 W\".\n\n## 2.1.2\n- On a narrow card the names under the grid and the house each keep to their half and no longer overlap.\n\n## 2.1.1\n- On small screens the card keeps every part inside it: rows not in use are hidden, and the names under the\n  circles stay inside the diagram instead of reaching into the list.\n\n## 2.1.0\n- A battery: its power and its charge can be chosen in the tile's settings. The tile shows a line such as\n  \"Battery 64 % · charging 450 W\", the card a row for each. Without a house sensor the house counts what the battery\n  gives or takes. \"Invert the battery\" for a sensor that counts charging as positive.\n- The tile may be up to 4 rows high (such as 2x4).\n\n## 2.0.0\n- The sensors are chosen in the tile's settings instead of when building, and every one but the grid's power may stay\n  empty. Another choice shows at once, without a new build. After the update, choose them again on each tile.\n- A sensor for the house's power: with it the house and the solar coverage count a battery too.\n- The tile says why it shows nothing: no grid sensor chosen, no value from it, or a kWh counter chosen as the grid\n  power.\n- Thanks to @Nokius for the first fix of the coverage field.\n\n## 1.1.4\n- On a small card the rings choose a font and icon that fit, and leave out the day where it does not fit.\n- Each value in the list is as wide as it is; the names take the rest, smaller on a narrow list.\n\n## 1.1.3\n- Each sensor has its own default entity, and the picture on the Plugins page shows the plugin with values.\n\n## 1.1.2\n- On the card, the names under the circles stay inside the card at its edges.\n\n## 1.1.1\n- The icon sits inside its circle as one part, and an idle circle is lighter, so the grey icon reads in the light look too.\n- Amber and yellow words and icons take the ink on the light look, where they were too faint to read; the dark look keeps its colours.\n- Parts not shown are hidden, so nothing lies outside the tile before the first values arrive.\n\n## 1.1.0\n- The card on a tap: the flow as in Home Assistant's energy card (the sun above, the grid and the house below, lines\n  with a dot where power flows) and every sensor in a row of its own.\n\n## 1.0.0\n- First version: solar, house and grid side by side with the direction of the flow, the share of the house's use the\n  sun covers, and the day so far with the forecast; narrow, the grid and the sun under each other.\n"
+    "en": "# Changelog\n\n## 2.5.1\n- On the light look an icon whose colour is too pale on the white card (amber above all) is drawn in a darker shade\n  of the same colour, so it stays readable and keeps its colour. The card's icons follow the same rule.\n\n## 2.5.0\n- The colours are yours to choose, per tile: solar, grid import, grid export and the battery each in green, amber, blue\n  or purple (settings \"Solar colour\", \"Grid import colour\", \"Grid export colour\", \"Battery colour\"). The card opened\n  from the tile uses them too. Left alone, everything stays amber, blue and green as before.\n- The tile's row is calmer and nothing is cut off any more: in each column the icon stands over its value, both in\n  the middle; the names show under the values only where the tile is high enough. The arrows sit level with the\n  icons, halfway between them, and the whole row with its bar is centred in the tile's height.\n- The bar is thin with round ends and softer colours; its one caption sits in the middle under it.\n- On the light look the icons keep their colour (amber, blue, green) while power flows instead of turning black.\n\n## 2.4.1\n- The tile's row uses its width better: without a solar value there is no empty column, the others share the width;\n  each icon with its value sits in the middle of its column and the arrows halfway between.\n- The values are larger where the tile has the room, so they stand out from their names.\n- The bar has one caption: the solar share while the sun covers something, else the grid's.\n\n## 2.4.0\n- Where the tile is wide enough the battery is a fourth column beside solar, house and grid: its icon shows the\n  charge, above the power \"25 % · discharging\" and \"423 W\". Narrower tiles keep the battery line.\n- The tile's icons stand plain, without the round background behind them.\n- The battery reads \"discharging\" instead of \"gives\" (German: \"entlädt\").\n\n## 2.3.0\n- Grid import and grid export can come from two separate sensors, for a house whose phases are not netted and that\n  takes from and gives to the grid at once. The house counts import less export; the card lists both. Without them\n  everything works as before, the settings you have stay as they are.\n- Needs plugin API 0.26 (Tessera firmware from that API on) for the extra settings.\n\n## 2.2.0\n- The tile's battery line starts with a battery icon that shows the charge in steps of ten (and a plug while it\n  charges) instead of the word \"Battery\", so it is shorter: \"64 % · charging 450 W\".\n\n## 2.1.2\n- On a narrow card the names under the grid and the house each keep to their half and no longer overlap.\n\n## 2.1.1\n- On small screens the card keeps every part inside it: rows not in use are hidden, and the names under the\n  circles stay inside the diagram instead of reaching into the list.\n\n## 2.1.0\n- A battery: its power and its charge can be chosen in the tile's settings. The tile shows a line such as\n  \"Battery 64 % · charging 450 W\", the card a row for each. Without a house sensor the house counts what the battery\n  gives or takes. \"Invert the battery\" for a sensor that counts charging as positive.\n- The tile may be up to 4 rows high (such as 2x4).\n\n## 2.0.0\n- The sensors are chosen in the tile's settings instead of when building, and every one but the grid's power may stay\n  empty. Another choice shows at once, without a new build. After the update, choose them again on each tile.\n- A sensor for the house's power: with it the house and the solar coverage count a battery too.\n- The tile says why it shows nothing: no grid sensor chosen, no value from it, or a kWh counter chosen as the grid\n  power.\n- Thanks to @Nokius for the first fix of the coverage field.\n\n## 1.1.4\n- On a small card the rings choose a font and icon that fit, and leave out the day where it does not fit.\n- Each value in the list is as wide as it is; the names take the rest, smaller on a narrow list.\n\n## 1.1.3\n- Each sensor has its own default entity, and the picture on the Plugins page shows the plugin with values.\n\n## 1.1.2\n- On the card, the names under the circles stay inside the card at its edges.\n\n## 1.1.1\n- The icon sits inside its circle as one part, and an idle circle is lighter, so the grey icon reads in the light look too.\n- Amber and yellow words and icons take the ink on the light look, where they were too faint to read; the dark look keeps its colours.\n- Parts not shown are hidden, so nothing lies outside the tile before the first values arrive.\n\n## 1.1.0\n- The card on a tap: the flow as in Home Assistant's energy card (the sun above, the grid and the house below, lines\n  with a dot where power flows) and every sensor in a row of its own.\n\n## 1.0.0\n- First version: solar, house and grid side by side with the direction of the flow, the share of the house's use the\n  sun covers, and the day so far with the forecast; narrow, the grid and the sun under each other.\n"
    },
    "image": "store.png"
   },
@@ -15516,14 +15640,14 @@
    "label": "community",
    "status": "ok",
    "release": {
-    "version": "1.4.0",
-    "sha": "51ca31e4773d05fb80fd320b53a2ac48b64ad6ce",
-    "date": "2026-12-01",
-    "tag": "1.4.0"
+    "version": "1.4.1",
+    "sha": "41acea5a71159ef4273f96ffaefbea9532c8b8cf",
+    "date": "2026-12-04",
+    "tag": "1.4.1"
    },
    "manifest": {
     "id": "weather_warnings",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "api": "0.13",
     "icon": "alert-circle",
     "maintainer": "hflocki",
@@ -15628,7 +15752,7 @@
           "label": "map_mvp"
          },
          {
-          "value": "nds",
+          "value": "nib",
           "label": "map_nds"
          },
          {
@@ -15778,7 +15902,7 @@
     "en": "# Weather warnings\n\nWeather warnings of the DWD from Home Assistant on one tile, in the spirit of the Lovelace\n[nina-dwd-card](https://github.com/timmaurice/lovelace-nina-dwd-card).\n\n**The tile** (1 x 1 and up) shows the strongest warning in force: its icon (thunderstorm, wind, rain, snow, ice, fog,\nheat ...) in a circle of its level's colour, its short name (\"Sturmböen\") and until when it lasts, and \"+2\" when there\nare more. The tile itself takes the level's colour lightly: yellow for a weather warning, orange for notable weather,\nred for severe weather, purple for extreme weather. Without a warning it shows a green shield and \"No warnings\", or the DWD's advance warning, muted. On larger tiles\nand on the card the shield stands centred, with an advance warning as a line under it.\n\n**Larger tiles** (two rows and more) show every warning as the card does: its headline in its level's colour, when\nit is in force and its text. With a **Warning map** chosen, the DWD's map of your region stands beside them, from\n2 x 1 on, and on the card too. Boards without pictures (the CYD, the 3.5- and 4-inch Hosyond and Waveshare) leave the\nmap out.\n\n**A tap** opens a card with every warning, the strongest first and the advance warning last: a bar in its level's\ncolour, its icon and headline, when it is in force and where it comes from, and its text in as many lines as fit.\n\n## Set up\n\n1. Have the [DWD Weather Warnings](https://www.home-assistant.io/integrations/dwd_weather_warnings/) integration for\n   your region (sensors `..._current_warning_level` and `..._advance_warning_level`).\n2. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen.\n3. In the plugin's details on the screen's Plugins tab, under **When building**, choose **DWD current warning level**\n   and **DWD advance warning level**. **Save and build**.\n4. In **Layout**, place the **Weather warnings** tile: 1 x 1 for the strongest warning, 2 x 2 or larger for every\n   warning with its text.\n5. Optional: in the tile's options, choose a **Warning map** (Germany or your federal state) for the DWD's map beside\n   the warnings. Switch off **Map without a warning too** to show the map only while a warning is in force.\n\n## Good to know\n\n- The screen reads the sensors and their attributes itself; a change of the chosen entities builds the screen again.\n- The DWD's first three warnings and its first advance warning are shown. A warning disappears as soon as Home\n  Assistant no longer counts it or its end time has passed.\n- Without a time the tile names the source (\"DWD\"). A DWD level whose warnings have no details (yet) shows as\n  \"Warning level 1\".\n\n\n## Privacy\n\nWith a **Warning map** chosen, the Tessera app in Home Assistant fetches the map, a PNG, from `www.dwd.de` (the\nDeutscher Wetterdienst) and sends it to the screen. The DWD sees the address of your Home Assistant, as any visitor of\nits website; nothing else is sent. Without a map the plugin reaches no service outside your home. The maps are the\nDWD's, free to use with its name as the source (`Quelle: Deutscher Wetterdienst`).\n\n## A hobby project\n\nThis plugin is a private, non-commercial hobby project. I build and maintain it in my spare time and share it\nfree of charge as open source under the [MIT License](LICENSE). It is free and will stay free: there is no paid\nversion, no paid feature and no paid support.\n\nBug reports and ideas are welcome, but please keep in mind:\n\n- There is no support and no guaranteed response time. I answer when I find the time, which can take days or weeks.\n- Not every request gets built. I add what fits the plugin and what I can keep working over time.\n- Pull requests are welcome; for a larger change, open an issue first so we can agree on the way.\n\n### No warranty, no liability\n\nThe plugin is provided \"as is\", without any warranty and without guaranteed support, updates or fixes. You use it at\nyour own risk. To the extent permitted by law, I accept no liability for any damage or data loss resulting from its\nuse. The full terms are in the [MIT License](LICENSE).\n\n### Buy me a coffee\n\nIf the plugin is useful to you and you would like to say thanks, you are welcome to buy me a coffee. A donation is\nentirely voluntary: it is a thank-you, not a payment. It does not buy support, features, a response time or any other\nservice, and the plugin stays exactly the same for everyone, whether they donate or not.\n\n[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=hflocki&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/hflocki)\n\n☕ [buymeacoffee.com/hflocki](https://www.buymeacoffee.com/hflocki)\n"
    },
    "changelog": {
-    "en": "# Changelog\n\n## 1.4.0\n- Without a warning the tile shows a green shield, so \"all clear\" reads at a glance; while no sensor is chosen it\n  stays grey.\n- From two rows, and on the card, \"No warnings\" stands centred with a larger shield instead of a line in the corner.\n- An advance warning alone no longer fills a larger tile: it shows as a muted line under \"No warnings\". On the card it\n  stays listed below.\n- New option **Map without a warning too** (on by default): switched off, the DWD's map shows only while a warning is\n  in force, and the tile and the card use the whole width otherwise.\n- The map on the tile runs over its whole height to its right edge, its proportions kept, and a warning tints only\n  the part beside the map, not the map too.\n\n## 1.3.1\n- On a small screen, a tile of two rows with two warnings no longer leaves an empty line below its edge.\n\n## 1.3.0\n- The tile grows up to 4 x 3. From two rows it shows every warning with its headline in its level's colour, its time\n  and its text, as the card does; one row high it stays as before.\n- New option **Warning map**: the DWD's map of your region (Germany or a federal state) beside the warnings, on the\n  tile from 2 x 1 and on the card. The app fetches the picture from www.dwd.de; boards without pictures (CYD) show none.\n- The headlines on the card take their level's colour.\n\n## 1.2.0\n- NINA is gone: the plugin shows the DWD's warnings only. Its two NINA fields were required by the app, so the plugin\n  could not be added without them (#1), and newer Home Assistant versions give NINA's sensors no text anyway.\n- A warning that has ended leaves the tile and the card: the plugin reads the DWD's `warning_count` and shows only the\n  slots it counts, because Home Assistant sends nothing for an attribute that is gone; a warning past its end is\n  dropped too (#2).\n\n## 1.1.2\n- The icon sits inside its circle as one part, and an idle circle is lighter, so the grey icon reads in the light look too.\n- Amber and yellow words and icons take the ink on the light look, where they were too faint to read; the dark look keeps its colours.\n\n## 1.1.1\n- Opacities are written only when they change, so the tile is not redrawn every second.\n\n## 1.1.0\n- The tint covers the whole tile with its own corners; the circle is light and the icon takes the level's colour.\n- A DWD level without the details of its warnings shows as \"Warning level 1\", the advance warning too.\n- NINA's severity is read whatever its case, for a template sensor fed by `nina.get_details` (README).\n- Without a time, the tile names the source of the warning.\n\n## 1.0.0\n- First version: the strongest DWD or NINA warning on a tile in the colour of its level, and a card with every\n  warning, its time, source and text.\n"
+    "en": "# Changelog\n\n## 1.4.1\n- Fix: the warning map for Lower Saxony and Bremen showed nothing, because the DWD names that map `nib`, not\n  `nds`. If you had chosen this region, choose it once more in the tile's settings.\n\n## 1.4.0\n- Without a warning the tile shows a green shield, so \"all clear\" reads at a glance; while no sensor is chosen it\n  stays grey.\n- From two rows, and on the card, \"No warnings\" stands centred with a larger shield instead of a line in the corner.\n- An advance warning alone no longer fills a larger tile: it shows as a muted line under \"No warnings\". On the card it\n  stays listed below.\n- New option **Map without a warning too** (on by default): switched off, the DWD's map shows only while a warning is\n  in force, and the tile and the card use the whole width otherwise.\n- The map on the tile runs over its whole height to its right edge, its proportions kept, and a warning tints only\n  the part beside the map, not the map too.\n\n## 1.3.1\n- On a small screen, a tile of two rows with two warnings no longer leaves an empty line below its edge.\n\n## 1.3.0\n- The tile grows up to 4 x 3. From two rows it shows every warning with its headline in its level's colour, its time\n  and its text, as the card does; one row high it stays as before.\n- New option **Warning map**: the DWD's map of your region (Germany or a federal state) beside the warnings, on the\n  tile from 2 x 1 and on the card. The app fetches the picture from www.dwd.de; boards without pictures (CYD) show none.\n- The headlines on the card take their level's colour.\n\n## 1.2.0\n- NINA is gone: the plugin shows the DWD's warnings only. Its two NINA fields were required by the app, so the plugin\n  could not be added without them (#1), and newer Home Assistant versions give NINA's sensors no text anyway.\n- A warning that has ended leaves the tile and the card: the plugin reads the DWD's `warning_count` and shows only the\n  slots it counts, because Home Assistant sends nothing for an attribute that is gone; a warning past its end is\n  dropped too (#2).\n\n## 1.1.2\n- The icon sits inside its circle as one part, and an idle circle is lighter, so the grey icon reads in the light look too.\n- Amber and yellow words and icons take the ink on the light look, where they were too faint to read; the dark look keeps its colours.\n\n## 1.1.1\n- Opacities are written only when they change, so the tile is not redrawn every second.\n\n## 1.1.0\n- The tint covers the whole tile with its own corners; the circle is light and the icon takes the level's colour.\n- A DWD level without the details of its warnings shows as \"Warning level 1\", the advance warning too.\n- NINA's severity is read whatever its case, for a template sensor fed by `nina.get_details` (README).\n- Without a time, the tile names the source of the warning.\n\n## 1.0.0\n- First version: the strongest DWD or NINA warning on a tile in the colour of its level, and a card with every\n  warning, its time, source and text.\n"
    },
    "image": "store.png"
   },
