@@ -1,4 +1,4 @@
-# The firmware API (plugin API 0.29)
+# The firmware API (plugin API 0.31)
 
 A plugin's code runs on the screen as an ESPHome component. It talks to Tessera's core through one header:
 
@@ -9,8 +9,8 @@ A plugin's code runs on the screen as an ESPHome component. It talks to Tessera'
 The header lives in the Tessera repository at `components/smart_display/plugin_api.h`; it is the reference, and this
 page explains it. Everything is in namespace `tessera`.
 
-A manifest names the plugin API it was written for: `api: "0.8"`, or `"0.9"` up to `"0.29"` for the parts those
-brought; the plugin API 0.29 is the one the core offers now (on Tessera's dev branch; the release has 0.24 until the next). Which cores a plugin builds on is under "Versions" at the end of this page.
+A manifest names the plugin API it was written for: `api: "0.8"`, or `"0.9"` up to `"0.31"` for the parts those
+brought; the plugin API 0.31 is the one the core offers now (on Tessera's dev branch; the release has 0.29 until the next). Which cores a plugin builds on is under "Versions" at the end of this page.
 
 A plugin adds to the screen in a few kinds of parts: tiles on a page, cards over the page, tap actions for Tessera's own
 tiles, items in the top bar, rows on the settings page, (0.14) screensavers, which the screen shows over the whole
@@ -196,7 +196,7 @@ the entity, as a tap on one of Tessera's tiles would:
 
 ```cpp
 tessera::action("light.toggle", entity_);                                   // returns false when it was not sent
-tessera::action("climate.set_temperature", entity_, "temperature", "21");
+tessera::wish(entity_, tessera::Wish::TEMPERATURE, "21");                   // a value the tile shows: at once ("Values a finger changes")
 ```
 
 The screen must be allowed to perform actions, and the manifest names each action under
@@ -228,6 +228,85 @@ after 0.56.0: up to 0.56.0 the tile gets that entity's state, name and attribute
 `tessera::action` on it returns false. The fix is on Tessera's dev branch until its next release. To try it now, build
 the preview with `TESSERA_REF=dev` ([PREVIEW.md](PREVIEW.md)) and a screen from the dev app (the repository URL with
 `#dev` at the end). `tessera::send` to the app works with any entity on every firmware.
+
+### Values a finger changes: `wish()`
+
+A key that changes a value of an entity (on and off, play, a setpoint, an option) calls `tessera::wish()`, so the person
+sees it at once instead of after Home Assistant's answer. On a tile, a card and a popup it needs `api: "0.31"`.
+
+```cpp
+// tessera-plugin.yaml, the tile:   domains: [climate]   attributes: [temperature]
+// and:   permissions: { home_assistant_actions: [climate.set_temperature] }
+void RoomTile::on_state(JsonObjectConst data) {             // the only place that paints the value
+  target_ = data["attributes"]["temperature"] | NAN;
+  ui::set_text(number_, std::isfinite(target_) ? tenths(target_) : "-");
+}
+bool RoomTile::tap_repeats() { return true; }                // every clean tap counts, however fast they come
+void RoomTile::on_tap() {                                    // the right half is +, the left half is -
+  if (!std::isfinite(target_)) return;
+  const float next = target_ + (tessera::tap_point().x > width_ / 2 ? 0.5f : -0.5f);
+  char value[16];
+  snprintf(value, sizeof(value), "%.1f", next);
+  tessera::wish(entity_, tessera::Wish::TEMPERATURE, value); // not target_ = next, and no set_text here
+}
+```
+
+What happens after the call:
+
+1. **At once** every tile and card of Tessera's own that shows the entity has the value, and every plugin tile whose own
+   entity or entity option (`data["entities"]["<option>"]`) it is gets an `on_state` with the value in it, in the next
+   pass. Its open card hears it too, and a popup shown from a call of the tile or of its card (`Popup::on_state`). Never
+   inside the call that wished.
+2. **The action goes out**: a choice at once, and taps while it is on its way fold into one. A step (`TEMPERATURE`,
+   `NUMBER`, `VOLUME`) waits until the finger rested 700 ms, so four taps on + are one action. Read the value for the
+   next step from what `on_state` gave last, as above, and the steps add up.
+3. **Home Assistant decides**: its report of the value ends it, another value shows in its place, and a refusal or no
+   answer puts the old value back. Each is an `on_state` like any other; there is nothing to handle.
+
+| `Wish` | Value | Where `on_state` has it | Domains | The action to name |
+|---|---|---|---|---|
+| `ON_OFF` (0.14) | `"on"`, `"off"` | `state` | any with `turn_on` and `turn_off` | `<domain>.turn_on`, `.turn_off` |
+| `PLAYING` (0.14) | `"1"`, `"0"` | `state` (`playing`, `paused`) | `media_player` | `media_player.media_play_pause` |
+| `MUTED` (0.14) | `"1"`, `"0"` | `attributes.is_volume_muted` | `media_player` | `media_player.volume_mute` |
+| `SHUFFLE` | `"1"`, `"0"` | `attributes.shuffle` | `media_player` | `media_player.shuffle_set` |
+| `REPEAT` | `"off"`, `"all"`, `"one"` | `attributes.repeat` | `media_player` | `media_player.repeat_set` |
+| `VOLUME`, a step | percent, `"0"` to `"100"` | `attributes.volume_level` (0 to 1) | `media_player` | `media_player.volume_set` |
+| `OPTION` | the option | `state` | `select`, `input_select` | `<domain>.select_option` |
+| `NUMBER`, a step | the number | `state` | `number`, `input_number` | `<domain>.set_value` |
+| `TEMPERATURE`, a step | degrees | `attributes.temperature` | `climate`, `water_heater` | `<domain>.set_temperature` |
+| `HVAC_MODE` | the mode | `state` | `climate` | `climate.set_hvac_mode` |
+| `FAN_MODE`, `SWING_MODE` | the mode | `attributes.fan_mode`, `.swing_mode` | `climate` | `climate.set_fan_mode`, `.set_swing_mode` |
+| `HUMIDIFIER_MODE` | the mode | `attributes.mode` | `humidifier` | `humidifier.set_mode` |
+
+- **Name the attribute** in the tile's (or the option's) `attributes`: a value the tile does not hear cannot be shown
+  ahead. When no tile on the screen knows the value, the action still goes out and the change shows when Home Assistant
+  reports it.
+- **Paint from `on_state` alone.** A value written into a member in `on_tap` is what flips back and forth.
+- **Fast taps.** A second tap on a tile within 600 ms is taken for a bounce, unless the tile says that a tap there may
+  follow another: `bool tap_repeats() override { return tessera::tap_point().y >= keys_y_; }` (also of a card and a
+  popup, `tap_point()` is set). Say true only where `on_tap` wishes, never where it opens or runs something.
+- **Keep a range yourself.** Wish for a value the entity can take (its `min`, `max`, `min_temp`, `max_temp`): the screen
+  shows what was wished.
+- **Not for** a value of a `fetch` (no entity stands behind it), a lock or an alarm (their end state never shows ahead), a
+  next track, a scene or a button (nothing to show), and a thermostat's range of two temperatures. Those are a
+  `tessera::action`.
+- `false` means it was not sent: no such field or value for that domain, or the app is not there. A repeat of the value
+  that shows already sends nothing.
+
+### Keys on a tile
+
+A tile lights under a finger, as every tile does. A key drawn on it should light by itself instead: make it one with
+`ui::takes_taps` (0.31, also on a card and in a popup).
+
+```cpp
+plus_ = ui::block(c.parent, theme::KEY);      // at least ui::mm(7) across
+ui::takes_taps(plus_);                        // in create() or open(): lights when pressed, the tile does not
+```
+
+- Its tap comes in `on_tap()` with `tessera::tap_point()`, as every tap: there is no second call to write.
+- A press shows as a shade of the key's own colour (nothing to set); on a glass of ink a press shows nothing.
+- A tap beside the keys is the tile's own, and lights the tile. Do not make the whole tile one key.
+- A label on the key needs nothing: it takes no taps.
 
 ## A card
 
@@ -600,8 +679,8 @@ shows at once, on the saver (its `on_state` gets it: the music's `state` and `mu
 entity; the action goes out at once, taps while it is on its way fold into one, and Home Assistant's report, answer or
 silence squares it: a refusal or no answer puts the old value back. It is the rule every control of the screen follows
 (Tessera's docs/OPTIMISTIC.md), so a key of a plugin never shows something the screen cannot know and never holds a
-value of its own. Paint the key from `on_state`, never from the tap. A step that has nothing to show (volume up and
-down) goes as an action: `tessera::action("media_player.volume_up", entity)`. Name every action the saver calls under
+value of its own. Paint the key from `on_state`, never from the tap. The fields and their
+actions are under "Values a finger changes" above. A step that has nothing to show (volume up and down) goes as an action: `tessera::action("media_player.volume_up", entity)`. Name every action the saver calls under
 `permissions.home_assistant_actions` (the wish's too: `media_player.media_play_pause` for `PLAYING`,
 `media_player.volume_mute` for `MUTED`, the entity's own `turn_on` and `turn_off` for `ON_OFF`, such as
 `light.turn_on`). Where the wish shows at once: for the player of the music step on the glass, on the saver itself;
@@ -685,6 +764,7 @@ tessera::show_popup(this, []() { return new Asked(); });
 | `open(context)` | Make every part in `context.parent`. `context.width` is the room's width, `context.height` the most it may grow to on this glass, `context.key` the close key's size (give a first part of yours, a disc or an icon in the room's top left corner, that size: it then stands on one line with the key, as far from the card's top and side), `context.corner` how far the first row keeps from the right for the key. |
 | `on_interval(now_ms)`, `on_tick(epoch)`, `on_theme()` | Every 250 ms (words that come one by one), once a second, and when the look changes. |
 | `on_tap()` | A tap on the card, through the touch filter; `tap_point()` in the room's pixels. |
+| `on_state(data)` (0.31) | The data of the tile it was shown from, or of the card's tile: right after `open()` and whenever it changed, also by a wish. Nothing for a popup shown from elsewhere (`on_message`, `on_interval`). |
 | `on_dismiss()` | It goes by itself: its close key, a tap beside the card, the screen going dark, an update, an alert, another plugin's popup. The last call before it is deleted. |
 | `ui::animate(part, Motion, period_ms, delay_ms)`, `ui::still(part)` | A part that pulses (`Motion::PULSE`, its opacity), spins (`SPIN`, around its middle) or ripples (`RIPPLE`, growing by half while it fades), again and again, until `still` or until it is deleted. A delay makes parts move one after another. |
 
@@ -778,6 +858,7 @@ The screen's look is the same on every tile, so a plugin draws with the core's s
 | `ui::set_fill(block, Tone, Role)` (0.9) | A block's fill (a bar, a dot) in a tone's colour, or the role for `NORMAL`; only when it differs. |
 | `ui::tone_color(Tone, Role)` (0.9) | A tone's colour in this look, for a part the two above do not reach. |
 | `ui::text(parent, Font, Role)` | A label of several lines (0.10): wraps at its width, ends in dots at its height (two lines to start with; set your own). For a description, a title that may take two lines. |
+| `ui::marquee(label, on)` (0.30) | A label whose text rolls by when it is too long for its width, and stands still when it fits ("A line that rolls", below). |
 | `ui::block(parent, Role)` | A rounded block with the radius of a key (a badge, a bar). |
 | `ui::set_card_color(CardColor)`, `ui::card_color()`, `ui::card_color(CardColor)` (0.26) | The tile's card in one of the screen's card colours, and the colour of the card as it is drawn ("The card's own colour", below). |
 | `ui::picture(parent)`, `ui::set_picture(place, url, fit)`, `ui::pictures()`, `ui::slide_pictures(dx, ms)` | Pictures on a tile (0.10), on a card (0.13) and on a screensaver (0.14), above. |
@@ -786,7 +867,7 @@ The screen's look is the same on every tile, so a plugin draws with the core's s
 | `tessera::squeeze(Work)` (0.21) | How much of its work a busy screen asks the plugin to give up now: 0 none, 1 half, 2 three quarters, for `Work::OWN_CAMERA` (the screen's own camera's video), `Work::SENSING` (a light level, motion) and `Work::BACKGROUND` (work done ahead). Any task may ask; the screen sets it while a finger is on the glass and from what it measures, and it goes back by itself. |
 | `tessera::offer_own_frames()`, `own_tile_wants()`, `own_frame(OwnFrame)` (0.22) | The screen's own camera on a live tile of its own: a plugin with the camera offers its frames once in its setup (the hello then says `own_camera`, and the app answers such a tile `own:` instead of a link); while a tile of it is on the glass, `own_tile_wants()` is true and the plugin hands each frame, RGB565 or the P4's YUV420 as the camera gave it, to `own_frame()` on its camera's task. The core copies what it shows into the tile's card at its pace and returns at once; a frame it cannot take goes by. |
 | `tessera::camera_turn()` (0.19) | How far the screen's own camera turns its picture to stand upright, 0 or 180 ("The screen's own camera", below). |
-| `ui::takes_taps(part)` (0.14) | A part of a screensaver a finger may tap without waking the screen ("A screensaver", above). |
+| `ui::takes_taps(part)` (0.14) | On a tile, a card and a popup (0.31) a key: pressed, the key lights and the tile around it does not ("Keys on a tile", above). On a screensaver a part a finger may tap without waking the screen ("A screensaver", above). |
 | `ui::rotate(part, degrees)` (0.27) | A part turned clockwise around its middle: an icon along a course, a needle, a wind arrow ("A part turned along a course", below). |
 | `ui::animate(part, Motion, period_ms, delay_ms)`, `ui::still(part)` (0.18) | A part of a popup that pulses, spins or ripples while something goes on, and stops ("A popup", above). Only in a popup. |
 | `ui::color(Role)` | A colour by its role. |
@@ -877,6 +958,30 @@ void on_state(JsonObjectConst data) override {
 - **Use it for meaning, sparingly.** A page of cards that are all coloured says nothing. One colour per meaning, the
   same on every size of the tile, and a word or an icon that says it too: a colour alone does not reach everyone.
 
+### A line that rolls
+
+`ui::marquee(label)` (0.30) lets a text too long for its label roll by, as a tile's long name and a player's title do on
+Tessera's own cards: it stands still for a moment so it can be read, rolls round once, and stands still again, with ends
+that fade. A text that fits never moves. For a title, a song, a street name: a line someone wants to read whole.
+
+```cpp
+title_ = ui::label(c.parent, Font::TITLE, theme::INK);
+lv_obj_set_width(title_, c.width);      // a width of its own: a label as wide as its text has nothing to roll
+ui::marquee(title_);                    // once, in create() or open()
+// later, in on_state: ui::set_text(title_, title);
+```
+
+- **One line.** Use it on a label of `ui::label`, with a width. Keep `ui::text` for what may take several lines.
+- **Set the text with `ui::set_text`.** It writes only a text that changed; one written again starts from its first letter.
+- **On and off.** `ui::marquee(label, false)` gives the label its dots back, for a tile with a setting for it. The same
+  call again costs nothing and does not disturb a roll under way.
+- **A few at a time.** A line that rolls is drawn again in every frame: one or two on a tile, not every row of a list,
+  and none on a screensaver, which stands there all night.
+- **What it stands on.** The ends fade into the plain colour under the line: the card, a `ui::block`. Over a picture or
+  a gradient, or where the label reaches into a block's rounded corner, the line is cut clean instead: keep a label
+  on a block a little narrower than the block.
+- **On a glass of ink** nothing rolls: the text ends in dots, with nothing for the plugin to do.
+
 ### A part turned along a course
 
 `ui::rotate(part, degrees)` (0.27) turns a part clockwise around its middle: an airplane's icon along its course, a
@@ -908,7 +1013,7 @@ ui::rotate(plane_, track - 45);   // in on_tick: the same angle again costs noth
 | `tessera::days_text(days)` | "Tomorrow", "In 3 days" in the screen's language; `""` for today (bring your own word) and the past. |
 | `tessera::action(service, entity, fields)` | A Home Assistant action on an entity, its fields a JSON object or none (see "A tile of an entity"). |
 | `tessera::action(service, entity, fields)` | The same with a JSON object of fields of any type (0.12, "Actions"). |
-| `tessera::wish(entity, field, value)` | A value a finger changed (0.14): it shows at once and Home Assistant squares it ("A screensaver", "Values a finger changes"). |
+| `tessera::wish(entity, field, value)` | A value a finger changed (0.14): it shows at once and Home Assistant squares it ("Values a finger changes"); on tiles, cards and popups since 0.31. |
 | `tessera::open_card(plugin_id, card, entity, tile, title)`, `close_card()` | Open or close a card. |
 | `tessera::show_popup(plugin, make, width)`, `close_popup(plugin)`, `popup_shown(plugin)` | Show, close or ask after a popup (0.18, "A popup"). |
 | `tessera::tap_point()` | Where the finger of the tile's `on_tap` was (0.10), or of a card's (0.12), in its own pixels; `-1,-1` when unknown. Valid during `on_tap`. |
@@ -1017,7 +1122,7 @@ readout by it, so the pictures, a video and whatever reads the frames all stand 
 
 ## Versions
 
-A manifest names the plugin API it was written for: `api: "0.8"` up to `"0.29"`; the plugin API 0.29 is the one the core offers now (on Tessera's dev branch; the release has 0.24 until the next). When a
+A manifest names the plugin API it was written for: `api: "0.8"` up to `"0.31"`; the plugin API 0.31 is the one the core offers now (on Tessera's dev branch; the release has 0.29 until the next). When a
 screen is built, `smart_display.register_plugin()` compares it with the core's and stops the build with one sentence
 when it does not fit. A plugin fits a core when all three hold:
 
@@ -1080,6 +1185,8 @@ brought:
 | 0.27 | Pictures in a popup (`show_popup(plugin, id, make, width)`, the manifest's `popups`, `Popup::on_picture`); `ui::rotate`, a part turned along a course; the roles of an instrument that stays dark in both looks (`theme::INSTRUMENT`, `INSTRUMENT_LINE`, `INSTRUMENT_INK`, `INSTRUMENT_MUTED`, `INSTRUMENT_GLOW`). The app's side: a fetch that uses an attribute of an entity a person chose (`{place.latitude:2}`), a fetch the screen asks for (`asked`, `tessera::send` with `fetch:<id>`), an entity option's `default`, and 12 fields of a mapped item. `tools/check.py` refuses the C++ parts in a plugin of an older `api`. |
 | 0.28 | A card that is an instrument's face: `ui::set_card_color(CardColor::INSTRUMENT)`, the tile's card in the instrument roles' ground in both looks, so a radar, a night sky or a clock face reaches every edge. `tools/check.py` refuses it in a plugin of an older `api`. |
 | 0.29 | The clocks' digits: `Font::DIGITS_LARGE` and `Font::DIGITS_PAGE`, a clock as large as its tile at no cost in flash. A sound louder than the screen: `tessera::audio::raise_volume` and `restore_volume`. And a fix: a tile renamed in the editor is made again, so `TileContext::name` is the new name (before, it kept the old one until something else of the tile changed). `tools/check.py` refuses the new parts in a plugin of an older `api`. |
+| 0.30 | A line that rolls: `ui::marquee(label, on)`, a text too long for its line rolls by as on Tessera's own cards. `tools/check.py` refuses it in a plugin of an older `api`. |
+| 0.31 | Values a finger changes on tiles, cards and popups: `tessera::wish` shows its value in the `on_state` of every plugin tile that hears of the entity, of its open card and of its popup (`Popup::on_state`, new), and knows ten more fields (`SHUFFLE`, `REPEAT`, `VOLUME`, `OPTION`, `NUMBER`, `TEMPERATURE`, `HVAC_MODE`, `FAN_MODE`, `SWING_MODE`, `HUMIDIFIER_MODE`); `tap_repeats()` of a tile, a card and a popup, for keys that take fast taps; `ui::takes_taps` on them, for a key that lights by itself. `tools/check.py` refuses the new fields in a plugin of an older `api`. |
 
 A minor of the app's or the manifest's side only still counts: a plugin that uses what it brought needs an app that
 knows it ([MANIFEST.md](MANIFEST.md), "Which minor brought a field").

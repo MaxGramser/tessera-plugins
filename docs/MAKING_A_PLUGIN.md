@@ -124,7 +124,35 @@ and the plugin registers it:
 void MyIdea::setup() { add_tile("next", [this]() { return new NextTile(this); }); }
 ```
 
-[FIRMWARE_API.md](FIRMWARE_API.md) has the whole API and the rules for drawing.
+A text that may be too long for its line ends in dots. To let it roll by instead, as a long name does on Tessera's own
+tiles, name `api: "0.30"` in the manifest and add one call:
+
+```cpp
+void NextTile::create(const tessera::TileContext &c) {
+  title_ = ui::label(c.parent, Font::TITLE, theme::INK);
+  lv_obj_set_width(title_, c.width);                        // it rolls when its text is wider than this
+  ui::marquee(title_, c.options["scroll"] | true);          // an option of your own, a toggle "scroll"; or just ui::marquee(title_)
+}
+void NextTile::on_state(JsonObjectConst data) {
+  ui::set_text(title_, data["title"] | "");                 // nothing more: it rolls when it must, stands when it fits
+}
+```
+
+A key that changes a value of an entity shows it at once, without waiting for Home Assistant, with one call and
+`api: "0.31"`:
+
+```cpp
+void NextTile::on_tap() {
+  tessera::wish(entity_, tessera::Wish::ON_OFF, on_ ? "off" : "on");   // the screen sends it, shows it, and takes it back if refused
+}
+void NextTile::on_state(JsonObjectConst data) {
+  on_ = std::string(data["state"] | "") == "on";                       // the new value comes here at once: paint from here alone
+  ui::set_text(word_, plugin_->text(on_ ? "on" : "off"));
+}
+```
+
+[FIRMWARE_API.md](FIRMWARE_API.md) has the whole API and the rules for drawing ("A line that rolls" and "Values a finger
+changes" for these two).
 
 ### 5. Give it settings, if a person should change something
 
@@ -408,7 +436,7 @@ came along is offered to go as well.
 | What happens | Why | Fix |
 |---|---|---|
 | The build says "No tessera-plugin.yaml above ..." | The component is not in `components/<id>/` next to the manifest. | Keep the folder layout of the template. |
-| The build says the plugin wants another plugin API | `api:` in the manifest is newer than the screen's core. | Name the lowest API whose parts you use; the core offers plugin API 0.29 now (on Tessera's dev branch; the release has an older one until the next). Or update the screen's firmware. |
+| The build says the plugin wants another plugin API | `api:` in the manifest is newer than the screen's core. | Name the lowest API whose parts you use; the core offers plugin API 0.31 now (on Tessera's dev branch; the release has an older one until the next). Or update the screen's firmware. |
 | The build says a newer API "changed a name it may use" | `api:` is from before a minor that renamed something (0.4: `Plugin::on_tick` became `on_interval`). | Move the code to the new name and raise `api` ([FIRMWARE_API.md](FIRMWARE_API.md), "Versions"). |
 | `check.py` says a key "belongs to the core" or "opens the screen" | `plugin.yaml` sets something a plugin never sets, such as `wifi:` or `http_request:`. | Leave it to the core; data comes through a `fetch` ([LIMITS.md](LIMITS.md), "plugin.yaml"). |
 | `check.py` says "provides speaker, so it makes a speaker: with id: ts_speaker" | The plugin promises a feature it does not make, or gives it another id. | Give the component the feature's id. |
@@ -419,6 +447,10 @@ came along is offered to go as well.
 | The tile stays empty | `on_state` got `{"wait": ...}`: the fetch is not filled in or failed. | Show the reason (see the bus plugin); check the options. |
 | The screensaver shows Tessera's own face, not yours | The screen was not built with the plugin, the saver's id differs from `add_saver("...")`, or its step differs from the manifest's. | Build again; make the ids and the step match (the bench says so in its findings). |
 | The screen wakes when a key of the screensaver is tapped | The key was not made with `ui::takes_taps`, or not in a call of the saver. | Call `ui::takes_taps(key)` in `show()`, and say `taps: true` in the manifest. |
+| Pressing a key lights the whole tile | The key is only a drawn block, so the tile takes the press. | `ui::takes_taps(key)` in `create()` (0.31). |
+| A key on a tile shows the new value only after Home Assistant's answer | It calls `tessera::action`; or the tile does not hear the value (its attribute is not in the manifest); or `api` is below 0.31. | `tessera::wish()`, the attribute under `attributes`, `api: "0.31"`. |
+| A value flips to the old one and back after a tap | `on_tap` set the member or the label itself, and the next `on_state` had the older value. | Only `tessera::wish()` in `on_tap`; paint in `on_state`. |
+| Fast taps on + add up to one step | A second tap within 600 ms is a bounce; or each tap counts from a value kept by the plugin. | `tap_repeats()` true on the key; count from the value the last `on_state` gave, the wish is in it. |
 | A key of the screensaver shows the old value for a moment, or flips back | The key was painted from the tap, or the action went out without `wish()`. | Call `tessera::wish()` and paint the key from `on_state` alone. |
 | A tap on a row, a marker or an item opens the card, or the card and that item | `on_tap` opens the card for every tap on the tile. | Read `tessera::tap_point()`, open what is under the finger, the card only for a tap elsewhere ([FIRMWARE_API.md](FIRMWARE_API.md), "A tile: `tessera::Tile`"). |
 | The tile says nothing is chosen while the fetch works, or a chosen entity is `{"wait": "too_large"}` | The tile's data and the entities its options chose share one message of about 2.6 KB. | Map fewer fields, lower the fetch's `limit`; since 0.27 the app gives a chosen entity up to half of it. Bench with an answer as long as the `limit`. |
@@ -426,5 +458,7 @@ came along is offered to go as well.
 | A picture from a fetch never shows, while the bench draws one | Its address went as a text field, cut at 48 bytes into an address of nothing; the bench draws a stand-in whatever the address. | Map it with `as: url` (0.28), which keeps it whole ([FETCH.md](FETCH.md), "A field"). |
 | A part jumps to the top left when the tile moves it | `lv_obj_get_x`/`_y` read 0 before LVGL lays out. | Keep the coordinates you set in members and move from those. |
 | Something comes and goes every second | A choice by a threshold without a margin, with a value at the edge. | Keep what is shown until it is a little beyond the threshold. |
-| Text cut with dots | The label is wider than its room. | Take a smaller font from `tessera::Font`, or give the label more width. |
+| Text cut with dots | The label is wider than its room. | Take a smaller font from `tessera::Font`, give the label more width, or let it roll with `ui::marquee` (0.30, [FIRMWARE_API.md](FIRMWARE_API.md), "A line that rolls"). |
+| A line with `ui::marquee` does not roll | The label has no width of its own, so it is as wide as its text; or the text fits; or the glass is e-paper, where it ends in dots. | `lv_obj_set_width(label, width)`. |
+| A line with `ui::marquee` starts again every second | The text changes every second (a countdown in it), and a new text starts from its first letter. | Put the part that changes in a label of its own. |
 | Squares instead of letters or icons | A character or icon the screen's fonts do not have. | Use plain text, and icons from Tessera's set only. |
