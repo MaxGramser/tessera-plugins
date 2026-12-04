@@ -17,13 +17,13 @@
    "likes": 3,
    "rating": 4.7,
    "ratings": 22,
-   "homes": 24
+   "homes": 25
   },
   "buienradar": {
    "likes": 7,
    "rating": 4.1,
    "ratings": 33,
-   "homes": 28
+   "homes": 29
   },
   "cinema": {
    "likes": 2,
@@ -35,7 +35,7 @@
    "likes": 0,
    "rating": 5,
    "ratings": 3,
-   "homes": 6
+   "homes": 7
   },
   "creality": {
    "likes": 1,
@@ -46,8 +46,8 @@
   "custom_card": {
    "likes": 35,
    "rating": 4.7,
-   "ratings": 115,
-   "homes": 90
+   "ratings": 116,
+   "homes": 91
   },
   "dwd_rain": {
    "likes": 6,
@@ -68,21 +68,21 @@
    "homes": 6
   },
   "energy_flow": {
-   "likes": 23,
+   "likes": 24,
    "rating": 4.6,
    "ratings": 34,
    "homes": 42
   },
   "flip_clock": {
-   "likes": 38,
+   "likes": 39,
    "rating": 4.6,
-   "ratings": 156,
-   "homes": 90
+   "ratings": 157,
+   "homes": 91
   },
   "guition_relays": {
    "likes": 6,
-   "rating": 4.9,
-   "ratings": 38,
+   "rating": 5,
+   "ratings": 40,
    "homes": 28
   },
   "ha_task_list": {
@@ -101,7 +101,7 @@
    "likes": 9,
    "rating": 4.7,
    "ratings": 18,
-   "homes": 25
+   "homes": 24
   },
   "ora": {
    "likes": 11,
@@ -149,13 +149,13 @@
    "likes": 2,
    "rating": 3.3,
    "ratings": 3,
-   "homes": 4
+   "homes": 3
   },
   "screen_camera": {
    "likes": 21,
    "rating": 4.7,
-   "ratings": 75,
-   "homes": 70
+   "ratings": 77,
+   "homes": 71
   },
   "select_buttons": {
    "likes": 2,
@@ -166,7 +166,7 @@
   "status_tile": {
    "likes": 14,
    "rating": 4.6,
-   "ratings": 63,
+   "ratings": 64,
    "homes": 66
   },
   "sweden_public_transport": {
@@ -178,7 +178,7 @@
   "swiss_departures": {
    "likes": 1,
    "rating": null,
-   "ratings": 1,
+   "ratings": 2,
    "homes": 2
   },
   "tankerkoenig": {
@@ -191,7 +191,7 @@
    "likes": 3,
    "rating": 4.2,
    "ratings": 17,
-   "homes": 25
+   "homes": 26
   },
   "thermo_dial": {
    "likes": 14,
@@ -209,13 +209,13 @@
    "likes": 2,
    "rating": 4.5,
    "ratings": 10,
-   "homes": 8
+   "homes": 9
   },
   "vinyl_deck": {
    "likes": 3,
    "rating": 4.9,
-   "ratings": 9,
-   "homes": 21
+   "ratings": 10,
+   "homes": 22
   },
   "voice_assist": {
    "likes": 17,
@@ -251,13 +251,13 @@
    "likes": 11,
    "rating": 4.6,
    "ratings": 27,
-   "homes": 22
+   "homes": 23
   },
   "world_clock": {
    "likes": 4,
    "rating": 4.6,
    "ratings": 25,
-   "homes": 20
+   "homes": 21
   }
  }
 }
