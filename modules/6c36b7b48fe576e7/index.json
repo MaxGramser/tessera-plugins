@@ -1,6 +1,6 @@
 {
  "abi": "6c36b7b48fe576e7",
- "built": "2026-12-03T05:14:14Z",
+ "built": "2026-12-04T15:02:43Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -70,6 +70,10 @@
    "2.4.1": {
     "bytes": 59314,
     "sha256": "48fbd697aed496726276e3dae0ccab341966b1cdbbf1983a281760c821dd14b1"
+   },
+   "2.5.1": {
+    "bytes": 63838,
+    "sha256": "54809297797ea2c4bccfdd5a5b4f23e6ad3de2ff42653a3ccd644398556cb3f2"
    }
   },
   "film_stasera": {
@@ -223,7 +227,8 @@
    "0.2.2": "waze_traveltime has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   },
   "weather_warnings": {
-   "1.4.0": "weather_warnings has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+   "1.4.0": "weather_warnings has ESPHome entities of its own in plugin.yaml: not shown in the browser yet.",
+   "1.4.1": "weather_warnings has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   },
   "wifi_qr": {
    "0.1.1": "wifi_qr has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
@@ -232,5 +237,5 @@
    "0.4.0": "world_clock has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   }
  },
- "tessera": "7fedd8509aa0a653bdfe4542b7ec194c8eff7d22"
+ "tessera": "dc55e8c1e123f8dd03e53fd8d596e57623ced10b"
 }
