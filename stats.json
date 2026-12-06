@@ -4,14 +4,14 @@
   "air_quality": {
    "likes": 8,
    "rating": 4.5,
-   "ratings": 26,
-   "homes": 30
+   "ratings": 27,
+   "homes": 31
   },
   "av_wall_panel_controls": {
    "likes": 2,
    "rating": 4.7,
    "ratings": 6,
-   "homes": 17
+   "homes": 18
   },
   "bt_proxy": {
    "likes": 3,
@@ -46,8 +46,8 @@
   "custom_card": {
    "likes": 36,
    "rating": 4.7,
-   "ratings": 122,
-   "homes": 97
+   "ratings": 125,
+   "homes": 98
   },
   "dwd_rain": {
    "likes": 6,
@@ -59,7 +59,7 @@
    "likes": 7,
    "rating": 4.6,
    "ratings": 18,
-   "homes": 16
+   "homes": 17
   },
   "energidata_price": {
    "likes": 6,
@@ -77,7 +77,7 @@
    "likes": 40,
    "rating": 4.6,
    "ratings": 169,
-   "homes": 95
+   "homes": 94
   },
   "guition_relays": {
    "likes": 9,
@@ -100,14 +100,14 @@
   "new_music": {
    "likes": 9,
    "rating": 4.7,
-   "ratings": 19,
+   "ratings": 20,
    "homes": 24
   },
   "ora": {
-   "likes": 13,
+   "likes": 15,
    "rating": 4.7,
-   "ratings": 30,
-   "homes": 49
+   "ratings": 33,
+   "homes": 51
   },
   "ov_departures": {
    "likes": 4,
@@ -155,19 +155,19 @@
    "likes": 22,
    "rating": 4.8,
    "ratings": 84,
-   "homes": 81
+   "homes": 80
   },
   "select_buttons": {
    "likes": 2,
    "rating": null,
    "ratings": 1,
-   "homes": 18
+   "homes": 20
   },
   "status_tile": {
-   "likes": 14,
+   "likes": 15,
    "rating": 4.6,
-   "ratings": 67,
-   "homes": 67
+   "ratings": 68,
+   "homes": 68
   },
   "sweden_public_transport": {
    "likes": 0,
@@ -191,7 +191,7 @@
    "likes": 3,
    "rating": 4.3,
    "ratings": 18,
-   "homes": 25
+   "homes": 27
   },
   "thermo_dial": {
    "likes": 14,
@@ -209,7 +209,7 @@
    "likes": 2,
    "rating": 4.5,
    "ratings": 10,
-   "homes": 9
+   "homes": 8
   },
   "vinyl_deck": {
    "likes": 3,
@@ -220,7 +220,7 @@
   "voice_assist": {
    "likes": 18,
    "rating": 4.5,
-   "ratings": 56,
+   "ratings": 57,
    "homes": 51
   },
   "waste_collection": {
@@ -232,7 +232,7 @@
   "waste_overview": {
    "likes": 7,
    "rating": 4.6,
-   "ratings": 43,
+   "ratings": 44,
    "homes": 31
   },
   "waze_traveltime": {
