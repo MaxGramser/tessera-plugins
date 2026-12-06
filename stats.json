@@ -5,7 +5,7 @@
    "likes": 8,
    "rating": 4.5,
    "ratings": 26,
-   "homes": 29
+   "homes": 30
   },
   "av_wall_panel_controls": {
    "likes": 2,
@@ -17,7 +17,7 @@
    "likes": 3,
    "rating": 4.7,
    "ratings": 22,
-   "homes": 25
+   "homes": 26
   },
   "buienradar": {
    "likes": 7,
@@ -46,14 +46,14 @@
   "custom_card": {
    "likes": 36,
    "rating": 4.7,
-   "ratings": 120,
-   "homes": 96
+   "ratings": 122,
+   "homes": 97
   },
   "dwd_rain": {
    "likes": 6,
    "rating": 4.2,
    "ratings": 36,
-   "homes": 30
+   "homes": 31
   },
   "electricity_price": {
    "likes": 7,
@@ -71,19 +71,19 @@
    "likes": 24,
    "rating": 4.6,
    "ratings": 34,
-   "homes": 48
+   "homes": 51
   },
   "flip_clock": {
    "likes": 40,
    "rating": 4.6,
-   "ratings": 167,
-   "homes": 93
+   "ratings": 169,
+   "homes": 95
   },
   "guition_relays": {
-   "likes": 8,
+   "likes": 9,
    "rating": 5,
-   "ratings": 42,
-   "homes": 28
+   "ratings": 43,
+   "homes": 29
   },
   "ha_task_list": {
    "likes": 0,
@@ -106,8 +106,8 @@
   "ora": {
    "likes": 13,
    "rating": 4.7,
-   "ratings": 27,
-   "homes": 47
+   "ratings": 30,
+   "homes": 49
   },
   "ov_departures": {
    "likes": 4,
@@ -137,7 +137,7 @@
    "likes": 5,
    "rating": 4.3,
    "ratings": 29,
-   "homes": 26
+   "homes": 27
   },
   "pollen": {
    "likes": 3,
@@ -153,9 +153,9 @@
   },
   "screen_camera": {
    "likes": 22,
-   "rating": 4.7,
-   "ratings": 83,
-   "homes": 78
+   "rating": 4.8,
+   "ratings": 84,
+   "homes": 81
   },
   "select_buttons": {
    "likes": 2,
@@ -166,7 +166,7 @@
   "status_tile": {
    "likes": 14,
    "rating": 4.6,
-   "ratings": 66,
+   "ratings": 67,
    "homes": 67
   },
   "sweden_public_transport": {
@@ -185,7 +185,7 @@
    "likes": 5,
    "rating": 4,
    "ratings": 7,
-   "homes": 6
+   "homes": 7
   },
   "tap_sound": {
    "likes": 3,
@@ -196,7 +196,7 @@
   "thermo_dial": {
    "likes": 14,
    "rating": 4.6,
-   "ratings": 46,
+   "ratings": 47,
    "homes": 52
   },
   "timers": {
@@ -214,7 +214,7 @@
   "vinyl_deck": {
    "likes": 3,
    "rating": 4.9,
-   "ratings": 10,
+   "ratings": 11,
    "homes": 22
   },
   "voice_assist": {
@@ -226,14 +226,14 @@
   "waste_collection": {
    "likes": 21,
    "rating": 4.5,
-   "ratings": 77,
-   "homes": 61
+   "ratings": 79,
+   "homes": 62
   },
   "waste_overview": {
-   "likes": 6,
+   "likes": 7,
    "rating": 4.6,
    "ratings": 43,
-   "homes": 29
+   "homes": 31
   },
   "waze_traveltime": {
    "likes": 4,
