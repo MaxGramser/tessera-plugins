@@ -5,13 +5,13 @@
    "likes": 8,
    "rating": 4.5,
    "ratings": 26,
-   "homes": 28
+   "homes": 29
   },
   "av_wall_panel_controls": {
    "likes": 2,
    "rating": 4.7,
    "ratings": 6,
-   "homes": 16
+   "homes": 17
   },
   "bt_proxy": {
    "likes": 3,
@@ -23,7 +23,7 @@
    "likes": 7,
    "rating": 4,
    "ratings": 35,
-   "homes": 29
+   "homes": 30
   },
   "cinema": {
    "likes": 2,
@@ -47,19 +47,19 @@
    "likes": 36,
    "rating": 4.7,
    "ratings": 120,
-   "homes": 95
+   "homes": 96
   },
   "dwd_rain": {
    "likes": 6,
    "rating": 4.2,
-   "ratings": 35,
+   "ratings": 36,
    "homes": 30
   },
   "electricity_price": {
    "likes": 7,
    "rating": 4.6,
    "ratings": 18,
-   "homes": 15
+   "homes": 16
   },
   "energidata_price": {
    "likes": 6,
@@ -71,19 +71,19 @@
    "likes": 24,
    "rating": 4.6,
    "ratings": 34,
-   "homes": 47
+   "homes": 48
   },
   "flip_clock": {
    "likes": 40,
    "rating": 4.6,
-   "ratings": 165,
+   "ratings": 167,
    "homes": 93
   },
   "guition_relays": {
-   "likes": 7,
+   "likes": 8,
    "rating": 5,
-   "ratings": 41,
-   "homes": 27
+   "ratings": 42,
+   "homes": 28
   },
   "ha_task_list": {
    "likes": 0,
@@ -104,10 +104,10 @@
    "homes": 24
   },
   "ora": {
-   "likes": 12,
+   "likes": 13,
    "rating": 4.7,
-   "ratings": 26,
-   "homes": 46
+   "ratings": 27,
+   "homes": 47
   },
   "ov_departures": {
    "likes": 4,
@@ -131,7 +131,7 @@
    "likes": 5,
    "rating": 4.6,
    "ratings": 17,
-   "homes": 31
+   "homes": 32
   },
   "plane_radar": {
    "likes": 5,
@@ -155,7 +155,7 @@
    "likes": 22,
    "rating": 4.7,
    "ratings": 83,
-   "homes": 77
+   "homes": 78
   },
   "select_buttons": {
    "likes": 2,
@@ -197,7 +197,7 @@
    "likes": 14,
    "rating": 4.6,
    "ratings": 46,
-   "homes": 51
+   "homes": 52
   },
   "timers": {
    "likes": 8,
@@ -227,19 +227,19 @@
    "likes": 21,
    "rating": 4.5,
    "ratings": 77,
-   "homes": 60
+   "homes": 61
   },
   "waste_overview": {
    "likes": 6,
-   "rating": 4.5,
-   "ratings": 42,
+   "rating": 4.6,
+   "ratings": 43,
    "homes": 29
   },
   "waze_traveltime": {
    "likes": 4,
    "rating": 4.4,
    "ratings": 9,
-   "homes": 9
+   "homes": 11
   },
   "weather_warnings": {
    "likes": 1,
