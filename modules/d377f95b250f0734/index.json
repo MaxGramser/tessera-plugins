@@ -1,6 +1,6 @@
 {
  "abi": "d377f95b250f0734",
- "built": "2026-12-07T06:22:25Z",
+ "built": "2026-12-07T07:28:50Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -206,7 +206,8 @@
   },
   "voice_assist": {
    "0.4.0": "voice_assist needs or brings hardware (media_player, microphone, speaker): it shows on a screen only.",
-   "0.5.0": "voice_assist needs or brings hardware (media_player, microphone, speaker): it shows on a screen only."
+   "0.5.0": "voice_assist needs or brings hardware (media_player, microphone, speaker): it shows on a screen only.",
+   "0.6.0": "voice_assist needs or brings hardware (media_player, microphone, speaker): it shows on a screen only."
   },
   "waste_collection": {
    "1.0.7": "waste_collection has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
@@ -227,5 +228,5 @@
    "0.4.0": "world_clock has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   }
  },
- "tessera": "4a872859a89aab2dea18abd13207905e38380759"
+ "tessera": "79226018556ae3214ff0f1c1fb6fca871a029c11"
 }
