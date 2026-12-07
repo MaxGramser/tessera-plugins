@@ -57,10 +57,11 @@ it that it can keep timers, which is why Assist sets them on this screen.
 
 - **While a timer runs**, the tile shows the time left of the nearest one with its name, and the top bar item the
   minutes left.
-- **When it goes off**, the screen rings: a bell every two seconds and a popup with the timer's name and length, also
+- **When it goes off**, the screen rings: a bell every three seconds and a popup with the timer's name and length, also
   when the screen was dark. The screen stays lit while it rings.
 - **To stop it**, tap the popup or the tile, close the popup, or say the wake phrase or "stop" (while the wake word
-  listens). After 15 minutes it stops by itself.
+  listens; say it between two bells, since the bell drowns it out). After 15 minutes it stops by
+  itself.
 
 In Home Assistant the screen has a switch **Timer ringing**, as Home Assistant's Voice PE has: on while a timer rings.
 Turn it off to stop the ring from an automation, or turn it on to hear the ring.
@@ -68,7 +69,7 @@ Turn it off to stop the ring from an automation, or turn it on to hear the ring.
 ## The sounds
 
 They are three files in `components/voice_assist/sounds/`: `wake.wav`, `thinking.wav` (the screen plays it again as
-soon as it ends, so its length sets the rhythm) and `timer.wav` (the bell of a timer that went off, every two
+soon as it ends, so its length sets the rhythm) and `timer.wav` (the bell of a timer that went off, every three
 seconds). Each is a WAV file of 16-bit samples, mono, at 48 kHz like the screen's speaker. A plugin of your
 own made from this one can swap them; the build says so when a file is not such a WAV.
 

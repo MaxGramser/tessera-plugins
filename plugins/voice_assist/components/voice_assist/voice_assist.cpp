@@ -28,10 +28,13 @@ static constexpr uint32_t POPUP_AFTER_MS = 30000, POPUP_EMPTY_MS = 2000;
 static constexpr uint32_t SPOKEN_CHARS_PER_S = 15;
 // How long after the answer went to the speaker its words start anyway, when the media player never says it plays.
 static constexpr uint32_t HEARD_AFTER_MS = 1500;
-// A timer that went off: the bell again every 2 seconds from the start of the last one (the sound is 1.1 s, so a
-// microphone that shares the speaker's bus hears "stop" in between), for at most 15 minutes, as Voice PE rings. The
-// screen stays lit meanwhile (tessera::wake every 10 s), so its standby does not take the popup away.
-static constexpr uint32_t BELL_EVERY_MS = 2000, RING_FOR_MS = 15 * 60 * 1000, LIT_EVERY_MS = 10000;
+// A timer that went off: the bell again every 3 seconds from the start of the last one, for at most 15 minutes, as
+// Voice PE rings. The bell is 0.9 s and the wake word hears "stop" only in the quiet after it: the speaker sits beside
+// the microphone, and a screen's echo cancelling rests outside a call. Measured on a Guition 10.1 at volume 0.7 with a
+// bell every 2 s: "stop" (0.5 s) was heard only when it began 1.3 s after the bell's start, so the quiet needs room
+// for a word said at any moment. The screen stays lit meanwhile (tessera::wake every 10 s), so its standby does not take
+// the popup away.
+static constexpr uint32_t BELL_EVERY_MS = 3000, RING_FOR_MS = 15 * 60 * 1000, LIT_EVERY_MS = 10000;
 static bool is_on(switch_::Switch *s) { return s == nullptr || s->state; }
 
 // The tile: the assistant's icon, what it does now, and under it what it heard or answered. A tap asks, or stops.

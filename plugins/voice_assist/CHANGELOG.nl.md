@@ -2,7 +2,7 @@
 
 ## 0.5.0 - 2026-12-07
 - Timers met je stem: "Okay Nabu, zet een timer van 10 minuten". Het scherm vertelt Home Assistant nu dat het timers bijhoudt, dus Assist zet ze erop in plaats van te zeggen dat het apparaat geen timers ondersteunt.
-- Als een timer afloopt, gaat het scherm af: elke twee seconden een bel, een popup met de naam en de lengte van de timer, en de tegel en het item in de bovenbalk zeggen het ook. Een tik op de popup of de tegel stopt hem, en ook de wekzin en "stop" zolang het wekwoord luistert. Na 15 minuten stopt hij vanzelf.
+- Als een timer afloopt, gaat het scherm af: elke drie seconden een bel, een popup met de naam en de lengte van de timer, en de tegel en het item in de bovenbalk zeggen het ook. Een tik op de popup of de tegel stopt hem, en ook de wekzin en "stop" tussen twee bellen in, zolang het wekwoord luistert. Na 15 minuten stopt hij vanzelf.
 - Terwijl een timer loopt, tellen de tegel en het item in de bovenbalk de eerstvolgende af.
 - Een nieuwe entiteit in Home Assistant, Timer ringing: aan zolang een timer afgaat. Zet hem uit om de bel te stoppen, of aan om de bel te proberen.
 - Werk het scherm bij om het te krijgen.

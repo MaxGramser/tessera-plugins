@@ -23,8 +23,8 @@ namespace esphome::voice_assist {
 //
 // Timers: a screen that has voice_assistant's timer triggers tells Home Assistant it keeps timers, and only then does
 // Assist set one on it ("set a timer for 5 minutes"). Home Assistant counts the time and says when one went off
-// (on_timer_finished); the screen then rings until someone stops it, as Home Assistant's own Voice PE does: a bell again
-// and again, the popup with the timer's name and length, the tile and the top bar item in the bell's colour. A tap on
+// (on_timer_finished); the screen then rings until someone stops it, as Home Assistant's own Voice PE does: a bell every
+// 3 seconds, the popup with the timer's name and length, the tile and the top bar item in the bell's colour. A tap on
 // the popup, the tile or the top bar's card stops it, and so does the wake phrase or "stop" while the wake word listens
 // (the stop model listens only while it rings); after 15 minutes it stops by itself. While a timer runs, the tile and
 // the top bar item count down the nearest one.

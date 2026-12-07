@@ -58,10 +58,11 @@ vertelt het alleen dat het timers kan bijhouden, en daarom zet Assist ze op dit 
 
 - **Terwijl een timer loopt**, laat de tegel de resterende tijd van de eerstvolgende zien met zijn naam, en het item in
   de bovenbalk de minuten die over zijn.
-- **Als hij afloopt**, gaat het scherm af: elke twee seconden een bel en een popup met de naam en de lengte van de
+- **Als hij afloopt**, gaat het scherm af: elke drie seconden een bel en een popup met de naam en de lengte van de
   timer, ook als het scherm donker was. Het scherm blijft aan zolang hij afgaat.
 - **Om hem te stoppen** tik je op de popup of de tegel, sluit je de popup, of zeg je de wekzin of "stop" (zolang het
-  wekwoord luistert). Na 15 minuten stopt hij vanzelf.
+  wekwoord luistert; zeg het tussen twee bellen in, want de bel overstemt het). Na 15 minuten
+  stopt hij vanzelf.
 
 In Home Assistant heeft het scherm een schakelaar **Timer ringing**, zoals Voice PE van Home Assistant die heeft: aan
 zolang een timer afgaat. Zet hem uit om de bel vanuit een automatisering te stoppen, of aan om de bel te horen.
@@ -70,7 +71,7 @@ zolang een timer afgaat. Zet hem uit om de bel vanuit een automatisering te stop
 
 Het zijn drie bestanden in `components/voice_assist/sounds/`: `wake.wav`, `thinking.wav` (het scherm speelt het
 opnieuw zodra het afgelopen is, dus de lengte bepaalt het ritme) en `timer.wav` (de bel van een timer die afliep, elke
-twee seconden). Elk is een WAV-bestand met 16-bit samples, mono, op 48 kHz zoals de luidspreker van het
+drie seconden). Elk is een WAV-bestand met 16-bit samples, mono, op 48 kHz zoals de luidspreker van het
 scherm. Een eigen plugin die je van deze maakt kan ze vervangen; de build zegt het als een bestand niet zo'n WAV is.
 
 ## Privacy
