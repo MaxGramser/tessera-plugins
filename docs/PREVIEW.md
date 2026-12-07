@@ -326,7 +326,7 @@ the bench names its page "Home", so the item shows.
 | outside its area | A position or size worked out from a fixed number instead of `TileContext`'s `width` and `height` (a saver's: `SaverContext`'s). |
 | it stands still | A screensaver looks the same two minutes later: it says `moves: true` and does not move, or it made a part outside `SaverContext::parent`, which the screen moves. |
 | the screen does not name it in its hello | The manifest names a saver the code does not register with `add_saver`, or under another id. |
-| over another part | Two parts on one place: a number under a bar, two lines on top of each other. On a short tile (the finest grid, `--grid max`) something has to give way: a line, then the name. |
+| over another part | Two parts on one place: a number under a bar, two lines on top of each other. On a short tile (the finest grid, `--grid max`) something has to give way: a line, then the name. A card's top bar is the core's: its back key and title lie on its capsule, and the bench does not count them (it does check the title's words, cut with dots on a small screen when the card's name is long). |
 | lower than its letters | A label given less height than its font's line: its letters are cut off. Take its height from `ui::line_height`, or a smaller font. |
 | not on a 1 x 4 grid | The grid has no room for that size (a 2x1 tile on one column). Nothing to fix: the editor never offers it there. |
 | the tile waits (asking) | `preview.yaml` has no answer for the tile's fetch. |
