@@ -1,6 +1,6 @@
 {
  "abi": "d377f95b250f0734",
- "built": "2026-12-06T13:42:45Z",
+ "built": "2026-12-07T06:22:25Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -124,6 +124,12 @@
     "sha256": "d5b661ab168e89bc317bd6df5ef095b51ad43fa0892118285e97b4773256cd31"
    }
   },
+  "scmt": {
+   "1.1.0": {
+    "bytes": 62991,
+    "sha256": "9b8c29aed00ada52610659f24684a0d7a329a7a032c9ca1a190613a81dea8e4d"
+   }
+  },
   "select_buttons": {
    "0.1.1": {
     "bytes": 32306,
@@ -199,7 +205,8 @@
    "0.4.0": "timers has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   },
   "voice_assist": {
-   "0.4.0": "voice_assist needs or brings hardware (media_player, microphone, speaker): it shows on a screen only."
+   "0.4.0": "voice_assist needs or brings hardware (media_player, microphone, speaker): it shows on a screen only.",
+   "0.5.0": "voice_assist needs or brings hardware (media_player, microphone, speaker): it shows on a screen only."
   },
   "waste_collection": {
    "1.0.7": "waste_collection has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
@@ -220,5 +227,5 @@
    "0.4.0": "world_clock has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   }
  },
- "tessera": "f4374462381ec7647ccf9579438423391efe98b9"
+ "tessera": "4a872859a89aab2dea18abd13207905e38380759"
 }
