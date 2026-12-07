@@ -63,7 +63,6 @@ class AssistTile : public tessera::Tile {
   FaceView view_;
   uint32_t epoch_ = 0;
 };
-};
 
 void VoiceAssist::setup() {
   add_tile("assist", [this]() { return new AssistTile(this); });
