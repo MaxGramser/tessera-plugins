@@ -57,7 +57,8 @@ import propose_grid  # noqa: E402
 # where a tile lies, any card of the plugin opened by its id, what a top bar item says, and an audit of what the
 # plugin drew. The audit walks every object of each plugin tile on the glass (or, with `card`, of the card that is
 # open, and with `saver`, of the plugin's screensaver in standby) and counts what a person would see wrong: a part outside its tile (or the glass), a label cut with dots, a
-# character its font lacks, a word too faint to read on its ground.
+# character its font lacks, a word too faint to read on its ground, two parts over each other. A card's top bar is the
+# core's: its words (the card's title) are checked, but its parts lying over each other are how the core draws it.
 BENCH_ACTIONS = '''    - action: render_settings
       variables:
         page: int
@@ -103,8 +104,9 @@ BENCH_ACTIONS = '''    - action: render_settings
             lv_obj_update_layout(lv_screen_active());
             const int sw = lv_display_get_horizontal_resolution(lv_display_get_default()),
                       sh = lv_display_get_vertical_resolution(lv_display_get_default());
-            // A part that shows: a label with words, or a block with a ground of its own (a bar, a badge, a dot).
-            struct Part {{ lv_obj_t *o; lv_area_t a; bool label; std::string text; }};
+            // A part that shows: a label with words, or a block with a ground of its own (a bar, a badge, a dot); `own`
+            // when the plugin drew it, not the core around it (a card's top bar).
+            struct Part {{ lv_obj_t *o; lv_area_t a; bool label; std::string text; bool own; }};
             struct Count {{ int objects = 0, outside = 0, cut = 0, glyph = 0, faint = 0, clipped = 0, overlap = 0; std::string notes;
                            std::vector<Part> parts; }};
             // A label's ink against the ground it stands on (the nearest opaque background up its parents), as the WCAG
@@ -120,7 +122,7 @@ BENCH_ACTIONS = '''    - action: render_settings
                 if (lv_obj_get_style_bg_opa(p, LV_PART_MAIN) >= LV_OPA_80) return lv_obj_get_style_bg_color(p, LV_PART_MAIN);
               return theme::color(saver ? theme::CAMERA_PAGE : theme::PAGE);
             }};
-            std::function<void(lv_obj_t *, const lv_area_t &, Count &)> walk = [&](lv_obj_t *o, const lv_area_t &room, Count &n) {{
+            std::function<void(lv_obj_t *, const lv_area_t &, Count &, bool)> walk = [&](lv_obj_t *o, const lv_area_t &room, Count &n, bool own) {{
               if (!o || lv_obj_has_flag(o, LV_OBJ_FLAG_HIDDEN)) return;
               ++n.objects;
               lv_area_t a; lv_obj_get_coords(o, &a);
@@ -133,9 +135,9 @@ BENCH_ACTIONS = '''    - action: render_settings
                 ++n.outside; note("outside");
               }}
               if (label && !text.empty() && lv_obj_get_style_text_opa(o, LV_PART_MAIN) >= LV_OPA_50 && lv_obj_get_style_opa(o, LV_PART_MAIN) >= LV_OPA_50)
-                n.parts.push_back({{o, a, true, text}});
+                n.parts.push_back({{o, a, true, text, own}});
               else if (!label && lv_obj_get_style_bg_opa(o, LV_PART_MAIN) >= LV_OPA_50 && lv_obj_get_style_opa(o, LV_PART_MAIN) >= LV_OPA_50)
-                n.parts.push_back({{o, a, false, ""}});
+                n.parts.push_back({{o, a, false, "", own}});
               if (label && !text.empty()) {{
                 const lv_font_t *face = lv_obj_get_style_text_font(o, LV_PART_MAIN);
                 // Lower than four fifths of its font's line: the letters are cut off at the top or the bottom.
@@ -147,9 +149,11 @@ BENCH_ACTIONS = '''    - action: render_settings
                   if ((std::max(a, b) + 0.05f) / (std::min(a, b) + 0.05f) < 2.5f) {{ ++n.faint; note("faint"); }}
                 }}
               }}
-              for (uint32_t i = 0; i < lv_obj_get_child_count(o); ++i) walk(lv_obj_get_child(o, i), room, n);
+              for (uint32_t i = 0; i < lv_obj_get_child_count(o); ++i) walk(lv_obj_get_child(o, i), room, n, own);
             }};
-            // Two parts over each other where neither holds the other: words under a bar, or two lines on one place.
+            // Two parts over each other where neither holds the other: words under a bar, or two lines on one place. A
+            // pair that are both the core's is left out: a card's top bar is a capsule with its back key and title over
+            // it, side by side in the card's root (Tessera's detail_bar::make, since Tessera 0.4.113).
             auto overlaps = [&](Count &n) {{
               auto holds = [](lv_obj_t *outer, lv_obj_t *inner) {{
                 for (lv_obj_t *p = lv_obj_get_parent(inner); p; p = lv_obj_get_parent(p)) if (p == outer) return true;
@@ -158,7 +162,7 @@ BENCH_ACTIONS = '''    - action: render_settings
               for (size_t i = 0; i < n.parts.size(); ++i)
                 for (size_t j = i + 1; j < n.parts.size(); ++j) {{
                   const Part &x = n.parts[i], &y = n.parts[j];
-                  if (!x.label && !y.label) continue;
+                  if ((!x.label && !y.label) || (!x.own && !y.own)) continue;
                   if (holds(x.o, y.o) || holds(y.o, x.o)) continue;
                   const int w = std::min(x.a.x2, y.a.x2) - std::max(x.a.x1, y.a.x1), h = std::min(x.a.y2, y.a.y2) - std::max(x.a.y1, y.a.y1);
                   if (w > 2 && h > 2) {{
@@ -175,7 +179,7 @@ BENCH_ACTIONS = '''    - action: render_settings
               for (uint32_t s = 0; root && s < lv_obj_get_child_count(root); ++s) {{
                 lv_obj_t *stage = lv_obj_get_child(root, s);
                 lv_area_t room; lv_obj_get_coords(stage, &room);
-                for (uint32_t i = 0; i < lv_obj_get_child_count(stage); ++i) walk(lv_obj_get_child(stage, i), room, n);
+                for (uint32_t i = 0; i < lv_obj_get_child_count(stage); ++i) walk(lv_obj_get_child(stage, i), room, n, true);
               }}
               overlaps(n);
               ESP_LOGI("render", "audit saver objects=%d outside=%d cut=%d glyph=%d faint=%d clipped=%d overlap=%d notes=%s", n.objects,
@@ -184,10 +188,14 @@ BENCH_ACTIONS = '''    - action: render_settings
             }}
             if (card) {{
               Count n; const lv_area_t glass{{0, 0, (int32_t) (sw - 1), (int32_t) (sh - 1)}};
-              // The card's root is the newest object on the screen (plugin_host::open_card).
+              // The card's root is the newest object on the screen, and the card's room (its CardContext::parent) the
+              // root's newest child: plugin_host::open_card makes the core's top bar first (detail_bar::make) and the
+              // room last. The bar's words are the card's title and are checked as the room's are.
               lv_obj_t *screen = lv_screen_active();
               const uint32_t count = lv_obj_get_child_count(screen);
-              if (count) walk(lv_obj_get_child(screen, count - 1), glass, n);
+              lv_obj_t *root = count ? lv_obj_get_child(screen, count - 1) : nullptr;
+              const uint32_t parts = root ? lv_obj_get_child_count(root) : 0;
+              for (uint32_t i = 0; i < parts; ++i) walk(lv_obj_get_child(root, i), glass, n, i + 1 == parts);
               overlaps(n);
               ESP_LOGI("render", "audit card objects=%d outside=%d cut=%d glyph=%d faint=%d clipped=%d overlap=%d notes=%s", n.objects,
                        n.outside, n.cut, n.glyph, n.faint, n.clipped, n.overlap, n.notes.c_str());
@@ -196,7 +204,7 @@ BENCH_ACTIONS = '''    - action: render_settings
             for (auto &w : runtime_tiles::widgets) {{
               if (!w.plugin || !w.tile || lv_obj_has_flag(w.tile, LV_OBJ_FLAG_HIDDEN)) continue;
               Count n; lv_area_t room; lv_obj_get_coords(w.tile, &room);
-              for (uint32_t i = 0; i < lv_obj_get_child_count(w.tile); ++i) walk(lv_obj_get_child(w.tile, i), room, n);
+              for (uint32_t i = 0; i < lv_obj_get_child_count(w.tile); ++i) walk(lv_obj_get_child(w.tile, i), room, n, true);
               overlaps(n);
               ESP_LOGI("render", "audit tile=%u objects=%d outside=%d cut=%d glyph=%d faint=%d clipped=%d overlap=%d notes=%s",
                        (unsigned) w.index, n.objects, n.outside, n.cut, n.glyph, n.faint, n.clipped, n.overlap, n.notes.c_str());
