@@ -74,7 +74,8 @@ class AssistTile : public tessera::Tile {
       ui::set_tone(icon_, timer.is_active ? tessera::Tone::ACCENT : tessera::Tone::NORMAL, theme::MUTED);
       layout(VoiceAssist::clock(timer.seconds_left),
              !timer.is_active ? std::string(plugin_->text("timer_paused"))
-                              : timer.name.empty() ? std::string(plugin_->text("timer")) : timer.name);
+                              : timer.name.empty() ? std::string(plugin_->text("timer")) : VoiceAssist::named(timer.name),
+             true);
       return;
     }
     ui::set_text(icon_, ui::icon(plugin_->phase_icon()));
@@ -97,14 +98,17 @@ class AssistTile : public tessera::Tile {
 
  private:
   // The icon, the status line and as many lines of the detail as fit: beside each other on a wide card, under each
-  // other on any other. The status takes the largest of the screen's fonts that fits.
-  void layout(const std::string &status, const std::string &detail) {
+  // other on any other. The status takes the largest of the screen's fonts that fits; a time left (`big`) starts at
+  // VALUE, the big number of a watch card, which also has to fit the card's height.
+  void layout(const std::string &status, const std::string &detail, bool big = false) {
     const int icon_h = ui::line_height(Font::ICON);
     const int text_w = wide_ ? width_ - icon_h - ui::px(12) : width_;
     Font face = Font::BODY;
-    for (Font f : {Font::HEADLINE, Font::TITLE, Font::BODY_LARGE, Font::BODY}) {
+    for (Font f : {Font::VALUE, Font::HEADLINE, Font::TITLE, Font::BODY_LARGE, Font::BODY}) {
+      if (f == Font::VALUE && !big) continue;
       face = f;
-      if (ui::text_width(status, f) <= text_w) break;
+      const int tall = ui::line_height(f) + (wide_ ? 0 : icon_h);
+      if (ui::text_width(status, f) <= text_w && (!big || tall <= height_)) break;
     }
     ui::set_font(status_, face);
     ui::set_text(status_, status);
@@ -462,6 +466,11 @@ std::string VoiceAssist::clock(uint32_t seconds) {
   return buf;
 }
 
+std::string VoiceAssist::named(std::string name) {
+  if (!name.empty() && name[0] >= 'a' && name[0] <= 'z') name[0] = (char) (name[0] - 'a' + 'A');
+  return name;
+}
+
 std::string VoiceAssist::left_short(uint32_t seconds) const {
   if (seconds < 60) return tessera::format(text("left_seconds"), (long) seconds);
   const uint32_t minutes = (seconds + 59) / 60;
@@ -486,9 +495,9 @@ PopupView VoiceAssist::ring_view_() const {
     length += tessera::format(text(part.second), (long) part.first);
   }
   if (!ring_name_.empty() && !length.empty())
-    v.heard = tessera::fill(tessera::fill(text("timer_about"), "name", ring_name_).c_str(), "length", length);
+    v.heard = tessera::fill(tessera::fill(text("timer_about"), "name", named(ring_name_)).c_str(), "length", length);
   else
-    v.heard = ring_name_.empty() ? length : ring_name_;
+    v.heard = ring_name_.empty() ? length : named(ring_name_);
   const bool hears_stop = stop_word_ != nullptr && wake_wanted_ && wake_holds_;
   v.said = text(hears_stop ? "stop_hint_voice" : "stop_hint");
   return v;

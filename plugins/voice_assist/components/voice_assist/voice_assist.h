@@ -88,6 +88,8 @@ class VoiceAssist : public Component, public tessera::Plugin {
   bool next_timer(voice_assistant::Timer &out) const;
   // A time left as the tile shows it: "4:05", "1:02:05".
   static std::string clock(uint32_t seconds);
+  // A timer's name as it is shown: Assist hands it over as it was heard ("pasta"), shown with a capital ("Pasta").
+  static std::string named(std::string name);
   // As the top bar shows it, which it asks every few seconds: "5 min" (rounded up), "40 s" under a minute.
   std::string left_short(uint32_t seconds) const;
 
