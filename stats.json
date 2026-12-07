@@ -35,7 +35,7 @@
    "likes": 0,
    "rating": 5,
    "ratings": 3,
-   "homes": 8
+   "homes": 9
   },
   "creality": {
    "likes": 1,
@@ -46,8 +46,8 @@
   "custom_card": {
    "likes": 36,
    "rating": 4.7,
-   "ratings": 125,
-   "homes": 98
+   "ratings": 126,
+   "homes": 97
   },
   "dwd_rain": {
    "likes": 6,
@@ -71,7 +71,7 @@
    "likes": 24,
    "rating": 4.6,
    "ratings": 34,
-   "homes": 51
+   "homes": 52
   },
   "flip_clock": {
    "likes": 40,
@@ -104,9 +104,9 @@
    "homes": 24
   },
   "ora": {
-   "likes": 15,
+   "likes": 17,
    "rating": 4.7,
-   "ratings": 33,
+   "ratings": 34,
    "homes": 51
   },
   "ov_departures": {
@@ -230,9 +230,9 @@
    "homes": 62
   },
   "waste_overview": {
-   "likes": 7,
+   "likes": 8,
    "rating": 4.6,
-   "ratings": 44,
+   "ratings": 45,
    "homes": 31
   },
   "waze_traveltime": {
