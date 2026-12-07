@@ -12,6 +12,7 @@
 #include "esphome/components/voice_assistant/voice_assistant.h"
 #include "esphome/components/smart_display/plugin_api.h"
 #include "esphome/components/smart_display/plugin_sound.h"
+#include "assist_face.h"
 #include "voice_popup.h"
 
 namespace esphome::voice_assist {
@@ -86,8 +87,6 @@ class VoiceAssist : public Component, public tessera::Plugin {
   bool ringing() const { return ringing_; }
   // The timer that goes off first, of those Home Assistant keeps on this screen: false when none runs.
   bool next_timer(voice_assistant::Timer &out) const;
-  // A time left as the tile shows it: "4:05", "1:02:05".
-  static std::string clock(uint32_t seconds);
   // A timer's name as it is shown: Assist hands it over as it was heard ("pasta"), shown with a capital ("Pasta").
   static std::string named(std::string name);
   // As the top bar shows it, which it asks every few seconds: "5 min" (rounded up), "40 s" under a minute.
@@ -118,8 +117,9 @@ class VoiceAssist : public Component, public tessera::Plugin {
   // A reply stays on the tile a while after it was spoken, and so does a failure.
   bool reply_fresh() const;
   bool showing_failure() const { return phase_ == Phase::FAILED && reply_fresh(); }
-  // What the popup shows now.
+  // What the popup shows now, and what the tile shows (assist_face.h), with the screen's clock (`epoch`, 0 unknown).
   PopupView view() const;
+  FaceView face(uint32_t epoch) const;
 
  protected:
   voice_assistant::VoiceAssistant *assistant_{};

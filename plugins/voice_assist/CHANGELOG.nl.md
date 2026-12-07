@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.6.0 - 2026-12-07
+- Een nieuwe Assistent-tegel. Terwijl een timer loopt, toont hij een ring die leegloopt naarmate de tijd verstrijkt, met de resterende tijd in grote cijfers erin en ernaast de naam van de timer en wanneer hij klaar is. Andere timers staan in rijen ernaast of eronder, elk met de resterende tijd en een balk; op een kleine tegel telt een badge ze.
+- In rust zegt de tegel hoe je iets vraagt, met een microfoon in een lichtblauwe schijf. Tijdens een vraag is de schijf blauw zolang hij luistert en antwoordt en amber zolang hij nadenkt, met ernaast wat hij hoorde of het antwoord. Een timer die afliep maakt de hele tegel blauw, met een bel en hoe je hem stopt.
+- Heeft Tessera met plugin-API 0.26 nodig; werk het scherm daarmee bij.
+
 ## 0.5.0 - 2026-12-07
 - Timers met je stem: "Okay Nabu, zet een timer van 10 minuten". Het scherm vertelt Home Assistant nu dat het timers bijhoudt, dus Assist zet ze erop in plaats van te zeggen dat het apparaat geen timers ondersteunt.
 - Als een timer afloopt, gaat het scherm af: elke drie seconden een bel, een popup met de naam en de lengte van de timer, en de tegel en het item in de bovenbalk zeggen het ook. Een tik op de popup of de tegel stopt hem, en ook de wekzin en "stop" tussen twee bellen in, zolang het wekwoord luistert. Na 15 minuten stopt hij vanzelf.

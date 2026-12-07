@@ -17,8 +17,8 @@ Assistant, in de ruimte die je het geeft, en het houdt de timers bij die je met 
 1. Open in Tessera **Plugins**, kies **Spraakassistent** en vink je schermen aan. Elk scherm bouwt één keer.
 2. Open in Home Assistant het apparaat van het scherm (Instellingen, Apparaten) en kies bij **Assist-pijplijn** de
    pijplijn, als het niet de voorkeurspijplijn is.
-3. Zet de tegel **Assistent** op een pagina: hij zegt wat de assistent doet, en een tik stelt een vraag zonder wekzin,
-   of stopt er een.
+3. Zet de tegel **Assistent** op een pagina: hij zegt wat de assistent doet en telt zijn timers af, en een tik stelt een
+   vraag zonder wekzin, stopt er een, of stopt een timer die afgaat.
 4. Optioneel: zet **Assistent** in de bovenbalk van een pagina (Bovenbalk, Toevoegen, Uit plugins). Hij verschijnt
    terwijl de assistent luistert, nadenkt of antwoordt, en terwijl een timer loopt of afgaat.
 
@@ -56,10 +56,11 @@ Vraag er een zoals bij elke spraakassistent van Home Assistant: "Okay Nabu, zet 
 pastatimer van 8 minuten", "hoeveel tijd is er nog", "annuleer de timer". Home Assistant houdt de tijd bij; het scherm
 vertelt het alleen dat het timers kan bijhouden, en daarom zet Assist ze op dit scherm.
 
-- **Terwijl een timer loopt**, laat de tegel de resterende tijd van de eerstvolgende zien met zijn naam, en het item in
-  de bovenbalk de minuten die over zijn.
+- **Terwijl een timer loopt**, toont de tegel een ring die leegloopt naarmate de tijd verstrijkt, met de resterende tijd
+  groot erin en ernaast de naam van de timer en wanneer hij klaar is. Andere timers staan in rijen ernaast of eronder; op
+  een kleine tegel telt een badge ze. Het item in de bovenbalk toont de minuten die over zijn van de eerstvolgende.
 - **Als hij afloopt**, gaat het scherm af: elke drie seconden een bel en een popup met de naam en de lengte van de
-  timer, ook als het scherm donker was. Het scherm blijft aan zolang hij afgaat.
+  timer, ook als het scherm donker was. De tegel wordt blauw tot je hem stopt. Het scherm blijft aan zolang hij afgaat.
 - **Om hem te stoppen** tik je op de popup of de tegel, sluit je de popup, of zeg je de wekzin of "stop" (zolang het
   wekwoord luistert; zeg het tussen twee bellen in, want de bel overstemt het). Na 15 minuten
   stopt hij vanzelf.

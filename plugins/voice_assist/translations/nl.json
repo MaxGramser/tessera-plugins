@@ -28,7 +28,10 @@
     "left_minutes": "{n} min",
     "left_seconds": "{n} s",
     "stop_hint": "Tik om te stoppen",
-    "stop_hint_voice": "Tik of zeg “stop”"
+    "stop_hint_voice": "Tik of zeg “stop”",
+    "or_tap": "of tik om te vragen",
+    "done_at": "klaar om {time}",
+    "named_done": "{name} klaar"
   },
   "app": {
     "name": "Spraakassistent",
