@@ -28,7 +28,10 @@
     "left_minutes": "{n} min",
     "left_seconds": "{n} s",
     "stop_hint": "Tap to stop",
-    "stop_hint_voice": "Tap or say “stop”"
+    "stop_hint_voice": "Tap or say “stop”",
+    "or_tap": "or tap to ask",
+    "done_at": "done at {time}",
+    "named_done": "{name} done"
   },
   "app": {
     "name": "Voice assistant",
