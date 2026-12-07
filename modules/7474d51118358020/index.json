@@ -1,6 +1,6 @@
 {
  "abi": "7474d51118358020",
- "built": "2026-12-05T04:28:54Z",
+ "built": "2026-12-07T06:21:26Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -213,7 +213,8 @@
    "0.4.0": "timers has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   },
   "voice_assist": {
-   "0.4.0": "voice_assist needs or brings hardware (media_player, microphone, speaker): it shows on a screen only."
+   "0.4.0": "voice_assist needs or brings hardware (media_player, microphone, speaker): it shows on a screen only.",
+   "0.5.0": "voice_assist needs or brings hardware (media_player, microphone, speaker): it shows on a screen only."
   },
   "waste_collection": {
    "1.0.7": "waste_collection has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
