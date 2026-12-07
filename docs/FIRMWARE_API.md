@@ -1,4 +1,4 @@
-# The firmware API (plugin API 0.31)
+# The firmware API (plugin API 0.32)
 
 A plugin's code runs on the screen as an ESPHome component. It talks to Tessera's core through one header:
 
@@ -9,8 +9,8 @@ A plugin's code runs on the screen as an ESPHome component. It talks to Tessera'
 The header lives in the Tessera repository at `components/smart_display/plugin_api.h`; it is the reference, and this
 page explains it. Everything is in namespace `tessera`.
 
-A manifest names the plugin API it was written for: `api: "0.8"`, or `"0.9"` up to `"0.31"` for the parts those
-brought; the plugin API 0.31 is the one the core offers now (on Tessera's dev branch; the release has 0.29 until the next). Which cores a plugin builds on is under "Versions" at the end of this page.
+A manifest names the plugin API it was written for: `api: "0.8"`, or `"0.9"` up to `"0.32"` for the parts those
+brought; the plugin API 0.32 is the one the core offers now (on Tessera's dev branch; the release has 0.31 until the next). Which cores a plugin builds on is under "Versions" at the end of this page.
 
 A plugin adds to the screen in a few kinds of parts: tiles on a page, cards over the page, tap actions for Tessera's own
 tiles, items in the top bar, rows on the settings page, (0.14) screensavers, which the screen shows over the whole
@@ -406,6 +406,14 @@ most twelve rows. An action with `confirm` asks once, as Restart does. With `tex
 right, read again every second while the page shows: a test that runs, a countdown. `.active(running)` after it
 lights the row in the accent while `running` says so, the way a row that asks is lit; a tap on it is yours to
 stop what runs.
+
+Since 0.32 a `choice` whose words do not fit side by side in its row shows its word there, and a tap shows them all to
+choose from, the chosen one marked (before, a tap took the next). `page.group(title)` puts the rows after it in a card of
+their own, under `title` when the page has more than one card, as Standby and Night stand apart on Tessera's own
+Standby & night; the first rows need no group, and a group without a title only stands apart. `page.summary` says what
+the plugin's row in the list of plugins shows under its name ("Wake word on"), read whenever that row is drawn; without
+it the row follows the rule of every page: a number, a time and a choice by their values, a switch by its name while it
+is on, in the order of the rows.
 
 ```cpp
 page.action(text("tone"), "\U000F0387", [this] { tone_ ? stop() : play_tone(); }, nullptr,
@@ -1122,7 +1130,7 @@ readout by it, so the pictures, a video and whatever reads the frames all stand 
 
 ## Versions
 
-A manifest names the plugin API it was written for: `api: "0.8"` up to `"0.31"`; the plugin API 0.31 is the one the core offers now (on Tessera's dev branch; the release has 0.29 until the next). When a
+A manifest names the plugin API it was written for: `api: "0.8"` up to `"0.32"`; the plugin API 0.32 is the one the core offers now (on Tessera's dev branch; the release has 0.31 until the next). When a
 screen is built, `smart_display.register_plugin()` compares it with the core's and stops the build with one sentence
 when it does not fit. A plugin fits a core when all three hold:
 
@@ -1187,6 +1195,7 @@ brought:
 | 0.29 | The clocks' digits: `Font::DIGITS_LARGE` and `Font::DIGITS_PAGE`, a clock as large as its tile at no cost in flash. A sound louder than the screen: `tessera::audio::raise_volume` and `restore_volume`. And a fix: a tile renamed in the editor is made again, so `TileContext::name` is the new name (before, it kept the old one until something else of the tile changed). `tools/check.py` refuses the new parts in a plugin of an older `api`. |
 | 0.30 | A line that rolls: `ui::marquee(label, on)`, a text too long for its line rolls by as on Tessera's own cards. `tools/check.py` refuses it in a plugin of an older `api`. |
 | 0.31 | Values a finger changes on tiles, cards and popups: `tessera::wish` shows its value in the `on_state` of every plugin tile that hears of the entity, of its open card and of its popup (`Popup::on_state`, new), and knows ten more fields (`SHUFFLE`, `REPEAT`, `VOLUME`, `OPTION`, `NUMBER`, `TEMPERATURE`, `HVAC_MODE`, `FAN_MODE`, `SWING_MODE`, `HUMIDIFIER_MODE`); `tap_repeats()` of a tile, a card and a popup, for keys that take fast taps; `ui::takes_taps` on them, for a key that lights by itself. `tools/check.py` refuses the new fields in a plugin of an older `api`. |
+| 0.32 | The settings page: a `choice` too wide for its row shows its word and a tap shows all its words to choose from; `page.group(title)` for rows in a card of their own; `page.summary` for what the plugin's row says in the list of plugins. |
 
 A minor of the app's or the manifest's side only still counts: a plugin that uses what it brought needs an app that
 knows it ([MANIFEST.md](MANIFEST.md), "Which minor brought a field").
