@@ -3,7 +3,9 @@
 #include "esphome/components/api/api_server.h"
 #include "esphome/core/hal.h"
 
+#include <algorithm>
 #include <utility>
+#include <vector>
 
 namespace esphome::voice_assist {
 
@@ -37,109 +39,30 @@ static constexpr uint32_t HEARD_AFTER_MS = 1500;
 static constexpr uint32_t BELL_EVERY_MS = 3000, RING_FOR_MS = 15 * 60 * 1000, LIT_EVERY_MS = 10000;
 static bool is_on(switch_::Switch *s) { return s == nullptr || s->state; }
 
-// The tile: the assistant's icon, what it does now, and under it what it heard or answered. A tap asks, or stops.
+// The tile: the assistant's face (assist_face.h), drawn from what VoiceAssist::face says now. A tap asks, stops what
+// runs, or stops a timer that rings.
 class AssistTile : public tessera::Tile {
  public:
   explicit AssistTile(VoiceAssist *plugin) : plugin_(plugin) {}
 
   void create(const tessera::TileContext &c) override {
-    width_ = c.width;
-    height_ = c.height;
-    wide_ = c.columns >= 2 && c.width > c.height * 3 / 2;
-    icon_ = ui::label(c.parent, Font::ICON, theme::MUTED);
-    lv_obj_set_style_text_align(icon_, LV_TEXT_ALIGN_CENTER, 0);
-    status_ = ui::label(c.parent, Font::TITLE, theme::INK);
-    detail_ = ui::label(c.parent, Font::BODY, theme::INK_SOFT);
-    lv_label_set_long_mode(detail_, LV_LABEL_LONG_DOT);
-    if (!wide_) {
-      lv_obj_set_style_text_align(status_, LV_TEXT_ALIGN_CENTER, 0);
-      lv_obj_set_style_text_align(detail_, LV_TEXT_ALIGN_CENTER, 0);
-    }
-  }
-
-  void on_tick(uint32_t) override {
-    const Phase phase = plugin_->current();
-    const bool busy = phase == Phase::LISTENING || phase == Phase::THINKING || phase == Phase::ANSWERING;
-    const bool failed = plugin_->showing_failure();
-    // A timer that went off says so until it is stopped; a timer that runs counts down while the assistant rests.
-    if (plugin_->ringing()) {
-      ui::set_text(icon_, ui::icon(ICON_RINGING));
-      ui::set_tone(icon_, tessera::Tone::ACCENT, theme::MUTED);
-      layout(plugin_->text("timer_done"), plugin_->text("stop_hint"));
-      return;
-    }
-    voice_assistant::Timer timer;
-    if (!busy && !failed && plugin_->next_timer(timer)) {
-      ui::set_text(icon_, ui::icon(ICON_TIMER));
-      ui::set_tone(icon_, timer.is_active ? tessera::Tone::ACCENT : tessera::Tone::NORMAL, theme::MUTED);
-      layout(VoiceAssist::clock(timer.seconds_left),
-             !timer.is_active ? std::string(plugin_->text("timer_paused"))
-                              : timer.name.empty() ? std::string(plugin_->text("timer")) : VoiceAssist::named(timer.name),
-             true);
-      return;
-    }
-    ui::set_text(icon_, ui::icon(plugin_->phase_icon()));
-    ui::set_tone(icon_, plugin_->phase_tone(), theme::MUTED);
-    std::string status = busy || failed ? plugin_->phase_word() : plugin_->idle_line();
-    // Under it: what was heard while it thinks, the reply while and after it answers.
-    std::string detail;
-    if (phase == Phase::THINKING) detail = plugin_->question();
-    else if (phase == Phase::ANSWERING || plugin_->reply_fresh()) detail = plugin_->reply();
-    layout(status, detail);
-  }
-
-  void on_theme() override {
-    ui::set_color(status_, theme::INK);
-    ui::set_color(detail_, theme::INK_SOFT);
+    face_.create(c.parent, c.width, c.height);
     on_tick(0);
   }
-
+  void on_tick(uint32_t epoch) override {
+    if (epoch) epoch_ = epoch;
+    view_ = plugin_->face(epoch_);
+    face_.show(view_);
+  }
+  void on_theme() override { face_.on_theme(view_); }
   void on_tap() override { plugin_->ask(); }
 
  private:
-  // The icon, the status line and as many lines of the detail as fit: beside each other on a wide card, under each
-  // other on any other. The status takes the largest of the screen's fonts that fits; a time left (`big`) starts at
-  // VALUE, the big number of a watch card, which also has to fit the card's height.
-  void layout(const std::string &status, const std::string &detail, bool big = false) {
-    const int icon_h = ui::line_height(Font::ICON);
-    const int text_w = wide_ ? width_ - icon_h - ui::px(12) : width_;
-    Font face = Font::BODY;
-    for (Font f : {Font::VALUE, Font::HEADLINE, Font::TITLE, Font::BODY_LARGE, Font::BODY}) {
-      if (f == Font::VALUE && !big) continue;
-      face = f;
-      const int tall = ui::line_height(f) + (wide_ ? 0 : icon_h);
-      if (ui::text_width(status, f) <= text_w && (!big || tall <= height_)) break;
-    }
-    ui::set_font(status_, face);
-    ui::set_text(status_, status);
-    ui::set_text(detail_, detail);
-    const int status_h = ui::line_height(face), line_h = ui::line_height(Font::BODY);
-    if (wide_) {
-      lv_obj_set_pos(icon_, 0, (height_ - icon_h) / 2);
-      lv_obj_set_size(icon_, icon_h, icon_h);
-      const int lines = detail.empty() ? 0 : std::max(1, std::min(3, (height_ - status_h) / line_h));
-      const int top = (height_ - status_h - lines * line_h) / 2;
-      lv_obj_set_pos(status_, icon_h + ui::px(12), top);
-      lv_obj_set_size(status_, text_w, status_h);
-      lv_obj_set_pos(detail_, icon_h + ui::px(12), top + status_h);
-      lv_obj_set_size(detail_, text_w, lines ? lines * line_h : 1);
-      return;
-    }
-    const int room = height_ - icon_h - status_h;
-    const int lines = detail.empty() || room < line_h ? 0 : std::min(3, room / line_h);
-    const int top = std::max(0, (height_ - icon_h - status_h - lines * line_h) / 2);
-    lv_obj_set_pos(icon_, 0, top);
-    lv_obj_set_size(icon_, width_, icon_h);
-    lv_obj_set_pos(status_, 0, top + icon_h);
-    lv_obj_set_size(status_, width_, status_h);
-    lv_obj_set_pos(detail_, 0, top + icon_h + status_h);
-    lv_obj_set_size(detail_, width_, lines ? lines * line_h : 1);
-  }
-
   VoiceAssist *plugin_;
-  int width_ = 0, height_ = 0;
-  bool wide_ = false;
-  lv_obj_t *icon_{}, *status_{}, *detail_{};
+  AssistFace face_;
+  FaceView view_;
+  uint32_t epoch_ = 0;
+};
 };
 
 void VoiceAssist::setup() {
@@ -457,15 +380,6 @@ bool VoiceAssist::next_timer(voice_assistant::Timer &out) const {
   return true;
 }
 
-std::string VoiceAssist::clock(uint32_t seconds) {
-  char buf[16];
-  if (seconds >= 3600)
-    snprintf(buf, sizeof buf, "%" PRIu32 ":%02" PRIu32 ":%02" PRIu32, seconds / 3600, seconds / 60 % 60, seconds % 60);
-  else
-    snprintf(buf, sizeof buf, "%" PRIu32 ":%02" PRIu32, seconds / 60, seconds % 60);
-  return buf;
-}
-
 std::string VoiceAssist::named(std::string name) {
   if (!name.empty() && name[0] >= 'a' && name[0] <= 'z') name[0] = (char) (name[0] - 'a' + 'A');
   return name;
@@ -477,6 +391,79 @@ std::string VoiceAssist::left_short(uint32_t seconds) const {
   if (minutes < 60) return tessera::format(text("left_minutes"), (long) minutes);
   return tessera::fill(tessera::format(text("left_hours"), (long) (minutes / 60)).c_str(), "m",
                        std::to_string(minutes % 60));
+}
+
+FaceView VoiceAssist::face(uint32_t epoch) const {
+  FaceView v;
+  // The timers Home Assistant keeps on this screen, nearest first: running ones before paused ones.
+  if (assistant_ != nullptr) {
+    std::vector<const voice_assistant::Timer *> order;
+    for (const auto &t : assistant_->get_timers()) order.push_back(&t);
+    std::sort(order.begin(), order.end(), [](const voice_assistant::Timer *a, const voice_assistant::Timer *b) {
+      return a->is_active != b->is_active ? a->is_active : a->seconds_left < b->seconds_left;
+    });
+    const int n = std::min<int>(FaceView::MOST, order.size());
+    for (int i = 0; i < n; ++i) {
+      TimerView &tv = v.timers[i];
+      const voice_assistant::Timer &t = *order[i];
+      tv.name = t.name.empty() ? std::string(text("timer")) : named(t.name);
+      tv.left = t.seconds_left;
+      tv.total = t.total_seconds;
+      tv.running = t.is_active;
+      tv.when = !t.is_active ? std::string(text("timer_paused"))
+                : epoch ? tessera::fill(text("done_at"), "time", tessera::clock_text(epoch + t.seconds_left))
+                        : std::string();
+    }
+    v.count = n;
+  }
+  if (ringing_) {
+    v.mood = Mood::RINGING;
+    v.icon = ICON_RINGING;
+    v.tone = tessera::Tone::ACCENT;
+    v.title = ring_name_.empty() ? std::string(text("timer_done")) : tessera::fill(text("named_done"), "name", named(ring_name_));
+    v.line = text("stop_hint");
+    return v;
+  }
+  switch (phase_) {
+    case Phase::LISTENING:
+      v.mood = Mood::LISTENING;
+      break;
+    case Phase::THINKING:
+      v.mood = Mood::THINKING;
+      v.line = heard_;
+      break;
+    case Phase::ANSWERING:
+      v.mood = Mood::ANSWERING;
+      v.line = answer_;
+      break;
+    default:
+      break;
+  }
+  if (v.mood != Mood::REST || showing_failure()) {
+    if (v.mood == Mood::REST) {
+      v.mood = Mood::FAILED;
+      v.line = answer_;
+    }
+    v.icon = phase_icon();
+    v.tone = phase_tone();
+    v.title = phase_word();
+    return v;
+  }
+  // An answer stays a while after it was spoken: the question and the answer beside the assistant.
+  if (reply_fresh() && !answer_.empty()) {
+    v.mood = Mood::ANSWERING;
+    v.icon = ICON_ASSISTANT;
+    v.title = heard_.empty() ? std::string(text("name")) : heard_;
+    v.line = answer_;
+    return v;
+  }
+  // At rest: how to ask.
+  v.icon = ICON_LISTENING;
+  v.title = idle_line();
+  const bool phrase = wake_word_on_ != nullptr && wake_word_on_->state && api::global_api_server != nullptr &&
+                      api::global_api_server->is_connected();
+  v.line = phrase ? text("or_tap") : "";
+  return v;
 }
 
 PopupView VoiceAssist::ring_view_() const {
