@@ -16,7 +16,19 @@
     "ask": "Ask now",
     "wake_sound": "Wake sound",
     "thinking_sound": "Thinking sound",
-    "show_popup": "Show popup"
+    "show_popup": "Show popup",
+    "timer": "Timer",
+    "timer_done": "Timer done",
+    "timer_paused": "Paused",
+    "timer_about": "{name}, {length}",
+    "length_hours": "{n} hour | {n} hours",
+    "length_minutes": "{n} minute | {n} minutes",
+    "length_seconds": "{n} second | {n} seconds",
+    "left_hours": "{n} h {m} min",
+    "left_minutes": "{n} min",
+    "left_seconds": "{n} s",
+    "stop_hint": "Tap to stop",
+    "stop_hint_voice": "Tap or say “stop”"
   },
   "app": {
     "name": "Voice assistant",

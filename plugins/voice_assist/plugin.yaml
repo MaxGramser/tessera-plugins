@@ -1,5 +1,5 @@
 # What a screen gets when it takes this plugin: a wake word that runs on the screen itself, Home Assistant's Assist
-# pipeline for everything after it, and two settings. The microphone and the media player are the screen's
+# pipeline for everything after it, timers set by voice that ring on the screen, and its settings. The microphone and the media player are the screen's
 # (ts_microphone, ts_media_player: the features this plugin needs), so nothing here owns a bus or a pin.
 
 # The wake words, all three on the screen; Wake phrase chooses the one that listens.
@@ -16,10 +16,20 @@ micro_wake_word:
       id: va_hey_jarvis
     - model: hey_mycroft
       id: va_hey_mycroft
+    # "Stop", which listens only while a timer that went off rings (components/voice_assist): the model of Home
+    # Assistant's Voice PE, from its release. Not a wake phrase, so Home Assistant does not offer it as one.
+    - model: https://github.com/kahrendt/microWakeWord/releases/download/stop/stop.json
+      id: va_stop
+      internal: true
   vad:
+  # A timer that rings stops at the wake phrase or "stop", and nothing is asked; otherwise a question starts.
   on_wake_word_detected:
-    - voice_assistant.start:
-        wake_word: !lambda return wake_word;
+    - if:
+        condition:
+          lambda: 'return id(va_plugin).wake_heard(wake_word);'
+        then:
+          - voice_assistant.start:
+              wake_word: !lambda return wake_word;
 
 # Home Assistant's Assist pipeline: what the screen hears goes to Home Assistant, the answer comes back on the screen's
 # media player, which ducks music for it.
@@ -62,6 +72,17 @@ voice_assistant:
     - lambda: 'id(va_plugin).ended(); id(va_plugin).session(false);'
   on_error:
     - lambda: 'id(va_plugin).failed(code, message);'
+  # Timers. With these triggers the screen tells Home Assistant it keeps timers, and only then does Assist set one on it
+  # ("set a timer for 5 minutes"). Home Assistant counts the time and says when one went off; the screen rings until
+  # someone stops it, and counts down the nearest on its tile and in the top bar meanwhile (components/voice_assist).
+  on_timer_started:
+    - lambda: 'id(va_plugin).timers_changed();'
+  on_timer_updated:
+    - lambda: 'id(va_plugin).timers_changed();'
+  on_timer_cancelled:
+    - lambda: 'id(va_plugin).timers_changed();'
+  on_timer_finished:
+    - lambda: 'id(va_plugin).timer_finished(timer);'
 
 # The settings, kept on the screen and shown in Home Assistant, on the screen's settings page and in the editor.
 switch:
@@ -107,6 +128,19 @@ switch:
     on_turn_off:
       - lambda: 'id(va_plugin).popup_off();'
 
+  # On while a timer that went off rings, as on Home Assistant's Voice PE: turned on, the screen rings; turned off, it
+  # stops. The plugin turns it on and off as it rings and stops.
+  - platform: template
+    id: va_timer_ringing
+    name: "Timer ringing"
+    icon: mdi:bell-ring
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - lambda: 'if (!id(va_plugin).ringing()) id(va_plugin).ring("", 0);'
+    turn_off_action:
+      - lambda: 'id(va_plugin).stop_ringing();'
+
 select:
   - platform: template
     id: va_wake_phrase
@@ -132,3 +166,5 @@ voice_assist:
   wake_sound_on: va_wake_sound
   thinking_sound_on: va_thinking_sound
   show_popup_on: va_show_popup
+  stop_word: va_stop
+  ringing: va_timer_ringing

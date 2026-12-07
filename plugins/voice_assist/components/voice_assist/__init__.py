@@ -2,8 +2,9 @@
 
 The wake word (micro_wake_word), the Assist pipeline (voice_assistant) and the settings are ESPHome components of
 plugin.yaml; this component shows what they do (on a tile, in the top bar and in a popup while a question goes on), takes a tap,
-and plays its two sounds on the screen's speaker
-(ts_speaker): sounds/wake.wav when it listens, sounds/thinking.wav again and again while Assist thinks. A sound is a
+and plays its three sounds on the screen's speaker
+(ts_speaker): sounds/wake.wav when it listens, sounds/thinking.wav again and again while Assist thinks, sounds/timer.wav
+again and again while a timer that went off rings (with voice_assistant's timer triggers in plugin.yaml). A sound is a
 WAV file of 16-bit samples, mono or stereo, best at the screen's own rate (48 kHz); swap the file to change it.
 register_plugin() takes the id, version and the screen's texts from the manifest and translations/ beside this folder.
 """
@@ -26,9 +27,11 @@ CONF_MEDIA_PLAYER = "media_player"
 CONF_WAKE_SOUND_ON = "wake_sound_on"
 CONF_THINKING_SOUND_ON = "thinking_sound_on"
 CONF_SHOW_POPUP_ON = "show_popup_on"
+CONF_STOP_WORD = "stop_word"
+CONF_RINGING = "ringing"
 
 SOUNDS = Path(__file__).parent / "sounds"
-SOUND_NAMES = ("wake", "thinking")
+SOUND_NAMES = ("wake", "thinking", "timer")
 
 
 def check_sounds(config):
@@ -56,6 +59,10 @@ CONFIG_SCHEMA = cv.All(cv.Schema(
         cv.Required(CONF_THINKING_SOUND_ON): cv.use_id(switch.Switch),
         # Whether a question shows its popup (on unless someone turns it off).
         cv.Optional(CONF_SHOW_POPUP_ON): cv.use_id(switch.Switch),
+        # The wake word model that hears "stop" while a timer rings (it listens only then), and the switch Timer
+        # ringing that says it rings and stops it from Home Assistant.
+        cv.Optional(CONF_STOP_WORD): cv.use_id(micro_wake_word.WakeWordModel),
+        cv.Optional(CONF_RINGING): cv.use_id(switch.Switch),
     }
 ).extend(cv.COMPONENT_SCHEMA), check_sounds)
 
@@ -77,6 +84,11 @@ async def to_code(config):
     cg.add(var.set_thinking_sound_on(await cg.get_variable(config[CONF_THINKING_SOUND_ON])))
     if CONF_SHOW_POPUP_ON in config:
         cg.add(var.set_show_popup_on(await cg.get_variable(config[CONF_SHOW_POPUP_ON])))
+    if CONF_STOP_WORD in config:
+        cg.add(var.set_stop_word(await cg.get_variable(config[CONF_STOP_WORD])))
+    if CONF_RINGING in config:
+        cg.add(var.set_ringing_switch(await cg.get_variable(config[CONF_RINGING])))
     # The sounds in flash, as the samples of their WAV files (plugin_sound.h).
     cg.add(var.set_wake_sound(smart_display.sound(config[CONF_ID], "wake", SOUNDS / "wake.wav")))
     cg.add(var.set_thinking_sound(smart_display.sound(config[CONF_ID], "thinking", SOUNDS / "thinking.wav")))
+    cg.add(var.set_timer_sound(smart_display.sound(config[CONF_ID], "timer", SOUNDS / "timer.wav")))

@@ -1,5 +1,12 @@
 # Wijzigingen
 
+## 0.5.0 - 2026-12-07
+- Timers met je stem: "Okay Nabu, zet een timer van 10 minuten". Het scherm vertelt Home Assistant nu dat het timers bijhoudt, dus Assist zet ze erop in plaats van te zeggen dat het apparaat geen timers ondersteunt.
+- Als een timer afloopt, gaat het scherm af: elke twee seconden een bel, een popup met de naam en de lengte van de timer, en de tegel en het item in de bovenbalk zeggen het ook. Een tik op de popup of de tegel stopt hem, en ook de wekzin en "stop" zolang het wekwoord luistert. Na 15 minuten stopt hij vanzelf.
+- Terwijl een timer loopt, tellen de tegel en het item in de bovenbalk de eerstvolgende af.
+- Een nieuwe entiteit in Home Assistant, Timer ringing: aan zolang een timer afgaat. Zet hem uit om de bel te stoppen, of aan om de bel te proberen.
+- Werk het scherm bij om het te krijgen.
+
 ## 0.4.0 - 2026-10-25
 - De spraakassistent wacht zijn beurt af met de andere geluiden van het scherm. Een deurbel stopt het wekwoord zolang er iemand voor de deur staat en laat het daarna weer luisteren; een vraag pauzeert muziek die speelt, en de muziek blijft na het antwoord gepauzeerd, net als na de deurbel.
 - Heeft Tessera met plugin-API 0.19 (dev) nodig; werk het scherm daarmee bij.

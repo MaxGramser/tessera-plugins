@@ -16,7 +16,19 @@
     "ask": "Nu vragen",
     "wake_sound": "Wekgeluid",
     "thinking_sound": "Denkgeluid",
-    "show_popup": "Popup tonen"
+    "show_popup": "Popup tonen",
+    "timer": "Timer",
+    "timer_done": "Timer klaar",
+    "timer_paused": "Gepauzeerd",
+    "timer_about": "{name}, {length}",
+    "length_hours": "{n} uur | {n} uur",
+    "length_minutes": "{n} minuut | {n} minuten",
+    "length_seconds": "{n} seconde | {n} seconden",
+    "left_hours": "{n} u {m} min",
+    "left_minutes": "{n} min",
+    "left_seconds": "{n} s",
+    "stop_hint": "Tik om te stoppen",
+    "stop_hint_voice": "Tik of zeg “stop”"
   },
   "app": {
     "name": "Spraakassistent",

@@ -3,6 +3,8 @@
 #include "esphome/components/api/api_server.h"
 #include "esphome/core/hal.h"
 
+#include <utility>
+
 namespace esphome::voice_assist {
 
 using tessera::Font;
@@ -14,6 +16,8 @@ static constexpr uint32_t ICON_LISTENING = 0xF036C;   // microphone
 static constexpr uint32_t ICON_THINKING = 0xF01D8;    // dots-horizontal
 static constexpr uint32_t ICON_ANSWERING = 0xF057E;   // volume-high
 static constexpr uint32_t ICON_FAILED = 0xF169F;      // robot-confused
+static constexpr uint32_t ICON_TIMER = 0xF051B;       // timer-outline: a timer runs
+static constexpr uint32_t ICON_RINGING = 0xF009E;     // bell-ring: a timer went off
 // How long a reply or a failure stays on the tile after it was spoken.
 static constexpr uint32_t REPLY_SHOWN_MS = 20000;
 // How long the popup stays after the answer was spoken or a failure, to read it again (its close key or a tap closes it
@@ -24,6 +28,10 @@ static constexpr uint32_t POPUP_AFTER_MS = 30000, POPUP_EMPTY_MS = 2000;
 static constexpr uint32_t SPOKEN_CHARS_PER_S = 15;
 // How long after the answer went to the speaker its words start anyway, when the media player never says it plays.
 static constexpr uint32_t HEARD_AFTER_MS = 1500;
+// A timer that went off: the bell again every 2 seconds from the start of the last one (the sound is 1.1 s, so a
+// microphone that shares the speaker's bus hears "stop" in between), for at most 15 minutes, as Voice PE rings. The
+// screen stays lit meanwhile (tessera::wake every 10 s), so its standby does not take the popup away.
+static constexpr uint32_t BELL_EVERY_MS = 2000, RING_FOR_MS = 15 * 60 * 1000, LIT_EVERY_MS = 10000;
 static bool is_on(switch_::Switch *s) { return s == nullptr || s->state; }
 
 // The tile: the assistant's icon, what it does now, and under it what it heard or answered. A tap asks, or stops.
@@ -50,6 +58,22 @@ class AssistTile : public tessera::Tile {
     const Phase phase = plugin_->current();
     const bool busy = phase == Phase::LISTENING || phase == Phase::THINKING || phase == Phase::ANSWERING;
     const bool failed = plugin_->showing_failure();
+    // A timer that went off says so until it is stopped; a timer that runs counts down while the assistant rests.
+    if (plugin_->ringing()) {
+      ui::set_text(icon_, ui::icon(ICON_RINGING));
+      ui::set_tone(icon_, tessera::Tone::ACCENT, theme::MUTED);
+      layout(plugin_->text("timer_done"), plugin_->text("stop_hint"));
+      return;
+    }
+    voice_assistant::Timer timer;
+    if (!busy && !failed && plugin_->next_timer(timer)) {
+      ui::set_text(icon_, ui::icon(ICON_TIMER));
+      ui::set_tone(icon_, timer.is_active ? tessera::Tone::ACCENT : tessera::Tone::NORMAL, theme::MUTED);
+      layout(VoiceAssist::clock(timer.seconds_left),
+             !timer.is_active ? std::string(plugin_->text("timer_paused"))
+                              : timer.name.empty() ? std::string(plugin_->text("timer")) : timer.name);
+      return;
+    }
     ui::set_text(icon_, ui::icon(plugin_->phase_icon()));
     ui::set_tone(icon_, plugin_->phase_tone(), theme::MUTED);
     std::string status = busy || failed ? plugin_->phase_word() : plugin_->idle_line();
@@ -116,20 +140,34 @@ void VoiceAssist::setup() {
   add_bar_item("busy", [this]() {
     tessera::BarItem item;
     const bool fresh_failure = showing_failure();
-    if (busy() || phase_ == Phase::LISTENING || phase_ == Phase::THINKING || phase_ == Phase::ANSWERING || fresh_failure) {
+    voice_assistant::Timer timer;
+    if (ringing_) {
+      item.shown = true;
+      item.icon = ICON_RINGING;
+      item.tone = tessera::Tone::ACCENT;
+      item.text = text("timer_done");
+    } else if (busy() || phase_ == Phase::LISTENING || phase_ == Phase::THINKING || phase_ == Phase::ANSWERING ||
+               fresh_failure) {
       item.shown = true;
       item.icon = phase_icon();
       item.tone = phase_tone();
       item.text = phase_word();
+    } else if (next_timer(timer)) {
+      // A timer that runs: the time left, which the bar asks for every few seconds.
+      item.shown = true;
+      item.icon = ICON_TIMER;
+      item.text = timer.is_active ? left_short(timer.seconds_left) : std::string(text("timer_paused"));
     }
     return item;
   });
 }
 
 void VoiceAssist::on_ready() {
-  // The phrase Wake phrase kept over the restart listens; the others rest.
+  // The phrase Wake phrase kept over the restart listens; the others rest, and so does "stop" (micro_wake_word keeps
+  // whether a model listens over a restart, and one could have rung through it).
   auto index = wake_phrase_ != nullptr ? wake_phrase_->active_index() : optional<size_t>{};
   choose_phrase(index.has_value() ? *index : 0);
+  listen_for_stop_(false);
 }
 
 bool VoiceAssist::settings(tessera::SettingsPage &page) {
@@ -158,11 +196,13 @@ bool VoiceAssist::settings(tessera::SettingsPage &page) {
 }
 
 void VoiceAssist::loop() {
-  // While Assist thinks: the thinking sound again as soon as the last one went to the speaker, so its own length sets
-  // the rhythm and nothing is cut off. The player hands the speaker what it takes, never waiting.
-  if (phase_ == Phase::THINKING && is_on(thinking_sound_on_) && !sounds_.playing()) sounds_.play(thinking_sound_);
-  sounds_.loop();
   const uint32_t now = millis();
+  if (ringing_) ring_loop_(now);
+  // While Assist thinks: the thinking sound again as soon as the last one went to the speaker, so its own length sets
+  // the rhythm and nothing is cut off. The player hands the speaker what it takes, never waiting. A bell goes first.
+  if (phase_ == Phase::THINKING && !ringing_ && is_on(thinking_sound_on_) && !sounds_.playing())
+    sounds_.play(thinking_sound_);
+  sounds_.loop();
   // The answer is heard once the media player announces it (it buffers first), or a moment after it went there.
   if (speak_asked_ && !speak_from_) {
     const bool playing = media_player_ != nullptr && media_player_->state == media_player::MEDIA_PLAYER_STATE_ANNOUNCING;
@@ -178,7 +218,8 @@ void VoiceAssist::loop() {
     tessera::refresh();
     popup_update_();
   }
-  if (popup_ != nullptr && !busy() && phase_ != Phase::LISTENING && !close_at_)
+  // A popup that rings stays until the ring stops (stop_ringing closes it).
+  if (popup_ != nullptr && !busy() && !ringing_ && phase_ != Phase::LISTENING && !close_at_)
     close_at_ = now + (answer_.empty() && phase_ != Phase::FAILED ? POPUP_EMPTY_MS : POPUP_AFTER_MS);
   if (popup_ != nullptr && close_at_ && (int32_t) (now - close_at_) >= 0) {
     popup_ = nullptr;
@@ -203,12 +244,13 @@ void VoiceAssist::popup_off() {
   tessera::close_popup(this);
 }
 
-void VoiceAssist::popup_show_() {
-  if (popup_ != nullptr || !is_on(show_popup_on_)) return;
+void VoiceAssist::popup_show_(bool always) {
+  if (popup_ != nullptr || (!always && !is_on(show_popup_on_))) return;
   tessera::show_popup(this, [this]() {
     popup_ = new VoicePopup([this]() { return view(); },
-                            // A tap on it stops what runs; once it is done, it closes.
+                            // A tap on it stops a ring, or what runs; once it is done, it closes.
                             [this]() {
+                              if (stop_ringing()) return;
                               if (busy()) {
                                 assistant_->request_stop();
                               } else {
@@ -217,10 +259,12 @@ void VoiceAssist::popup_show_() {
                                 tessera::close_popup(this);
                               }
                             },
-                            // It went by itself (a tap beside it, an alert, standby, an update): what runs stops too.
+                            // It went by itself (its close key, a tap beside it, an alert, Sleep, an update): a ring
+                            // and what runs stop too.
                             [this]() {
                               popup_ = nullptr;
                               close_at_ = 0;
+                              stop_ringing();
                               stop();
                             });
     return popup_;
@@ -245,6 +289,7 @@ std::string VoiceAssist::said_() const {
 }
 
 PopupView VoiceAssist::view() const {
+  if (ringing_) return ring_view_();
   PopupView v;
   // Once it is done (spoken, or nothing came of it) the disc stands still with the assistant and its name, until the
   // popup closes.
@@ -321,6 +366,131 @@ void VoiceAssist::choose_phrase(size_t index) {
   tessera::refresh();
 }
 
+bool VoiceAssist::wake_heard(const std::string &word) {
+  if (stop_ringing()) {
+    ESP_LOGI("voice_assist", "Heard \"%s\": the timer stops", word.c_str());
+    return false;
+  }
+  return stop_word_ == nullptr || word != stop_word_->get_wake_word();
+}
+
+void VoiceAssist::timers_changed() { tessera::refresh(); }
+
+void VoiceAssist::timer_finished(const voice_assistant::Timer &timer) { ring(timer.name, timer.total_seconds); }
+
+void VoiceAssist::ring(const std::string &name, uint32_t total_seconds) {
+  const uint32_t now = millis();
+  ESP_LOGI("voice_assist", "A timer went off (%s, %" PRIu32 " s): it rings", name.empty() ? "no name" : name.c_str(),
+           total_seconds);
+  ringing_ = true;
+  ring_name_ = name;
+  ring_total_ = total_seconds;
+  ring_since_ = lit_at_ = next_bell_ = now;
+  if (ringing_switch_ != nullptr && !ringing_switch_->state) ringing_switch_->publish_state(true);
+  listen_for_stop_(true);
+  // The popup says so, whatever Show popup says: someone set this timer. A question's popup that shows turns into it.
+  close_at_ = 0;
+  popup_show_(true);
+  popup_update_();
+  tessera::refresh();
+}
+
+bool VoiceAssist::stop_ringing() {
+  if (!ringing_) return false;
+  ESP_LOGI("voice_assist", "The timer stops ringing");
+  ringing_ = false;
+  if (sounds_.playing(timer_sound_)) sounds_.stop();
+  listen_for_stop_(false);
+  if (ringing_switch_ != nullptr && ringing_switch_->state) ringing_switch_->publish_state(false);
+  // The popup goes with it, unless a question goes on in it.
+  if (popup_ != nullptr && !busy() && phase_ != Phase::LISTENING) {
+    popup_ = nullptr;
+    close_at_ = 0;
+    tessera::close_popup(this);
+  } else {
+    popup_update_();
+  }
+  tessera::refresh();
+  return true;
+}
+
+void VoiceAssist::ring_loop_(uint32_t now) {
+  if (now - ring_since_ >= RING_FOR_MS) {
+    ESP_LOGI("voice_assist", "The timer rang for 15 minutes");
+    stop_ringing();
+    return;
+  }
+  if ((int32_t) (now - next_bell_) >= 0 && !sounds_.playing()) {
+    sounds_.play(timer_sound_);
+    next_bell_ = now + BELL_EVERY_MS;
+  }
+  if (now - lit_at_ >= LIT_EVERY_MS) {
+    lit_at_ = now;
+    tessera::wake(this);
+  }
+}
+
+void VoiceAssist::listen_for_stop_(bool on) {
+  // micro_wake_word writes whether a model listens to flash: only when that changes.
+  if (stop_word_ == nullptr || stop_word_->is_enabled() == on) return;
+  if (on) stop_word_->enable();
+  else stop_word_->disable();
+}
+
+bool VoiceAssist::next_timer(voice_assistant::Timer &out) const {
+  if (assistant_ == nullptr) return false;
+  const voice_assistant::Timer *best = nullptr;
+  // A running one before a paused one, and of those the one with the least time left.
+  for (const auto &t : assistant_->get_timers())
+    if (best == nullptr || (t.is_active && !best->is_active) ||
+        (t.is_active == best->is_active && t.seconds_left < best->seconds_left))
+      best = &t;
+  if (best == nullptr) return false;
+  out = *best;
+  return true;
+}
+
+std::string VoiceAssist::clock(uint32_t seconds) {
+  char buf[16];
+  if (seconds >= 3600)
+    snprintf(buf, sizeof buf, "%" PRIu32 ":%02" PRIu32 ":%02" PRIu32, seconds / 3600, seconds / 60 % 60, seconds % 60);
+  else
+    snprintf(buf, sizeof buf, "%" PRIu32 ":%02" PRIu32, seconds / 60, seconds % 60);
+  return buf;
+}
+
+std::string VoiceAssist::left_short(uint32_t seconds) const {
+  if (seconds < 60) return tessera::format(text("left_seconds"), (long) seconds);
+  const uint32_t minutes = (seconds + 59) / 60;
+  if (minutes < 60) return tessera::format(text("left_minutes"), (long) minutes);
+  return tessera::fill(tessera::format(text("left_hours"), (long) (minutes / 60)).c_str(), "m",
+                       std::to_string(minutes % 60));
+}
+
+PopupView VoiceAssist::ring_view_() const {
+  PopupView v;
+  v.phase = Phase::RINGING;
+  v.icon = ICON_RINGING;
+  v.tone = tessera::Tone::ACCENT;
+  v.word = text("timer_done");
+  // Under it the timer as Assist set it ("Pizza, 5 minutes"), and in large words how to stop it.
+  std::string length;
+  const uint32_t hours = ring_total_ / 3600, minutes = ring_total_ / 60 % 60, seconds = ring_total_ % 60;
+  for (auto part : {std::make_pair(hours, "length_hours"), std::make_pair(minutes, "length_minutes"),
+                    std::make_pair(seconds, "length_seconds")}) {
+    if (part.first == 0) continue;
+    if (!length.empty()) length += ' ';
+    length += tessera::format(text(part.second), (long) part.first);
+  }
+  if (!ring_name_.empty() && !length.empty())
+    v.heard = tessera::fill(tessera::fill(text("timer_about"), "name", ring_name_).c_str(), "length", length);
+  else
+    v.heard = ring_name_.empty() ? length : ring_name_;
+  const bool hears_stop = stop_word_ != nullptr && wake_wanted_ && wake_holds_;
+  v.said = text(hears_stop ? "stop_hint_voice" : "stop_hint");
+  return v;
+}
+
 bool VoiceAssist::claim_wake_word_() {
   if (wake_word_ == nullptr) return false;
   using tessera::audio::Role;
@@ -381,6 +551,8 @@ void VoiceAssist::on_interval(uint32_t) {
 
 void VoiceAssist::ask() {
   if (assistant_ == nullptr) return;
+  // A tap on the tile (or Ask now) while a timer rings stops it, and asks nothing.
+  if (stop_ringing()) return;
   if (busy()) {
     assistant_->request_stop();
     return;
