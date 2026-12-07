@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-07T07:26:18Z",
+ "generated": "2026-12-07T15:40:33Z",
  "plugin_api": "0.31",
  "blocked": [],
  "featured": [
@@ -5371,14 +5371,14 @@
    "label": "community",
    "status": "ok",
    "release": {
-    "version": "1.1.4",
-    "sha": "3c2b1d57b2cb1777c89b78f9c95de1ec53e1d2fa",
-    "date": "2026-11-19",
-    "tag": "1.1.4"
+    "version": "1.2.1",
+    "sha": "6886f012ad0300bbb715b9943c49458934ebc2e1",
+    "date": "2026-12-07",
+    "tag": "1.2.1"
    },
    "manifest": {
     "id": "dwd_rain",
-    "version": "1.1.4",
+    "version": "1.2.1",
     "api": "0.10",
     "icon": "weather-rainy",
     "maintainer": "hflocki",
@@ -5447,6 +5447,42 @@
         "hint": "step_hint"
        }
       ]
+     },
+     {
+      "id": "rain_radar",
+      "name": "tile_radar_name",
+      "icon": "weather-rainy",
+      "sizes": {
+       "min": "1x1",
+       "max": "6x3"
+      },
+      "memory": 3400,
+      "domains": [
+       "binary_sensor"
+      ],
+      "has_attributes": [
+       "forecast_5min"
+      ],
+      "fields": {
+       "first": {
+        "path": "forecast_5min[0].start",
+        "as": "epoch"
+       },
+       "rain": {
+        "path": "forecast_5min[*].intensity",
+        "as": "numbers"
+       }
+      },
+      "example": "tile_example",
+      "options": [
+       {
+        "id": "chart",
+        "kind": "toggle",
+        "default": true,
+        "label": "chart",
+        "hint": "chart_hint"
+       }
+      ]
      }
     ]
    },
@@ -5473,13 +5509,14 @@
      },
      "app": {
       "name": "Regen (DWD)",
-      "summary": "Ob und wann es in den nächsten zwei Stunden regnet und wie lange, aus der DWD-Radarvorhersage.",
+      "summary": "Ob und wann es in den nächsten zwei Stunden regnet und wie lange, aus der DWD-Radarvorhersage (DWD Precipitation Forecast oder DWD Precipitation).",
       "tile_name": "Regen",
       "tile_example": "In 25 Min. regnet es für 20 Min.",
       "chart": "Diagramm anzeigen",
       "chart_hint": "Die Vorhersage der nächsten zwei Stunden als Balken unter dem Text, wenn Platz ist.",
       "step": "Vorhersage-Schritt",
-      "step_hint": "Minuten zwischen zwei Werten der Vorhersage des Sensors; 5 beim DWD-Nowcast."
+      "step_hint": "Minuten zwischen zwei Werten der Vorhersage des Sensors; 5 beim DWD-Nowcast.",
+      "tile_radar_name": "Regen (DWD Precipitation)"
      }
     },
     "en": {
@@ -5504,21 +5541,22 @@
      },
      "app": {
       "name": "Rain (DWD)",
-      "summary": "When it rains in the next two hours and for how long, from the DWD radar forecast.",
+      "summary": "When it rains in the next two hours and for how long, from the DWD radar forecast (DWD Precipitation Forecast or DWD Precipitation).",
       "tile_name": "Rain",
       "tile_example": "Rain in 25 min, for 20 min",
       "chart": "Show the chart",
       "chart_hint": "The forecast of the next two hours as bars under the words, where there is room.",
       "step": "Forecast step",
-      "step_hint": "Minutes between two values of the sensor's forecast; 5 for the DWD nowcast."
+      "step_hint": "Minutes between two values of the sensor's forecast; 5 for the DWD nowcast.",
+      "tile_radar_name": "Rain (DWD Precipitation)"
      }
     }
    },
    "readme": {
-    "en": "# Rain (DWD)\n\nThis use the hacs integration [DWD Precipitation Forecast](https://github.com/stoppegp/ha-dwd-precipitation-forecast)   \n\nWhen it rains in the next two hours, from a DWD precipitation forecast sensor in Home Assistant: the icon in a circle\nthat turns blue while it rains or will within the hour, a sentence such as \"In 25 min. it rains for 20 min.\" or \"No\nrain in the next two hours\", the rain now in mm/h, and under it the forecast of the next two hours as bars (light rain\nblue, a downpour purple).\n\n## Set up\n\n1. Have a [DWD precipitation forecast sensor](https://github.com/stoppegp/ha-dwd-precipitation-forecast) in Home Assistant whose attributes are `next_start`, `next_end`,\n   `next_length` (minutes) and `forecast` (a time and a rain rate in mm/h for every five minutes), such as\n   `sensor.dwd_precipitation_forecast_home`. Its state is the rain now.\n2. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen; the screen builds.\n3. In **Layout**, place the **Rain** tile (2 x 1 or wider) and choose the sensor in its inspector. Only sensors with a\n   `forecast` are offered.\n\n## Options\n\n- **Show the chart**: the bars under the words, where the tile has room for them.\n- **Forecast step**: the minutes between two values of the forecast, 5 for the DWD nowcast.\n\n## Good to know\n\n- The tile counts down on the screen's own clock; the sensor brings a new forecast every five minutes.\n- The chart starts at the first value of the forecast, which the sensor keeps at now.\n- It uses no service of its own: everything comes from the sensor in Home Assistant.\n"
+    "en": "# Rain (DWD)\n\nIt works with either of two HACS integrations: [DWD Precipitation Forecast](https://github.com/stoppegp/ha-dwd-precipitation-forecast)\n(tile **Rain**) or [DWD Precipitation](https://github.com/Hoffmann77/ha-dwd-precipitation) (tile **Rain (DWD\nPrecipitation)**).\n\nWhen it rains in the next two hours, from a DWD precipitation forecast sensor in Home Assistant: the icon in a circle\nthat turns blue while it rains or will within the hour, a sentence such as \"In 25 min. it rains for 20 min.\" or \"No\nrain in the next two hours\", the rain now in mm/h, and under it the forecast of the next two hours as bars (light rain\nblue, a downpour purple).\n\n## Set up\n\n1. Have a [DWD precipitation forecast sensor](https://github.com/stoppegp/ha-dwd-precipitation-forecast) in Home Assistant whose attributes are `next_start`, `next_end`,\n   `next_length` (minutes) and `forecast` (a time and a rain rate in mm/h for every five minutes), such as\n   `sensor.dwd_precipitation_forecast_home`. Its state is the rain now.\n2. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen; the screen builds.\n3. In **Layout**, place the **Rain** tile (2 x 1 or wider) and choose the sensor in its inspector. Only sensors with a\n   `forecast` are offered.\n\n### With DWD Precipitation\n\n1. Have [DWD Precipitation](https://github.com/Hoffmann77/ha-dwd-precipitation) set up for your place, and turn on\n   **extra state attributes** in its options. Only then does its binary sensor \"Precipitation expected\" carry the\n   forecast as `forecast_5min`.\n2. Add the plugin as above, place the **Rain (DWD Precipitation)** tile and choose that binary sensor. Only entities\n   with `forecast_5min` are offered.\n3. The tile reads when the rain starts and stops from the five-minute forecast: any rain above 0 mm/h counts, so it can\n   differ from the integration's own start and end sensors, which use its threshold.\n\n## Options\n\n- **Show the chart**: the bars under the words, where the tile has room for them.\n- **Forecast step** (tile **Rain** only): the minutes between two values of the forecast, 5 for the DWD nowcast.\n\n## Good to know\n\n- The tile counts down on the screen's own clock; the sensor brings a new forecast every five minutes.\n- The chart starts at the first value of the forecast, which the sensor keeps at now.\n- It uses no service of its own: everything comes from the sensor in Home Assistant.\n\n## A hobby project\n\nThis plugin is a private, non-commercial hobby project. I build and maintain it in my spare time and share it\nfree of charge as open source under the [MIT License](LICENSE). It is free and will stay free: there is no paid\nversion, no paid feature and no paid support.\n\nBug reports and ideas are welcome, but please keep in mind:\n\n- There is no support and no guaranteed response time. I answer when I find the time, which can take days or weeks.\n- Not every request gets built. I add what fits the plugin and what I can keep working over time.\n- Pull requests are welcome; for a larger change, open an issue first so we can agree on the way.\n\n### No warranty, no liability\n\nThe plugin is provided \"as is\", without any warranty and without guaranteed support, updates or fixes. You use it at\nyour own risk. To the extent permitted by law, I accept no liability for any damage or data loss resulting from its\nuse. The full terms are in the [MIT License](LICENSE).\n\n### Buy me a coffee\n\nIf the plugin is useful to you and you would like to say thanks, you are welcome to buy me a coffee. A donation is\nentirely voluntary: it is a thank-you, not a payment. It does not buy support, features, a response time or any other\nservice, and the plugin stays exactly the same for everyone, whether they donate or not.\n\n[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=hflocki&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/hflocki)\n\n☕ [buymeacoffee.com/hflocki](https://www.buymeacoffee.com/hflocki)\n"
    },
    "changelog": {
-    "en": "# Changelog\n\n## 1.1.4\n- The README links to the DWD precipitation forecast sensor the tile needs.\n\n## 1.1.3\n- On a small 1 x 1, one line of words and a smaller circle, so nothing lies under the tile's edge.\n\n## 1.1.2\n- The icon sits inside its circle as one part, and an idle circle is lighter, so the grey icon reads in the light look too.\n- Amber and yellow words and icons take the ink on the light look, where they were too faint to read; the dark look keeps its colours.\n\n## 1.1.1\n- Opacities are written only when they change, so the tile is not redrawn every second.\n\n## 1.1.0\n- The tile takes any size from 1 x 1 to 6 x 3: on one column it shows the circle and the sentence under it.\n\n## 1.0.0\n- First version: when it rains in the next two hours and for how long, from a DWD precipitation forecast sensor, with\n  the forecast as bars.\n"
+    "en": "# Changelog\n\n## 1.2.1\n- A change between the light and the dark look paints the words, the icon and its circle again, so they are not too\n  faint on a screen that keeps its pages.\n\n## 1.2.0\n- A second tile, **Rain (DWD Precipitation)**, for the \"precipitation expected\" binary sensor of the DWD Precipitation\n  integration (with its \"extra state attributes\" option on): the tile reads when the rain starts and stops from its\n  five-minute forecast.\n\n## 1.1.4\n- The README links to the DWD precipitation forecast sensor the tile needs.\n\n## 1.1.3\n- On a small 1 x 1, one line of words and a smaller circle, so nothing lies under the tile's edge.\n\n## 1.1.2\n- The icon sits inside its circle as one part, and an idle circle is lighter, so the grey icon reads in the light look too.\n- Amber and yellow words and icons take the ink on the light look, where they were too faint to read; the dark look keeps its colours.\n\n## 1.1.1\n- Opacities are written only when they change, so the tile is not redrawn every second.\n\n## 1.1.0\n- The tile takes any size from 1 x 1 to 6 x 3: on one column it shows the circle and the sentence under it.\n\n## 1.0.0\n- First version: when it rains in the next two hours and for how long, from a DWD precipitation forecast sensor, with\n  the forecast as bars.\n"
    },
    "image": "store.png"
   },
