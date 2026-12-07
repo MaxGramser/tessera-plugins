@@ -85,11 +85,14 @@ class BigClock {
     int dw = (n - 1) * colon_w;
     for (int i = 0; i < n; ++i) dw += ui::text_width(parts[i], Font::DIGITS);
     const lv_font_t *digits = ui::font(Font::DIGITS);
-    bool big = digits != nullptr && dw <= max_w && glyph_h(digits) <= max_h;
+    // The digits' whole line has to fit, not only their ink: the label's box is the line, and it may not lie over the
+    // words around it.
+    bool big = digits != nullptr && dw <= max_w && dh <= max_h;
     for (int i = 0; i < n && big; ++i) big = ui::covers(parts[i], Font::DIGITS);
     if (big) {
       int x = cx - dw / 2;
-      const int top = cy - (digit_top(digits) + digit_bottom(digits)) / 2;
+      // The ink in the middle, the line within the box.
+      const int top = std::clamp(cy - (digit_top(digits) + digit_bottom(digits)) / 2, cy - max_h / 2, cy + max_h / 2 - dh);
       for (int i = 0; i < 3; ++i) {
         hide(group_[i], i >= n);
         if (i >= n) continue;
@@ -193,7 +196,8 @@ class AssistFace {
     // The other timers: all of them while a question or a ring has the hero, the ones after the first otherwise.
     const int first = timer_hero ? 1 : 0;
     layout_(timer_hero, std::max(0, v.count - first));
-    paint_(v, timer_hero, first);
+    paint_head_(v, timer_hero);
+    paint_rows_(v, first);
   }
 
   void on_theme(const FaceView &v) { show(v); }
@@ -264,8 +268,10 @@ class AssistFace {
     rows_below_ = false;
     rows_x_ = rows_y_ = rows_w_ = 0;
     const int rh = row_h();
+    // A row needs room for a name and its time side by side.
+    const int row_w_min = ui::text_width("Eieren 00:00", Font::HEADLINE) + 2 * std::max(5, ui::px(10));
     if (others > 0) {
-      if (w_ >= h_ * 2) {
+      if (w_ >= h_ * 2 && w_ - std::max(w_ / 2, std::min(w_ - ui::px(200), h_ * 2)) - g >= row_w_min) {
         head_w = std::max(w_ / 2, std::min(w_ - ui::px(200), h_ * 2));
         rows_x_ = head_w + g;
         rows_w_ = w_ - rows_x_;
@@ -281,14 +287,15 @@ class AssistFace {
       }
     }
     // The hero: a timer's ring as high as the head (at most two fifths of its width); a disc a size round its icon.
-    const int most = std::min(head_h, head_w * 42 / 100);
+    const int most = std::min(head_h, head_w * 40 / 100);
     if (timer_hero) {
       hero_ = most;
     } else {
       const int icon = lh(Font::ICON);
       hero_ = std::clamp(most * 62 / 100, std::min(most, icon * 16 / 10), icon * 24 / 10);
     }
-    stacked_ = head_w - hero_ - g < ui::px(110);
+    // Words beside the hero while a short line fits there ("klaar om 18:42"); else under it.
+    stacked_ = head_w - hero_ - g < ui::text_width("klaar om 00:00", Font::BODY);
     if (stacked_ && timer_hero) hero_ = std::min(head_w * 80 / 100, head_h * 60 / 100);
     hero_x_ = stacked_ ? (head_w - hero_) / 2 : 0;
     hero_y_ = stacked_ ? 0 : (head_h - hero_) / 2;
@@ -330,7 +337,8 @@ class AssistFace {
     }
   }
 
-  void paint_(const FaceView &v, bool timer_hero, int first) {
+  // The hero and the words beside it.
+  void paint_head_(const FaceView &v, bool timer_hero) {
     namespace ui = tessera::ui;
     using tessera::Font;
     if (timer_hero) {
@@ -394,7 +402,12 @@ class AssistFace {
     lv_obj_set_style_text_align(title_, stacked_ ? LV_TEXT_ALIGN_CENTER : LV_TEXT_ALIGN_LEFT, 0);
     box(line_, words_x_, top + lh(tf) + std::max(2, ui::px(4)), words_w_, std::max(1, lines * lh(lf)));
     lv_obj_set_style_text_align(line_, stacked_ ? LV_TEXT_ALIGN_CENTER : LV_TEXT_ALIGN_LEFT, 0);
-    // The rows of the other timers, on a ground a shade off the card's.
+  }
+
+  // The rows of the other timers, on a ground a shade off the card's, and the badge for those without a row.
+  void paint_rows_(const FaceView &v, int first) {
+    namespace ui = tessera::ui;
+    using tessera::Font;
     const lv_color_t ground = lv_color_mix(ui::color(theme::INK), ui::card_color(), 16);
     for (int i = 0; i < row_n_; ++i) {
       const TimerView &t = v.timers[first + i];
@@ -402,6 +415,7 @@ class AssistFace {
       lv_obj_set_style_bg_color(r.box, ground, 0);
       lv_obj_set_style_bg_color(r.track, lv_color_mix(ui::color(theme::INK), ui::card_color(), 34), 0);
       ui::set_text(r.name, t.name);
+      ui::set_color(r.name, theme::INK_SOFT);
       ui::set_text(r.time, clock(t.left));
       ui::set_color(r.time, t.running ? theme::INK : theme::MUTED);
       const int fw = t.total ? (int) ((uint64_t) std::min(t.left, t.total) * r.bar_w / t.total) : r.bar_w;
@@ -418,7 +432,8 @@ class AssistFace {
       ui::set_text(badge_text_, more);
       const int bh = lh(Font::BODY) + std::max(2, ui::px(4));
       const int bw = std::max(bh, ui::text_width(more, Font::BODY) + bh / 2);
-      box(badge_, hero_x_ + hero_ - bw * 3 / 4, hero_y_ + hero_ - bh * 3 / 4, bw, bh);
+      // On the hero's lower right, as a count stands on an icon, within the card.
+      box(badge_, std::min(w_ - bw, hero_x_ + hero_ - bw * 3 / 4), std::min(h_ - bh, hero_y_ + hero_ - bh * 3 / 4), bw, bh);
       box(badge_text_, 0, (bh - lh(Font::BODY)) / 2, bw, lh(Font::BODY));
       lv_obj_move_foreground(badge_);
     }

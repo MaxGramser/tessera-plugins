@@ -17,8 +17,8 @@ voice satellite in Home Assistant, in the area you give it, and it keeps the tim
 1. In Tessera, open **Plugins**, choose **Voice assistant** and tick your screens. Each screen builds once with it.
 2. In Home Assistant, open the screen's device (Settings, Devices) and choose its Assist pipeline under
    **Assist pipeline**, if it is not the preferred one.
-3. Put the tile **Assistant** on a page: it says what the assistant does, and a tap asks a question without the wake
-   phrase, or stops one.
+3. Put the tile **Assistant** on a page: it says what the assistant does and counts down its timers, and a tap asks a
+   question without the wake phrase, stops one, or stops a timer that rings.
 4. Optional: add **Assistant** to a page's top bar (Top bar, Add, From plugins). It shows while the assistant listens,
    thinks or answers, and while a timer runs or rings.
 
@@ -55,10 +55,11 @@ Ask for one as you would on any voice assistant of Home Assistant: "Okay Nabu, s
 timer for 8 minutes", "how much time is left", "cancel the timer". Home Assistant keeps the time; the screen only tells
 it that it can keep timers, which is why Assist sets them on this screen.
 
-- **While a timer runs**, the tile shows the time left of the nearest one with its name, and the top bar item the
-  minutes left.
+- **While a timer runs**, the tile shows a ring that empties as the time runs out, the time left large inside it, and
+  beside it the timer's name and when it is done. Other timers stand in rows beside or under it; on a small tile a
+  badge counts them. The top bar item shows the minutes left of the nearest one.
 - **When it goes off**, the screen rings: a bell every three seconds and a popup with the timer's name and length, also
-  when the screen was dark. The screen stays lit while it rings.
+  when the screen was dark. The tile turns blue until it is stopped. The screen stays lit while it rings.
 - **To stop it**, tap the popup or the tile, close the popup, or say the wake phrase or "stop" (while the wake word
   listens; say it between two bells, since the bell drowns it out). After 15 minutes it stops by
   itself.
