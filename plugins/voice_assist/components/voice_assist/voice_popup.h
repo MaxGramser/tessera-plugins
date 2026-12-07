@@ -10,7 +10,8 @@
 namespace esphome::voice_assist {
 
 // Where a question is: Home Assistant's Assist pipeline tells it through voice_assistant's triggers (plugin.yaml).
-enum class Phase : uint8_t { IDLE, LISTENING, THINKING, ANSWERING, FAILED };
+// RINGING is no step of a question: a timer set by voice went off, and the popup says so until someone stops it.
+enum class Phase : uint8_t { IDLE, LISTENING, THINKING, ANSWERING, FAILED, RINGING };
 
 // What the popup shows now, as the plugin knows it (VoiceAssist::view): its own drawing has no other source.
 struct PopupView {
@@ -26,7 +27,8 @@ struct PopupView {
 // popup's close key and as big, the word for it beside,
 // and under them what was heard and the answer as far as it is spoken. While the screen listens, rings ripple out of
 // the disc; while Assist thinks, an arc turns around it and three dots pulse in it; while it answers, a ring breathes
-// slowly. The card is as high as what it says: the disc and its word alone while it listens, the words under them as
+// slowly. A timer that went off shows in the same popup: a bell in the disc, rings that ripple out of it for as long
+// as it rings, the timer's name and length under it and how to stop it. The card is as high as what it says: the disc and its word alone while it listens, the words under them as
 // they come, and when the answer is longer than the card may grow, its last lines, as a chat shows them.
 class VoicePopup : public tessera::Popup {
  public:
@@ -177,15 +179,16 @@ class VoicePopup : public tessera::Popup {
     return std::max(1, (int) (size.y / std::max(1, (int) lv_font_get_line_height(face))));
   }
   // The disc's motion for where it is: ripples while it listens, the arc and the dots while it thinks, the ring breathing
-  // while it answers; after a failure it stands still.
+  // while it answers, faster ripples while a timer rings; after a failure it stands still.
   void motion() {
     namespace ui = tessera::ui;
     using tessera::Motion;
     const bool listening = phase_ == Phase::LISTENING, thinking = phase_ == Phase::THINKING,
-               answering = phase_ == Phase::ANSWERING;
+               answering = phase_ == Phase::ANSWERING, ringing = phase_ == Phase::RINGING;
     for (int i = 0; i < 2; ++i) {
-      hide(ripples_[i], !listening);
+      hide(ripples_[i], !listening && !ringing);
       if (listening) ui::animate(ripples_[i], Motion::RIPPLE, 1600, i * 800);
+      else if (ringing) ui::animate(ripples_[i], Motion::RIPPLE, 1000, i * 500);
       else ui::still(ripples_[i]);
     }
     hide(arc_, !thinking);

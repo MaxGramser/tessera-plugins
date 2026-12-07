@@ -1,4 +1,5 @@
 #pragma once
+#include <cinttypes>
 #include <cstdint>
 #include <string>
 #include <vector>
@@ -19,6 +20,14 @@ namespace esphome::voice_assist {
 // on the screen's settings page the wake word, the phrase it listens for, its two sounds and a row that asks now, and
 // the sounds themselves: one when it starts to listen, a plop again and again while Assist thinks; and the popup of a
 // question (voice_popup.h), from the moment it listens until a while after it answered.
+//
+// Timers: a screen that has voice_assistant's timer triggers tells Home Assistant it keeps timers, and only then does
+// Assist set one on it ("set a timer for 5 minutes"). Home Assistant counts the time and says when one went off
+// (on_timer_finished); the screen then rings until someone stops it, as Home Assistant's own Voice PE does: a bell every
+// 3 seconds, the popup with the timer's name and length, the tile and the top bar item in the bell's colour. A tap on
+// the popup, the tile or the top bar's card stops it, and so does the wake phrase or "stop" while the wake word listens
+// (the stop model listens only while it rings); after 15 minutes it stops by itself. While a timer runs, the tile and
+// the top bar item count down the nearest one.
 class VoiceAssist : public Component, public tessera::Plugin {
  public:
   void setup() override;
@@ -27,7 +36,10 @@ class VoiceAssist : public Component, public tessera::Plugin {
   void on_ready() override;
   void on_interval(uint32_t now_ms) override;
   bool settings(tessera::SettingsPage &page) override;
-  void before_update() override { stop(); }
+  void before_update() override {
+    stop();
+    stop_ringing();
+  }
 
   void set_assistant(voice_assistant::VoiceAssistant *a) { assistant_ = a; }
   void set_wake_word(micro_wake_word::MicroWakeWord *w) { wake_word_ = w; }
@@ -39,10 +51,14 @@ class VoiceAssist : public Component, public tessera::Plugin {
   void set_wake_sound_on(switch_::Switch *s) { wake_sound_on_ = s; }
   void set_thinking_sound_on(switch_::Switch *s) { thinking_sound_on_ = s; }
   void set_show_popup_on(switch_::Switch *s) { show_popup_on_ = s; }
+  // The model that hears "stop" while a timer rings, and the switch Timer ringing that Home Assistant sees and turns.
+  void set_stop_word(micro_wake_word::WakeWordModel *m) { stop_word_ = m; }
+  void set_ringing_switch(switch_::Switch *s) { ringing_switch_ = s; }
   // Show popup was turned off: a popup that shows goes now.
   void popup_off();
   void set_wake_sound(tessera::Sound s) { wake_sound_ = s; }
   void set_thinking_sound(tessera::Sound s) { thinking_sound_ = s; }
+  void set_timer_sound(tessera::Sound s) { timer_sound_ = s; }
 
   // From plugin.yaml's triggers.
   void phase(Phase p);
@@ -56,6 +72,26 @@ class VoiceAssist : public Component, public tessera::Plugin {
   void failed(const std::string &code, const std::string &message);
   // Wake phrase chose its option `index`: that model listens, the others rest.
   void choose_phrase(size_t index);
+  // The wake word heard `word` (a wake phrase, or "stop"): true when a question starts. While a timer rings, any of them
+  // stops the ring and asks nothing; "stop" alone never asks.
+  bool wake_heard(const std::string &word);
+
+  // Timers (voice_assistant's timer triggers): a timer started, changed or was cancelled; one went off.
+  void timers_changed();
+  void timer_finished(const voice_assistant::Timer &timer);
+  // Ring as a timer that went off does (Timer ringing turned on in Home Assistant: no name, no length), or stop it. stop
+  // says whether it was ringing.
+  void ring(const std::string &name, uint32_t total_seconds);
+  bool stop_ringing();
+  bool ringing() const { return ringing_; }
+  // The timer that goes off first, of those Home Assistant keeps on this screen: false when none runs.
+  bool next_timer(voice_assistant::Timer &out) const;
+  // A time left as the tile shows it: "4:05", "1:02:05".
+  static std::string clock(uint32_t seconds);
+  // A timer's name as it is shown: Assist hands it over as it was heard ("pasta"), shown with a capital ("Pasta").
+  static std::string named(std::string name);
+  // As the top bar shows it, which it asks every few seconds: "5 min" (rounded up), "40 s" under a minute.
+  std::string left_short(uint32_t seconds) const;
 
   // The microphone and the speaker through the screen's audio owner (plugin API 0.19, tessera::audio, the role VOICE):
   // the wake word holds the microphone while it listens, and a session holds the speaker too, so music pauses for it and
@@ -92,7 +128,9 @@ class VoiceAssist : public Component, public tessera::Plugin {
   select::Select *wake_phrase_{};
   std::vector<micro_wake_word::WakeWordModel *> phrases_;
   switch_::Switch *wake_sound_on_{}, *thinking_sound_on_{}, *show_popup_on_{};
-  tessera::Sound wake_sound_, thinking_sound_;
+  micro_wake_word::WakeWordModel *stop_word_{};
+  switch_::Switch *ringing_switch_{};
+  tessera::Sound wake_sound_, thinking_sound_, timer_sound_;
   tessera::SoundPlayer sounds_;
 
   // Starts to listen: the wake sound, once, when it was not listening yet; and the popup.
@@ -104,7 +142,8 @@ class VoiceAssist : public Component, public tessera::Plugin {
   bool wake_wanted_{false};  // the wake word should listen
   bool wake_holds_{false};   // and holds the microphone
   // The popup: shown while it listens, thinks and answers, and closed a while after (close_at_).
-  void popup_show_();
+  // `always`: also while Show popup is off (a timer that went off).
+  void popup_show_(bool always = false);
   void popup_update_();
   // The answer as far as the speaker has said it, at about the pace of speech, whole words.
   std::string said_() const;
@@ -117,6 +156,17 @@ class VoiceAssist : public Component, public tessera::Plugin {
   Phase phase_{Phase::IDLE};
   std::string heard_, answer_;
   uint32_t answered_at_{0};     // millis() of the last reply, or of the failure
+
+  // A timer that went off: it rings from ring_since_, the bell again at next_bell_, the screen kept lit at lit_at_.
+  bool ringing_{false};
+  std::string ring_name_;
+  uint32_t ring_total_{0};      // the timer's length in seconds, 0 when it is not known
+  uint32_t ring_since_{0}, next_bell_{0}, lit_at_{0};
+  void ring_loop_(uint32_t now);
+  // The stop model listens only while a timer rings.
+  void listen_for_stop_(bool on);
+  // What the popup says while it rings.
+  PopupView ring_view_() const;
 };
 
 }  // namespace esphome::voice_assist
