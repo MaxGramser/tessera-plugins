@@ -1,6 +1,6 @@
 {
  "abi": "d377f95b250f0734",
- "built": "2026-12-07T07:28:50Z",
+ "built": "2026-12-08T07:28:22Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -44,6 +44,10 @@
    "1.1.4": {
     "bytes": 29080,
     "sha256": "b7dfd1f2239777366b20c3c75edd7e59b2d1a6ef34db75c29cfa4f2ba8e33678"
+   },
+   "1.2.1": {
+    "bytes": 31074,
+    "sha256": "3db502c92c55b4b78d27ff0a676d1e742c467909c6a1f65cb6c186f53c42fb03"
    }
   },
   "electricity_price": {
@@ -193,7 +197,8 @@
    "1.0.0": "scmt has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   },
   "screen_camera": {
-   "0.7.4": "screen_camera needs or brings hardware (camera, camera_sensor): it shows on a screen only."
+   "0.7.4": "screen_camera needs or brings hardware (camera, camera_sensor): it shows on a screen only.",
+   "0.7.5": "screen_camera needs or brings hardware (camera, camera_sensor): it shows on a screen only."
   },
   "tankerkoenig": {
    "1.2.0": "tankerkoenig has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
@@ -228,5 +233,5 @@
    "0.4.0": "world_clock has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   }
  },
- "tessera": "79226018556ae3214ff0f1c1fb6fca871a029c11"
+ "tessera": "918a6be667804ca2be53141430a706e47a95357e"
 }
