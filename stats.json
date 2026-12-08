@@ -22,8 +22,8 @@
   "buienradar": {
    "likes": 7,
    "rating": 4,
-   "ratings": 36,
-   "homes": 31
+   "ratings": 38,
+   "homes": 32
   },
   "cinema": {
    "likes": 2,
@@ -65,7 +65,7 @@
    "likes": 6,
    "rating": 4.6,
    "ratings": 5,
-   "homes": 7
+   "homes": 8
   },
   "energy_flow": {
    "likes": 27,
@@ -77,7 +77,7 @@
    "likes": 40,
    "rating": 4.6,
    "ratings": 173,
-   "homes": 94
+   "homes": 95
   },
   "guition_relays": {
    "likes": 9,
@@ -89,7 +89,7 @@
    "likes": 0,
    "rating": null,
    "ratings": 2,
-   "homes": 8
+   "homes": 9
   },
   "jellyfin": {
    "likes": 0,
@@ -100,14 +100,14 @@
   "new_music": {
    "likes": 9,
    "rating": 4.7,
-   "ratings": 20,
-   "homes": 25
+   "ratings": 21,
+   "homes": 26
   },
   "ora": {
    "likes": 17,
    "rating": 4.7,
    "ratings": 37,
-   "homes": 54
+   "homes": 56
   },
   "ov_departures": {
    "likes": 4,
@@ -161,7 +161,7 @@
    "likes": 2,
    "rating": null,
    "ratings": 1,
-   "homes": 20
+   "homes": 21
   },
   "status_tile": {
    "likes": 15,
@@ -218,9 +218,9 @@
    "homes": 22
   },
   "voice_assist": {
-   "likes": 19,
+   "likes": 20,
    "rating": 4.5,
-   "ratings": 57,
+   "ratings": 58,
    "homes": 50
   },
   "waste_collection": {
