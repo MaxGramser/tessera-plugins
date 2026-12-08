@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-08T07:27:17Z",
+ "generated": "2026-12-08T13:37:33Z",
  "plugin_api": "0.32",
  "blocked": [],
  "featured": [
@@ -1744,14 +1744,14 @@
    "label": "tessera",
    "status": "ok",
    "release": {
-    "version": "0.1.0",
-    "sha": "b41c300c7e438fea719d1ab9d8c7a2d52b21b49d",
-    "date": "2026-10-17"
+    "version": "0.2.0",
+    "sha": "f4a72509aa4216bf7bb22858e639657291a3c823",
+    "date": "2026-12-08"
    },
    "manifest": {
     "id": "flip_clock",
-    "version": "0.1.0",
-    "api": "0.14",
+    "version": "0.2.0",
+    "api": "0.29",
     "icon": "clock-outline",
     "maintainer": "MaxGramser",
     "license": "MIT",
@@ -1763,21 +1763,97 @@
      "esphome": "2026.6.2"
     },
     "boards": "any",
-    "flash_kb": 4,
+    "flash_kb": 6,
     "savers": [
      {
       "id": "flip",
       "name": "saver_name",
       "icon": "clock-outline",
       "step": "clock",
-      "memory": 1000,
+      "memory": 3000,
       "example": "saver_example",
       "options": [
+       {
+        "id": "size",
+        "kind": "choice",
+        "label": "size",
+        "hint": "size_hint",
+        "default": "large",
+        "choices": [
+         {
+          "value": "small",
+          "label": "size_small"
+         },
+         {
+          "value": "large",
+          "label": "size_large"
+         },
+         {
+          "value": "page",
+          "label": "size_page"
+         }
+        ]
+       },
+       {
+        "id": "style",
+        "kind": "choice",
+        "label": "style",
+        "hint": "style_hint",
+        "default": "classic",
+        "choices": [
+         {
+          "value": "classic",
+          "label": "style_classic"
+         },
+         {
+          "value": "split",
+          "label": "style_split"
+         },
+         {
+          "value": "bare",
+          "label": "style_bare"
+         }
+        ]
+       },
        {
         "id": "seconds",
         "kind": "toggle",
         "label": "seconds",
         "hint": "seconds_hint",
+        "default": true
+       },
+       {
+        "id": "seconds_card",
+        "kind": "toggle",
+        "label": "seconds_card",
+        "hint": "seconds_card_hint",
+        "default": false
+       },
+       {
+        "id": "under",
+        "kind": "choice",
+        "label": "under",
+        "default": "both",
+        "choices": [
+         {
+          "value": "both",
+          "label": "under_both"
+         },
+         {
+          "value": "date",
+          "label": "under_date"
+         },
+         {
+          "value": "none",
+          "label": "under_none"
+         }
+        ]
+       },
+       {
+        "id": "night",
+        "kind": "toggle",
+        "label": "night",
+        "hint": "night_hint",
         "default": true
        }
       ]
@@ -1792,11 +1868,29 @@
      "screen": {},
      "app": {
       "name": "Flip clock",
-      "summary": "A screensaver clock of two flip cards, with the date and the outside temperature under them.",
+      "summary": "A screensaver clock on flip cards, as large as your screen, with the date and the outside temperature.",
       "saver_name": "Flip clock",
       "saver_example": "14:05 on two flip cards, Fri 9 Oct and 21° under them",
-      "seconds": "Seconds dot",
-      "seconds_hint": "A dot between the cards that blinks every second."
+      "size": "Size",
+      "size_hint": "A small screen shows Whole screen as Large.",
+      "size_small": "Small",
+      "size_large": "Large",
+      "size_page": "Whole screen",
+      "style": "Style",
+      "style_hint": "Split-flap cards turn over in two steps at each new minute.",
+      "style_classic": "Classic",
+      "style_split": "Split-flap",
+      "style_bare": "Digits only",
+      "seconds": "Seconds",
+      "seconds_hint": "A dot between the cards that blinks every second.",
+      "seconds_card": "Seconds on a card",
+      "seconds_card_hint": "The seconds on a third card instead of the dot. The clock takes a smaller size when three cards don't fit.",
+      "under": "Under the clock",
+      "under_both": "Date and temperature",
+      "under_date": "Date",
+      "under_none": "Nothing",
+      "night": "Dim at night",
+      "night_hint": "Only soft digits while the night levels hold, without the dot and the line under them."
      }
     },
     "nl": {
@@ -1806,19 +1900,37 @@
      "screen": {},
      "app": {
       "name": "Klapklok",
-      "summary": "Een schermbeveiliging met de tijd op twee klapkaarten, en de datum en de buitentemperatuur eronder.",
+      "summary": "Een schermbeveiliging met de tijd op klapkaarten, zo groot als je scherm, met de datum en de buitentemperatuur.",
       "saver_name": "Klapklok",
       "saver_example": "14:05 op twee klapkaarten, met vr 9 okt en 21° eronder",
-      "seconds": "Secondepunt",
-      "seconds_hint": "Een punt tussen de kaarten die elke seconde knippert."
+      "size": "Grootte",
+      "size_hint": "Een klein scherm toont Hele scherm als Groot.",
+      "size_small": "Klein",
+      "size_large": "Groot",
+      "size_page": "Hele scherm",
+      "style": "Stijl",
+      "style_hint": "Split-flap-kaarten klappen bij elke nieuwe minuut in twee stappen om.",
+      "style_classic": "Klassiek",
+      "style_split": "Split-flap",
+      "style_bare": "Alleen cijfers",
+      "seconds": "Seconden",
+      "seconds_hint": "Een punt tussen de kaarten die elke seconde knippert.",
+      "seconds_card": "Seconden op een kaart",
+      "seconds_card_hint": "De seconden op een derde kaart in plaats van de punt. Passen drie kaarten niet, dan wordt de klok een maat kleiner.",
+      "under": "Onder de klok",
+      "under_both": "Datum en temperatuur",
+      "under_date": "Datum",
+      "under_none": "Niets",
+      "night": "'s Nachts dimmen",
+      "night_hint": "Alleen zachte cijfers zolang de nachtniveaus gelden, zonder punt en zonder de regel eronder."
      }
     }
    },
    "readme": {
-    "en": "# Flip clock\n\nA face for the screensaver's clock: the hours and the minutes on two flip cards in the screen's largest digits, with\nthe date and the outside temperature under them, white on black like every screensaver. A dot between the cards blinks\nevery second; you can turn it off.\n\nIt is the smallest screensaver of a plugin and an example to learn from: no pictures, no taps, nothing to fetch. It\nworks on every screen, the CYD too.\n\n## Set up\n\n1. Add the plugin to a screen in Tessera. The screen builds once.\n2. Open the screen's **Settings** and the **Screensaver** card. Turn on **Show in standby** (the screen needs **Auto\n   standby** on too).\n3. Click the **Clock** step and choose **Flip clock** under **Face**.\n4. Choose the temperature under the clock in the same drawer, or none. Turn **Seconds dot** off for a clock that is\n   quite still.\n\n## Good to know\n\n- The clock shows the time as the screen writes it, 24 hours or AM and PM, and the date in the screen's language.\n- The screen moves the whole clock a millimetre every minute, so nothing stands on the same pixels for hours.\n- A screen without the plugin shows Tessera's own clock instead.\n"
+    "en": "# Flip clock\n\nA face for the screensaver's clock: the hours and the minutes on flip cards, as large as your screen, with the date and\nthe outside temperature under them, white on black like every screensaver.\n\n- **Three sizes**: Small, Large (the cards fill half the width) and Whole screen.\n- **Three styles**: Classic cards with a hinge, Split-flap cards that turn over in two steps at each new minute, or\n  the digits alone.\n- **Seconds** as a blinking dot, on a third card, or not at all.\n- **Dimmed at night**: only soft digits while the screen's night levels hold.\n\nIt is also an example to learn from: no pictures, no taps, nothing to fetch. It works on every screen, the CYD too.\n\n## Set up\n\n1. Add the plugin to a screen in Tessera. The screen builds once.\n2. Open the screen's **Settings** and the **Screensaver** card. Turn on **Show in standby** (the screen needs **Auto\n   standby** on too).\n3. Click the **Clock** step and choose **Flip clock** under **Face**.\n4. In the same drawer, choose the **Size**, the **Style**, the **Seconds** and what stands **Under the clock**. The\n   temperature is the one you choose for the clock there.\n\n## Good to know\n\n- The clock takes the largest digits that fit, from the size you chose down. Whole screen is Large on the CYD, the\n  4-inch screens and every screen with 4 MB of flash, and three cards take a smaller size where they don't fit.\n- The clock shows the time as the screen writes it, 24 hours or AM and PM, and the date in the screen's language.\n- The night look shows when the screensaver comes on during the night. A screensaver that is already on when the night\n  starts keeps its day look until it comes on again.\n- On e-paper the cards turn over at once and the seconds stay away: that glass is printed once a minute.\n- The screen moves the whole clock a millimetre every minute, so nothing stands on the same pixels for hours.\n- A screen without the plugin shows Tessera's own clock instead.\n"
    },
    "changelog": {
-    "en": "# Changelog\n\n## 0.1.0\n- First version: a face of the screensaver's clock, the time on two flip cards with the date and the outside\n  temperature under them, and a seconds dot you can turn off. Needs a screen with plugin API 0.14.\n"
+    "en": "# Changelog\n\n## 0.2.0\n- Choose the size: Small, Large (the new default, the cards fill half the width) or Whole screen. A small screen\n  shows Whole screen as Large.\n- Three styles: Classic, Split-flap (two halves that turn over in two steps at each new minute) and Digits only.\n- Seconds on a third card, instead of the dot.\n- Choose what stands under the clock: the date and the temperature, the date, or nothing.\n- Dimmed at night: only soft digits while the night levels hold. Turn it off under Dim at night.\n- Your Seconds setting stays as it was. Needs a screen with Tessera 0.4.102 or later (plugin API 0.29).\n\n## 0.1.0\n- First version: a face of the screensaver's clock, the time on two flip cards with the date and the outside\n  temperature under them, and a seconds dot you can turn off. Needs a screen with plugin API 0.14.\n"
    },
    "image": "store.png"
   },
