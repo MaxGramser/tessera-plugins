@@ -1,6 +1,6 @@
 {
  "abi": "d377f95b250f0734",
- "built": "2026-12-08T13:38:14Z",
+ "built": "2026-12-08T16:53:18Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -222,7 +222,8 @@
    "1.0.7": "waste_collection has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   },
   "waste_overview": {
-   "1.2.4": "waste_overview has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+   "1.2.4": "waste_overview has ESPHome entities of its own in plugin.yaml: not shown in the browser yet.",
+   "1.2.5": "waste_overview has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   },
   "waze_traveltime": {
    "0.2.2": "waze_traveltime has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
@@ -237,5 +238,5 @@
    "0.4.0": "world_clock has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   }
  },
- "tessera": "83ac79902c85fc12b97236d0d88fd5b8eaa39309"
+ "tessera": "ef3a419f74e972a4360fbcada473ebbd625b2488"
 }
