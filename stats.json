@@ -4,8 +4,8 @@
   "air_quality": {
    "likes": 8,
    "rating": 4.5,
-   "ratings": 27,
-   "homes": 31
+   "ratings": 28,
+   "homes": 32
   },
   "av_wall_panel_controls": {
    "likes": 2,
@@ -20,7 +20,7 @@
    "homes": 28
   },
   "buienradar": {
-   "likes": 7,
+   "likes": 8,
    "rating": 4,
    "ratings": 38,
    "homes": 32
@@ -70,14 +70,14 @@
   "energy_flow": {
    "likes": 27,
    "rating": 4.6,
-   "ratings": 38,
+   "ratings": 39,
    "homes": 53
   },
   "flip_clock": {
    "likes": 40,
    "rating": 4.6,
-   "ratings": 173,
-   "homes": 95
+   "ratings": 175,
+   "homes": 93
   },
   "guition_relays": {
    "likes": 9,
@@ -94,8 +94,8 @@
   "jellyfin": {
    "likes": 0,
    "rating": null,
-   "ratings": 0,
-   "homes": 8
+   "ratings": 1,
+   "homes": 9
   },
   "new_music": {
    "likes": 9,
@@ -104,15 +104,15 @@
    "homes": 26
   },
   "ora": {
-   "likes": 17,
+   "likes": 18,
    "rating": 4.7,
-   "ratings": 37,
-   "homes": 56
+   "ratings": 38,
+   "homes": 57
   },
   "ov_departures": {
-   "likes": 4,
-   "rating": 4,
-   "ratings": 4,
+   "likes": 5,
+   "rating": 4.2,
+   "ratings": 5,
    "homes": 5
   },
   "photo_clock": {
@@ -155,7 +155,7 @@
    "likes": 23,
    "rating": 4.8,
    "ratings": 87,
-   "homes": 85
+   "homes": 84
   },
   "select_buttons": {
    "likes": 2,
@@ -194,9 +194,9 @@
    "homes": 27
   },
   "thermo_dial": {
-   "likes": 14,
+   "likes": 15,
    "rating": 4.6,
-   "ratings": 49,
+   "ratings": 51,
    "homes": 53
   },
   "timers": {
@@ -226,7 +226,7 @@
   "waste_collection": {
    "likes": 21,
    "rating": 4.5,
-   "ratings": 80,
+   "ratings": 81,
    "homes": 61
   },
   "waste_overview": {
@@ -250,7 +250,7 @@
   "wifi_qr": {
    "likes": 11,
    "rating": 4.5,
-   "ratings": 30,
+   "ratings": 31,
    "homes": 24
   },
   "world_clock": {
