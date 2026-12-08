@@ -134,10 +134,20 @@ BENCH_ACTIONS = '''    - action: render_settings
               if (a.x2 >= a.x1 && a.y2 >= a.y1 && (a.x1 < room.x1 - 1 || a.y1 < room.y1 - 1 || a.x2 > room.x2 + 1 || a.y2 > room.y2 + 1)) {{
                 ++n.outside; note("outside");
               }}
-              if (label && !text.empty() && lv_obj_get_style_text_opa(o, LV_PART_MAIN) >= LV_OPA_50 && lv_obj_get_style_opa(o, LV_PART_MAIN) >= LV_OPA_50)
-                n.parts.push_back({{o, a, true, text, own}});
-              else if (!label && lv_obj_get_style_bg_opa(o, LV_PART_MAIN) >= LV_OPA_50 && lv_obj_get_style_opa(o, LV_PART_MAIN) >= LV_OPA_50)
-                n.parts.push_back({{o, a, false, "", own}});
+              // What of it shows: a parent cuts what lies outside it (LVGL clips a child to its parent unless the parent
+              // lets it overflow), as the two halves of a split-flap card each show half of their digits.
+              lv_area_t seen = a;
+              for (lv_obj_t *p = lv_obj_get_parent(o); p && lv_obj_get_parent(p); p = lv_obj_get_parent(p)) {{
+                if (lv_obj_has_flag(p, LV_OBJ_FLAG_OVERFLOW_VISIBLE)) continue;
+                lv_area_t c; lv_obj_get_coords(p, &c);
+                seen.x1 = std::max(seen.x1, c.x1); seen.y1 = std::max(seen.y1, c.y1);
+                seen.x2 = std::min(seen.x2, c.x2); seen.y2 = std::min(seen.y2, c.y2);
+              }}
+              const bool shows = seen.x2 > seen.x1 && seen.y2 > seen.y1;
+              if (shows && label && !text.empty() && lv_obj_get_style_text_opa(o, LV_PART_MAIN) >= LV_OPA_50 && lv_obj_get_style_opa(o, LV_PART_MAIN) >= LV_OPA_50)
+                n.parts.push_back({{o, seen, true, text, own}});
+              else if (shows && !label && lv_obj_get_style_bg_opa(o, LV_PART_MAIN) >= LV_OPA_50 && lv_obj_get_style_opa(o, LV_PART_MAIN) >= LV_OPA_50)
+                n.parts.push_back({{o, seen, false, "", own}});
               if (label && !text.empty()) {{
                 const lv_font_t *face = lv_obj_get_style_text_font(o, LV_PART_MAIN);
                 // Lower than four fifths of its font's line: the letters are cut off at the top or the bottom.

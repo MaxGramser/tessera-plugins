@@ -1,9 +1,10 @@
-# Flip clock: a face of the screensaver's clock (plugin API 0.14, docs/FIRMWARE_API.md "A screensaver"). The hours and
-# the minutes as two flip cards in the screen's largest digits, the date and the outside temperature under them. The
-# smallest screensaver: no pictures, no taps, and it works on every board, the CYD too. docs/MANIFEST.md, "savers".
+# Flip clock: a face of the screensaver's clock (plugin API 0.29, docs/FIRMWARE_API.md "A screensaver"). The hours and
+# the minutes as flip cards in one of the screen's clock digits, the date and the outside temperature under them. No
+# pictures, no taps, and it works on every board, the CYD too. docs/MANIFEST.md, "savers".
 id: flip_clock
-version: 0.1.0
-api: "0.14"
+version: 0.2.0
+# 0.29 for the clocks' digits (Font::DIGITS_LARGE and DIGITS_PAGE), which every screen has already.
+api: "0.29"
 icon: clock-outline
 maintainer: MaxGramser
 license: MIT
@@ -12,7 +13,7 @@ topics: [time]
 requires:
   esphome: 2026.6.2
 boards: any
-flash_kb: 4
+flash_kb: 6
 
 savers:
   # A face of the clock step: a person picks it under Face in the Clock's drawer of the Screensaver card. It draws from
@@ -21,8 +22,17 @@ savers:
     name: saver_name
     icon: clock-outline
     step: clock
-    # Ten LVGL objects (two cards with their digits and hinges, a dot, the suffix and the line under them).
-    memory: 1000
+    # Up to 20 LVGL objects (three split cards with their halves and digits, the dots, the suffix and the line under
+    # them), and the saver's own members.
+    memory: 3000
     example: saver_example
     options:
+      - { id: size, kind: choice, label: size, hint: size_hint, default: large,
+          choices: [{ value: small, label: size_small }, { value: large, label: size_large }, { value: page, label: size_page }] }
+      - { id: style, kind: choice, label: style, hint: style_hint, default: classic,
+          choices: [{ value: classic, label: style_classic }, { value: split, label: style_split }, { value: bare, label: style_bare }] }
       - { id: seconds, kind: toggle, label: seconds, hint: seconds_hint, default: true }
+      - { id: seconds_card, kind: toggle, label: seconds_card, hint: seconds_card_hint, default: false }
+      - { id: under, kind: choice, label: under, default: both,
+          choices: [{ value: both, label: under_both }, { value: date, label: under_date }, { value: none, label: under_none }] }
+      - { id: night, kind: toggle, label: night, hint: night_hint, default: true }

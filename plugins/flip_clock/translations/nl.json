@@ -3,10 +3,28 @@
   "screen": {},
   "app": {
     "name": "Klapklok",
-    "summary": "Een schermbeveiliging met de tijd op twee klapkaarten, en de datum en de buitentemperatuur eronder.",
+    "summary": "Een schermbeveiliging met de tijd op klapkaarten, zo groot als je scherm, met de datum en de buitentemperatuur.",
     "saver_name": "Klapklok",
     "saver_example": "14:05 op twee klapkaarten, met vr 9 okt en 21° eronder",
-    "seconds": "Secondepunt",
-    "seconds_hint": "Een punt tussen de kaarten die elke seconde knippert."
+    "size": "Grootte",
+    "size_hint": "Een klein scherm toont Hele scherm als Groot.",
+    "size_small": "Klein",
+    "size_large": "Groot",
+    "size_page": "Hele scherm",
+    "style": "Stijl",
+    "style_hint": "Split-flap-kaarten klappen bij elke nieuwe minuut in twee stappen om.",
+    "style_classic": "Klassiek",
+    "style_split": "Split-flap",
+    "style_bare": "Alleen cijfers",
+    "seconds": "Seconden",
+    "seconds_hint": "Een punt tussen de kaarten die elke seconde knippert.",
+    "seconds_card": "Seconden op een kaart",
+    "seconds_card_hint": "De seconden op een derde kaart in plaats van de punt. Passen drie kaarten niet, dan wordt de klok een maat kleiner.",
+    "under": "Onder de klok",
+    "under_both": "Datum en temperatuur",
+    "under_date": "Datum",
+    "under_none": "Niets",
+    "night": "'s Nachts dimmen",
+    "night_hint": "Alleen zachte cijfers zolang de nachtniveaus gelden, zonder punt en zonder de regel eronder."
   }
 }

@@ -1,10 +1,22 @@
-# What tools/preview.py shows (docs/PREVIEW.md, "Screensavers"): the clock with the seconds dot and the temperature,
-# and without the dot and without a temperature.
+# What tools/preview.py shows (docs/PREVIEW.md, "Screensavers"): the clock as it comes, then each style, the seconds on
+# a card, and the quiet one without dot or line.
 savers:
   - saver: flip
     name: Flip clock
     data: { temperature: "21°" }
   - saver: flip
+    name: Split-flap
+    options: { style: split }
+    data: { temperature: "21°" }
+  - saver: flip
+    name: Bare, whole screen
+    options: { style: bare, size: page, under: date }
+    data: { temperature: "21°" }
+  - saver: flip
+    name: Seconds on a card
+    options: { style: split, seconds_card: true }
+    data: { temperature: "21°" }
+  - saver: flip
     name: Quiet
-    options: { seconds: false }
+    options: { seconds: false, size: small, under: none }
     data: { temperature: "" }
