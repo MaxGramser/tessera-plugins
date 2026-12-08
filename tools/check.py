@@ -503,6 +503,10 @@ PYTHON_WRITES = {'write_text', 'write_bytes', 'unlink', 'mkdir', 'rmdir', 'renam
 PYTHON_DUNDERS = {'__file__', '__name__', '__doc__', '__init__', '__call__', '__eq__', '__hash__', '__repr__', '__str__',
                   '__lt__', '__le__', '__gt__', '__ge__', '__len__', '__iter__', '__getitem__', '__contains__',
                   '__post_init__', '__slots__', '__enter__', '__exit__', '__version__', '__all__'}
+# The version a registry component asks for (add_idf_component's ref): one version, 1.8.2 or 1.3.0~1 (a registry
+# revision), or a commit of a git source. Never ^1.8.0, ~3.3.12, >=0.8.0, 2.5.* or none: a range takes whatever the
+# registry has newest at each build, so a library's release changes a screen's build that nobody changed.
+IDF_REF = re.compile(r'\d+(\.\d+)*(~\d+)?|[0-9a-f]{40}')
 PYTHON_PLACES = ('/config', '/data', '/homeassistant', '/root', '/home', '/etc', '/proc', '/sys', '/run', '/var', '/tmp',
                  '/ssl', '/share', '/media', '/addons', '/backup', '/usr', '/opt', '/mnt')
 
@@ -544,6 +548,11 @@ def check_python(folder, name, path):
                 no(node, f'import {full}: that part of ESPHome runs commands, fetches or reaches files of its own')
         if isinstance(node, ast.Call):
             func = node.func
+            if (func.id if isinstance(func, ast.Name) else getattr(func, 'attr', None)) == 'add_idf_component':
+                ref = next((keyword.value for keyword in node.keywords if keyword.arg == 'ref'), None)
+                if not (isinstance(ref, ast.Constant) and isinstance(ref.value, str) and IDF_REF.fullmatch(ref.value)):
+                    no(node, 'add_idf_component(): a registry component asks for one version, written out as ref '
+                             '("1.8.2", "1.3.0~1" or a commit), never a range')
             if isinstance(func, ast.Name) and func.id in PYTHON_CALLS:
                 no(node, f'{func.id}(): a component has no use for it')
             if isinstance(func, ast.Attribute):

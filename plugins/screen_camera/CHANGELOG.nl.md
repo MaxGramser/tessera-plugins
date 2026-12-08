@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.7.5 - 2026-12-08
+- De bibliotheken van Espressif voor de camera blijven op de versies waarmee hij gebouwd en getest is. Een nieuwe
+  uitgave van een ervan verandert niet meer wat een scherm bouwt, dus een scherm dat gisteren bouwde, bouwt vandaag
+  hetzelfde. Niets in te stellen.
+
 ## 0.7.4 - 2026-11-30
 - **De camera start weer op een scherm dat met ESPHome 2026.11 is gebouwd.** Op die ESPHome startte de camera
   helemaal niet: geen beeld en geen video in Home Assistant, geen tegel van de camera, en lichtniveau en beweging

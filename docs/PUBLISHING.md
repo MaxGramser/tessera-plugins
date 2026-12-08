@@ -154,7 +154,12 @@ and refuses:
 - `open()`, `eval()`, `exec()`, `__import__()` and the like, and a dunder attribute that is a way around all of this;
 - reading a file that is not beside the plugin: `.read_text()`, `.read_bytes()`, `.glob()` and so on go through a
   `Path` made from `__file__` (`Path(__file__).parent / "sounds" / "tap.wav"`), and nothing is written at all;
-- a path of the computer in a string (`/config`, `/data`, `/homeassistant`, `/etc`, ...).
+- a path of the computer in a string (`/config`, `/data`, `/homeassistant`, `/etc`, ...);
+- a registry component (`add_idf_component`) without one version written out as its `ref`: `"1.8.2"`, `"1.3.0~1"` or a
+  commit, never `"^1.8.0"`, `"~3.3.12"`, `">=0.8.0"` or `"2.5.*"`. A range takes whatever the registry has newest at
+  each build, so a library's release would change a screen's build that nobody changed. What such a component takes in
+  with a range of its own is held by the core (`components/smart_display/idf_pins.py` in the Tessera repository): ask
+  for a row there for a new one.
 
 And in `plugin.yaml` and the parts, which ESPHome reads on the same computer: no `!secret` (the screen's Wi-Fi and
 keys are the screen's; a value of a plugin is an input of its manifest), and no `!include` that leaves the plugin's
