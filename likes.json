@@ -11,7 +11,7 @@
   "dwd_rain": 6,
   "electricity_price": 7,
   "energidata_price": 6,
-  "energy_flow": 25,
+  "energy_flow": 27,
   "flip_clock": 40,
   "guition_relays": 9,
   "new_music": 9,
@@ -36,7 +36,7 @@
   "voice_assist": 19,
   "waste_collection": 21,
   "waste_overview": 8,
-  "waze_traveltime": 4,
+  "waze_traveltime": 5,
   "weather_warnings": 1,
   "wifi_qr": 11,
   "world_clock": 4
