@@ -168,7 +168,9 @@ async def to_code(config):
     # Managed Espressif components (no vendored sources). Espressif's esp_video
     # (V4L2) framework transitively pulls the rest of the camera stack at
     # compatible versions: esp_cam_sensor (MIPI sensor drivers), esp_sccb_intf
-    # (camera I2C/SCCB) and esp_ipa (ISP/IPA tuning).
+    # (camera I2C/SCCB) and esp_ipa (ISP/IPA tuning). It asks for them with a range;
+    # the core holds each at one version (components/smart_display/idf_pins.py, the
+    # row of esp_video 2.4.1), so that row moves with this pin.
     jpeg_enabled = config[CONF_DEVICE] in ("jpeg", "/dev/video10")
     # Use the published component so its compatible esp_cam_sensor, esp_ipa
     # and esp_h264 dependencies are resolved by the IDF component manager.
@@ -182,8 +184,9 @@ async def to_code(config):
     # Tessera: the empty esp_h264 a JPEG-only build takes instead of the encoder is the component esp_h264_placeholder
     # (Screen camera's plugin.yaml), so that the video's build, which goes without it, gets a clean build folder.
     if config[CONF_ENABLE_UVC]:
-        # USB-UVC host driver, aligned with esp_video 2.x's own dependency.
-        add_idf_component(name="espressif/usb_host_uvc", ref="2.5.*")
+        # USB-UVC host driver, the version esp_video 2.4.1 resolves to. One version, never a range: a release of the
+        # driver must not change a build nobody changed (the core's idf_pins.py holds esp_video's own range at it too).
+        add_idf_component(name="espressif/usb_host_uvc", ref="2.5.2")
 
     # Pipeline features. Kconfig keys verified against esp_video 2.4.
     # ENABLE_ISP_PIPELINE_CONTROLLER (default n) is what pulls in esp_ipa and

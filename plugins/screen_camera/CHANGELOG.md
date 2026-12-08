@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.5 - 2026-12-08
+- The camera's libraries from Espressif are held at the versions it was built and tested with. A new release of one of
+  them no longer changes what a screen builds, so a screen that built yesterday builds the same today. Nothing to set.
+
 ## 0.7.4 - 2026-11-30
 - **The camera starts again on a screen built with ESPHome 2026.11.** On that ESPHome the camera did not start at
   all: no picture and no video in Home Assistant, no tile of the camera, and light level and motion saw nothing. The
