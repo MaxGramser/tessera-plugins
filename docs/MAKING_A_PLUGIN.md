@@ -273,8 +273,8 @@ bench checks where it can:
 1. Make every part in `show()`, in `context.parent`; `on_state` and `on_tick` only paint what changed. The glass draws
    only the boxes that changed, and a saver stands there all night.
 2. Draw with theme roles as anywhere: a saver is always drawn in the dark look, white on black.
-3. Leave the moving to the screen (it moves the whole saver a millimetre every minute), unless the saver really moves
-   itself every minute; then say `moves: true`.
+3. Let it stand still, edge to edge: the screen no longer moves a saver against burn-in, and `moves` in the manifest
+   is read no more.
 4. A part a finger may tap without waking the screen is made with `ui::takes_taps`, and the manifest says `taps: true`.
    Keep such parts few and large (`ui::mm(10)` or more). Everything else wakes the screen.
 5. A key that changes a value of an entity (play and pause, mute, on and off) calls `tessera::wish()`, never an action

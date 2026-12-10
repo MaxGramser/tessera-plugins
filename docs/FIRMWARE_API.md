@@ -44,7 +44,6 @@ async def to_code(config):
   sentence when not;
 - hands the C++ object the plugin's id and version (`plugin_id()`, `plugin_version()`);
 - hands it each tile's `memory` from the manifest, which the screen counts in its layout budget;
-- tells it which of its screensavers move themselves (`moves: true` in the manifest's `savers`, 0.14);
 - hands it the texts of `translations/<language>.json`, part `screen`, in the language the screen is built in, with
   English for every key that language lacks (`text("key")`).
 
@@ -652,7 +651,7 @@ add_saver("dial", tessera::SaverStep::CLOCK, []() { return new Dial(); });   // 
 | `on_hold()` (0.14) | A finger held on such a part for a second and a half (as volume down held mutes on Tessera's own player). `tap_point()` says where. |
 | `SaverContext` (0.14) | `parent` (the whole glass: everything goes in here), `width` and `height` (the glass in pixels), `step`, `level` (the backlight in percent, the standby or the night level, never 0), `night` (the night levels hold now: a face may go darker still) and `options` (the person's options of the saver; valid during `show()` only, copy what you keep). |
 | `ui::takes_taps(part)` (0.14) | A part a finger may tap without waking the screen: its taps go to `on_tap`, a hold to `on_hold`. Call it in `show()`, for a saver of the manifest's `taps: true` (the screen refuses it for any other, and logs why). |
-| `tessera::drift(epoch)` (0.14) | Where Tessera's slow circle against burn-in stands this minute, an offset of at most a millimetre. For a saver of `moves: true` that moves only some of its parts. |
+| `tessera::drift(epoch)` (0.14) | Always `{0, 0}`: the screen no longer moves a saver against burn-in. Kept so a plugin that calls it still builds. |
 | manifest `backdrop: true` (0.14) | A face of the music or the photos gets the step's own picture under it, over the whole glass: the cover, or the photo, moving slowly when the person chose Motion: Slow (a pixel every 1.5 s; the 10-inch screens keep it still). The saver's glass is clear and it draws only what goes over the picture; it needs no `step:` place for it. The way to make a slideshow face (the `photo_clock` plugin). |
 | `tessera::wish(entity, field, value)` (0.14) | A value a finger changed (`Wish::PLAYING` "1" or "0", `Wish::MUTED` "1" or "0", `Wish::ON_OFF` "on" or "off"): it shows at once and Home Assistant squares it. False when it was not sent. |
 | `"step:"` (0.17) | The address of the step's own picture for `ui::set_picture`: the cover of the music on the glass, the photo of the photos step. A plugin of 0.14 to 0.16 names it `step:`, which every app still reads. |
@@ -667,11 +666,9 @@ it comes to `on_state`, so the saver paints it in place. A saver has no `on_them
 as little light as it can: every role gives its dark value in every call of a saver (`theme::INK` is white, `CARD` a
 dark grey). Draw with roles as anywhere else; a light block over the whole glass defeats the point.
 
-**It moves, or the screen moves it.** A saver stands on the glass for hours, so nothing of it may stand still on the
-same pixels. The screen moves the whole saver up to a millimetre every minute, along a slow circle, the way Tessera's
-own clock faces move. A saver that moves itself (a clock that turns, a picture that changes every minute) says so with
-`moves: true` in the manifest, and the screen leaves it where it draws. Say it only when the saver really moves: the
-bench photographs every saver twice, two minutes apart, and warns when the two are the same.
+**It stands still, edge to edge.** The screen draws a saver at 0,0 over the whole glass and leaves it there, as
+Tessera's own clock faces stand in the middle: no screen Tessera supports burns in. (Up to plugin API 0.32 the screen
+moved a saver a millimetre every minute; `moves` in the manifest is still accepted and read no more.)
 
 **Taps.** Nothing of a saver takes a tap unless it is made with `ui::takes_taps`, and only a saver of the manifest's
 `taps: true` makes such parts. A tap on such a part goes through the touch guard every key of the screen passes, comes

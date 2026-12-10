@@ -142,8 +142,6 @@ pictures, every board), [`plugins/vinyl_deck/`](plugins/vinyl_deck) (a face of t
     `tessera::action`. Name every action, the wish's too, in `permissions.home_assistant_actions`.
   - **No timers, tasks or animations of its own**: `on_tick`, once a second, is its clock.
   - **The dark look** is the saver's whatever the screen's: draw with theme roles, never a light ground over the glass.
-  - **`moves: true` only when the saver really moves itself** every minute; otherwise the screen moves it. The bench
-    warns when a saver looks the same two minutes later.
   - **A face draws only from its step's contract**, a step of its own from its fetch and entity, through the app; read
     every option with its default (`c.options["seconds"] | true`).
 - **A popup** (0.18) keeps its own rules:
