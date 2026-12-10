@@ -27,7 +27,6 @@ It reads what your plugin adds from its manifest and from its code (`add_tile`, 
 - an action the code calls that `permissions.home_assistant_actions` does not name;
 - `Font::DIGITS` in code whose manifest names an API before 0.9, a part of a screensaver before 0.14, and
   `ui::takes_taps` in code whose manifest gives no saver `taps: true`;
-- a screensaver that stands still: the same picture two minutes later;
 - a question to Home Assistant without an answer in `preview.yaml`, and a tile that waits for data it never gets.
 
 Everything lands in your plugin's folder under `.preview/`: `index.html` to look at it all, `overview.png` with every
@@ -270,9 +269,7 @@ standby, and the bench sends the app's word for the step with the saver in it, s
 options, its step's data in `on_state` and its ticks on the screen's own clock. It does that with the screen in its
 light look and in its dark look; the saver is drawn dark in both, so the two pictures should look alike. For each it
 keeps `saver-<example>-<light|dark>.png` and runs the audit of a tile (a part outside the glass, a label cut with dots, a
-character its font lacks, a word too faint), and then it moves the clock two minutes on and photographs it again: the
-two pictures must differ, since the screen moves a saver a millimetre every minute (or the saver moves itself, with
-`moves: true`). A saver that stands still is a warning: it marks the glass over a night.
+character its font lacks, a word too faint),.
 
 This part of the bench is `Bench.savers` in `tools/bench.py`, with the saver's audit among its actions
 (`render_plugin_audit` with `saver`). It needs a Tessera with plugin API 0.14 and its standby action for the bench
@@ -324,7 +321,6 @@ the bench names its page "Home", so the item shows.
 | cut with dots | The text is longer than the room on the smallest screen or the finest grid. Take a smaller font there (`ui::text_width`), or a shorter text. |
 | with a character its font lacks | `Font::DIGITS` with a letter, or a sign the screen's fonts do not carry. Test with `ui::covers(text, Font::DIGITS)` and step down to `VALUE`. |
 | outside its area | A position or size worked out from a fixed number instead of `TileContext`'s `width` and `height` (a saver's: `SaverContext`'s). |
-| it stands still | A screensaver looks the same two minutes later: it says `moves: true` and does not move, or it made a part outside `SaverContext::parent`, which the screen moves. |
 | the screen does not name it in its hello | The manifest names a saver the code does not register with `add_saver`, or under another id. |
 | over another part | Two parts on one place: a number under a bar, two lines on top of each other. Only what shows counts: a part its parent cuts off (LVGL clips a child to its parent) lies nowhere there, so the two halves of a split-flap card, each showing half of its digits, are no fault. On a short tile (the finest grid, `--grid max`) something has to give way: a line, then the name. A card's top bar is the core's: its back key and title lie on its capsule, and the bench does not count them (it does check the title's words, cut with dots on a small screen when the card's name is long). |
 | lower than its letters | A label given less height than its font's line: its letters are cut off. Take its height from `ui::line_height`, or a smaller font. |
