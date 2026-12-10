@@ -22,8 +22,8 @@
   "buienradar": {
    "likes": 8,
    "rating": 4.1,
-   "ratings": 37,
-   "homes": 33
+   "ratings": 38,
+   "homes": 34
   },
   "cinema": {
    "likes": 2,
@@ -46,13 +46,13 @@
   "custom_card": {
    "likes": 37,
    "rating": 4.7,
-   "ratings": 129,
-   "homes": 102
+   "ratings": 131,
+   "homes": 103
   },
   "dwd_rain": {
    "likes": 6,
    "rating": 4.2,
-   "ratings": 37,
+   "ratings": 38,
    "homes": 34
   },
   "electricity_price": {
@@ -65,13 +65,13 @@
    "likes": 6,
    "rating": 4.6,
    "ratings": 5,
-   "homes": 9
+   "homes": 10
   },
   "energy_flow": {
    "likes": 27,
    "rating": 4.6,
-   "ratings": 41,
-   "homes": 57
+   "ratings": 42,
+   "homes": 60
   },
   "flip_clock": {
    "likes": 41,
@@ -95,7 +95,7 @@
    "likes": 0,
    "rating": null,
    "ratings": 2,
-   "homes": 9
+   "homes": 10
   },
   "new_music": {
    "likes": 9,
@@ -152,21 +152,21 @@
    "homes": 6
   },
   "screen_camera": {
-   "likes": 23,
+   "likes": 24,
    "rating": 4.7,
-   "ratings": 94,
-   "homes": 87
+   "ratings": 96,
+   "homes": 90
   },
   "select_buttons": {
    "likes": 3,
-   "rating": null,
-   "ratings": 2,
+   "rating": 4.7,
+   "ratings": 3,
    "homes": 23
   },
   "status_tile": {
    "likes": 15,
    "rating": 4.7,
-   "ratings": 71,
+   "ratings": 74,
    "homes": 72
   },
   "sweden_public_transport": {
@@ -190,7 +190,7 @@
   "tap_sound": {
    "likes": 3,
    "rating": 4,
-   "ratings": 21,
+   "ratings": 22,
    "homes": 27
   },
   "thermo_dial": {
@@ -202,7 +202,7 @@
   "timers": {
    "likes": 8,
    "rating": 4.6,
-   "ratings": 48,
+   "ratings": 49,
    "homes": 52
   },
   "toothbrush": {
@@ -221,7 +221,7 @@
    "likes": 20,
    "rating": 4.5,
    "ratings": 58,
-   "homes": 52
+   "homes": 53
   },
   "waste_collection": {
    "likes": 21,
