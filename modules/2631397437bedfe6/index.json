@@ -1,6 +1,6 @@
 {
  "abi": "2631397437bedfe6",
- "built": "2026-12-11T00:23:22Z",
+ "built": "2026-12-11T06:28:40Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -28,10 +28,22 @@
     "sha256": "2148d553d41aa0ba0102dfec1cc60cb1c118bde614b7f88cc8fba8bd24b27ec9"
    }
   },
+  "countdown": {
+   "1.3.1": {
+    "bytes": 41805,
+    "sha256": "2a95c08bc304e9b33494b787ef9cc1032337f2a6a01d189915a3cdceeabe63d7"
+   }
+  },
   "creality": {
    "0.1.0": {
     "bytes": 50246,
     "sha256": "11417b3107926bf4c8b271ba0210394f899fddc458dadcec7864bf0812b773b4"
+   }
+  },
+  "cronotermostato": {
+   "0.2.5": {
+    "bytes": 214351,
+    "sha256": "9b326b1f97f2d3d655aa27d8cce1111c2db0913590e75b9064a390834ab03b93"
    }
   },
   "custom_card": {
@@ -88,6 +100,12 @@
     "sha256": "0a4185ee9735f8e8125c55f80e27e734c1ac5fa7e834d000b7a7e9f31e2e01de"
    }
   },
+  "loctek_desk": {
+   "0.3.0": {
+    "bytes": 42302,
+    "sha256": "b65893e4129826e1a3e3d43724884162be638d900042af7a232f4bc83b6b1c5c"
+   }
+  },
   "new_music": {
    "0.2.0": {
     "bytes": 59276,
@@ -98,6 +116,12 @@
    "1.2.4": {
     "bytes": 40910,
     "sha256": "c3c135c60d2eac3dbcc9afe6a8c8e8da59b3a04941ace0a81d475d1bff7facca"
+   }
+  },
+  "pentair_pool": {
+   "0.3.0": {
+    "bytes": 76546,
+    "sha256": "31dc1c96419cff22e3e85b0f8e5b432c4d17e4666479ece0cc756a824284f939"
    }
   },
   "photo_clock": {
@@ -122,6 +146,30 @@
    "0.4.0": {
     "bytes": 96735,
     "sha256": "216501e65384f2a4a488e5217399a21ed4bf663dd59cff4f2c540c77e14d0019"
+   }
+  },
+  "power_origin": {
+   "0.11.0": {
+    "bytes": 180563,
+    "sha256": "8af11f0fdd27a0ab474eef4c97618dd790a1b508c43b5485e1ee36d0c9c2da05"
+   }
+  },
+  "printer_monitor": {
+   "0.1.2": {
+    "bytes": 36710,
+    "sha256": "9d74cc8d58ec3e101ce8ac474bb19b18bbc4804c0c9ea2d6fd4694a98da1065f"
+   }
+  },
+  "pv_overview": {
+   "0.5.1": {
+    "bytes": 41429,
+    "sha256": "085a97709b4474d2cd7e6314ccd9191b3b4bb846d5646f91a0ef950acfe81498"
+   }
+  },
+  "radio": {
+   "0.1.1": {
+    "bytes": 31576,
+    "sha256": "c64d8e7fca2a7b150af98021b960672cf2be1f9af9b7d2bef605cef0cbebbce8"
    }
   },
   "scmt": {
@@ -154,6 +202,12 @@
     "sha256": "54082cf608a4194c109b7b23ce35e0cf5db2c53630c1607ef9c981ffc99bb2de"
    }
   },
+  "textline": {
+   "0.2.1": {
+    "bytes": 25736,
+    "sha256": "ac93c11a7450772dc5d1a84fe7716042dee071d0fc3e28f48cb4e5cf00f95c02"
+   }
+  },
   "thermo_dial": {
    "0.4.0": {
     "bytes": 77271,
@@ -166,6 +220,12 @@
     "sha256": "2b1811cbec7d9e7e4905a9613626cecb3252038e3e7884d114af6f7d75f162fd"
    }
   },
+  "utility_stats": {
+   "0.2.1": {
+    "bytes": 59128,
+    "sha256": "bada975f1ef8cec5e0896f2202f30b06b045ec8b746e21cefeeff5b0cd582b89"
+   }
+  },
   "vinyl_deck": {
    "0.1.0": {
     "bytes": 21677,
@@ -174,6 +234,9 @@
   }
  },
  "skipped": {
+  "birthdays": {
+   "0.5.1": "birthdays has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+  },
   "bt_proxy": {
    "0.2.0": "bt_proxy needs or brings hardware (bluetooth): it shows on a screen only."
   },
@@ -188,6 +251,9 @@
   },
   "pollen": {
    "1.2.4": "pollen has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+  },
+  "pomodoro": {
+   "0.2.0": "pomodoro has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   },
   "screen_camera": {
    "0.7.5": "screen_camera needs or brings hardware (camera, camera_sensor): it shows on a screen only."
@@ -223,5 +289,5 @@
    "0.4.0": "world_clock has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   }
  },
- "tessera": "f2bf66c1d48f2b4f149d66221fb482c3edf9d132"
+ "tessera": "ba54ee192182658f753266a309ee1bc21cde1827"
 }
