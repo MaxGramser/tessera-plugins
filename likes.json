@@ -1,8 +1,8 @@
 {
  "format": 1,
  "likes": {
-  "air_quality": 8,
-  "av_wall_panel_controls": 2,
+  "air_quality": 9,
+  "av_wall_panel_controls": 3,
   "bt_proxy": 3,
   "buienradar": 8,
   "cinema": 2,
@@ -11,9 +11,8 @@
   "dwd_rain": 6,
   "electricity_price": 8,
   "energidata_price": 6,
-  "energy_flow": 27,
   "film_stasera": 1,
-  "flip_clock": 41,
+  "flip_clock": 43,
   "guition_relays": 9,
   "ha_task_list": 3,
   "new_music": 9,
@@ -25,7 +24,7 @@
   "plane_radar": 8,
   "pollen": 4,
   "scmt": 3,
-  "screen_camera": 25,
+  "screen_camera": 26,
   "select_buttons": 4,
   "status_tile": 15,
   "sweden_public_transport": 1,
@@ -41,7 +40,7 @@
   "waste_overview": 10,
   "waze_traveltime": 7,
   "weather_warnings": 2,
-  "wifi_qr": 11,
+  "wifi_qr": 12,
   "world_clock": 4
  }
 }
