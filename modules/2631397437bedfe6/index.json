@@ -1,6 +1,6 @@
 {
  "abi": "2631397437bedfe6",
- "built": "2026-12-11T16:32:30Z",
+ "built": "2026-12-12T06:17:08Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -8,6 +8,10 @@
    "0.1.1": {
     "bytes": 117065,
     "sha256": "66effd14547767761469458056c324da3747044d8517a8a3524b459290dc4a4e"
+   },
+   "0.2.0": {
+    "bytes": 119829,
+    "sha256": "7d55834e0a7afca95cfa223e5d1d4a8a7bd666afea4686e436e0735a50447f82"
    }
   },
   "av_wall_panel_controls": {
