@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-11T06:26:01Z",
+ "generated": "2026-12-12T06:24:05Z",
  "plugin_api": "0.32",
  "blocked": [],
  "featured": [
@@ -308,13 +308,13 @@
    "label": "tessera",
    "status": "ok",
    "release": {
-    "version": "0.1.1",
-    "sha": "37c3f2ef63375315dd9ef41ae1e70690f179f06c",
-    "date": "2026-11-14"
+    "version": "0.2.0",
+    "sha": "263fff4aab24ed6b26da6dbff7335951a7086271",
+    "date": "2026-12-12"
    },
    "manifest": {
     "id": "air_quality",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "api": "0.26",
     "icon": "air-purifier",
     "maintainer": "MaxGramser",
@@ -492,6 +492,29 @@
         "label": "opt_nox"
        },
        {
+        "id": "radon",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "attributes": [
+         "unit_of_measurement",
+         "device_class"
+        ],
+        "device_class": [
+         "radon"
+        ],
+        "matches": [
+         "radon",
+         "radon_1day_avg",
+         "radon_1_day_average",
+         "radon_longterm_avg",
+         "radon_longterm_average"
+        ],
+        "label": "opt_radon",
+        "hint": "opt_radon_hint"
+       },
+       {
         "id": "temperature",
         "kind": "entity",
         "domains": [
@@ -640,6 +663,30 @@
         "label": "opt_nox_max"
        },
        {
+        "id": "radon_max",
+        "kind": "number",
+        "optional": true,
+        "group": "group_limits",
+        "min": 10,
+        "max": 1000,
+        "step": 10,
+        "unit": "Bq/m³",
+        "placeholder_from": {
+         "option": "room",
+         "values": {
+          "living": 100,
+          "bedroom": 100,
+          "office": 100,
+          "studio": 100,
+          "gallery": 100,
+          "workshop": 100,
+          "nursery": 100,
+          "kitchen": 100
+         }
+        },
+        "label": "opt_radon_max"
+       },
+       {
         "id": "temperature_min",
         "kind": "number",
         "optional": true,
@@ -784,6 +831,7 @@
       "pm10": "PM10",
       "voc": "VOC",
       "nox": "NOx",
+      "radon": "Radon",
       "temperature": "Temperature",
       "temperature_short": "Temp",
       "humidity": "Humidity",
@@ -796,6 +844,7 @@
       "pm10_high": "Dust high",
       "voc_high": "VOC high",
       "nox_high": "NOx high",
+      "radon_high": "Radon high",
       "temperature_high": "Too warm",
       "temperature_low": "Too cold",
       "humidity_high": "Too humid",
@@ -806,6 +855,7 @@
       "advice_pm10": "Let the dust settle, then air the room.",
       "advice_voc": "Air the room, and put away what smells.",
       "advice_nox": "Switch on the cooker hood and air the room.",
+      "advice_radon": "Air the room, and the crawl space under it.",
       "advice_temperature_high": "Shade the windows, or cool the room.",
       "advice_temperature_low": "Turn the heating up a little.",
       "advice_humidity_high": "Air the room, or run a dehumidifier.",
@@ -817,6 +867,7 @@
       "cause_pm10": "Coarser dust that was stirred up: vacuuming, sanding, pollen.",
       "cause_voc": "Fumes of everyday things: cleaning products, paint, glue, new furniture, cooking.",
       "cause_nox": "Gases of burning: a gas hob, a stove, candles, or traffic outside.",
+      "cause_radon": "A radioactive gas from the ground and from building materials. It gathers in closed rooms, most of all low in the house. What counts is months, not one day.",
       "cause_temperature_high": "Sun on the windows, the heating, or many people in the room.",
       "cause_temperature_low": "The heating is low, or a window is open.",
       "cause_humidity_high": "Showering, cooking, drying laundry, or too little fresh air.",
@@ -862,6 +913,8 @@
       "opt_pm10": "PM10 sensor",
       "opt_voc": "VOC sensor",
       "opt_nox": "NOx sensor",
+      "opt_radon": "Radon sensor",
+      "opt_radon_hint": "Choose an average of a day or longer if the sensor has one: radon goes up and down by the hour.",
       "opt_temperature": "Temperature sensor",
       "opt_humidity": "Humidity sensor",
       "group_limits": "Limits of your own",
@@ -870,6 +923,7 @@
       "opt_pm10_max": "PM10 fine up to",
       "opt_voc_max": "VOC fine up to",
       "opt_nox_max": "NOx fine up to",
+      "opt_radon_max": "Radon fine up to",
       "opt_temperature_min": "Temperature fine from",
       "opt_temperature_max": "Temperature fine up to",
       "opt_humidity_min": "Humidity fine from",
@@ -896,6 +950,7 @@
       "pm10": "PM10",
       "voc": "VOC",
       "nox": "NOx",
+      "radon": "Radon",
       "temperature": "Temperatuur",
       "temperature_short": "Temp",
       "humidity": "Luchtvochtigheid",
@@ -908,6 +963,7 @@
       "pm10_high": "Stof hoog",
       "voc_high": "VOC hoog",
       "nox_high": "NOx hoog",
+      "radon_high": "Radon hoog",
       "temperature_high": "Te warm",
       "temperature_low": "Te koud",
       "humidity_high": "Te vochtig",
@@ -918,6 +974,7 @@
       "advice_pm10": "Laat het stof neerdalen en lucht daarna de ruimte.",
       "advice_voc": "Lucht de ruimte en berg op wat ruikt.",
       "advice_nox": "Zet de afzuigkap aan en lucht de ruimte.",
+      "advice_radon": "Lucht de ruimte, en ook de kruipruimte.",
       "advice_temperature_high": "Doe de zonwering dicht, of koel de ruimte.",
       "advice_temperature_low": "Zet de verwarming iets hoger.",
       "advice_humidity_high": "Lucht de ruimte, of zet een ontvochtiger aan.",
@@ -929,6 +986,7 @@
       "cause_pm10": "Grover stof dat is opgewaaid: stofzuigen, schuren, pollen.",
       "cause_voc": "Dampen van alledaagse dingen: schoonmaakmiddel, verf, lijm, nieuwe meubels, koken.",
       "cause_nox": "Gassen van verbranding: een gasfornuis, een kachel, kaarsen of verkeer buiten.",
+      "cause_radon": "Een radioactief gas uit de bodem en uit bouwmateriaal. Het hoopt zich op in dichte ruimtes, vooral laag in huis. Het gaat om maanden, niet om één dag.",
       "cause_temperature_high": "Zon op de ramen, de verwarming, of veel mensen in de ruimte.",
       "cause_temperature_low": "De verwarming staat laag, of er staat een raam open.",
       "cause_humidity_high": "Douchen, koken, was drogen, of te weinig frisse lucht.",
@@ -974,6 +1032,8 @@
       "opt_pm10": "PM10-sensor",
       "opt_voc": "VOC-sensor",
       "opt_nox": "NOx-sensor",
+      "opt_radon": "Radonsensor",
+      "opt_radon_hint": "Kies een gemiddelde van een dag of langer als de sensor dat heeft: radon gaat per uur op en neer.",
       "opt_temperature": "Temperatuursensor",
       "opt_humidity": "Vochtsensor",
       "group_limits": "Eigen grenzen",
@@ -982,6 +1042,7 @@
       "opt_pm10_max": "PM10 goed tot",
       "opt_voc_max": "VOC goed tot",
       "opt_nox_max": "NOx goed tot",
+      "opt_radon_max": "Radon goed tot",
       "opt_temperature_min": "Temperatuur goed vanaf",
       "opt_temperature_max": "Temperatuur goed tot",
       "opt_humidity_min": "Vocht goed vanaf",
@@ -991,12 +1052,12 @@
     }
    },
    "readme": {
-    "en": "# Air quality\n\nOne tile that says how the air of a room is. You choose the room's sensors (an AirGradient ONE, or any CO2, particle,\nVOC, NOx, temperature and humidity sensors Home Assistant has) and the kind of room it is. The tile gives one verdict,\nshows which value is off, and tells you a first step.\n\n- **The card is the verdict.** Green while everything is fine, yellow when a value is fair, red when one is poor.\n- **A ring with one arc for every sensor.** An arc is whole while its value is ideal and gets shorter as it goes off.\n  The number in the middle is the score of the worst value, from 100 (ideal) down to 0.\n- **The larger the tile, the more it shows.** One cell holds the verdict and the reason. Larger tiles add a cell for\n  each sensor with its value and a small scale: the mark is the value, the lit part the zone it is in.\n- **A tap opens the card** with every value. When something is off it has a key, What to do. That key, or a tap on any\n  value, opens an explanation: where it comes from, a first step, and its last 24 hours.\n\n## Set up\n\n1. Add the plugin to a screen in the Tessera app, and let the screen update.\n2. Put the Air quality tile on a page.\n3. In the tile's settings, choose the **Kind of room**. It sets what counts as good: a bedroom wants cooler, fresher\n   air than a workshop.\n4. Choose the sensors. With **Fill from a device** you pick one device (an AirGradient ONE, for example) and every\n   sensor it has is filled in. Or choose each sensor yourself: a field you leave empty does not count. One CO2 sensor\n   alone is enough.\n5. Optional: under **Limits of your own** you set where \"fine\" ends for a value. An empty field keeps the room's\n   limit, which the field shows.\n\n## How it judges\n\nEvery value gets a score: 100 is ideal, 80 is where fine ends, 60 where poor starts. The tile's verdict is that of\nthe worst value, so one poor value never hides behind five good ones. The official air quality indexes work the same\nway.\n\nWhat counts as fine, per kind of room:\n\n| Room | CO2 fine up to | CO2 poor from | PM2.5 fine / poor | Temperature fine | Humidity fine |\n|---|---|---|---|---|---|\n| Living room | 1000 ppm | 1500 ppm | 10 / 25 µg/m³ | 19 to 24 °C | 40 to 60 % |\n| Bedroom | 800 | 1000 | 10 / 25 | 16 to 20 °C | 40 to 60 % |\n| Office | 800 | 1000 | 10 / 25 | 20 to 24 °C | 40 to 60 % |\n| Music studio | 800 | 1200 | 10 / 25 | 20 to 24 °C | 45 to 55 % |\n| Gallery or collection | 1000 | 1500 | 5 / 10 | 16 to 25 °C | 40 to 60 % |\n| Workshop | 1000 | 1500 | 10 / 25 | 15 to 25 °C | 35 to 65 % |\n| Nursery | 800 | 1000 | 10 / 25 | 16 to 20 °C | 40 to 60 % |\n| Kitchen | 1000 | 1500 | 15 / 35 | 18 to 25 °C | 40 to 65 % |\n\n- **PM10** is fine up to twice the PM2.5 limit.\n- **VOC as an index** (Sensirion's, as an AirGradient gives it) is fine up to 150 and poor from 250. The index is\n  relative to the room itself: 100 is its average of the last day, so it says \"more than usual\", not how much. A VOC\n  sensor in ppb is fine up to 220, one in µg/m³ up to 300.\n- **NOx as an index** is fine up to 20.\n- **A music studio and a gallery also judge how even the humidity stayed**: how far it moved in the last 24 hours.\n  A studio is fine up to 15 points and poor from 30, a gallery fine up to 10 and poor from 20. Wood and paper suffer\n  more from humidity that moves than from one that is a little off. It needs a humidity sensor with statistics in\n  Home Assistant (every sensor with a state class has them).\n\nThe numbers follow what the World Health Organization (particles), Germany's Umweltbundesamt (CO2 below 1000 ppm,\nVOC), the WELL standard and studies of sleep and of work (CO2 below 800 ppm), the Bizot Green Protocol of museums\n(16 to 25 °C, 40 to 60 %, at most 10 points of humidity in 24 hours) and the makers of guitars and pianos (45 to\n55 %) say. Where they disagree, the tile takes the middle.\n\n## The tips\n\nThe explanation says where a value usually comes from and what to try first: open a window for CO2, the cooker hood\nfor fine dust and NOx, a humidifier for dry air. They are rules of thumb for a first step, written for a home. They\nare not medical or professional advice, and the tile is no alarm: a smoke or carbon monoxide detector stays what it\nis.\n\n## What it asks of Home Assistant\n\nThe tile reads the sensors you choose. For the last 24 hours it asks Home Assistant for the statistics of one sensor\n(`recorder/statistics_during_period`): when you open an explanation, and every ten minutes for the humidity of a\nstudio or a gallery. Nothing leaves your home.\n",
-    "nl": "# Luchtkwaliteit\n\nEén tegel die zegt hoe de lucht in een ruimte is. Je kiest de sensoren van de ruimte (een AirGradient ONE, of elke\nCO2-, fijnstof-, VOC-, NOx-, temperatuur- en vochtsensor die Home Assistant heeft) en wat voor ruimte het is. De tegel\ngeeft één oordeel, laat zien welke waarde afwijkt en noemt een eerste stap.\n\n- **De kaart is het oordeel.** Groen zolang alles goed is, geel als een waarde matig is, rood als er een slecht is.\n- **Een ring met een boog voor elke sensor.** Een boog is heel zolang zijn waarde ideaal is en wordt korter naarmate\n  hij afwijkt. Het getal in het midden is de score van de slechtste waarde, van 100 (ideaal) tot 0.\n- **Hoe groter de tegel, hoe meer hij toont.** Eén cel toont het oordeel en de reden. Grotere tegels krijgen een cel\n  per sensor met de waarde en een kleine schaal: het streepje is de waarde, het gekleurde deel de zone waarin hij valt.\n- **Een tik opent de kaart** met alle waarden. Wijkt er iets af, dan staat er een knop Wat te doen. Die knop, of een tik\n  op een waarde, opent de uitleg: waar het vandaan komt, een eerste stap, en de laatste 24 uur.\n\n## Instellen\n\n1. Voeg de plugin toe aan een scherm in de Tessera-app en laat het scherm bijwerken.\n2. Zet de tegel Luchtkwaliteit op een pagina.\n3. Kies in de instellingen van de tegel de **Soort ruimte**. Die bepaalt wat goed is: een slaapkamer wil koelere,\n   frissere lucht dan een werkplaats.\n4. Kies de sensoren. Met **Vul vanuit een apparaat** kies je één apparaat (een AirGradient ONE bijvoorbeeld) en elke\n   sensor die het heeft wordt ingevuld. Of kies elke sensor zelf: een veld dat je leeg laat telt niet mee. Eén\n   CO2-sensor is al genoeg.\n5. Als je wilt: onder **Eigen grenzen** stel je in waar \"goed\" ophoudt voor een waarde. Een leeg veld houdt de grens\n   van de ruimte, die het veld toont.\n\n## Hoe hij oordeelt\n\nElke waarde krijgt een score: 100 is ideaal, bij 80 houdt goed op, bij 60 begint slecht. Het oordeel van de tegel is\ndat van de slechtste waarde, zodat één slechte waarde nooit wegvalt tegen vijf goede. De officiële luchtindexen werken\nnet zo.\n\nWat goed is, per soort ruimte:\n\n| Ruimte | CO2 goed tot | CO2 slecht vanaf | PM2.5 goed / slecht | Temperatuur goed | Vocht goed |\n|---|---|---|---|---|---|\n| Woonkamer | 1000 ppm | 1500 ppm | 10 / 25 µg/m³ | 19 tot 24 °C | 40 tot 60 % |\n| Slaapkamer | 800 | 1000 | 10 / 25 | 16 tot 20 °C | 40 tot 60 % |\n| Kantoor | 800 | 1000 | 10 / 25 | 20 tot 24 °C | 40 tot 60 % |\n| Muziekstudio | 800 | 1200 | 10 / 25 | 20 tot 24 °C | 45 tot 55 % |\n| Galerie of collectie | 1000 | 1500 | 5 / 10 | 16 tot 25 °C | 40 tot 60 % |\n| Werkplaats | 1000 | 1500 | 10 / 25 | 15 tot 25 °C | 35 tot 65 % |\n| Babykamer | 800 | 1000 | 10 / 25 | 16 tot 20 °C | 40 tot 60 % |\n| Keuken | 1000 | 1500 | 15 / 35 | 18 tot 25 °C | 40 tot 65 % |\n\n- **PM10** is goed tot twee keer de grens van PM2.5.\n- **VOC als index** (die van Sensirion, zoals een AirGradient hem geeft) is goed tot 150 en slecht vanaf 250. De index\n  is relatief aan de ruimte zelf: 100 is het gemiddelde van de laatste dag, dus hij zegt \"meer dan normaal\", niet\n  hoeveel. Een VOC-sensor in ppb is goed tot 220, een in µg/m³ tot 300.\n- **NOx als index** is goed tot 20.\n- **Een muziekstudio en een galerie beoordelen ook hoe gelijk het vocht bleef**: hoe ver het in 24 uur bewoog. Een\n  studio is goed tot 15 punten en slecht vanaf 30, een galerie goed tot 10 en slecht vanaf 20. Hout en papier lijden\n  meer van vocht dat beweegt dan van vocht dat er net naast zit. Het heeft een vochtsensor met statistieken in Home\n  Assistant nodig (elke sensor met een state class heeft die).\n\nDe getallen volgen wat de Wereldgezondheidsorganisatie (fijnstof), het Duitse Umweltbundesamt (CO2 onder 1000 ppm,\nVOC), de WELL-standaard en onderzoek naar slaap en werk (CO2 onder 800 ppm), het Bizot Green Protocol van musea (16 tot\n25 °C, 40 tot 60 %, hooguit 10 punten vocht in 24 uur) en de bouwers van gitaren en piano's (45 tot 55 %) zeggen. Waar\nze het oneens zijn, neemt de tegel het midden.\n\n## De tips\n\nDe uitleg zegt waar een waarde meestal vandaan komt en wat je eerst kunt proberen: een raam open bij CO2, de afzuigkap\nbij fijnstof en NOx, een bevochtiger bij droge lucht. Het zijn vuistregels voor een eerste stap, geschreven voor thuis.\nHet is geen medisch of professioneel advies, en de tegel is geen alarm: een rook- of koolmonoxidemelder blijft wat hij\nis.\n\n## Wat hij aan Home Assistant vraagt\n\nDe tegel leest de sensoren die je kiest. Voor de laatste 24 uur vraagt hij Home Assistant om de statistieken van één\nsensor (`recorder/statistics_during_period`): als je een uitleg opent, en elke tien minuten voor het vocht van een\nstudio of een galerie. Niets verlaat je huis.\n"
+    "en": "# Air quality\n\nOne tile that says how the air of a room is. You choose the room's sensors (an AirGradient ONE, or any CO2, particle,\nVOC, NOx, radon, temperature and humidity sensors Home Assistant has) and the kind of room it is. The tile gives one verdict,\nshows which value is off, and tells you a first step.\n\n- **The card is the verdict.** Green while everything is fine, yellow when a value is fair, red when one is poor.\n- **A ring with one arc for every sensor.** An arc is whole while its value is ideal and gets shorter as it goes off.\n  The number in the middle is the score of the worst value, from 100 (ideal) down to 0.\n- **The larger the tile, the more it shows.** One cell holds the verdict and the reason. Larger tiles add a cell for\n  each sensor with its value and a small scale: the mark is the value, the lit part the zone it is in.\n- **A tap opens the card** with every value. When something is off it has a key, What to do. That key, or a tap on any\n  value, opens an explanation: where it comes from, a first step, and its last 24 hours.\n\n## Set up\n\n1. Add the plugin to a screen in the Tessera app, and let the screen update.\n2. Put the Air quality tile on a page.\n3. In the tile's settings, choose the **Kind of room**. It sets what counts as good: a bedroom wants cooler, fresher\n   air than a workshop.\n4. Choose the sensors. With **Fill from a device** you pick one device (an AirGradient ONE, for example) and every\n   sensor it has is filled in. Or choose each sensor yourself: a field you leave empty does not count. One CO2 sensor\n   alone is enough.\n5. Optional: under **Limits of your own** you set where \"fine\" ends for a value. An empty field keeps the room's\n   limit, which the field shows.\n\n## How it judges\n\nEvery value gets a score: 100 is ideal, 80 is where fine ends, 60 where poor starts. The tile's verdict is that of\nthe worst value, so one poor value never hides behind five good ones. The official air quality indexes work the same\nway.\n\nWhat counts as fine, per kind of room:\n\n| Room | CO2 fine up to | CO2 poor from | PM2.5 fine / poor | Temperature fine | Humidity fine |\n|---|---|---|---|---|---|\n| Living room | 1000 ppm | 1500 ppm | 10 / 25 µg/m³ | 19 to 24 °C | 40 to 60 % |\n| Bedroom | 800 | 1000 | 10 / 25 | 16 to 20 °C | 40 to 60 % |\n| Office | 800 | 1000 | 10 / 25 | 20 to 24 °C | 40 to 60 % |\n| Music studio | 800 | 1200 | 10 / 25 | 20 to 24 °C | 45 to 55 % |\n| Gallery or collection | 1000 | 1500 | 5 / 10 | 16 to 25 °C | 40 to 60 % |\n| Workshop | 1000 | 1500 | 10 / 25 | 15 to 25 °C | 35 to 65 % |\n| Nursery | 800 | 1000 | 10 / 25 | 16 to 20 °C | 40 to 60 % |\n| Kitchen | 1000 | 1500 | 15 / 35 | 18 to 25 °C | 40 to 65 % |\n\n- **PM10** is fine up to twice the PM2.5 limit.\n- **VOC as an index** (Sensirion's, as an AirGradient gives it) is fine up to 150 and poor from 250. The index is\n  relative to the room itself: 100 is its average of the last day, so it says \"more than usual\", not how much. A VOC\n  sensor in ppb is fine up to 220, one in µg/m³ up to 300.\n- **NOx as an index** is fine up to 20.\n- **Radon** is fine up to 100 Bq/m³ and poor from 300, in every kind of room. A sensor in pCi/L is converted (2.7 and\n  8.1); the limit of your own is in Bq/m³. These limits are for the average of a year, and radon goes up and down by\n  the hour, so choose an average of a day or longer when your sensor has one. Without a radon sensor nothing about\n  radon shows or counts.\n- **A music studio and a gallery also judge how even the humidity stayed**: how far it moved in the last 24 hours.\n  A studio is fine up to 15 points and poor from 30, a gallery fine up to 10 and poor from 20. Wood and paper suffer\n  more from humidity that moves than from one that is a little off. It needs a humidity sensor with statistics in\n  Home Assistant (every sensor with a state class has them).\n\nThe numbers follow what the World Health Organization (particles, radon), Germany's Umweltbundesamt (CO2 below 1000 ppm,\nVOC), the WELL standard and studies of sleep and of work (CO2 below 800 ppm), the Bizot Green Protocol of museums\n(16 to 25 °C, 40 to 60 %, at most 10 points of humidity in 24 hours) and the makers of guitars and pianos (45 to\n55 %) say. Where they disagree, the tile takes the middle.\n\n## The tips\n\nThe explanation says where a value usually comes from and what to try first: open a window for CO2, the cooker hood\nfor fine dust and NOx, a humidifier for dry air. They are rules of thumb for a first step, written for a home. They\nare not medical or professional advice, and the tile is no alarm: a smoke or carbon monoxide detector stays what it\nis.\n\n## What it asks of Home Assistant\n\nThe tile reads the sensors you choose. For the last 24 hours it asks Home Assistant for the statistics of one sensor\n(`recorder/statistics_during_period`): when you open an explanation, and every ten minutes for the humidity of a\nstudio or a gallery. Nothing leaves your home.\n",
+    "nl": "# Luchtkwaliteit\n\nEén tegel die zegt hoe de lucht in een ruimte is. Je kiest de sensoren van de ruimte (een AirGradient ONE, of elke\nCO2-, fijnstof-, VOC-, NOx-, radon-, temperatuur- en vochtsensor die Home Assistant heeft) en wat voor ruimte het is. De tegel\ngeeft één oordeel, laat zien welke waarde afwijkt en noemt een eerste stap.\n\n- **De kaart is het oordeel.** Groen zolang alles goed is, geel als een waarde matig is, rood als er een slecht is.\n- **Een ring met een boog voor elke sensor.** Een boog is heel zolang zijn waarde ideaal is en wordt korter naarmate\n  hij afwijkt. Het getal in het midden is de score van de slechtste waarde, van 100 (ideaal) tot 0.\n- **Hoe groter de tegel, hoe meer hij toont.** Eén cel toont het oordeel en de reden. Grotere tegels krijgen een cel\n  per sensor met de waarde en een kleine schaal: het streepje is de waarde, het gekleurde deel de zone waarin hij valt.\n- **Een tik opent de kaart** met alle waarden. Wijkt er iets af, dan staat er een knop Wat te doen. Die knop, of een tik\n  op een waarde, opent de uitleg: waar het vandaan komt, een eerste stap, en de laatste 24 uur.\n\n## Instellen\n\n1. Voeg de plugin toe aan een scherm in de Tessera-app en laat het scherm bijwerken.\n2. Zet de tegel Luchtkwaliteit op een pagina.\n3. Kies in de instellingen van de tegel de **Soort ruimte**. Die bepaalt wat goed is: een slaapkamer wil koelere,\n   frissere lucht dan een werkplaats.\n4. Kies de sensoren. Met **Vul vanuit een apparaat** kies je één apparaat (een AirGradient ONE bijvoorbeeld) en elke\n   sensor die het heeft wordt ingevuld. Of kies elke sensor zelf: een veld dat je leeg laat telt niet mee. Eén\n   CO2-sensor is al genoeg.\n5. Als je wilt: onder **Eigen grenzen** stel je in waar \"goed\" ophoudt voor een waarde. Een leeg veld houdt de grens\n   van de ruimte, die het veld toont.\n\n## Hoe hij oordeelt\n\nElke waarde krijgt een score: 100 is ideaal, bij 80 houdt goed op, bij 60 begint slecht. Het oordeel van de tegel is\ndat van de slechtste waarde, zodat één slechte waarde nooit wegvalt tegen vijf goede. De officiële luchtindexen werken\nnet zo.\n\nWat goed is, per soort ruimte:\n\n| Ruimte | CO2 goed tot | CO2 slecht vanaf | PM2.5 goed / slecht | Temperatuur goed | Vocht goed |\n|---|---|---|---|---|---|\n| Woonkamer | 1000 ppm | 1500 ppm | 10 / 25 µg/m³ | 19 tot 24 °C | 40 tot 60 % |\n| Slaapkamer | 800 | 1000 | 10 / 25 | 16 tot 20 °C | 40 tot 60 % |\n| Kantoor | 800 | 1000 | 10 / 25 | 20 tot 24 °C | 40 tot 60 % |\n| Muziekstudio | 800 | 1200 | 10 / 25 | 20 tot 24 °C | 45 tot 55 % |\n| Galerie of collectie | 1000 | 1500 | 5 / 10 | 16 tot 25 °C | 40 tot 60 % |\n| Werkplaats | 1000 | 1500 | 10 / 25 | 15 tot 25 °C | 35 tot 65 % |\n| Babykamer | 800 | 1000 | 10 / 25 | 16 tot 20 °C | 40 tot 60 % |\n| Keuken | 1000 | 1500 | 15 / 35 | 18 tot 25 °C | 40 tot 65 % |\n\n- **PM10** is goed tot twee keer de grens van PM2.5.\n- **VOC als index** (die van Sensirion, zoals een AirGradient hem geeft) is goed tot 150 en slecht vanaf 250. De index\n  is relatief aan de ruimte zelf: 100 is het gemiddelde van de laatste dag, dus hij zegt \"meer dan normaal\", niet\n  hoeveel. Een VOC-sensor in ppb is goed tot 220, een in µg/m³ tot 300.\n- **NOx als index** is goed tot 20.\n- **Radon** is goed tot 100 Bq/m³ en slecht vanaf 300, in elke soort ruimte. Een sensor in pCi/L wordt omgerekend (2,7\n  en 8,1); je eigen grens is in Bq/m³. Deze grenzen gelden voor het gemiddelde van een jaar, en radon gaat per uur op\n  en neer, dus kies een gemiddelde van een dag of langer als je sensor dat heeft. Zonder radonsensor zie je niets van\n  radon en telt het niet mee.\n- **Een muziekstudio en een galerie beoordelen ook hoe gelijk het vocht bleef**: hoe ver het in 24 uur bewoog. Een\n  studio is goed tot 15 punten en slecht vanaf 30, een galerie goed tot 10 en slecht vanaf 20. Hout en papier lijden\n  meer van vocht dat beweegt dan van vocht dat er net naast zit. Het heeft een vochtsensor met statistieken in Home\n  Assistant nodig (elke sensor met een state class heeft die).\n\nDe getallen volgen wat de Wereldgezondheidsorganisatie (fijnstof, radon), het Duitse Umweltbundesamt (CO2 onder 1000 ppm,\nVOC), de WELL-standaard en onderzoek naar slaap en werk (CO2 onder 800 ppm), het Bizot Green Protocol van musea (16 tot\n25 °C, 40 tot 60 %, hooguit 10 punten vocht in 24 uur) en de bouwers van gitaren en piano's (45 tot 55 %) zeggen. Waar\nze het oneens zijn, neemt de tegel het midden.\n\n## De tips\n\nDe uitleg zegt waar een waarde meestal vandaan komt en wat je eerst kunt proberen: een raam open bij CO2, de afzuigkap\nbij fijnstof en NOx, een bevochtiger bij droge lucht. Het zijn vuistregels voor een eerste stap, geschreven voor thuis.\nHet is geen medisch of professioneel advies, en de tegel is geen alarm: een rook- of koolmonoxidemelder blijft wat hij\nis.\n\n## Wat hij aan Home Assistant vraagt\n\nDe tegel leest de sensoren die je kiest. Voor de laatste 24 uur vraagt hij Home Assistant om de statistieken van één\nsensor (`recorder/statistics_during_period`): als je een uitleg opent, en elke tien minuten voor het vocht van een\nstudio of een galerie. Niets verlaat je huis.\n"
    },
    "changelog": {
-    "en": "# Changelog\n\n## 0.1.1 - 2026-11-14\n\n- The tile said it keeps 12 KB inside the chip, so a screen with a few other tiles refused it. It keeps next to nothing there: its parts live in the larger memory beside the chip. A screen now takes it as any other tile.\n\n## 0.1.0 - 2026-11-14\n\n- The first version. One tile for the air of a room: a verdict in the colour of the card, a ring with an arc for\n  every sensor, a cell for each value on larger tiles, a card with all of them, and an explanation of each value\n  with where it comes from, a first step and its last 24 hours. Eight kinds of room, limits of your own, and the\n  sensors of one device filled in at once. Needs plugin API 0.26.\n",
-    "nl": "# Changelog\n\n## 0.1.1 - 2026-11-14\n\n- De tegel gaf op dat hij 12 KB in de chip houdt, waardoor een scherm met een paar andere tegels hem weigerde. Hij houdt daar bijna niets: zijn onderdelen staan in het grotere geheugen naast de chip. Een scherm neemt hem nu als elke andere tegel.\n\n## 0.1.0 - 2026-11-14\n\n- De eerste versie. Eén tegel voor de lucht in een ruimte: een oordeel in de kleur van de kaart, een ring met een boog\n  per sensor, een cel per waarde op grotere tegels, een kaart met alle waarden, en uitleg per waarde met waar het\n  vandaan komt, een eerste stap en de laatste 24 uur. Acht soorten ruimtes, eigen grenzen, en de sensoren van één\n  apparaat in één keer ingevuld. Heeft plugin-API 0.26 nodig.\n"
+    "en": "# Changelog\n\n## 0.2.0 - 2026-12-12\n\n- Radon, for who measures it: choose a radon sensor (Bq/m³ or pCi/L) and it counts in the verdict and the score, with\n  its own arc, value and explanation. Fine up to 100 Bq/m³, poor from 300, or a limit of your own. Choose an average of\n  a day or longer if your sensor has one. Without a radon sensor the tile stays as it was.\n- The card on a small screen with seven sensors or more: a name no longer runs into its value, it stands above it.\n\n## 0.1.1 - 2026-11-14\n\n- The tile said it keeps 12 KB inside the chip, so a screen with a few other tiles refused it. It keeps next to nothing there: its parts live in the larger memory beside the chip. A screen now takes it as any other tile.\n\n## 0.1.0 - 2026-11-14\n\n- The first version. One tile for the air of a room: a verdict in the colour of the card, a ring with an arc for\n  every sensor, a cell for each value on larger tiles, a card with all of them, and an explanation of each value\n  with where it comes from, a first step and its last 24 hours. Eight kinds of room, limits of your own, and the\n  sensors of one device filled in at once. Needs plugin API 0.26.\n",
+    "nl": "# Changelog\n\n## 0.2.0 - 2026-12-12\n\n- Radon, voor wie het meet: kies een radonsensor (Bq/m³ of pCi/L) en hij telt mee in het oordeel en de score, met een\n  eigen boog, waarde en uitleg. Goed tot 100 Bq/m³, slecht vanaf 300, of een eigen grens. Kies een gemiddelde van een\n  dag of langer als je sensor dat heeft. Zonder radonsensor blijft de tegel zoals hij was.\n- De kaart op een klein scherm met zeven sensoren of meer: een naam loopt niet meer in zijn waarde, hij staat erboven.\n\n## 0.1.1 - 2026-11-14\n\n- De tegel gaf op dat hij 12 KB in de chip houdt, waardoor een scherm met een paar andere tegels hem weigerde. Hij houdt daar bijna niets: zijn onderdelen staan in het grotere geheugen naast de chip. Een scherm neemt hem nu als elke andere tegel.\n\n## 0.1.0 - 2026-11-14\n\n- De eerste versie. Eén tegel voor de lucht in een ruimte: een oordeel in de kleur van de kaart, een ring met een boog\n  per sensor, een cel per waarde op grotere tegels, een kaart met alle waarden, en uitleg per waarde met waar het\n  vandaan komt, een eerste stap en de laatste 24 uur. Acht soorten ruimtes, eigen grenzen, en de sensoren van één\n  apparaat in één keer ingevuld. Heeft plugin-API 0.26 nodig.\n"
    },
    "image": "store.png"
   },
@@ -15686,14 +15747,14 @@
    "label": "community",
    "status": "ok",
    "release": {
-    "version": "1.2.3",
-    "sha": "5741cf2aceb6faed40b368c39a70c9c843797bd3",
-    "date": "2026-12-02",
-    "tag": "1.2.3"
+    "version": "1.3.0",
+    "sha": "0929ce1b44c5da8f8530ab5e4d4b5f83f30e255a",
+    "date": "2026-12-11",
+    "tag": "1.3.0"
    },
    "manifest": {
     "id": "status_tile",
-    "version": "1.2.3",
+    "version": "1.3.0",
     "api": "0.26",
     "icon": "toggle-switch",
     "maintainer": "hflocki",
@@ -16121,6 +16182,13 @@
         "hint": "tint_hint"
        },
        {
+        "id": "tint_off",
+        "kind": "toggle",
+        "default": false,
+        "label": "tint_off",
+        "hint": "tint_off_hint"
+       },
+       {
         "id": "text_size",
         "kind": "choice",
         "default": "normal",
@@ -16238,6 +16306,8 @@
       "off_text_hint": "Z. B. \"Alle zu\". Leer: das Wort der Art.",
       "tint": "Kachel einfärben",
       "tint_hint": "Die ganze Kachel nimmt die Farbe an, solange die Entität an ist. Akzent wird zu Blau.",
+      "tint_off": "Auch bei AUS einfärben",
+      "tint_off_hint": "Färbt auch im Aus-Zustand die ganze Kachel ein. Kachel einfärben muss aktiv sein. Unbekannte Zustände bleiben neutral.",
       "show_name": "Namen zeigen",
       "show_name_hint": "Der Name der Kachel oder der Entität über dem Zustand.",
       "tap": "Per Tipp schalten",
@@ -16371,6 +16441,8 @@
       "off_text_hint": "Such as \"All closed\". Empty: the kind's word.",
       "tint": "Tint the tile",
       "tint_hint": "The whole tile takes the colour while the entity is on. Accent becomes blue.",
+      "tint_off": "Tint when off too",
+      "tint_off_hint": "Also fill the whole tile with the off colour. Requires Tint the tile. Unknown states stay neutral.",
       "show_name": "Show the name",
       "show_name_hint": "The tile's or the entity's name above the state.",
       "tap": "Switch on a tap",
@@ -16435,10 +16507,10 @@
     }
    },
    "readme": {
-    "en": "# Status\n\nAny Home Assistant entity as a state on a tile: a window, a door, a light, a lock, motion, a leak. The icon changes\nwith the state (an open or closed window, a light on or off), and so does the colour: an open window red, a closed one\ngreen, a light that is on yellow. Use the tile as often as you like, each with its own entity, on any size from\n1 x 1 to 4 x 2: square, the circle above and the words under it; wide, the circle beside them.\n\nEverything is set on the tile itself, in the layout's inspector, without a build:\n\n- **Entity**: a binary sensor, sensor, switch, light, input boolean, lock, cover or fan. A group works too, such as\n  `binary_sensor.group_windows`, which is on while any window is open.\n- **What it is**: window, door, garage door, gate, blinds, light, plug, motion, presence, lock, leak, smoke, appliance,\n  alarm, switch, temperature, humidity, or **Text or value** for a state shown as it is (a fuel price, a text). Its\n  icons and words. **Auto** takes it from the entity's device class.\n- **Icon**: one of 43 icons, such as money, a charging station, a gauge, a tank or a bin. **Auto** takes the entity's\n  own icon from Home Assistant when it is one of them, else the kind's.\n- **Colour when on** and **Colour when off**: red, orange, yellow, green, blue, purple, the accent, or grey for none.\n  **Auto** takes the kind's.\n- **Word when on** and **Word when off**: your own, such as \"All closed\"; empty takes the kind's. For a value or a\n  text, **Word when on** is the name above it, such as \"Diesel\"; the value stays as it is.\n- **Tint the tile**: the whole tile, edge to edge, takes the colour while the entity is on, as one of the screen's\n  card colours. The icon and the words then take the ink, so they read on it. The accent takes blue.\n- **Text size**: Normal, Large or Extra large, for a large screen or one read from across the room. A long name or\n  state still steps down a size to fit.\n- **Show the name** and **Show the state**: both off, and the tile shows only its icon.\n- **Switch on a tap** for a light, a switch or a cover.\n\nA sensor with a number shows it with its unit, in the tile's **Colour when on** (grey on Auto).\n\n## Set up\n\n1. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen and build it once.\n2. In **Layout**, place a **Status** tile, choose its entity in the inspector and set what it is and its colours.\n   Place as many as you like.\n3. For **Switch on a tap**, the screen must be allowed to perform actions (Home Assistant, the ESPHome device's\n   options).\n\n## Good to know\n\n- A long entity name: give the tile its own, shorter name in the layout's inspector; the tile takes it instead.\n- One entity per tile. For several windows at once, make a group in Home Assistant (Settings, Helpers, Group) and\n  choose the group.\n\n## A hobby project\n\nThis plugin is a private, non-commercial hobby project. I build and maintain it in my spare time and share it\nfree of charge as open source under the [MIT License](LICENSE). It is free and will stay free: there is no paid\nversion, no paid feature and no paid support.\n\nBug reports and ideas are welcome, but please keep in mind:\n\n- There is no support and no guaranteed response time. I answer when I find the time, which can take days or weeks.\n- Not every request gets built. I add what fits the plugin and what I can keep working over time.\n- Pull requests are welcome; for a larger change, open an issue first so we can agree on the way.\n\n### No warranty, no liability\n\nThe plugin is provided \"as is\", without any warranty and without guaranteed support, updates or fixes. You use it at\nyour own risk. To the extent permitted by law, I accept no liability for any damage or data loss resulting from its\nuse. The full terms are in the [MIT License](LICENSE).\n\n### Buy me a coffee\n\nIf the plugin is useful to you and you would like to say thanks, you are welcome to buy me a coffee. A donation is\nentirely voluntary: it is a thank-you, not a payment. It does not buy support, features, a response time or any other\nservice, and the plugin stays exactly the same for everyone, whether they donate or not.\n\n[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=hflocki&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/hflocki)\n\n☕ [buymeacoffee.com/hflocki](https://www.buymeacoffee.com/hflocki)\n"
+    "en": "# Status\n\nAny Home Assistant entity as a state on a tile: a window, a door, a light, a lock, motion, a leak. The icon changes\nwith the state (an open or closed window, a light on or off), and so does the colour: an open window red, a closed one\ngreen, a light that is on yellow. Use the tile as often as you like, each with its own entity, on any size from\n1 x 1 to 4 x 2: square, the circle above and the words under it; wide, the circle beside them.\n\nEverything is set on the tile itself, in the layout's inspector, without a build:\n\n- **Entity**: a binary sensor, sensor, switch, light, input boolean, lock, cover or fan. A group works too, such as\n  `binary_sensor.group_windows`, which is on while any window is open.\n- **What it is**: window, door, garage door, gate, blinds, light, plug, motion, presence, lock, leak, smoke, appliance,\n  alarm, switch, temperature, humidity, or **Text or value** for a state shown as it is (a fuel price, a text). Its\n  icons and words. **Auto** takes it from the entity's device class.\n- **Icon**: one of 43 icons, such as money, a charging station, a gauge, a tank or a bin. **Auto** takes the entity's\n  own icon from Home Assistant when it is one of them, else the kind's.\n- **Colour when on** and **Colour when off**: red, orange, yellow, green, blue, purple, the accent, or grey for none.\n  **Auto** takes the kind's.\n- **Word when on** and **Word when off**: your own, such as \"All closed\"; empty takes the kind's. For a value or a\n  text, **Word when on** is the name above it, such as \"Diesel\"; the value stays as it is.\n- **Tint the tile**: the whole tile, edge to edge, takes the colour while the entity is on, as one of the screen's\n  card colours. The icon and the words then take the ink, so they read on it. The accent takes blue.\n- **Tint when off too**: also fill the card with the off colour when Tint the tile is enabled. Off by default.\n  Unknown or unavailable states return to the card colour chosen in the editor; grey still means no tint.\n- **Text size**: Normal, Large or Extra large, for a large screen or one read from across the room. A long name or\n  state still steps down a size to fit.\n- **Show the name** and **Show the state**: both off, and the tile shows only its icon.\n- **Switch on a tap** for a light, a switch or a cover.\n\nA sensor with a number shows it with its unit, in the tile's **Colour when on** (grey on Auto).\n\n## Set up\n\n1. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen and build it once.\n2. In **Layout**, place a **Status** tile, choose its entity in the inspector and set what it is and its colours.\n   Place as many as you like.\n3. For **Switch on a tap**, the screen must be allowed to perform actions (Home Assistant, the ESPHome device's\n   options).\n\n## Good to know\n\n- A long entity name: give the tile its own, shorter name in the layout's inspector; the tile takes it instead.\n- One entity per tile. For several windows at once, make a group in Home Assistant (Settings, Helpers, Group) and\n  choose the group.\n\n## A hobby project\n\nThis plugin is a private, non-commercial hobby project. I build and maintain it in my spare time and share it\nfree of charge as open source under the [MIT License](LICENSE). It is free and will stay free: there is no paid\nversion, no paid feature and no paid support.\n\nBug reports and ideas are welcome, but please keep in mind:\n\n- There is no support and no guaranteed response time. I answer when I find the time, which can take days or weeks.\n- Not every request gets built. I add what fits the plugin and what I can keep working over time.\n- Pull requests are welcome; for a larger change, open an issue first so we can agree on the way.\n\n### No warranty, no liability\n\nThe plugin is provided \"as is\", without any warranty and without guaranteed support, updates or fixes. You use it at\nyour own risk. To the extent permitted by law, I accept no liability for any damage or data loss resulting from its\nuse. The full terms are in the [MIT License](LICENSE).\n\n### Buy me a coffee\n\nIf the plugin is useful to you and you would like to say thanks, you are welcome to buy me a coffee. A donation is\nentirely voluntary: it is a thank-you, not a payment. It does not buy support, features, a response time or any other\nservice, and the plugin stays exactly the same for everyone, whether they donate or not.\n\n[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=hflocki&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/hflocki)\n\n☕ [buymeacoffee.com/hflocki](https://www.buymeacoffee.com/hflocki)\n"
    },
    "changelog": {
-    "en": "# Changelog\n\n## 1.2.3\n- \"Tint the tile\" fills the whole tile, edge to edge: the tint stopped at the card's padding and left an\n  uncoloured band around it. It now takes one of the screen's card colours (red, orange, yellow, green, blue, purple;\n  the accent takes blue), and the icon and the words take the ink on it, so they stay readable. Plugin API 0.26.\n\n## 1.2.2\n- For a value or text, \"Word when on\" is now the name above it, such as \"Diesel\", and the value stays as it is. The\n  `{state}` template of 1.2.0 is gone.\n\n## 1.2.1\n- A tile with neither the name nor the state shows its icon without empty labels lying outside it.\n- The first release with everything of 1.2.0: the kind \"Text or value\", the \"Icon\" choice and \"Show the state\".\n\n## 1.2.0\n- New kind \"Text or value\": the state as it is, such as a fuel price or a text, without on and off.\n- A value or text takes the tile's \"Colour when on\" (grey on Auto, as before), and its \"Word when on\" as a template:\n  `{state}` stands for the value, \"Diesel {state}\".\n- New option \"Icon\": one of 43 icons, or Auto, which takes the entity's own icon from Home Assistant when it is one of\n  them, else the kind's.\n- New toggle \"Show the state\": off, with \"Show the name\" off too, the tile shows only its icon.\n\n## 1.1.0\n- New tile option \"Text size\": Normal, Large or Extra large. The name and the state take the screen's larger fonts, and\n  the name a darker colour, for large screens such as a 10-inch panel. A long name or state still steps down to fit.\n\n## 1.0.2\n- New kinds: temperature and humidity, with a thermometer and a drop; Auto finds them by the device class.\n- The picture on the Plugins page shows a door, windows, a light, a washer, a garage, a lock, motion, a temperature\n  and a leak sensor.\n\n## 1.0.1\n- The icon sits inside its circle as one part, and an idle circle is lighter, so the grey icon reads in the light look too.\n- Amber and yellow words and icons take the ink on the light look, where they were too faint to read; the dark look keeps its colours.\n\n## 1.0.0\n- First version: one entity per tile as a state, with icons, words and colours by its kind (window, door, light, lock,\n  motion and more), chosen on the tile without a build.\n"
+    "en": "# Changelog\n\n## 1.3.0\n- New option \"Tint when off too\": fill the whole tile with the off colour as well as the on colour.\n  Off by default; existing tiles keep their behaviour. Unknown or unavailable states are not tinted.\n\n## 1.2.3\n- \"Tint the tile\" fills the whole tile, edge to edge: the tint stopped at the card's padding and left an\n  uncoloured band around it. It now takes one of the screen's card colours (red, orange, yellow, green, blue, purple;\n  the accent takes blue), and the icon and the words take the ink on it, so they stay readable. Plugin API 0.26.\n\n## 1.2.2\n- For a value or text, \"Word when on\" is now the name above it, such as \"Diesel\", and the value stays as it is. The\n  `{state}` template of 1.2.0 is gone.\n\n## 1.2.1\n- A tile with neither the name nor the state shows its icon without empty labels lying outside it.\n- The first release with everything of 1.2.0: the kind \"Text or value\", the \"Icon\" choice and \"Show the state\".\n\n## 1.2.0\n- New kind \"Text or value\": the state as it is, such as a fuel price or a text, without on and off.\n- A value or text takes the tile's \"Colour when on\" (grey on Auto, as before), and its \"Word when on\" as a template:\n  `{state}` stands for the value, \"Diesel {state}\".\n- New option \"Icon\": one of 43 icons, or Auto, which takes the entity's own icon from Home Assistant when it is one of\n  them, else the kind's.\n- New toggle \"Show the state\": off, with \"Show the name\" off too, the tile shows only its icon.\n\n## 1.1.0\n- New tile option \"Text size\": Normal, Large or Extra large. The name and the state take the screen's larger fonts, and\n  the name a darker colour, for large screens such as a 10-inch panel. A long name or state still steps down to fit.\n\n## 1.0.2\n- New kinds: temperature and humidity, with a thermometer and a drop; Auto finds them by the device class.\n- The picture on the Plugins page shows a door, windows, a light, a washer, a garage, a lock, motion, a temperature\n  and a leak sensor.\n\n## 1.0.1\n- The icon sits inside its circle as one part, and an idle circle is lighter, so the grey icon reads in the light look too.\n- Amber and yellow words and icons take the ink on the light look, where they were too faint to read; the dark look keeps its colours.\n\n## 1.0.0\n- First version: one entity per tile as a state, with icons, words and colours by its kind (window, door, light, lock,\n  motion and more), chosen on the tile without a build.\n"
    },
    "image": "store.png"
   },
