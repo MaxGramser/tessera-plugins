@@ -1,12 +1,13 @@
 {
  "format": 1,
  "likes": {
-  "air_quality": 9,
+  "air_quality": 10,
   "av_wall_panel_controls": 3,
   "bt_proxy": 3,
   "buienradar": 8,
   "cinema": 2,
   "creality": 1,
+  "cronotermostato": 1,
   "custom_card": 38,
   "dwd_rain": 6,
   "electricity_price": 8,

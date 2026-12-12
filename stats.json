@@ -2,7 +2,7 @@
  "format": 1,
  "plugins": {
   "air_quality": {
-   "likes": 9,
+   "likes": 10,
    "rating": 4.5,
    "ratings": 36,
    "homes": 39
@@ -33,8 +33,8 @@
   },
   "code_lock": {
    "likes": 0,
-   "rating": 4.6,
-   "ratings": 5,
+   "rating": 4.5,
+   "ratings": 6,
    "homes": 13
   },
   "countdown": {
@@ -48,6 +48,12 @@
    "rating": 4.7,
    "ratings": 3,
    "homes": 7
+  },
+  "cronotermostato": {
+   "likes": 1,
+   "rating": null,
+   "ratings": 0,
+   "homes": 0
   },
   "custom_card": {
    "likes": 38,
@@ -112,7 +118,7 @@
   "ora": {
    "likes": 20,
    "rating": 4.7,
-   "ratings": 49,
+   "ratings": 50,
    "homes": 78
   },
   "ov_departures": {
@@ -137,7 +143,7 @@
    "likes": 5,
    "rating": 4.7,
    "ratings": 18,
-   "homes": 34
+   "homes": 33
   },
   "plane_radar": {
    "likes": 8,
@@ -156,6 +162,12 @@
    "rating": null,
    "ratings": 0,
    "homes": 0
+  },
+  "power_origin": {
+   "likes": 0,
+   "rating": null,
+   "ratings": 0,
+   "homes": 1
   },
   "radio": {
    "likes": 1,
@@ -185,7 +197,7 @@
    "likes": 15,
    "rating": 4.7,
    "ratings": 76,
-   "homes": 77
+   "homes": 76
   },
   "sweden_public_transport": {
    "likes": 1,
