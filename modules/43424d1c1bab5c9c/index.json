@@ -1,6 +1,6 @@
 {
  "abi": "43424d1c1bab5c9c",
- "built": "2026-12-12T14:29:49Z",
+ "built": "2026-12-12T15:52:16Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -156,6 +156,10 @@
    "0.1.2": {
     "bytes": 36710,
     "sha256": "5a324a6b6733425d5d648df46f44c81815197771910531d4473c477ab2b14f5c"
+   },
+   "0.2.0": {
+    "bytes": 41670,
+    "sha256": "a9fdfa296024dd7b794f15e939257c16e80ed874dc7b129750e38eb2f8325ba8"
    }
   },
   "pv_overview": {
@@ -258,7 +262,8 @@
   },
   "sd_photos": {
    "0.1.0": "sd_photos needs or brings hardware (sd_card): it shows on a screen only.",
-   "0.1.1": "sd_photos needs or brings hardware (sd_card): it shows on a screen only."
+   "0.1.1": "sd_photos needs or brings hardware (sd_card): it shows on a screen only.",
+   "0.1.2": "sd_photos needs or brings hardware (sd_card): it shows on a screen only."
   },
   "tankerkoenig": {
    "1.2.0": "tankerkoenig has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
@@ -291,5 +296,5 @@
    "0.4.0": "world_clock has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   }
  },
- "tessera": "b4506368e0d86a218a201b4a1cd248085c0b671f"
+ "tessera": "5efca6e14e38b75118b986f5ff91b994a7dc97ba"
 }
