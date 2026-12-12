@@ -1,0 +1,41 @@
+{
+  "_meta": {
+    "name": "Nederlands"
+  },
+  "screen": {
+    "no_card": "Stop een SD-kaart met foto's in het scherm",
+    "no_folder": "Deze map staat niet op de SD-kaart",
+    "no_photos": "Geen JPEG-foto's in deze map",
+    "unreadable": "Deze SD-kaart is niet te lezen. Formatteer hem als exFAT of FAT32",
+    "no_slot": "Dit scherm heeft geen SD-kaartslot",
+    "no_pictures": "Dit scherm toont geen foto's"
+  },
+  "app": {
+    "name": "SD-foto's",
+    "summary": "Een fotolijst zonder netwerk: de foto's op de SD-kaart in het scherm, op een tegel of als schermbeveiliging.",
+    "tile_name": "SD-foto's",
+    "tile_example": "De foto's uit de map Vakantie, elke minuut een nieuwe",
+    "saver_name": "SD-foto's",
+    "saver_example": "De foto's van de SD-kaart over het hele scherm",
+    "folder": "Map",
+    "folder_hint": "De map op de SD-kaart, zoals /Vakantie. / is de hele kaart. Mappen daarin tellen mee.",
+    "seconds": "Seconden per foto",
+    "seconds_hint": "Hoe lang elke foto blijft staan.",
+    "order": "Volgorde",
+    "order_hint": "Willekeurig toont elke foto één keer voordat er een terugkomt.",
+    "shuffled": "Willekeurig",
+    "by_name": "Op naam",
+    "fit": "Bijsnijden",
+    "fit_hint": "Automatisch vult het vlak als de foto ongeveer dezelfde vorm heeft, en toont anders de hele foto.",
+    "fit_cover": "Altijd vullen",
+    "fit_contain": "Nooit bijsnijden",
+    "fit_auto": "Automatisch",
+    "clock": "Klok",
+    "clock_hint": "De tijd en de datum klein in een hoek, over de foto.",
+    "clock_none": "Geen",
+    "bottom_left": "Linksonder",
+    "bottom_right": "Rechtsonder",
+    "top_left": "Linksboven",
+    "top_right": "Rechtsboven"
+  }
+}

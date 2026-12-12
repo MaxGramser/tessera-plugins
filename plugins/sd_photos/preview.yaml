@@ -1,0 +1,5 @@
+# What tools/preview.py shows (docs/PREVIEW.md): the bench has no SD card, so the tile says so.
+tiles:
+  - tile: photos
+    name: No card
+    sizes: [2x2, 1x1]

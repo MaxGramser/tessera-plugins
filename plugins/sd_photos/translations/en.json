@@ -1,0 +1,41 @@
+{
+  "_meta": {
+    "name": "English"
+  },
+  "screen": {
+    "no_card": "Put an SD card with photos in the screen",
+    "no_folder": "This folder is not on the SD card",
+    "no_photos": "No JPEG photos in this folder",
+    "unreadable": "This SD card cannot be read. Format it as exFAT or FAT32",
+    "no_slot": "This screen has no SD card slot",
+    "no_pictures": "This screen shows no pictures"
+  },
+  "app": {
+    "name": "SD photos",
+    "summary": "A photo frame that needs no network: the photos on the SD card in the screen, on a tile or as the screensaver.",
+    "tile_name": "SD photos",
+    "tile_example": "The photos of the folder Holiday, a new one every minute",
+    "saver_name": "SD photos",
+    "saver_example": "The photos of the SD card over the whole glass",
+    "folder": "Folder",
+    "folder_hint": "The folder on the SD card, such as /Holiday. / is the whole card. Folders inside it count too.",
+    "seconds": "Seconds per photo",
+    "seconds_hint": "How long each photo stands.",
+    "order": "Order",
+    "order_hint": "Shuffled shows every photo once before any comes again.",
+    "shuffled": "Shuffled",
+    "by_name": "By name",
+    "fit": "Crop",
+    "fit_hint": "Automatic fills the place when the photo is about its shape, and shows the whole photo when it is not.",
+    "fit_cover": "Always fill",
+    "fit_contain": "Never crop",
+    "fit_auto": "Automatic",
+    "clock": "Clock",
+    "clock_hint": "The time and the date small in a corner, over the photo.",
+    "clock_none": "None",
+    "bottom_left": "Bottom left",
+    "bottom_right": "Bottom right",
+    "top_left": "Top left",
+    "top_right": "Top right"
+  }
+}

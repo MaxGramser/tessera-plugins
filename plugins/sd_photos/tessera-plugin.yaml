@@ -1,0 +1,53 @@
+# SD photos: a photo frame that needs no network (plugin API 0.33, docs/FIRMWARE_API.md "The SD card"). The photos of a
+# folder of the SD card in the screen, one after the other, on a tile or over the whole screensaver. The smallest plugin
+# with `tessera::sd`: a folder that is listed, and an address of a file for a place. docs/MANIFEST.md has every field.
+id: sd_photos
+version: 0.1.0
+api: "0.33"
+icon: image
+maintainer: MaxGramser
+license: MIT
+stage: example
+topics: [photos]
+requires:
+  esphome: 2026.6.2
+  # A board whose SD slot Tessera drives.
+  features: [sd_card]
+boards: any
+flash_kb: 6
+
+tiles:
+  - id: photos
+    name: tile_name
+    icon: image
+    sizes: { min: 1x1, max: 6x6, full: true }
+    memory: 900
+    pictures: 1
+    example: tile_example
+    options:
+      - { id: folder, kind: text, label: folder, hint: folder_hint, default: "/" }
+      - { id: seconds, kind: number, label: seconds, hint: seconds_hint, default: 60, min: 10, max: 3600 }
+      - { id: order, kind: choice, label: order, hint: order_hint, default: shuffled,
+          choices: [{ value: shuffled, label: shuffled }, { value: by_name, label: by_name }] }
+      - { id: fit, kind: choice, label: fit, hint: fit_hint, default: auto,
+          choices: [{ value: auto, label: fit_auto }, { value: cover, label: fit_cover }, { value: contain, label: fit_contain }] }
+
+savers:
+  # A step of its own in the screensaver: the photos over the whole glass.
+  - id: frame
+    name: saver_name
+    icon: image
+    step: own
+    when: always
+    memory: 1100
+    pictures: 1
+    example: saver_example
+    options:
+      - { id: folder, kind: text, label: folder, hint: folder_hint, default: "/" }
+      - { id: seconds, kind: number, label: seconds, hint: seconds_hint, default: 60, min: 10, max: 3600 }
+      - { id: order, kind: choice, label: order, hint: order_hint, default: shuffled,
+          choices: [{ value: shuffled, label: shuffled }, { value: by_name, label: by_name }] }
+      - { id: fit, kind: choice, label: fit, hint: fit_hint, default: auto,
+          choices: [{ value: auto, label: fit_auto }, { value: cover, label: fit_cover }, { value: contain, label: fit_contain }] }
+      - { id: clock, kind: choice, label: clock, hint: clock_hint, default: none,
+          choices: [{ value: none, label: clock_none }, { value: bottom_left, label: bottom_left }, { value: bottom_right, label: bottom_right }, { value: top_left, label: top_left }, { value: top_right, label: top_right }] }

@@ -87,7 +87,7 @@ fetch:
       label: [LinePublicNumber, DestinationName50]
 ```
 
-It names `api: "0.7"` and builds on today's core, which offers plugin API 0.32: no minor after 0.7 changed a name
+It names `api: "0.7"` and builds on today's core, which offers plugin API 0.33: no minor after 0.7 changed a name
 ([FIRMWARE_API.md](FIRMWARE_API.md), "Versions"). The fetch is plain `http` because OVapi offers nothing else and the
 fetch carries no secret.
 
@@ -109,7 +109,7 @@ fetch carries no secret.
 |---|---|---|
 | `id` | yes | The plugin's id. Unique in the index, the same as its folder and its component, and never changed. |
 | `version` | yes | Three numbers, `1.0.0`. Raise it for every change that reaches screens, and give it a `## 1.0.0` heading with its lines at the top of `CHANGELOG.md` ([MAKING_A_PLUGIN.md](MAKING_A_PLUGIN.md#the-changelog)). |
-| `api` | yes | The plugin API it was written for, as major and minor in quotes: `"0.8"`; the plugin API 0.32 is the one the core offers now (on Tessera's dev branch; the release has an older one until the next). Without quotes YAML reads a number, which the check refuses. It builds on a core with the same major and at least that minor, unless a minor after its own up to the core's is listed as a break (0.4, where a name changed its meaning; a form a minor takes away, as 0.24 did four, fails in the compiler at its call instead); `tools/check.py` refuses an `api` newer than the core it checks against, and one from before such a minor ([FIRMWARE_API.md](FIRMWARE_API.md), "Versions"). |
+| `api` | yes | The plugin API it was written for, as major and minor in quotes: `"0.8"`; the plugin API 0.33 is the one the core offers now (on Tessera's dev branch; the release has an older one until the next). Without quotes YAML reads a number, which the check refuses. It builds on a core with the same major and at least that minor, unless a minor after its own up to the core's is listed as a break (0.4, where a name changed its meaning; a form a minor takes away, as 0.24 did four, fails in the compiler at its call instead); `tools/check.py` refuses an `api` newer than the core it checks against, and one from before such a minor ([FIRMWARE_API.md](FIRMWARE_API.md), "Versions"). |
 | `icon` | yes | <a id="icon"></a>A Material Design Icons name from Tessera's icon set (`screen_manager/app/tile_icons.py` in the Tessera repository, such as `bus`, `train`, `calendar`, `thermometer`, `lightbulb`). The screen's icon font holds only that set. Tiles and top bar items take it when they name no icon of their own. |
 | `maintainer` | yes | The GitHub name of whoever looks after the plugin, 1 to 39 characters. `tools/check.py` refuses the template's `your-github-name` in any folder but `template/`. |
 | `license` | yes | An SPDX name that goes with AGPL-3.0: `MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `MPL-2.0`, `LGPL-2.1-or-later`, `LGPL-3.0-or-later`, `GPL-3.0-or-later`, `GPL-3.0-only`, `AGPL-3.0-or-later`, `AGPL-3.0-only`, `Unlicense`, `0BSD`, `CC0-1.0`. |
@@ -172,6 +172,7 @@ whichever plugin or board brings it, the way ESPHome's own voice assistant takes
 | `media_player` | `media_player:` | `ts_media_player` | 0.7 |
 | `camera` | `esp_video_camera:` | `ts_camera` | 0.8 |
 | `camera_sensor` | none: a board's own | `${CAMERA_I2C}`, the I2C bus of the sensor | 0.8 |
+| `sd_card` | none: a board's own | none: `tessera::sd` in the C++ ([FIRMWARE_API.md](FIRMWARE_API.md), "The SD card") | 0.33 |
 
 - **Bringing one.** `provides: [speaker]`, and `plugin.yaml` makes that component with exactly that id
   (`speaker: - platform: i2s_audio` with `id: ts_speaker`). `tools/check.py` checks it.
@@ -517,7 +518,7 @@ most 4. A manifest with `savers` names `api: "0.14"` or later.
 | `memory` | yes | What the saver costs while it is on the glass, a whole number of bytes from 64 to 16384, as a tile's `memory`: about 100 a label, 80 a block. |
 | `pictures` | no | Places for pictures, 0 to 8 (default 0): how many the saver makes at most with `ui::picture`. The address `step:` is the step's own picture (the cover of the music, the photo of the photos), for a face of `media` or `photos`; any other address is on a host of `permissions.network`, or Home Assistant's own picture of a step of its own's entity. |
 | `taps` | no | `true` when the saver has parts made with `ui::takes_taps`, which a finger taps without waking the screen (default `false`): keys of a player, a switch. Say it whenever the code calls `ui::takes_taps`. |
-| `moves` | no | Read no more (up to plugin API 0.32 it kept the screen from moving the saver against burn-in). Every saver now stands still, edge to edge. |
+| `moves` | no | Read no more (up to API 0.32 it kept the screen from moving the saver against burn-in). Every saver now stands still, edge to edge. |
 | `backdrop` | no | (0.14) `true` for a face of the music or the photos that draws over the step's own picture: the screen shows the cover or the photo over the whole glass under the saver, the photo moving slowly when the person chose Motion: Slow, and the saver's glass is clear. Only for `step: media` or `photos`. |
 | `options` | no | At most 12 options the Screensaver card shows for it, as a tile's (above). The saver reads them in `SaverContext::options`; an option the person never touched may be missing there, so the C++ reads each with its default. |
 | `example` | no | Text key: a line the editor shows for it. |
@@ -525,7 +526,8 @@ most 4. A manifest with `savers` names `api: "0.14"` or later.
 | `domains`, `attributes`, `fields` | only `own` | The entity the step belongs to, as a tile's (above): the Screensaver card offers the entities of those domains, and the step gets its state, name, attributes and fields. `attributes` and `fields` need `domains`. |
 | `when` | only `own` | When the step has something to show: `always` (default), `data` (its fetch has an answer; needs `data`), or `{ state: [rainy, pouring] }` (its entity is in one of these states; needs `domains`, at most 16 states). While it has nothing, the app goes on to the next step. |
 
-A step of its own has `data`, `domains` or both. A face has none of `data`, `domains`, `attributes`, `fields` and
+A step of its own has `data`, `domains` or both, or neither with `when: always` written out (0.33): it then draws from
+what the screen has itself, such as its SD card. A face has none of `data`, `domains`, `attributes`, `fields` and
 `when`: it draws from its step, whose contract is in [FIRMWARE_API.md](FIRMWARE_API.md), "A screensaver".
 
 A face of the clock, which every screen has (the CYD too):

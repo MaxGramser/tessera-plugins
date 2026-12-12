@@ -85,7 +85,9 @@ API_PARTS = [((0, 9), re.compile(r'Font::DIGITS|\bui::covers\s*\(|Tone::GOOD|\bu
              ((0, 30), re.compile(r'\bui::marquee\s*\('), 'a line that rolls (ui::marquee)'),
              # More fields of a wish (docs/FIRMWARE_API.md, "Values a finger changes").
              ((0, 31), re.compile(r'\bWish::(?:SHUFFLE|REPEAT|VOLUME|OPTION|NUMBER|TEMPERATURE|HVAC_MODE|FAN_MODE|SWING_MODE|HUMIDIFIER_MODE)\b'),
-              'the fields of tessera::wish besides PLAYING, MUTED and ON_OFF')]
+              'the fields of tessera::wish besides PLAYING, MUTED and ON_OFF'),
+             # The SD card (docs/FIRMWARE_API.md, "The SD card").
+             ((0, 33), re.compile(r'\b(?:tessera::sd\b|sd::(?:card|address)\s*\(|sd::(?:Folder|File)\b)'), 'the SD card (tessera::sd)')]
 
 # Forms of the C++ API a minor took away (docs/FIRMWARE_API.md, "Versions"): a plugin that still uses one fails its
 # screen's build at that call on a core of that minor or later, whatever its `api` says, since such a minor is not in
