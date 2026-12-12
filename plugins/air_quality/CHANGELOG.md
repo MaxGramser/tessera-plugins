@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 - 2026-12-12
+
+- Radon, for who measures it: choose a radon sensor (Bq/m³ or pCi/L) and it counts in the verdict and the score, with
+  its own arc, value and explanation. Fine up to 100 Bq/m³, poor from 300, or a limit of your own. Choose an average of
+  a day or longer if your sensor has one. Without a radon sensor the tile stays as it was.
+- The card on a small screen with seven sensors or more: a name no longer runs into its value, it stands above it.
+
 ## 0.1.1 - 2026-11-14
 
 - The tile said it keeps 12 KB inside the chip, so a screen with a few other tiles refused it. It keeps next to nothing there: its parts live in the larger memory beside the chip. A screen now takes it as any other tile.

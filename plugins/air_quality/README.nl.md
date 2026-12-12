@@ -1,7 +1,7 @@
 # Luchtkwaliteit
 
 Eén tegel die zegt hoe de lucht in een ruimte is. Je kiest de sensoren van de ruimte (een AirGradient ONE, of elke
-CO2-, fijnstof-, VOC-, NOx-, temperatuur- en vochtsensor die Home Assistant heeft) en wat voor ruimte het is. De tegel
+CO2-, fijnstof-, VOC-, NOx-, radon-, temperatuur- en vochtsensor die Home Assistant heeft) en wat voor ruimte het is. De tegel
 geeft één oordeel, laat zien welke waarde afwijkt en noemt een eerste stap.
 
 - **De kaart is het oordeel.** Groen zolang alles goed is, geel als een waarde matig is, rood als er een slecht is.
@@ -48,12 +48,16 @@ Wat goed is, per soort ruimte:
   is relatief aan de ruimte zelf: 100 is het gemiddelde van de laatste dag, dus hij zegt "meer dan normaal", niet
   hoeveel. Een VOC-sensor in ppb is goed tot 220, een in µg/m³ tot 300.
 - **NOx als index** is goed tot 20.
+- **Radon** is goed tot 100 Bq/m³ en slecht vanaf 300, in elke soort ruimte. Een sensor in pCi/L wordt omgerekend (2,7
+  en 8,1); je eigen grens is in Bq/m³. Deze grenzen gelden voor het gemiddelde van een jaar, en radon gaat per uur op
+  en neer, dus kies een gemiddelde van een dag of langer als je sensor dat heeft. Zonder radonsensor zie je niets van
+  radon en telt het niet mee.
 - **Een muziekstudio en een galerie beoordelen ook hoe gelijk het vocht bleef**: hoe ver het in 24 uur bewoog. Een
   studio is goed tot 15 punten en slecht vanaf 30, een galerie goed tot 10 en slecht vanaf 20. Hout en papier lijden
   meer van vocht dat beweegt dan van vocht dat er net naast zit. Het heeft een vochtsensor met statistieken in Home
   Assistant nodig (elke sensor met een state class heeft die).
 
-De getallen volgen wat de Wereldgezondheidsorganisatie (fijnstof), het Duitse Umweltbundesamt (CO2 onder 1000 ppm,
+De getallen volgen wat de Wereldgezondheidsorganisatie (fijnstof, radon), het Duitse Umweltbundesamt (CO2 onder 1000 ppm,
 VOC), de WELL-standaard en onderzoek naar slaap en werk (CO2 onder 800 ppm), het Bizot Green Protocol van musea (16 tot
 25 °C, 40 tot 60 %, hooguit 10 punten vocht in 24 uur) en de bouwers van gitaren en piano's (45 tot 55 %) zeggen. Waar
 ze het oneens zijn, neemt de tegel het midden.

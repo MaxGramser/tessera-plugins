@@ -17,14 +17,14 @@ namespace ui = tessera::ui;
 // The model: what is measured, what counts as good in a kind of room, and the verdict. No LVGL in this part.
 // ---------------------------------------------------------------------------------------------------------------------
 
-enum Measure : uint8_t { CO2, PM25, PM10, VOC, NOX, TEMP, HUM, SWING, MEASURES };
+enum Measure : uint8_t { CO2, PM25, PM10, VOC, NOX, RADON, TEMP, HUM, SWING, MEASURES };
 enum Level : uint8_t { GOOD, FAIR, POOR };
 
 // The option of the tile that names each measure's sensor, and the text key of its name. SWING has no sensor of its
 // own: it is how far the humidity moved in the last 24 hours, for rooms where an even climate counts.
-static const char *const KEY[MEASURES] = {"co2", "pm25", "pm10", "voc", "nox", "temperature", "humidity", "swing"};
-// molecule-co2, air-filter, air-filter, molecule, fire, thermometer, water-percent, gauge; the leaf of air that is fine.
-static const uint32_t ICON[MEASURES] = {0xF07E4, 0xF0D43, 0xF0D43, 0xF0BAC, 0xF0238, 0xF050F, 0xF058E, 0xF029A};
+static const char *const KEY[MEASURES] = {"co2", "pm25", "pm10", "voc", "nox", "radon", "temperature", "humidity", "swing"};
+// molecule-co2, air-filter, air-filter, molecule, fire, radioactive, thermometer, water-percent, gauge; the leaf of air that is fine.
+static const uint32_t ICON[MEASURES] = {0xF07E4, 0xF0D43, 0xF0D43, 0xF0BAC, 0xF0238, 0xF043C, 0xF050F, 0xF058E, 0xF029A};
 
 // A measure's scale. One-sided (CO2, dust): fine from `fair_lo` (where the scale starts) up to `fair_hi`, fair up to
 // `poor_hi`, and the scale ends at `end_hi`. Two-sided (temperature, humidity): fine between fair_lo and fair_hi, fair
@@ -58,6 +58,9 @@ static const Profile PROFILES[] = {
 // A VOC sensor says an index (Sensirion: 100 is the room's own average), parts per billion or micrograms.
 static const Band VOC_INDEX = up(100, 150, 250, 400), VOC_PPB = up(0, 220, 660, 2200), VOC_UG = up(0, 300, 1000, 3000);
 static const Band NOX_INDEX = up(1, 20, 150, 300);
+// Radon in Bq/m³, the same in every room: the World Health Organization's reference level and the most it accepts.
+static const Band RADON_BQ = up(0, 100, 300, 1000);
+static constexpr float BQ_PER_PCI = 37;   // a sensor may say picocuries per litre: 1 pCi/L is 37 Bq/m³
 
 struct Reading {
   bool chosen = false, valid = false;
@@ -71,6 +74,17 @@ struct Reading {
   char text[12] = "";  // the value as words
   char unit[12] = "";
 };
+
+// The decimals a measure's value is shown with: one for a temperature, and for radon in pCi/L, where fine ends at 2.7.
+static const char *digits(int measure, const char *unit) {
+  return measure == TEMP || (measure == RADON && strstr(unit, "pCi")) ? "%.1f" : "%.0f";
+}
+// A unit as a font can write it: plain letters where it lacks the sign, nothing where there is no plain form.
+static std::string plain_unit(const std::string &unit, Font f) {
+  if (ui::covers(unit, f)) return unit;
+  if (unit.find("Bq/m") != std::string::npos) return "Bq/m3";
+  return unit.find("g/m") != std::string::npos ? "ug/m3" : "";
+}
 
 static float steps(float v, float a, float b, float c, float d) {
   if (v <= a) return 0;
@@ -181,6 +195,10 @@ struct Air {
         case PM25: base = &profile->pm25; break;
         case PM10: base = &profile->pm10; break;
         case NOX: base = &NOX_INDEX; break;
+        case RADON:
+          base = &RADON_BQ;
+          if (strstr(unit, "pCi")) mul[i] = BQ_PER_PCI;
+          break;
         case HUM: base = &profile->hum; break;
         case TEMP:
           base = &profile->temp;
@@ -195,7 +213,7 @@ struct Air {
       }
       band[i] = tuned(*base, low[i], high[i]);
       judge(m, band[i], v * mul[i] + add[i]);
-      snprintf(m.text, sizeof(m.text), i == TEMP ? "%.1f" : "%.0f", v);
+      snprintf(m.text, sizeof(m.text), digits(i, unit), v);
       snprintf(m.unit, sizeof(m.unit), "%s", i == TEMP ? "°" : unit);
     }
     settle();
@@ -230,7 +248,7 @@ struct Air {
     for (int i = 0; i < MEASURES; ++i)
       if (r[i].chosen) out[n++] = i;
     if (off_first) {
-      static const uint8_t RANK[MEASURES] = {0, 1, 7, 5, 6, 3, 2, 4};   // CO2, PM2.5, humidity, temperature, swing, VOC, NOx, PM10
+      static const uint8_t RANK[MEASURES] = {0, 1, 8, 6, 7, 4, 3, 2, 5};   // CO2, PM2.5, humidity, temperature, radon, swing, VOC, NOx, PM10
       std::stable_sort(out, out + n, [this](uint8_t a, uint8_t b) {
         const float qa = r[a].valid ? r[a].q : 101, qb = r[b].valid ? r[b].q : 101;
         if (qa < 80 || qb < 80) return qa < qb;
@@ -597,9 +615,7 @@ class Face {
     return plugin_->text(key.c_str());
   }
   std::string unit_of(const Reading &r, Font f) const {
-    std::string u = r.unit;
-    if (!ui::covers(u, f)) return u.find("g/m") != std::string::npos ? "ug/m3" : "";
-    return u;
+    return plain_unit(r.unit, f);
   }
   void named(int x, int y, int w, lv_text_align_t align) {
     name_ = ui::label(parent_, Font::BODY, theme::MUTED);
@@ -645,7 +661,10 @@ class Face {
     const int narrow = ui::px(large_ ? 70 : 52);
     if (w >= ui::px(large_ ? 150 : 104) && h >= 2 * pad_ + disc_ + lh(Font::VALUE) + scale_h_ + ui::px(large_ ? 22 : 12)) return 4;
     if (w >= narrow && h >= 2 * pad_ + lb + lt + scale_h_ + ui::px(large_ ? 3 : 2)) return 3;
-    if (w >= narrow && h >= 2 * pad_ + lb + lt - ui::px(4)) return 2;
+    // On the card, which shows every measure, a cell too narrow for a name and its value on one line takes them under
+    // each other with less air around them.
+    const bool slim = detail_ && w < ui::px(large_ ? 190 : 120);
+    if (w >= narrow && h >= (slim ? pad_ + lb + lt : 2 * pad_ + lb + lt - ui::px(4))) return 2;
     if (w >= ui::px(large_ ? 128 : 92) && h >= line_ + ui::px(large_ ? 10 : 6)) return 1;
     return 0;
   }
@@ -675,12 +694,13 @@ class Face {
       box(it.name, x + p + li + ui::px(large_ ? 8 : 5), top + (line_ - lb) / 2, it.name_w, lb);
       it.value_right = x + w - p, it.value_y = top + (line_ - lt) / 2, it.value_room = w / 2;
     } else {
-      if (icon) box(it.icon, x + w - p - li, y + p + (lb - li) / 2, li, li);
+      const int py = v == 2 && detail_ ? std::min(p, (h - lb - lt) / 2) : p;   // less air above and below in a low cell
+      if (icon) box(it.icon, x + w - p - li, y + py + (lb - li) / 2, li, li);
       it.name_w = w - 2 * p - (icon ? li + ui::px(4) : 0);
-      box(it.name, x + p, y + p, it.name_w, lb);
+      box(it.name, x + p, y + py, it.name_w, lb);
       const int under = v == 3 ? scale_h_ + ui::px(large_ ? 6 : 4) : 0;
       it.value_x = x + p, it.value_room = w - 2 * p;
-      it.value_y = y + h - p - under - lt + (v == 3 ? 0 : ui::px(2));
+      it.value_y = y + h - py - under - lt + (v == 3 || py < p ? 0 : ui::px(2));
       if (v == 3) it.scale.place(x + p, y + h - p - scale_h_ - ui::px(1), w - 2 * p, scale_h_);
     }
   }
@@ -1094,9 +1114,8 @@ class ExplainPopup : public tessera::Popup, public HistoryListener {
   std::string worded(float value, bool with_unit = true) const {
     const Reading &r = popup_air.r[source_ == measure_ ? measure_ : source_];
     char text[16];
-    snprintf(text, sizeof(text), source_ == TEMP || measure_ == TEMP ? "%.1f" : "%.0f", value);
-    std::string unit = with_unit ? r.unit : "";
-    if (!ui::covers(unit, Font::BODY)) unit = unit.find("g/m") != std::string::npos ? "ug/m3" : "";
+    snprintf(text, sizeof(text), digits(source_, r.unit), value);
+    const std::string unit = with_unit ? plain_unit(r.unit, Font::BODY) : "";
     return std::string(text) + (unit.empty() || unit == "°" || unit == "%" ? "" : " ") + unit;
   }
 };

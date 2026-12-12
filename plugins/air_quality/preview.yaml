@@ -11,6 +11,11 @@ tiles:
     options: { room: studio, co2: sensor.studio_co2, pm25: sensor.studio_pm25, voc: sensor.studio_voc, nox: sensor.studio_nox, temperature: sensor.studio_temperature, humidity: sensor.studio_humidity }
     sizes: [1x1, 2x1, 2x2, 3x2]
   - tile: room
+    name: Basement
+    options: { room: workshop, co2: sensor.shop_co2, radon: sensor.basement_radon, temperature: sensor.shop_temperature, humidity: sensor.shop_humidity }
+    sizes: [1x1, 2x1, 2x2, 3x2]
+    then: [[0.17, 0.74]]   # the card's key What to do, on a screen lying down: the explanation of radon
+  - tile: room
     name: Bedroom
     options: { room: bedroom, co2: sensor.bed_co2, pm25: sensor.bed_pm25, temperature: sensor.bed_temperature, humidity: sensor.bed_humidity }
     sizes: [1x1, 2x2]
@@ -26,6 +31,14 @@ tiles:
     name: Office
     options: { room: office, co2: sensor.office_co2, co2_max: 1000 }
     sizes: [1x1, 2x1]
+  - tile: room
+    name: Radon in pCi/L
+    options: { room: living, radon: sensor.basement_radon_pci }
+    sizes: [1x1, 2x2]
+  - tile: room
+    name: Every sensor
+    options: { room: studio, co2: sensor.living_co2, pm25: sensor.living_pm25, pm10: sensor.shop_pm10, voc: sensor.living_voc, nox: sensor.living_nox, radon: sensor.living_radon, temperature: sensor.living_temperature, humidity: sensor.living_humidity }
+    sizes: [2x2, 4x3]
   - tile: room
     name: No sensors
     sizes: [1x1]
@@ -54,6 +67,9 @@ states:
   sensor.shop_nox: { state: "3", attributes: {} }
   sensor.shop_temperature: { state: "19.2", attributes: { unit_of_measurement: "°C", device_class: temperature } }
   sensor.shop_humidity: { state: "52", attributes: { unit_of_measurement: "%", device_class: humidity } }
+  sensor.living_radon: { state: "38", attributes: { unit_of_measurement: "Bq/m³", device_class: radon } }
+  sensor.basement_radon: { state: "182", attributes: { unit_of_measurement: "Bq/m³", device_class: radon } }
+  sensor.basement_radon_pci: { state: "9.4", attributes: { unit_of_measurement: "pCi/L", device_class: radon } }
   sensor.office_co2: { state: "884", attributes: { unit_of_measurement: ppm, device_class: carbon_dioxide } }
 
 # The last 24 hours as Home Assistant's statistics give them: one row an hour, oldest first. Every question gets this

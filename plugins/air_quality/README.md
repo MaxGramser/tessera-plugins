@@ -1,7 +1,7 @@
 # Air quality
 
 One tile that says how the air of a room is. You choose the room's sensors (an AirGradient ONE, or any CO2, particle,
-VOC, NOx, temperature and humidity sensors Home Assistant has) and the kind of room it is. The tile gives one verdict,
+VOC, NOx, radon, temperature and humidity sensors Home Assistant has) and the kind of room it is. The tile gives one verdict,
 shows which value is off, and tells you a first step.
 
 - **The card is the verdict.** Green while everything is fine, yellow when a value is fair, red when one is poor.
@@ -48,12 +48,16 @@ What counts as fine, per kind of room:
   relative to the room itself: 100 is its average of the last day, so it says "more than usual", not how much. A VOC
   sensor in ppb is fine up to 220, one in µg/m³ up to 300.
 - **NOx as an index** is fine up to 20.
+- **Radon** is fine up to 100 Bq/m³ and poor from 300, in every kind of room. A sensor in pCi/L is converted (2.7 and
+  8.1); the limit of your own is in Bq/m³. These limits are for the average of a year, and radon goes up and down by
+  the hour, so choose an average of a day or longer when your sensor has one. Without a radon sensor nothing about
+  radon shows or counts.
 - **A music studio and a gallery also judge how even the humidity stayed**: how far it moved in the last 24 hours.
   A studio is fine up to 15 points and poor from 30, a gallery fine up to 10 and poor from 20. Wood and paper suffer
   more from humidity that moves than from one that is a little off. It needs a humidity sensor with statistics in
   Home Assistant (every sensor with a state class has them).
 
-The numbers follow what the World Health Organization (particles), Germany's Umweltbundesamt (CO2 below 1000 ppm,
+The numbers follow what the World Health Organization (particles, radon), Germany's Umweltbundesamt (CO2 below 1000 ppm,
 VOC), the WELL standard and studies of sleep and of work (CO2 below 800 ppm), the Bizot Green Protocol of museums
 (16 to 25 °C, 40 to 60 %, at most 10 points of humidity in 24 hours) and the makers of guitars and pianos (45 to
 55 %) say. Where they disagree, the tile takes the middle.
