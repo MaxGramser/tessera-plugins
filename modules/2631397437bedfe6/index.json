@@ -1,6 +1,6 @@
 {
  "abi": "2631397437bedfe6",
- "built": "2026-12-12T12:06:49Z",
+ "built": "2026-12-13T01:20:10Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -166,6 +166,10 @@
    "0.1.2": {
     "bytes": 36710,
     "sha256": "9d74cc8d58ec3e101ce8ac474bb19b18bbc4804c0c9ea2d6fd4694a98da1065f"
+   },
+   "0.2.0": {
+    "bytes": 41670,
+    "sha256": "317c2deb9585d1c296e364e8d6198318e752d91b783ae874d41e4bda540ec779"
    }
   },
   "pv_overview": {
