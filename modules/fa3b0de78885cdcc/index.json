@@ -1,0 +1,290 @@
+{
+ "abi": "fa3b0de78885cdcc",
+ "built": "2026-12-13T09:53:21Z",
+ "emscripten": "6.0.10",
+ "format": 1,
+ "modules": {
+  "air_quality": {
+   "0.3.0": {
+    "bytes": 120187,
+    "sha256": "8634c2dbc83075b444056216b2bfb83cfa8f38109217923c68fa27fd8335c900"
+   }
+  },
+  "av_wall_panel_controls": {
+   "0.1.1": {
+    "bytes": 62120,
+    "sha256": "50bc19f20362ed31ab9e5bfd634a61343de432e8080b13f080f62d2166e2b0b9"
+   }
+  },
+  "cinema": {
+   "0.2.0": {
+    "bytes": 41984,
+    "sha256": "4e4af5ad1e92cc519236020654f35d7fdd8fce51427304b772863b11428873c1"
+   }
+  },
+  "code_lock": {
+   "0.6.0": {
+    "bytes": 38011,
+    "sha256": "1683be954c805e731610a9f03730b667757df44cbf5a2d8e99df022d23a1173c"
+   }
+  },
+  "countdown": {
+   "1.3.1": {
+    "bytes": 41837,
+    "sha256": "6f21b6f1ff82af37c9305bad556f981a4cf05bd75a697538d8766fed4d210c24"
+   }
+  },
+  "creality": {
+   "0.1.0": {
+    "bytes": 50246,
+    "sha256": "0c590e2274ff38c3dbd74b954065bf57607d1607da4c583c90fd3c1c50a1bcc5"
+   }
+  },
+  "cronotermostato": {
+   "0.2.5": {
+    "bytes": 214391,
+    "sha256": "6f48839caba68e4cc15329a3152e773e62966f068cec4774042edbf8f3883b9d"
+   }
+  },
+  "custom_card": {
+   "0.9.1": {
+    "bytes": 83003,
+    "sha256": "9850228fcdbdcb08121c6a9c80c313aa26df5a5001ad783dc2f5301292a18340"
+   }
+  },
+  "dwd_rain": {
+   "1.2.1": {
+    "bytes": 31090,
+    "sha256": "df9ca41c69a8989da88c66c0e7ba54af4b851fdb20f59018144881a931153e46"
+   }
+  },
+  "electricity_price": {
+   "0.13.1": {
+    "bytes": 90890,
+    "sha256": "f5163cf4abde43ad11d1290c163c8130c8efb17dc4fe69e6e14aa784153e19f6"
+   }
+  },
+  "energidata_price": {
+   "0.6.1": {
+    "bytes": 78831,
+    "sha256": "6e7f074daa434c4ba39099bc2c1b96fa8c45cbd47b2c02a4bc4656a4a8b896a0"
+   }
+  },
+  "film_stasera": {
+   "0.3.0": {
+    "bytes": 57162,
+    "sha256": "bd96089132075ae3baed59d011ae4a1e274486e657995ee58e21eda9811a0147"
+   }
+  },
+  "flip_clock": {
+   "0.2.0": {
+    "bytes": 18125,
+    "sha256": "e5a0a5b753072edfb1e6f66fdc334e74a8394db7373ce893e6a846355f70c26e"
+   }
+  },
+  "ha_task_list": {
+   "0.4.0": {
+    "bytes": 62011,
+    "sha256": "5cc3dd91a52e55298344476443d609376e53ae3763b061b9ca99e8b6b3efbd6b"
+   }
+  },
+  "jellyfin": {
+   "0.1.3": {
+    "bytes": 78540,
+    "sha256": "3fd9f6d4788206b7bbddbdfb0f1ebad285c860dbab072f3b836fd20e1d6c9671"
+   }
+  },
+  "loctek_desk": {
+   "0.3.0": {
+    "bytes": 42302,
+    "sha256": "43ecd4ee502d6d590b66d2129c8b52333172e2659830e51c5cd5e57c050aa676"
+   }
+  },
+  "new_music": {
+   "0.2.0": {
+    "bytes": 59308,
+    "sha256": "1115ce43417c3b14e38c365e21411b20a5ca8bd65413fb7b3bd918b57c29e1d7"
+   }
+  },
+  "ov_departures": {
+   "1.2.4": {
+    "bytes": 40958,
+    "sha256": "950787650ed0941a04750559cdba310e080908acf211efb3a1fde74a2f756c34"
+   }
+  },
+  "pentair_pool": {
+   "0.3.0": {
+    "bytes": 76578,
+    "sha256": "8e9467effa03014221db9a9bc283ea6292999493fe57da94bf6d9f61fbc18241"
+   }
+  },
+  "photo_clock": {
+   "0.1.0": {
+    "bytes": 11676,
+    "sha256": "26dfa1cb82a49406bdbfc1ffd5efafdeb386004b3229095c56201dbe629141f7"
+   }
+  },
+  "photo_slideshow": {
+   "0.5.0": {
+    "bytes": 44258,
+    "sha256": "1cb0313ddf541f03a79a8e14891511505b0f651d9923c950a960e9ecad6905ee"
+   }
+  },
+  "picture_frame": {
+   "0.2.0": {
+    "bytes": 17941,
+    "sha256": "680aab1a0ff04b345d079011e285de477963525e81de076563843f8316e8b64b"
+   }
+  },
+  "plane_radar": {
+   "0.4.0": {
+    "bytes": 96771,
+    "sha256": "f69ccab99ad4814319844c56e3fee500f0c6e8d81798a27ca6c6121c26f5dcce"
+   }
+  },
+  "power_origin": {
+   "0.11.0": {
+    "bytes": 180605,
+    "sha256": "608786dffff40212b50a9e114305cc182365ea2d997c1bedc2aee7b722d05522"
+   }
+  },
+  "printer_monitor": {
+   "0.2.0": {
+    "bytes": 41670,
+    "sha256": "06d076f31f6328806d9b8d6b9f317040834d94c1603259585d9cb1be05a1b859"
+   }
+  },
+  "pv_overview": {
+   "0.5.1": {
+    "bytes": 41461,
+    "sha256": "718cac74116c54d4ffd104ef91a6a0fa8f2b8e99074c0a56b218c764f2591248"
+   }
+  },
+  "radio": {
+   "0.1.1": {
+    "bytes": 31608,
+    "sha256": "6197ae4fd8473423733fded77b41df6861a54ac8c839d767d9ac32e8a0cec8c1"
+   }
+  },
+  "scmt": {
+   "1.1.0": {
+    "bytes": 63007,
+    "sha256": "f058aacb36f8348beb47d9e903f5c30ffc71fccda391813138ed07cf328e9531"
+   }
+  },
+  "select_buttons": {
+   "0.1.1": {
+    "bytes": 32482,
+    "sha256": "9b6ca7ee2f4e75fa0080519c81efa2a0851984c7e63a973c88b8b1fee9613e0e"
+   }
+  },
+  "status_tile": {
+   "1.3.0": {
+    "bytes": 37851,
+    "sha256": "f775509aba7003001843d2434d9b5e8a0815f64a2ea1f435f93c8248c447f7b1"
+   }
+  },
+  "sweden_public_transport": {
+   "0.2.2": {
+    "bytes": 45877,
+    "sha256": "893f5585dd90036e0a1e75c3d902636adf59873042311686d478ad17f01b84cc"
+   }
+  },
+  "swiss_departures": {
+   "1.1.0": {
+    "bytes": 102074,
+    "sha256": "b816849b91cfedb10adc2a4da19a83423f5d4cb76e8631ba48caa7fbdebe9bd3"
+   }
+  },
+  "textline": {
+   "0.2.1": {
+    "bytes": 25768,
+    "sha256": "6a9c2132ae8c61f1e00fc78b4a3cac8fc8e36c9cd6cb2f5dfb2920a5e74d5275"
+   }
+  },
+  "thermo_dial": {
+   "0.4.0": {
+    "bytes": 77303,
+    "sha256": "220a08fca415327aa074efd002a0291b1700ac921af67c569c6b6b8e14714283"
+   }
+  },
+  "toothbrush": {
+   "0.4.0": {
+    "bytes": 57711,
+    "sha256": "070ab1a3e149cf06e2c3a0d1b7ff4f3992f993e0900a8ca3871414ef2d212b1d"
+   }
+  },
+  "utility_stats": {
+   "0.2.1": {
+    "bytes": 59160,
+    "sha256": "e69b1af7aa71f4f06e7a05d0a5e583436bc9df41eaaff975b1abf23539008758"
+   }
+  },
+  "vinyl_deck": {
+   "0.1.0": {
+    "bytes": 21717,
+    "sha256": "66ec5135cd2714dfa306d6f1259f0cecfabee4a8150f9c7c77408c99fc3bd313"
+   }
+  }
+ },
+ "skipped": {
+  "birthdays": {
+   "0.5.1": "birthdays has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+  },
+  "bt_proxy": {
+   "0.2.0": "bt_proxy needs or brings hardware (bluetooth): it shows on a screen only."
+  },
+  "buienradar": {
+   "0.6.0": "buienradar has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+  },
+  "guition_relays": {
+   "0.1.0": "guition_relays draws nothing: no tile, card, top bar item or screensaver."
+  },
+  "ora": {
+   "1.1.1": "it does not compile for the browser: /tmp/tmpx2ofppn8/975eb390e854a80f/components/ora/ora.cpp:195:7: error: use of undeclared identifier 'ESP_LOGV'"
+  },
+  "pollen": {
+   "1.2.4": "pollen has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+  },
+  "pomodoro": {
+   "0.2.0": "pomodoro has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+  },
+  "screen_camera": {
+   "0.7.5": "screen_camera needs or brings hardware (camera, camera_sensor): it shows on a screen only."
+  },
+  "sd_photos": {
+   "0.2.0": "sd_photos needs or brings hardware (sd_card): it shows on a screen only."
+  },
+  "tankerkoenig": {
+   "1.2.0": "tankerkoenig has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+  },
+  "tap_sound": {
+   "0.2.1": "tap_sound needs or brings hardware (speaker): it shows on a screen only."
+  },
+  "timers": {
+   "0.4.0": "timers has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+  },
+  "voice_assist": {
+   "0.6.0": "voice_assist needs or brings hardware (media_player, microphone, speaker): it shows on a screen only."
+  },
+  "waste_collection": {
+   "1.0.7": "waste_collection has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+  },
+  "waste_overview": {
+   "1.2.5": "waste_overview has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+  },
+  "waze_traveltime": {
+   "0.2.2": "waze_traveltime has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+  },
+  "weather_warnings": {
+   "1.4.3": "weather_warnings has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+  },
+  "wifi_qr": {
+   "0.1.1": "wifi_qr has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+  },
+  "world_clock": {
+   "0.4.0": "world_clock has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+  }
+ },
+ "tessera": "688ffcdf209a74b1842efb178bbf900c9508fa22"
+}
