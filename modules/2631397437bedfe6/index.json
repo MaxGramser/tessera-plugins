@@ -1,6 +1,6 @@
 {
  "abi": "2631397437bedfe6",
- "built": "2026-12-13T01:20:10Z",
+ "built": "2026-12-13T16:11:48Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -22,6 +22,10 @@
    "0.1.1": {
     "bytes": 62120,
     "sha256": "c016634c7eca6b5feefdad5d3942a393571fb210a01346259d928a2f893993ad"
+   },
+   "0.1.2": {
+    "bytes": 62277,
+    "sha256": "e8be8a5d6c07fb61b63236840b7ccc561d2abe6eb7ddd51f59df1f1dbc3c04ae"
    }
   },
   "cinema": {
@@ -112,6 +116,10 @@
    "0.3.0": {
     "bytes": 42302,
     "sha256": "b65893e4129826e1a3e3d43724884162be638d900042af7a232f4bc83b6b1c5c"
+   },
+   "0.3.1": {
+    "bytes": 43065,
+    "sha256": "798ee9fc66caab085276331197f7bd98e82a657924135243a256596c8ba95dcb"
    }
   },
   "new_music": {
@@ -305,5 +313,5 @@
    "0.4.0": "world_clock has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   }
  },
- "tessera": "3ae067a27fa4fc932e00845476a20de43272199c"
+ "tessera": "f4f30b3d0f4e85e82401521c24e67c83370490bd"
 }
