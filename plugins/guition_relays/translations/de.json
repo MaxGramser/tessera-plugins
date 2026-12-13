@@ -1,0 +1,15 @@
+{
+  "_meta": { "name": "Deutsch" },
+  "screen": {
+    "name": "Relais",
+    "relay_1": "Relais 1",
+    "relay_2": "Relais 2",
+    "relay_3": "Relais 3"
+  },
+  "app": {
+    "name": "Guition-Relais",
+    "summary": "Die Relais der Guition-4-Zoll-Wallbox-Basis als Schalter in Home Assistant und auf dem Display.",
+    "part_three": "Drei Relais",
+    "part_three_hint": "Aktiviere das für eine Basis mit drei Relais. Lass es aus für eine Basis mit einem."
+  }
+}

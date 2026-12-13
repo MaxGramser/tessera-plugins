@@ -1,0 +1,30 @@
+{
+  "_meta": { "name": "Deutsch" },
+  "screen": {},
+  "app": {
+    "name": "Flipuhr",
+    "summary": "Eine Bildschirmschoner-Uhr auf Klappkarten, so groß wie dein Display, mit Datum und Außentemperatur.",
+    "saver_name": "Flipuhr",
+    "saver_example": "14:05 auf zwei Klappkarten, darunter Fr 9. Okt und 21°",
+    "size": "Größe",
+    "size_hint": "Auf einem kleinen Display wird Ganzer Bildschirm als Groß angezeigt.",
+    "size_small": "Klein",
+    "size_large": "Groß",
+    "size_page": "Ganzer Bildschirm",
+    "style": "Stil",
+    "style_hint": "Splitflap-Karten klappen mit jeder neuen Minute in zwei Schritten um.",
+    "style_classic": "Klassisch",
+    "style_split": "Splitflap",
+    "style_bare": "Nur Ziffern",
+    "seconds": "Sekunden",
+    "seconds_hint": "Ein Punkt zwischen den Karten, der jede Sekunde blinkt.",
+    "seconds_card": "Sekunden auf einer Karte",
+    "seconds_card_hint": "Die Sekunden auf einer dritten Karte statt des Punkts. Die Uhr wird kleiner, wenn drei Karten nicht passen.",
+    "under": "Unter der Uhr",
+    "under_both": "Datum und Temperatur",
+    "under_date": "Datum",
+    "under_none": "Nichts",
+    "night": "Nachts dimmen",
+    "night_hint": "Nur gedimmte Ziffern, solange die Nachtstufen gelten, ohne den Punkt und die Zeile darunter."
+  }
+}
