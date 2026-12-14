@@ -21,8 +21,8 @@ shows which value is off, and tells you a first step.
 4. Choose the sensors. With **Fill from a device** you pick one device (an AirGradient ONE, for example) and every
    sensor it has is filled in. Or choose each sensor yourself: a field you leave empty does not count. One CO2 sensor
    alone is enough.
-5. Optional: under **Limits of your own** you set where "fine" ends for a value. An empty field keeps the room's
-   limit, which the field shows.
+5. Optional: under **Limits of your own** you set where "fine" ends for a value, and for radon where "poor" starts too.
+   An empty field keeps the room's limit, which the field shows.
 
 ## How it judges
 
@@ -49,9 +49,10 @@ What counts as fine, per kind of room:
   sensor in ppb is fine up to 220, one in µg/m³ up to 300.
 - **NOx as an index** is fine up to 20.
 - **Radon** is fine up to 100 Bq/m³ and poor from 300, in every kind of room. A sensor in pCi/L is converted (2.7 and
-  8.1); the limit of your own is in Bq/m³. These limits are for the average of a year, and radon goes up and down by
-  the hour, so choose an average of a day or longer when your sensor has one. Without a radon sensor nothing about
-  radon shows or counts.
+  8.1). Countries differ in these limits, so radon has two of your own, both in Bq/m³: **Radon fine up to** and
+  **Radon poor from**. Left empty, poor starts at three times where fine ends. These limits are for the average of a
+  year, and radon goes up and down by the hour, so choose an average of a day or longer when your sensor has one.
+  Without a radon sensor nothing about radon shows or counts.
 - **A music studio and a gallery also judge how even the humidity stayed**: how far it moved in the last 24 hours.
   A studio is fine up to 15 points and poor from 30, a gallery fine up to 10 and poor from 20. Wood and paper suffer
   more from humidity that moves than from one that is a little off. It needs a humidity sensor with statistics in

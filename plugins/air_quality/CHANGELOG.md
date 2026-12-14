@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 - 2026-12-12
+
+- Radon has a second limit of your own: **Radon poor from**, beside **Radon fine up to**. Countries differ in where
+  poor starts, so you can fill in the limit of yours. Left empty, nothing changes.
+
 ## 0.2.0 - 2026-12-12
 
 - Radon, for who measures it: choose a radon sensor (Bq/m³ or pCi/L) and it counts in the verdict and the score, with

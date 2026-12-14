@@ -36,6 +36,10 @@ tiles:
     options: { room: living, radon: sensor.basement_radon_pci }
     sizes: [1x1, 2x2]
   - tile: room
+    name: Radon, own limits   # 182 Bq/m³ is fair by default (the basement above) and poor here
+    options: { room: workshop, radon: sensor.basement_radon, radon_max: 100, radon_poor: 180 }
+    sizes: [1x1, 2x2]
+  - tile: room
     name: Every sensor
     options: { room: studio, co2: sensor.living_co2, pm25: sensor.living_pm25, pm10: sensor.shop_pm10, voc: sensor.living_voc, nox: sensor.living_nox, radon: sensor.living_radon, temperature: sensor.living_temperature, humidity: sensor.living_humidity }
     sizes: [2x2, 4x3]

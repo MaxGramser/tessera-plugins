@@ -21,8 +21,8 @@ geeft één oordeel, laat zien welke waarde afwijkt en noemt een eerste stap.
 4. Kies de sensoren. Met **Vul vanuit een apparaat** kies je één apparaat (een AirGradient ONE bijvoorbeeld) en elke
    sensor die het heeft wordt ingevuld. Of kies elke sensor zelf: een veld dat je leeg laat telt niet mee. Eén
    CO2-sensor is al genoeg.
-5. Als je wilt: onder **Eigen grenzen** stel je in waar "goed" ophoudt voor een waarde. Een leeg veld houdt de grens
-   van de ruimte, die het veld toont.
+5. Als je wilt: onder **Eigen grenzen** stel je in waar "goed" ophoudt voor een waarde, en voor radon ook waar
+   "slecht" begint. Een leeg veld houdt de grens van de ruimte, die het veld toont.
 
 ## Hoe hij oordeelt
 
@@ -49,9 +49,10 @@ Wat goed is, per soort ruimte:
   hoeveel. Een VOC-sensor in ppb is goed tot 220, een in µg/m³ tot 300.
 - **NOx als index** is goed tot 20.
 - **Radon** is goed tot 100 Bq/m³ en slecht vanaf 300, in elke soort ruimte. Een sensor in pCi/L wordt omgerekend (2,7
-  en 8,1); je eigen grens is in Bq/m³. Deze grenzen gelden voor het gemiddelde van een jaar, en radon gaat per uur op
-  en neer, dus kies een gemiddelde van een dag of langer als je sensor dat heeft. Zonder radonsensor zie je niets van
-  radon en telt het niet mee.
+  en 8,1). De grenzen verschillen per land, dus radon heeft er twee van jezelf, allebei in Bq/m³: **Radon goed tot**
+  en **Radon slecht vanaf**. Leeg begint slecht bij drie keer de grens van goed. Deze grenzen gelden
+  voor het gemiddelde van een jaar, en radon gaat per uur op en neer, dus kies een gemiddelde van een dag of langer als
+  je sensor dat heeft. Zonder radonsensor zie je niets van radon en telt het niet mee.
 - **Een muziekstudio en een galerie beoordelen ook hoe gelijk het vocht bleef**: hoe ver het in 24 uur bewoog. Een
   studio is goed tot 15 punten en slecht vanaf 30, een galerie goed tot 10 en slecht vanaf 20. Hout en papier lijden
   meer van vocht dat beweegt dan van vocht dat er net naast zit. Het heeft een vochtsensor met statistieken in Home

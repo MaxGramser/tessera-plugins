@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 - 2026-12-12
+
+- Radon heeft een tweede eigen grens: **Radon slecht vanaf**, naast **Radon goed tot**. Waar slecht begint verschilt
+  per land, dus je kunt de grens van jouw land invullen. Laat je hem leeg, dan verandert er niets.
+
 ## 0.2.0 - 2026-12-12
 
 - Radon, voor wie het meet: kies een radonsensor (Bq/m³ of pCi/L) en hij telt mee in het oordeel en de score, met een

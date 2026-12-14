@@ -110,6 +110,8 @@
     "opt_voc_max": "VOC fine up to",
     "opt_nox_max": "NOx fine up to",
     "opt_radon_max": "Radon fine up to",
+    "opt_radon_poor": "Radon poor from",
+    "opt_radon_poor_hint": "Countries differ in this limit. Left empty, it is three times where fine ends: 300 without a limit of your own.",
     "opt_temperature_min": "Temperature fine from",
     "opt_temperature_max": "Temperature fine up to",
     "opt_humidity_min": "Humidity fine from",

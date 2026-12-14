@@ -137,6 +137,15 @@ static Band tuned(Band b, float low, float high) {
   }
   return b;
 }
+// A one-sided band with a person's own start of poor (NAN: the band's own). The end of the scale moves along with it,
+// and fine never runs on past it: where the two contradict, the stricter one counts and nothing is fair.
+static Band poor_from(Band b, float poor) {
+  if (b.two || !std::isfinite(poor) || poor <= b.fair_lo) return b;
+  b.end_hi = b.fair_lo + (b.end_hi - b.fair_lo) * (poor - b.fair_lo) / (b.poor_hi - b.fair_lo);
+  b.poor_hi = poor;
+  b.fair_hi = std::min(b.fair_hi, poor);
+  return b;
+}
 
 // The air of one room: its sensors, its limits, and the verdict.
 struct Air {
@@ -144,6 +153,7 @@ struct Air {
   const Profile *profile = &PROFILES[0];
   char entity[MEASURES][72] = {};       // the sensor of each measure, "" for none
   float low[MEASURES], high[MEASURES];  // a person's own limits, NAN for the room's
+  float radon_poor = NAN;               // where radon is poor for this person, in Bq/m³: countries differ in it
   Band band[MEASURES];                  // the scale each measure was last judged on,
   float mul[MEASURES], add[MEASURES];   // and how its sensor's unit comes to that scale's (ppm to ppb, °F to °C)
   float swing = NAN;                    // how far the humidity moved in 24 hours, NAN while not known
@@ -212,6 +222,7 @@ struct Air {
           else base = &VOC_INDEX;
       }
       band[i] = tuned(*base, low[i], high[i]);
+      if (i == RADON) band[i] = poor_from(band[i], radon_poor);
       judge(m, band[i], v * mul[i] + add[i]);
       snprintf(m.text, sizeof(m.text), digits(i, unit), v);
       snprintf(m.unit, sizeof(m.unit), "%s", i == TEMP ? "°" : unit);
@@ -1147,6 +1158,7 @@ class RoomTile : public tessera::Tile, public HistoryListener {
       air.high[i] = c.options[key + "_max"] | NAN;
       if (i == TEMP || i == HUM) air.low[i] = c.options[key + "_min"] | NAN;
     }
+    air.radon_poor = c.options["radon_poor"] | NAN;
     air.choose();
     if (air.r[SWING].chosen) plugin_->listen(this);
     face_.build(c.parent, c.width, c.height, false, c.name);
