@@ -1,6 +1,7 @@
 {
  "abi": "06b60e52c2717458",
- "built": "2026-12-14T06:34:30Z",
+ "builder": "e818d2983cbbb8cd",
+ "built": "2026-12-14T08:03:22Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -14,6 +15,18 @@
    "0.1.1": {
     "bytes": 62120,
     "sha256": "f8f6813a0e51e791206a8ad1b4bc62ac2a192d8d4e7568d4859db8e4b075c12b"
+   }
+  },
+  "birthdays": {
+   "0.5.1": {
+    "bytes": 80013,
+    "sha256": "5ee7e2badba4373511afbb7b8a8d0a6477c1c2b5c78fad6b35905f69f2123ff3"
+   }
+  },
+  "buienradar": {
+   "0.6.0": {
+    "bytes": 78799,
+    "sha256": "16df9637a2b684a6a9e93eca45ac804a3504f9c0df996a232f5a2db80e852849"
    }
   },
   "cinema": {
@@ -106,6 +119,12 @@
     "sha256": "975b1d9ee9629a486a8a2bd38586730d11c6c67804adf0b7df4664818d6923b6"
    }
   },
+  "ora": {
+   "1.1.1": {
+    "bytes": 45815,
+    "sha256": "fae46d1fd431890f3a6fb624dcb5273d1d01cbe02fb5478aedc8f31083a5a421"
+   }
+  },
   "ov_departures": {
    "1.2.4": {
     "bytes": 40958,
@@ -140,6 +159,18 @@
    "0.4.0": {
     "bytes": 96771,
     "sha256": "cbb213dd4dae9a0deb94f507f665622affb8c71c11b8c505e06daca505f26495"
+   }
+  },
+  "pollen": {
+   "1.2.4": {
+    "bytes": 66029,
+    "sha256": "a07e27df620e2af76862148dad86d2aeb9501ade3d6570f464d6e1aadcec80f9"
+   }
+  },
+  "pomodoro": {
+   "0.2.0": {
+    "bytes": 58567,
+    "sha256": "fd77e6baa450bec0cb8e6cafdf280c240fa58bcf2df0a59a4cbe2b3f7362cc8b"
    }
   },
   "power_origin": {
@@ -196,6 +227,12 @@
     "sha256": "06b3fdacb81c91bfaa1a95cbbdc2fb5d3f226834a621d87b21c5e402c9f6df15"
    }
   },
+  "tankerkoenig": {
+   "1.2.0": {
+    "bytes": 75229,
+    "sha256": "cc1fbc27a7b9738b2ef62ccfb9ef840f3c2c77e58b9403731b150a236662830c"
+   }
+  },
   "textline": {
    "0.2.1": {
     "bytes": 25768,
@@ -206,6 +243,12 @@
    "0.4.0": {
     "bytes": 77303,
     "sha256": "3addd6898a433f8d887e63af11cc32bb76208ae6f4b095fa7d6d653fa933da01"
+   }
+  },
+  "timers": {
+   "0.4.0": {
+    "bytes": 67887,
+    "sha256": "d43c4988720d443292c7c4539473afb2095a2f0a123b3e61c59b18b8be85dce7"
    }
   },
   "toothbrush": {
@@ -225,29 +268,44 @@
     "bytes": 21717,
     "sha256": "6a70119944ede8c2fba731513add0bfd0add89add4f927745e4de7c1608a8493"
    }
+  },
+  "waste_collection": {
+   "1.0.7": {
+    "bytes": 66923,
+    "sha256": "1c99b3055da2898630ad095ab744369d99178158ef9973b185defa83cdf6c2ff"
+   }
+  },
+  "waste_overview": {
+   "1.2.5": {
+    "bytes": 49158,
+    "sha256": "6d01109ee45ef1cb9856a3b13f5d8d13c89f89656d64eef9dd790d16bb90ebf1"
+   }
+  },
+  "waze_traveltime": {
+   "0.2.2": {
+    "bytes": 69901,
+    "sha256": "e8d0b5e0001e6fb9141a659962a4175e580e7885a2513ae783a507cf7465784a"
+   }
+  },
+  "weather_warnings": {
+   "1.4.3": {
+    "bytes": 53675,
+    "sha256": "0eaac8c0fda1553ae10ee722468c892c2b8f89784ac72196c0cb346d177574d2"
+   }
+  },
+  "world_clock": {
+   "0.4.0": {
+    "bytes": 55807,
+    "sha256": "b0ce8a5dffe34f25468fa5b3311ae75ab54ec50e432714c8d9baf733aa50256a"
+   }
   }
  },
  "skipped": {
-  "birthdays": {
-   "0.5.1": "birthdays has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
-  },
   "bt_proxy": {
    "0.2.0": "bt_proxy needs or brings hardware (bluetooth): it shows on a screen only."
   },
-  "buienradar": {
-   "0.6.0": "buienradar has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
-  },
   "guition_relays": {
    "0.1.0": "guition_relays draws nothing: no tile, card, top bar item or screensaver."
-  },
-  "ora": {
-   "1.1.1": "it does not compile for the browser: /tmp/tmpuqr67gxm/975eb390e854a80f/components/ora/ora.cpp:195:7: error: use of undeclared identifier 'ESP_LOGV'"
-  },
-  "pollen": {
-   "1.2.4": "pollen has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
-  },
-  "pomodoro": {
-   "0.2.0": "pomodoro has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   },
   "screen_camera": {
    "0.7.5": "screen_camera needs or brings hardware (camera, camera_sensor): it shows on a screen only."
@@ -255,36 +313,15 @@
   "sd_photos": {
    "0.2.0": "sd_photos needs or brings hardware (sd_card): it shows on a screen only."
   },
-  "tankerkoenig": {
-   "1.2.0": "tankerkoenig has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
-  },
   "tap_sound": {
    "0.2.1": "tap_sound needs or brings hardware (speaker): it shows on a screen only."
-  },
-  "timers": {
-   "0.4.0": "timers has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   },
   "voice_assist": {
    "0.6.0": "voice_assist needs or brings hardware (media_player, microphone, speaker): it shows on a screen only."
   },
-  "waste_collection": {
-   "1.0.7": "waste_collection has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
-  },
-  "waste_overview": {
-   "1.2.5": "waste_overview has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
-  },
-  "waze_traveltime": {
-   "0.2.2": "waze_traveltime has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
-  },
-  "weather_warnings": {
-   "1.4.3": "weather_warnings has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
-  },
   "wifi_qr": {
-   "0.1.1": "wifi_qr has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
-  },
-  "world_clock": {
-   "0.4.0": "world_clock has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+   "0.1.1": "wifi_qr: plugin.yaml: lvgl has no stand-in in the preview."
   }
  },
- "tessera": "3bfc43b3be4401fe154d8c5b46c580c42c8f53ee"
+ "tessera": "7270270630120335f77134b61cc570416906bfe6"
 }
