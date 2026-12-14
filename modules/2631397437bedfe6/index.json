@@ -1,6 +1,6 @@
 {
  "abi": "2631397437bedfe6",
- "built": "2026-12-13T16:11:48Z",
+ "built": "2026-12-14T06:31:54Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -266,6 +266,9 @@
   },
   "buienradar": {
    "0.6.0": "buienradar has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+  },
+  "energy_flow_plus": {
+   "0.9.2": "energy_flow_plus has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   },
   "guition_relays": {
    "0.1.0": "guition_relays draws nothing: no tile, card, top bar item or screensaver."
