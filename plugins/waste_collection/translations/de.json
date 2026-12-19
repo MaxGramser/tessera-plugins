@@ -1,0 +1,35 @@
+{
+  "_meta": {
+    "name": "Deutsch"
+  },
+  "screen": {
+    "name": "Müllabfuhr",
+    "today": "Heute",
+    "none": "Nichts geplant",
+    "waiting": "Frage Kalender ab",
+    "upcoming": "Nächste Abholungen",
+    "failed": "Der Kalender antwortet nicht",
+    "in_bar": "In der oberen Leiste",
+    "days_ahead": "Tage im Voraus",
+    "open_card": "Nächste Abholungen",
+    "bar_today": "Heute: {what}",
+    "bar_tomorrow": "Morgen: {what}",
+    "bar_later": "{when}: {what}"
+  },
+  "app": {
+    "name": "Müllabfuhr",
+    "summary": "Wann die nächste Tonne rausmuss, aus einem Kalender in Home Assistant, auf einer Kachel und in der oberen Leiste.",
+    "input_calendar": "Müllkalender",
+    "input_calendar_hint": "Der Kalender mit den Abholtagen (Waste Collection Schedule, Afvalwijzer oder ein eigener Kalender).",
+    "tile_name": "Nächste Abholung",
+    "tile_example": "Papier, morgen",
+    "card_name": "Nächste Abholungen",
+    "tap_upcoming": "Nächste Abholungen zeigen",
+    "bar_soon": "Nächste Abholung",
+    "bar_example": "Morgen: Papier",
+    "setting_in_bar": "In der oberen Leiste",
+    "setting_in_bar_hint": "Ob die obere Leiste sagt, wann die nächste Tonne rausmuss.",
+    "setting_days_ahead": "Tage im Voraus",
+    "setting_days_ahead_hint": "Ab wie vielen Tagen vor einer Abholung die obere Leiste sie anzeigt."
+  }
+}

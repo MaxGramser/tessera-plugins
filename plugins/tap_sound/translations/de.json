@@ -1,0 +1,15 @@
+{
+  "_meta": {
+    "name": "Deutsch"
+  },
+  "screen": {
+    "name": "Tippton",
+    "tap_sound": "Tippton"
+  },
+  "app": {
+    "name": "Tippton",
+    "summary": "Ein kurzes, leises Ticken im Lautsprecher des Displays bei jedem Tippen, in der Lautstärke des Displays.",
+    "setting_tap_sound": "Tippton",
+    "setting_tap_sound_hint": "Ein Ticken im Lautsprecher bei jedem Tippen auf das Display. Es folgt der Lautstärke des Displays."
+  }
+}

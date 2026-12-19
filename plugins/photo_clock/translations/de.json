@@ -1,0 +1,16 @@
+{
+  "_meta": { "name": "Deutsch" },
+  "screen": {},
+  "app": {
+    "name": "Fotouhr",
+    "summary": "Deine Fotos auf dem ganzen Bildschirmschoner, mit Uhrzeit und Datum klein in einer Ecke.",
+    "saver_name": "Fotouhr",
+    "saver_example": "Ein Foto über dem ganzen Glas, in der Ecke 14:05 und Fr 9. Okt",
+    "corner": "Ecke",
+    "corner_hint": "Wo Uhrzeit und Datum auf dem Foto stehen.",
+    "bottom_left": "Unten links",
+    "bottom_right": "Unten rechts",
+    "top_left": "Oben links",
+    "top_right": "Oben rechts"
+  }
+}
