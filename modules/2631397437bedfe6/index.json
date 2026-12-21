@@ -1,6 +1,6 @@
 {
  "abi": "2631397437bedfe6",
- "built": "2026-12-14T06:31:54Z",
+ "built": "2026-12-21T10:26:12Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -281,6 +281,9 @@
   },
   "pomodoro": {
    "0.2.0": "pomodoro has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
+  },
+  "samsung_washer": {
+   "0.1.0": "samsung_washer has ESPHome entities of its own in plugin.yaml: not shown in the browser yet."
   },
   "screen_camera": {
    "0.7.5": "screen_camera needs or brings hardware (camera, camera_sensor): it shows on a screen only."
