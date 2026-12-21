@@ -2,34 +2,34 @@
  "format": 1,
  "plugins": {
   "air_quality": {
-   "likes": 13,
+   "likes": 15,
    "rating": 4.6,
-   "ratings": 43,
-   "homes": 44
+   "ratings": 49,
+   "homes": 48
   },
   "av_wall_panel_controls": {
-   "likes": 3,
+   "likes": 4,
    "rating": 4.8,
    "ratings": 8,
-   "homes": 28
+   "homes": 27
   },
   "birthdays": {
    "likes": 0,
    "rating": null,
    "ratings": 0,
-   "homes": 1
+   "homes": 4
   },
   "bt_proxy": {
-   "likes": 3,
-   "rating": 4.7,
-   "ratings": 27,
-   "homes": 29
+   "likes": 4,
+   "rating": 4.8,
+   "ratings": 28,
+   "homes": 35
   },
   "buienradar": {
-   "likes": 10,
+   "likes": 12,
    "rating": 4.1,
-   "ratings": 44,
-   "homes": 41
+   "ratings": 57,
+   "homes": 48
   },
   "cinema": {
    "likes": 2,
@@ -38,46 +38,46 @@
    "homes": 4
   },
   "code_lock": {
-   "likes": 1,
-   "rating": 4.6,
-   "ratings": 7,
-   "homes": 16
+   "likes": 4,
+   "rating": 4.5,
+   "ratings": 8,
+   "homes": 17
   },
   "countdown": {
-   "likes": 0,
+   "likes": 1,
    "rating": null,
-   "ratings": 0,
-   "homes": 6
+   "ratings": 1,
+   "homes": 11
   },
   "creality": {
    "likes": 1,
-   "rating": 4.7,
-   "ratings": 3,
-   "homes": 9
+   "rating": 4.8,
+   "ratings": 5,
+   "homes": 7
   },
   "cronotermostato": {
    "likes": 1,
    "rating": null,
    "ratings": 0,
-   "homes": 1
+   "homes": 2
   },
   "custom_card": {
-   "likes": 40,
+   "likes": 41,
    "rating": 4.7,
-   "ratings": 142,
-   "homes": 117
+   "ratings": 155,
+   "homes": 125
   },
   "dwd_rain": {
-   "likes": 6,
-   "rating": 4.3,
-   "ratings": 44,
-   "homes": 36
+   "likes": 8,
+   "rating": 4.2,
+   "ratings": 49,
+   "homes": 35
   },
   "electricity_price": {
-   "likes": 8,
+   "likes": 9,
    "rating": 4.6,
-   "ratings": 20,
-   "homes": 21
+   "ratings": 27,
+   "homes": 24
   },
   "energidata_price": {
    "likes": 6,
@@ -85,47 +85,59 @@
    "ratings": 6,
    "homes": 11
   },
+  "energy_flow_plus": {
+   "likes": 2,
+   "rating": null,
+   "ratings": 1,
+   "homes": 3
+  },
   "film_stasera": {
    "likes": 1,
    "rating": null,
    "ratings": 0,
-   "homes": 0
+   "homes": 1
   },
   "flip_clock": {
-   "likes": 46,
+   "likes": 50,
    "rating": 4.6,
-   "ratings": 194,
-   "homes": 109
+   "ratings": 216,
+   "homes": 125
   },
   "guition_relays": {
    "likes": 11,
    "rating": 5,
-   "ratings": 51,
-   "homes": 35
+   "ratings": 60,
+   "homes": 36
   },
   "ha_task_list": {
-   "likes": 3,
+   "likes": 5,
    "rating": 4.8,
-   "ratings": 4,
-   "homes": 12
+   "ratings": 5,
+   "homes": 14
   },
   "jellyfin": {
    "likes": 0,
    "rating": null,
    "ratings": 2,
-   "homes": 13
+   "homes": 14
+  },
+  "loctek_desk": {
+   "likes": 1,
+   "rating": null,
+   "ratings": 1,
+   "homes": 1
   },
   "new_music": {
    "likes": 9,
    "rating": 4.5,
-   "ratings": 23,
-   "homes": 33
+   "ratings": 24,
+   "homes": 37
   },
   "ora": {
-   "likes": 23,
-   "rating": 4.7,
-   "ratings": 59,
-   "homes": 87
+   "likes": 26,
+   "rating": 4.8,
+   "ratings": 74,
+   "homes": 102
   },
   "ov_departures": {
    "likes": 5,
@@ -133,29 +145,35 @@
    "ratings": 5,
    "homes": 5
   },
+  "pentair_pool": {
+   "likes": 1,
+   "rating": null,
+   "ratings": 0,
+   "homes": 3
+  },
   "photo_clock": {
    "likes": 2,
-   "rating": 4.7,
-   "ratings": 20,
-   "homes": 23
+   "rating": 4.6,
+   "ratings": 22,
+   "homes": 26
   },
   "photo_slideshow": {
    "likes": 7,
    "rating": 4.3,
-   "ratings": 9,
+   "ratings": 10,
    "homes": 20
   },
   "picture_frame": {
-   "likes": 5,
+   "likes": 6,
    "rating": 4.7,
-   "ratings": 21,
-   "homes": 33
+   "ratings": 22,
+   "homes": 32
   },
   "plane_radar": {
-   "likes": 9,
-   "rating": 4.3,
-   "ratings": 46,
-   "homes": 39
+   "likes": 11,
+   "rating": 4.4,
+   "ratings": 58,
+   "homes": 44
   },
   "pollen": {
    "likes": 4,
@@ -164,58 +182,58 @@
    "homes": 6
   },
   "pomodoro": {
-   "likes": 1,
+   "likes": 2,
    "rating": null,
-   "ratings": 0,
-   "homes": 0
+   "ratings": 1,
+   "homes": 1
   },
   "power_origin": {
    "likes": 0,
    "rating": null,
-   "ratings": 0,
-   "homes": 4
+   "ratings": 2,
+   "homes": 10
   },
   "printer_monitor": {
-   "likes": 0,
-   "rating": null,
-   "ratings": 0,
-   "homes": 4
-  },
-  "pv_overview": {
    "likes": 1,
    "rating": null,
-   "ratings": 0,
-   "homes": 5
+   "ratings": 1,
+   "homes": 13
+  },
+  "pv_overview": {
+   "likes": 4,
+   "rating": 4.6,
+   "ratings": 5,
+   "homes": 15
   },
   "radio": {
-   "likes": 2,
-   "rating": null,
-   "ratings": 0,
-   "homes": 6
+   "likes": 4,
+   "rating": 5,
+   "ratings": 4,
+   "homes": 14
   },
   "scmt": {
    "likes": 3,
    "rating": 3.3,
    "ratings": 3,
-   "homes": 10
+   "homes": 16
   },
   "screen_camera": {
-   "likes": 28,
+   "likes": 31,
    "rating": 4.7,
-   "ratings": 108,
-   "homes": 107
+   "ratings": 140,
+   "homes": 124
   },
   "select_buttons": {
    "likes": 5,
-   "rating": 4.8,
-   "ratings": 4,
-   "homes": 28
+   "rating": 4.7,
+   "ratings": 9,
+   "homes": 30
   },
   "status_tile": {
-   "likes": 16,
+   "likes": 17,
    "rating": 4.7,
-   "ratings": 79,
-   "homes": 79
+   "ratings": 83,
+   "homes": 87
   },
   "sweden_public_transport": {
    "likes": 1,
@@ -224,94 +242,94 @@
    "homes": 1
   },
   "swiss_departures": {
-   "likes": 3,
-   "rating": null,
-   "ratings": 2,
+   "likes": 5,
+   "rating": 5,
+   "ratings": 4,
    "homes": 2
   },
   "tankerkoenig": {
-   "likes": 5,
+   "likes": 6,
    "rating": 4.2,
    "ratings": 10,
-   "homes": 10
+   "homes": 11
   },
   "tap_sound": {
    "likes": 3,
    "rating": 4.2,
-   "ratings": 25,
-   "homes": 30
+   "ratings": 28,
+   "homes": 32
   },
   "textline": {
    "likes": 0,
    "rating": null,
    "ratings": 0,
-   "homes": 2
+   "homes": 5
   },
   "thermo_dial": {
-   "likes": 17,
+   "likes": 20,
    "rating": 4.6,
-   "ratings": 57,
-   "homes": 63
+   "ratings": 64,
+   "homes": 75
   },
   "timers": {
-   "likes": 8,
+   "likes": 13,
    "rating": 4.6,
-   "ratings": 52,
-   "homes": 56
+   "ratings": 55,
+   "homes": 62
   },
   "toothbrush": {
-   "likes": 3,
+   "likes": 5,
    "rating": 4.5,
    "ratings": 13,
-   "homes": 10
+   "homes": 11
   },
   "utility_stats": {
-   "likes": 0,
-   "rating": null,
-   "ratings": 0,
-   "homes": 2
+   "likes": 1,
+   "rating": 5,
+   "ratings": 3,
+   "homes": 4
   },
   "vinyl_deck": {
    "likes": 5,
    "rating": 4.8,
    "ratings": 15,
-   "homes": 24
+   "homes": 25
   },
   "voice_assist": {
-   "likes": 21,
+   "likes": 23,
    "rating": 4.5,
-   "ratings": 63,
-   "homes": 60
+   "ratings": 72,
+   "homes": 68
   },
   "waste_collection": {
-   "likes": 23,
+   "likes": 24,
    "rating": 4.6,
-   "ratings": 92,
-   "homes": 64
+   "ratings": 101,
+   "homes": 71
   },
   "waste_overview": {
-   "likes": 10,
+   "likes": 11,
    "rating": 4.6,
-   "ratings": 55,
-   "homes": 35
+   "ratings": 61,
+   "homes": 39
   },
   "waze_traveltime": {
-   "likes": 7,
+   "likes": 8,
    "rating": 4.5,
    "ratings": 11,
-   "homes": 13
+   "homes": 15
   },
   "weather_warnings": {
    "likes": 2,
    "rating": 4.6,
-   "ratings": 14,
-   "homes": 6
+   "ratings": 15,
+   "homes": 5
   },
   "wifi_qr": {
-   "likes": 12,
+   "likes": 14,
    "rating": 4.6,
-   "ratings": 38,
-   "homes": 26
+   "ratings": 40,
+   "homes": 30
   },
   "world_clock": {
    "likes": 4,
