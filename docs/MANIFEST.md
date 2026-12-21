@@ -715,8 +715,11 @@ theme: theme.yaml
   theme that it brings none. A drawing gets a layer, a place and its colours and only draws: `tools/check.py` refuses an
   include, an LVGL object, a timer, a connection and a colour as a number in it.
 - **Fonts are passed on** with the theme, so their licence has to allow that and stands beside them. The app says on the
-  theme's page which of the screens' languages a font lacks letters for. A font takes flash: a board of 4 MB has room
-  for small ones only.
+  theme's page which of the screens' languages a font lacks letters for. A font takes the place of the standard one,
+  so it hardly costs flash; what a theme draws anew does, 10 to 30 KB: say that in `flash_kb`. Larger letters cost most.
+  The app measures the letters itself and refuses a theme that has no room on a board of 4 MB.
+- **Icons of its own** are a font with only the icons the theme draws (`THEME_FONT_ICONS`): one it lacks is Tessera's own,
+  so a theme need not have them all.
 
 `python3 tools/new_plugin.py --theme <id>` makes the folder with the standard theme in it, whole, to change.
 `python3 tools/preview.py plugins/<id>` puts it on a house of Tessera's own cards, every kind of them, light and dark.
