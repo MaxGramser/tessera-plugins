@@ -42,7 +42,7 @@ This repository holds:
 ## Using a plugin
 
 1. Open Tessera in Home Assistant and go to **Plugins**, or to the **Plugins** tab of a screen. The tabs Tiles,
-   Screensavers, Functions and Hardware say what a plugin adds, and In use what your screens run. Topics narrow the list, and it is
+   Screensavers, Functions, Hardware and Themes say what a plugin adds, and In use what your screens run. Topics narrow the list, and it is
    sorted by most liked unless you choose newest or name.
 2. Open a plugin, read what it does and what it may do, tick the screens it goes on, and apply. What it needs comes
    along: a plugin it names, or the plugin that brings a speaker the screen lacks. Each screen builds its firmware once
@@ -51,12 +51,15 @@ This repository holds:
    A screensaver of a plugin is chosen in the screen's **Settings**, on the **Screensaver** card: under **Face** in a
    step's drawer, or as a step of its own with **Add from plugins**.
 
+A **theme** changes how the whole screen looks. A screen has one theme or none: another theme takes its place, and
+without one the screen looks as it always did.
+
 A plugin that is not in the list can be added with a link to its GitHub repository (**Add with a link**). Every screen
 stays on the commit it was built with: a newer version shows as an update on the screen's Plugins tab, and one tap
 builds it.
 
 Plugins are new and only in the dev version of the app for now (the app added with `#dev` at the end of the repository
-URL, or a local copy). The plugin API is 0.34 (an older one in the release until the next), and a plugin names the version it was written for. While the API is 0.x
+URL, or a local copy). The plugin API is 0.35 (an older one in the release until the next), and a plugin names the version it was written for. While the API is 0.x
 a minor may still change a name: the core lists the minors that did (only 0.4 so far), a plugin written before one no
 longer builds and says so, and Tessera's own plugins move with it ([docs/FIRMWARE_API.md](docs/FIRMWARE_API.md),
 "Versions").

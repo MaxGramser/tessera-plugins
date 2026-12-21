@@ -299,6 +299,21 @@ What a saver gets, unless `data` says otherwise (`data` goes over it, field by f
 [`plugins/waste_collection/preview.yaml`](../plugins/waste_collection/preview.yaml) (an entity, a card that asks Home
 Assistant, a top bar item) are complete examples. The template has one to start from.
 
+## A theme
+
+A plugin that is a theme ([MANIFEST.md](MANIFEST.md), "A theme") has no parts of its own. The bench puts it on a house of
+Tessera's own cards instead, every kind of them: climate, lights, a robot with its map, music, covers, weather, sensors,
+clocks, and the cards a hold opens.
+
+```sh
+python3 tools/preview.py plugins/notebook                                # the 4-inch square and the CYD
+python3 tools/preview.py plugins/notebook --board jc8012p4a1             # another board
+python3 tools/preview.py plugins/notebook --board cyd --pages climate,lights   # some pages only
+```
+
+`.preview/<board>/light.png` and `dark.png` are the sheets, with each page as a picture of its own beside them. It takes
+`--board`, `--pages` and `--out`, and none of the other options.
+
 ## In the app's editor
 
 A person who builds pages in the Tessera app sees your tile there as it is on their screen, drawn by your own C++. The

@@ -15,6 +15,7 @@ shows the card a tap on its first example opens on the small screen instead. A p
 shows its first screensaver on each screen that shows it, as the bench photographed it in standby (plugin API 0.14).
 A first example of the whole page (`sizes: [full]`) is the CYD's page as it is.
 The top bar of each page is the screen's own, from the bench.
+A theme (docs/MANIFEST.md, "A theme") shows three pages of Tessera's own cards in it, one a screen.
 
 The words are the English ones: the picture is the same in every language of the app.
 docs/PUBLISHING.md, "The picture on the Plugins page", says what the app takes (store.png, 1280 x 720, at most 1 MB) and
@@ -59,9 +60,9 @@ def say(text):
 
 # ---- The bench's pictures ----
 
-def bench(folder, screens, out):
+def bench(folder, screens, out, more=()):
     """Run the bench on these screens into `out`; it builds what changed only."""
-    command = [sys.executable, str(ROOT / 'tools' / 'preview.py'), str(folder), '--out', str(out)]
+    command = [sys.executable, str(ROOT / 'tools' / 'preview.py'), str(folder), '--out', str(out), *more]
     for key in screens:
         command += ['--board', key]
     say(f'store_image: rendering on {", ".join(screens)} (a first build takes several minutes)')
@@ -241,6 +242,17 @@ def settings_page(folder, screen):
         return None
     own = next((s for s in pages if s['title'] != 'Settings, Plugins'), pages[0])
     return Image.open(folder / own['file']).convert('RGB')
+
+
+# The pages of the theme's book (Tessera's tools/render/theme_book.py) its picture is made of: the screen gets the first
+# there is, in this look.
+THEME_PAGES = {'large': ('climate', 'light'), 'small': ('media', 'dark'), 'tiny': ('lights', 'light')}
+
+
+def theme_shot(source, key, place):
+    page, look = THEME_PAGES[place]
+    found = sorted((source / key).glob(f'{page}*-{look}.png'))
+    return Image.open(found[0]).convert('RGB') if found else None
 
 
 def shot(source, summary, key, wanted):
@@ -499,7 +511,8 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         source = args.source.resolve() if args.source else Path(tmp)
         if not args.source:
-            bench(folder, [args.large, args.small, args.tiny], source)
+            pages = ['--pages', ','.join(dict.fromkeys(page for page, _ in THEME_PAGES.values()))] if manifest.get('theme') else []
+            bench(folder, [args.large, args.small, args.tiny], source, pages)
         try:
             summary = json.loads((source / 'summary.json').read_text())
         except (OSError, ValueError):
@@ -509,6 +522,8 @@ def main():
         large = shot(source, summary, args.large, [('tiles', 'light'), ('saver', 'light')])
         small = shot(source, summary, args.small, [('card',), ('first', 'dark'), ('saver', 'dark'), ('settings',)])
         tiny = shot(source, summary, args.tiny, [('first', 'light'), ('saver', 'light'), ('settings',)])
+        if manifest.get('theme'):
+            large, small, tiny = (theme_shot(source, key, place) for key, place in ((args.large, 'large'), (args.small, 'small'), (args.tiny, 'tiny')))
         bar = None
         if manifest.get('bar_items'):
             page = shot(source, summary, args.large, [('bar', 'light')]) or shot(source, summary, args.small, [('bar', 'light')])

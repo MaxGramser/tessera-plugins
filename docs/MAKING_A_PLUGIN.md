@@ -288,6 +288,23 @@ audits it as it audits a tile, and photographs it again two minutes later to see
 screen: add the plugin, open the screen's Settings, the Screensaver card, turn on **Show in standby**, pick your face
 under **Face** in its step's drawer (or add your step with **Add from plugins**), and wait for standby.
 
+## A theme
+
+A plugin can also be how a whole screen looks (0.35): one folder with a `theme.yaml`, which is to a screen what a style
+sheet is to a web page, its fonts, and no component. [MANIFEST.md](MANIFEST.md), "A theme", says what the folder holds, and
+Tessera's [docs/THEMES.md](https://github.com/MaxGramser/homeassistant_espscreen/blob/dev/docs/THEMES.md) every word of
+`theme.yaml`.
+
+1. `python3 tools/new_plugin.py --theme notebook` makes `plugins/notebook/` with the standard theme in it, whole, and a
+   word beside each value.
+2. Change what should differ and delete what stays. Begin with the font and the colours, then the parts, the tiles and
+   the drawings. Look at each step: `python3 tools/preview.py plugins/notebook --board guition --pages climate,lights`.
+3. Look at the whole book, light and dark, on a small and a large screen:
+   `python3 tools/preview.py plugins/notebook --board cyd --board guition --board jc8012p4a1`. Every word should be easy
+   to read from a step away, and a thing that is on should look different from one that is off.
+4. `python3 tools/check.py plugins/notebook`, its picture with `python3 tools/store_image.py plugins/notebook`, and
+   publish it as every plugin.
+
 ## The changelog
 
 `CHANGELOG.md` says, per version, what a person notices. When the app offers an update of a plugin, it shows the lines
@@ -436,7 +453,7 @@ came along is offered to go as well.
 | What happens | Why | Fix |
 |---|---|---|
 | The build says "No tessera-plugin.yaml above ..." | The component is not in `components/<id>/` next to the manifest. | Keep the folder layout of the template. |
-| The build says the plugin wants another plugin API | `api:` in the manifest is newer than the screen's core. | Name the lowest API whose parts you use; the core offers plugin API 0.34 now (on Tessera's dev branch; the release has an older one until the next). Or update the screen's firmware. |
+| The build says the plugin wants another plugin API | `api:` in the manifest is newer than the screen's core. | Name the lowest API whose parts you use; the core offers plugin API 0.35 now (on Tessera's dev branch; the release has an older one until the next). Or update the screen's firmware. |
 | The build says a newer API "changed a name it may use" | `api:` is from before a minor that renamed something (0.4: `Plugin::on_tick` became `on_interval`). | Move the code to the new name and raise `api` ([FIRMWARE_API.md](FIRMWARE_API.md), "Versions"). |
 | `check.py` says a key "belongs to the core" or "opens the screen" | `plugin.yaml` sets something a plugin never sets, such as `wifi:` or `http_request:`. | Leave it to the core; data comes through a `fetch` ([LIMITS.md](LIMITS.md), "plugin.yaml"). |
 | `check.py` says "provides speaker, so it makes a speaker: with id: ts_speaker" | The plugin promises a feature it does not make, or gives it another id. | Give the component the feature's id. |

@@ -1,4 +1,4 @@
-# The firmware API (plugin API 0.34)
+# The firmware API (plugin API 0.35)
 
 A plugin's code runs on the screen as an ESPHome component. It talks to Tessera's core through one header:
 
@@ -9,8 +9,8 @@ A plugin's code runs on the screen as an ESPHome component. It talks to Tessera'
 The header lives in the Tessera repository at `components/smart_display/plugin_api.h`; it is the reference, and this
 page explains it. Everything is in namespace `tessera`.
 
-A manifest names the plugin API it was written for: `api: "0.8"`, or `"0.9"` up to `"0.34"` for the parts those
-brought; the plugin API 0.34 is the one the core offers now (on Tessera's dev branch; the release has 0.32 until the next). Which cores a plugin builds on is under "Versions" at the end of this page.
+A manifest names the plugin API it was written for: `api: "0.8"`, or `"0.9"` up to `"0.35"` for the parts those
+brought; the plugin API 0.35 is the one the core offers now (on Tessera's dev branch; the release has 0.32 until the next). Which cores a plugin builds on is under "Versions" at the end of this page.
 
 A plugin adds to the screen in a few kinds of parts: tiles on a page, cards over the page, tap actions for Tessera's own
 tiles, items in the top bar, rows on the settings page, (0.14) screensavers, which the screen shows over the whole
@@ -1194,7 +1194,7 @@ readout by it, so the pictures, a video and whatever reads the frames all stand 
 
 ## Versions
 
-A manifest names the plugin API it was written for: `api: "0.8"` up to `"0.34"`; the plugin API 0.34 is the one the core offers now (on Tessera's dev branch; the release has 0.32 until the next). When a
+A manifest names the plugin API it was written for: `api: "0.8"` up to `"0.35"`; the plugin API 0.35 is the one the core offers now (on Tessera's dev branch; the release has 0.32 until the next). When a
 screen is built, `smart_display.register_plugin()` compares it with the core's and stops the build with one sentence
 when it does not fit. A plugin fits a core when all three hold:
 
@@ -1262,6 +1262,7 @@ brought:
 | 0.32 | The settings page: a `choice` too wide for its row shows its word and a tap shows all its words to choose from; `page.group(title)` for rows in a card of their own; `page.summary` for what the plugin's row says in the list of plugins. |
 | 0.33 | The SD card in the screen: `tessera::sd` (`card()`, `Folder`, `File`, `address()`), the address `sd:/...` for `ui::set_picture`, the feature `sd_card`, and a screensaver step of its own with `when: always` and neither `data` nor `domains`. `tools/check.py` refuses `tessera::sd` in a plugin of an older `api`. |
 | 0.34 | `ui::dissolve(place, ms)`: a photo of the SD card that comes through the one before it, on the ESP32-P4 screens and the 4-inch Guition. `tools/check.py` refuses it in a plugin of an older `api`. |
+| 0.35 | Themes, on the manifest's side only: the field `theme`, a plugin that is how a screen looks ([MANIFEST.md](MANIFEST.md), "A theme"). Nothing new in the C++; a theme's own drawings are drawn with Tessera's `theme_drawings.h`. |
 
 A minor of the app's or the manifest's side only still counts: a plugin that uses what it brought needs an app that
 knows it ([MANIFEST.md](MANIFEST.md), "Which minor brought a field").

@@ -14,12 +14,15 @@ code (docs/FIRMWARE_API.md, "Rules"), what plugin.yaml may set (docs/LIMITS.md, 
 that every plugin and feature a plugin needs is there (docs/MANIFEST.md, "What it needs and brings").
 
 TESSERA_MANIFEST=/path/to/plugin_manifest.py uses a local copy instead (a checkout of the Tessera repository), and
-TESSERA_BOARDS=/path/to/boards.json the boards a local checkout knows (screen_manager/app/boards.json).
+TESSERA_BOARDS=/path/to/boards.json the boards a local checkout knows (screen_manager/app/boards.json). A theme
+(docs/MANIFEST.md, "A theme") is read by theming.py, which the app and a screen's build read it with too; it comes the
+same way, or from TESSERA_THEMING=/path/to/theming.py.
 
 It needs Python 3 with PyYAML (pip install pyyaml).
 """
 import ast
 import datetime
+import functools
 import importlib.util
 import json
 import os
@@ -177,6 +180,18 @@ def manifest_module(max_age=3600):
 
 
 PM = None
+
+
+@functools.lru_cache(maxsize=1)
+def theming():
+    """The app's module that reads a theme, which finds what a theme can name (theme_data.json) beside itself."""
+    path = fetched('theming.py', 'TESSERA_THEMING')
+    if not os.environ.get('TESSERA_THEMING'):
+        fetched('theme_data.json', '')
+    spec = importlib.util.spec_from_file_location('theming', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def pm(fresh=False):
@@ -608,6 +623,60 @@ def check_store_image(folder, name):
     return STORE_IMAGE
 
 
+# ---- A theme (docs/MANIFEST.md, "A theme"): a folder with a look and no component ----
+
+THEME_FILE = 'theme.yaml'
+IN_THEME = re.compile(r'\$\{THEME_DIR\}/([^"\s]+)')
+FONT_STARTS = (b'\x00\x01\x00\x00', b'OTTO', b'true')
+FONT_MAX = 2 * 1024 * 1024
+# What a drawing has no use for: it is asked for every frame, gets all it needs, and draws.
+DRAWING_RULES = [(re.compile(r'^\s*#\s*include', re.M), 'an include: a drawing has theme_draw and what it is given'),
+                 (re.compile(r'\blv_obj_|\blv_event_|\besphome::|\bid\s*\(|\bnew\b|\bmalloc\s*\('),
+                  'a drawing draws on the layer it gets and keeps, makes and changes nothing else')]
+
+
+def read_theme(folder):
+    """The theme of a plugin as index.json holds it, or None for a plugin that is none."""
+    path = Path(folder) / THEME_FILE
+    return theming().words(yaml.safe_load(path.read_text(encoding='utf-8'))) if path.is_file() else None
+
+
+def check_theme(folder, name):
+    """theme.yaml holds a theme and nothing else, every file it names is in the folder, its fonts are fonts with a licence
+    beside them, and its drawings (C++ on the screen) only draw."""
+    if not (folder / THEME_FILE).is_file():
+        fail(name, f'{THEME_FILE} is required: the theme')
+    for other in ('plugin.yaml', 'components'):
+        if (folder / other).exists():
+            fail(name, f'{other}: a theme says how a screen looks, and no screen takes this from it; make the rest a plugin of its own')
+    try:
+        _, block = theming().document(read_theme(folder))
+    except (theming().ThemeError, yaml.YAMLError) as error:
+        fail(name, f'{THEME_FILE}: {error}')
+    named = IN_THEME.findall(re.sub(r'(?m)(^|\s)#.*$', '', (folder / THEME_FILE).read_text(encoding='utf-8')))
+    for file in named:
+        if not (folder / file).is_file():
+            fail(name, f'{THEME_FILE}: {file} is not in the folder')
+    fonts = [file for file in named if file.startswith('fonts/')]
+    for file in fonts:
+        body = (folder / file).read_bytes()
+        if not body.startswith(FONT_STARTS) or len(body) > FONT_MAX:
+            fail(name, f'{file}: a TrueType or OpenType font of at most {FONT_MAX // 1024 // 1024} MB')
+    if fonts and not any(re.search(r'licen[cs]e|ofl', path.name, re.I) for path in (folder / 'fonts').iterdir()):
+        fail(name, 'fonts/: put the licence of the fonts beside them (fonts/LICENSE.txt): you pass them on')
+    drawings = IN_THEME.findall(block.get('own_drawings') or '')
+    for path in sorted(folder.rglob('*.h')):
+        if str(path.relative_to(folder)) not in drawings:
+            fail(name, f'{path.relative_to(folder)}: {THEME_FILE} does not name it (own_drawings), so no screen builds it')
+    for file in drawings:
+        # Without its comments, and with every line where it was.
+        code = re.sub(r'//[^\n]*|/\*.*?\*/', lambda m: '\n' * m[0].count('\n'), (folder / file).read_text(encoding='utf-8'), flags=re.S)
+        for rule, why in CODE_RULES + SCREEN_RULES + DRAWING_RULES:
+            match = rule.search(code)
+            if match:
+                fail(name, f'{file}:{code[:match.start()].count(chr(10)) + 1}: {why}')
+
+
 def check_folder(folder):
     """(raw manifest, translations, readmes, changelogs) of a plugin folder, or SystemExit with what is wrong."""
     folder = Path(folder)
@@ -641,16 +710,19 @@ def check_folder(folder):
         extra = set(data.get('screen') or {}) - english
         if extra:
             fail(name, f'translations/{lang}.json: screen texts English does not have: {", ".join(sorted(extra))}')
-    if not (folder / 'plugin.yaml').is_file():
-        fail(name, 'plugin.yaml is required (what a screen gets)')
-    check_provides(name, manifest, check_esphome(folder, name, 'plugin.yaml', manifest['provides']))
-    for part in manifest['parts']:
-        if not (folder / part['file']).is_file():
-            fail(name, f'parts: {part["file"]} is not in the folder')
-        check_esphome(folder, name, part['file'], manifest['provides'])
     components = folder / 'components'
-    if not components.is_dir() or not any(components.iterdir()):
-        fail(name, 'components/<name>/ is required (the ESPHome component)')
+    if manifest.get('theme'):
+        check_theme(folder, name)
+    else:
+        if not (folder / 'plugin.yaml').is_file():
+            fail(name, 'plugin.yaml is required (what a screen gets)')
+        check_provides(name, manifest, check_esphome(folder, name, 'plugin.yaml', manifest['provides']))
+        for part in manifest['parts']:
+            if not (folder / part['file']).is_file():
+                fail(name, f'parts: {part["file"]} is not in the folder')
+            check_esphome(folder, name, part['file'], manifest['provides'])
+        if not components.is_dir() or not any(components.iterdir()):
+            fail(name, 'components/<name>/ is required (the ESPHome component)')
     readme = texts(folder, name, 'README')
     if 'en' not in readme:
         fail(name, 'README.md is required')
@@ -666,7 +738,7 @@ def check_folder(folder):
     check_store_image(folder, name)
     if folder.parent.name == 'plugins' and not (folder / 'LICENSE').is_file() and not (folder.parent.parent / 'LICENSE').is_file():
         fail(name, 'a LICENSE is required')
-    for component in sorted(p for p in components.iterdir() if p.is_dir()):
+    for component in sorted(p for p in components.iterdir() if p.is_dir()) if components.is_dir() else []:
         for path in sorted(component.rglob('*.py')):
             check_python(folder, name, path)
         sources = {path: re.sub(r'//[^\n]*|/\*.*?\*/', '', path.read_text(encoding='utf-8', errors='replace'), flags=re.S)

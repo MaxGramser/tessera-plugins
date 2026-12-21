@@ -87,7 +87,7 @@ fetch:
       label: [LinePublicNumber, DestinationName50]
 ```
 
-It names `api: "0.7"` and builds on today's core, which offers plugin API 0.34: no minor after 0.7 changed a name
+It names `api: "0.7"` and builds on today's core, which offers plugin API 0.35: no minor after 0.7 changed a name
 ([FIRMWARE_API.md](FIRMWARE_API.md), "Versions"). The fetch is plain `http` because OVapi offers nothing else and the
 fetch carries no secret.
 
@@ -109,7 +109,7 @@ fetch carries no secret.
 |---|---|---|
 | `id` | yes | The plugin's id. Unique in the index, the same as its folder and its component, and never changed. |
 | `version` | yes | Three numbers, `1.0.0`. Raise it for every change that reaches screens, and give it a `## 1.0.0` heading with its lines at the top of `CHANGELOG.md` ([MAKING_A_PLUGIN.md](MAKING_A_PLUGIN.md#the-changelog)). |
-| `api` | yes | The plugin API it was written for, as major and minor in quotes: `"0.8"`; the plugin API 0.34 is the one the core offers now (on Tessera's dev branch; the release has an older one until the next). Without quotes YAML reads a number, which the check refuses. It builds on a core with the same major and at least that minor, unless a minor after its own up to the core's is listed as a break (0.4, where a name changed its meaning; a form a minor takes away, as 0.24 did four, fails in the compiler at its call instead); `tools/check.py` refuses an `api` newer than the core it checks against, and one from before such a minor ([FIRMWARE_API.md](FIRMWARE_API.md), "Versions"). |
+| `api` | yes | The plugin API it was written for, as major and minor in quotes: `"0.8"`; the plugin API 0.35 is the one the core offers now (on Tessera's dev branch; the release has an older one until the next). Without quotes YAML reads a number, which the check refuses. It builds on a core with the same major and at least that minor, unless a minor after its own up to the core's is listed as a break (0.4, where a name changed its meaning; a form a minor takes away, as 0.24 did four, fails in the compiler at its call instead); `tools/check.py` refuses an `api` newer than the core it checks against, and one from before such a minor ([FIRMWARE_API.md](FIRMWARE_API.md), "Versions"). |
 | `icon` | yes | <a id="icon"></a>A Material Design Icons name from Tessera's icon set (`screen_manager/app/tile_icons.py` in the Tessera repository, such as `bus`, `train`, `calendar`, `thermometer`, `lightbulb`). The screen's icon font holds only that set. Tiles and top bar items take it when they name no icon of their own. |
 | `maintainer` | yes | The GitHub name of whoever looks after the plugin, 1 to 39 characters. `tools/check.py` refuses the template's `your-github-name` in any folder but `template/`. |
 | `license` | yes | An SPDX name that goes with AGPL-3.0: `MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `MPL-2.0`, `LGPL-2.1-or-later`, `LGPL-3.0-or-later`, `GPL-3.0-or-later`, `GPL-3.0-only`, `AGPL-3.0-or-later`, `AGPL-3.0-only`, `Unlicense`, `0BSD`, `CC0-1.0`. |
@@ -669,13 +669,66 @@ parts), with a **Save and build** key that lights up when something differs from
 The app changes only an entity a plugin on that screen names here, of that screen's own device. A `status` is only
 shown, never set.
 
+## A theme
+
+A theme (0.35) is how a whole screen looks: its letters, colours, corners and lines, what a tile, a key and a chosen
+segment are made of, where the icon, the name and the value stand on a tile, and the form of a slider, a switch, a dial
+and a graph. A screen has one theme or none; another one takes its place. The screen is built with it, so it is there at
+once at every start and costs nothing while the screen runs.
+
+It is a plugin with a manifest and no component:
+
+```
+plugins/notebook/
+  tessera-plugin.yaml   # below
+  theme.yaml            # the theme
+  fonts/                # the fonts it names, with their licence (fonts/LICENSE.txt)
+  drawings.h            # only for a drawing of its own
+  translations/en.json, README.md, CHANGELOG.md, LICENSE, store.png
+```
+
+```yaml
+id: notebook
+version: 1.0.0
+api: "0.35"
+icon: palette
+maintainer: MaxGramser
+license: MIT
+stage: beta
+theme: theme.yaml
+```
+
+| Field | Required | What |
+|---|---|---|
+| `theme` | yes, for a theme | Always `theme.yaml`, the file beside the manifest. |
+
+- **What is in `theme.yaml`** is described in Tessera's own
+  [docs/THEMES.md](https://github.com/MaxGramser/homeassistant_espscreen/blob/dev/docs/THEMES.md). It holds letters
+  (`substitutions: THEME_*`) and `smart_display: theme:`, and any other line is refused. It names its files as
+  `${THEME_DIR}/fonts/<file>` and `${THEME_DIR}/drawings.h`. The folder is the same as one of Tessera's own
+  `packages/themes`, so a theme moves between the two as it is.
+- **A theme does nothing else.** With `theme`, a manifest has no tiles, cards, savers, settings, inputs, fetches,
+  permissions, parts or features, and the folder has no `plugin.yaml` and no `components/`: make that a plugin of
+  its own. `topics` may be left out; `boards` and `flash_kb` say what they say for every plugin.
+- **`drawings.h` is code.** Only a drawing no form of Tessera's stands for needs it (`slider: own fader`). It is C++ that
+  runs on the screen, so the app says on the theme's page that it brings drawing code of its own, and of every other
+  theme that it brings none. A drawing gets a layer, a place and its colours and only draws: `tools/check.py` refuses an
+  include, an LVGL object, a timer, a connection and a colour as a number in it.
+- **Fonts are passed on** with the theme, so their licence has to allow that and stands beside them. The app says on the
+  theme's page which of the screens' languages a font lacks letters for. A font takes flash: a board of 4 MB has room
+  for small ones only.
+
+`python3 tools/new_plugin.py --theme <id>` makes the folder with the standard theme in it, whole, to change.
+`python3 tools/preview.py plugins/<id>` puts it on a house of Tessera's own cards, every kind of them, light and dark.
+
 ## The type of plugin
 
-The app shows a plugin as one of four types, one tab each on the Plugins page. A maker does not write it: the app
+The app shows a plugin as one of five types, one tab each on the Plugins page. A maker does not write it: the app
 reads it from the manifest, so it is never wrong.
 
 | Type | When |
 |---|---|
+| Themes | It has a `theme` (0.35). |
 | Tiles | It has `tiles`. |
 | Screensavers | No tiles, and it has `savers` (0.14). |
 | Hardware | No tiles, and it brings a feature (`provides`), asks for a pin (an input of kind `gpio`), or names its `boards`. |
@@ -702,6 +755,7 @@ These are the fields whose minor the core records:
 | 0.25 | A tile's `sizes` with `full: true` and no `min` and `max` |
 | 0.26 | An entity option's `device_class` and `matches`, a tile's `from_device`, an option's `group`, a number's `optional` and `placeholder_from`, and more than 12 options on a tile |
 | 0.27 | `{option.attribute}` and `{option.attribute:decimals}` in a fetch's URL and headers, a fetch's `asked` (and `fetch:<id>` asks of the screen), more than 8 fields in a map, a tile's `fields` or an answer's `fields`, an entity option's `default`, and `popups` |
+| 0.35 | `theme` |
 
 What each minor brought to the C++ is in [FIRMWARE_API.md](FIRMWARE_API.md), "Versions".
 

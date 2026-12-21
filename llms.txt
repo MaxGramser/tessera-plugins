@@ -2,7 +2,7 @@
 
 > Plugins for Tessera, the ESP32 touch screens for Home Assistant. A plugin is an ESPHome component (C++) built into a
 > screen's firmware plus a manifest the Tessera app reads; the app fetches web data for it. It adds tiles, cards, top bar
-> items, tap actions, settings rows, (0.14) screensavers and (0.18) popups. The plugin API is 0.34 now (on Tessera's dev; the release has an older one until the next);
+> items, tap actions, settings rows, (0.14) screensavers and (0.18) popups, or is a theme, how a whole screen looks (0.35). The plugin API is 0.35 now (on Tessera's dev; the release has an older one until the next);
 > a plugin builds on the same major from its own minor up, unless a listed minor after it changed a name (only 0.4).
 > Home Assistant is the backend: no plugin code runs in the app.
 
@@ -36,7 +36,7 @@ Start with AGENTS.md (rules for AI assistants), then docs/MAKING_A_PLUGIN.md.
 - [plugins/photo_clock/](plugins/photo_clock): a face of the photos: the photo over the whole glass, the time in a corner, moved by the screen
 
 ## Tools
-- tools/new_plugin.py <id>: copy the template under a new id
+- tools/new_plugin.py <id>: copy the template under a new id (--theme <id>: a theme, from Tessera's standard one)
 - tools/check.py [folder]: the app's manifest check plus an api the core can build, folder, translation, README, CHANGELOG.md, LICENSE, template placeholder, code and plugin.yaml rules, and what a plugin needs from the index (needs Python 3 and PyYAML: pip install pyyaml)
 - tools/preview.py [folder]: the bench (docs/PREVIEW.md); --setup once, then --board, --all, --screen WxH@inch, --grid CxR|max, --window, --watch, --live, --open
 - tools/store_image.py [folder]: store.png, the plugin's picture on the Plugins page, made from the bench (docs/PUBLISHING.md, "The picture on the Plugins page"); --from a bench run, --large, --small, --tiny, --out

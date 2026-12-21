@@ -13,6 +13,10 @@ rows, questions to Home Assistant), builds each screen with it, gives its tiles 
 Tessera app would, and photographs everything: every tile at every size, light and dark, every card, the top bar, the
 settings page. It checks what it draws and writes <plugin>/.preview/index.html. docs/PREVIEW.md says it all.
 
+A theme (docs/MANIFEST.md, "A theme") has no parts of its own to show: it is put on a house of Tessera's own cards, every
+kind of them, and <theme>/.preview/<screen>/light.png and dark.png are the sheets (Tessera's tools/render/theme_book.py).
+    python3 tools/preview.py plugins/my_theme --board cyd --pages climate,lights
+
 The bench (tools/bench.py) builds on a copy of Tessera, so what it shows is the firmware's own code: this tool keeps
 one in tools/.cache/tessera-main, the firmware every screen runs (TESSERA_REF=dev for what comes next, and a plugin
 whose manifest names an API newer than main's gets dev by itself; TESSERA_TREE a checkout of your own), and a Python
@@ -41,6 +45,9 @@ FRESH = 3600   # the copy of Tessera is fetched again when it is an hour old
 BENCH = ROOT / 'tools' / 'bench.py'
 # What the bench builds on in Tessera: its host build and render harness.
 HARNESS = Path('tools') / 'render' / 'host.py'
+# And what shows a theme, with the screens it is shown on when none is named.
+THEME_BOOK = Path('tools') / 'render' / 'theme_book.py'
+THEME_BOARDS = ('guition', 'cyd')
 
 
 def say(text):
@@ -228,6 +235,28 @@ def show(page):
         webbrowser.open(page.as_uri())
 
 
+def theme_book(tree, folder, rest, env):
+    """A theme on every kind of card, light and dark: --board <key> (more than once), --pages <a,b> and --out <folder>."""
+    if not (tree / THEME_BOOK).is_file():
+        stop('this copy of Tessera has no themes yet: TESSERA_REF=dev')
+    boards, out, pages = [], folder / '.preview', []
+    options = iter(rest)
+    for option in options:
+        if option not in ('--board', '--out', '--pages', '--strict'):
+            stop(f'{option}: a theme is shown with --board, --pages and --out')
+        value = None if option == '--strict' else next(options, None)
+        if option == '--board':
+            boards.append(value)
+        elif option == '--out':
+            out = Path(value).resolve()
+        elif option == '--pages':
+            pages = ['--pages', value]
+    code = subprocess.run([str(python_of_venv()), str(tree / THEME_BOOK), *(boards or THEME_BOARDS), '--theme', str(folder), *pages,
+                           '--flat', '--out', str(out), '--work', str(CACHE / 'bench-build' / f'theme-{folder.name}')], env=env).returncode
+    say(f'The sheets: {out}/<screen>/light.png and dark.png')
+    return code
+
+
 def main():
     args = sys.argv[1:]
     if os.name == 'nt':
@@ -266,6 +295,8 @@ def main():
     if checked.returncode:
         stop('fix what tools/check.py says first; the bench runs after it passes')
     env = {**os.environ, 'ESPHOME': str(esphome_of_venv()), 'TESSERA_TREE': str(tree), 'TESSERA_BENCH_WORK': str(CACHE / 'bench-build')}
+    if re.search(r'(?m)^theme:', (folder / 'tessera-plugin.yaml').read_text(encoding='utf-8')):
+        return theme_book(tree, folder, rest, env)
     code = subprocess.run([str(python_of_venv()), str(BENCH), str(folder), *rest], env=env).returncode
     page = folder / '.preview' / 'index.html'
     if '--out' in rest:
