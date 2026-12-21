@@ -1,7 +1,7 @@
 {
  "abi": "c87834f79b687dcb",
  "builder": "f728a05c161d5193",
- "built": "2026-12-17T02:35:32Z",
+ "built": "2026-12-21T10:28:06Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -15,6 +15,10 @@
    "0.1.1": {
     "bytes": 62133,
     "sha256": "392af5fd99e4f92ac0137605f936de880edb6a5d11c1ec93a5ab6e85a6b21663"
+   },
+   "0.1.2": {
+    "bytes": 62290,
+    "sha256": "7958c5e792c8f0727226f9beada7a7ab59f5c81f605f00d2952f5754ee722237"
    }
   },
   "birthdays": {
@@ -83,6 +87,12 @@
     "sha256": "74c20380f32303ddb0d4992fd541585f5021251e8471a10b033d643596ce5e29"
    }
   },
+  "energy_flow_plus": {
+   "0.9.2": {
+    "bytes": 46839,
+    "sha256": "bd17e06144c47c33a59251399c242d9567774c62cc31b8aacdd4c8749418caae"
+   }
+  },
   "film_stasera": {
    "0.3.0": {
     "bytes": 57175,
@@ -111,6 +121,10 @@
    "0.3.0": {
     "bytes": 42315,
     "sha256": "9a9f45f100529aff26390ea53678c8569412182f094854f9e9d0f79212cc8d5b"
+   },
+   "0.3.1": {
+    "bytes": 43078,
+    "sha256": "d13d6d0f0f369c7193c23a6b7af25a6621cb0613360735ef9314ab7891f7fd07"
    }
   },
   "new_music": {
@@ -195,6 +209,12 @@
    "0.1.1": {
     "bytes": 31621,
     "sha256": "9707da654728c3a41c80d158030f7f9b4ebbc504a18a605ef0bb7b09fc4b8fd9"
+   }
+  },
+  "samsung_washer": {
+   "0.1.0": {
+    "bytes": 93536,
+    "sha256": "1fb539f46460b063ea248b2bf5b0c2a7aa6ce0a8011265272dad58614b8561b2"
    }
   },
   "scmt": {
@@ -323,5 +343,5 @@
    "0.1.1": "wifi_qr: plugin.yaml: lvgl has no stand-in in the preview."
   }
  },
- "tessera": "1ad9d2cffb436d4957e61d74c0cbb34a9bebdbd1"
+ "tessera": "e65578b4333a4ae6e85854d8dc82cd10a6af9c5f"
 }
