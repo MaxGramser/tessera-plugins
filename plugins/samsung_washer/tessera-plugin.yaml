@@ -1,0 +1,54 @@
+# Samsung washer: what the washing machine is doing and how long it still takes, from Home Assistant's SmartThings
+# integration or from LocalThings (github.com/mbillow/localthings), which reads the machine without the cloud. A tile
+# with a drawn machine whose drum does what the real one does, an item for the top bar with the time left, and a popup
+# when the laundry is done. Home Assistant has no entity type for a washing machine, so it reads the sensors either of
+# them makes of one.
+id: samsung_washer
+version: 0.1.0
+api: "0.31"
+icon: washing-machine
+maintainer: MaxGramser
+license: MIT
+stage: beta
+topics: [home]
+requires:
+  esphome: 2026.6.2
+boards: any
+flash_kb: 24
+
+permissions:
+  # The machine followed for the top bar and the popup, chosen when the plugin is added.
+  read_entities: ["{machine}", "{job}", "{completion}"]
+
+inputs:
+  - { id: machine, kind: entity, domains: [sensor], scope: all, label: machine, hint: machine_hint }
+  - { id: job, kind: entity, domains: [sensor], scope: all, label: job, hint: job_hint }
+  - { id: completion, kind: entity, domains: [sensor], scope: all, label: completion, hint: completion_hint }
+
+tiles:
+  - id: washer
+    name: tile_name
+    icon: washing-machine
+    sizes: { min: 1x1, max: 4x4 }
+    memory: 900
+    example: tile_example
+    # The tile shows the machine of the inputs above. The device fills in what only a tile shows: how far it is, its
+    # temperature and its spin speed. LocalThings calls the job "progress", as SmartThings calls the percentage, so the
+    # three sensors of the machine itself are never filled in by a guess: they are for a second machine, by hand.
+    from_device: true
+    options:
+      - { id: progress, kind: entity, domains: [sensor], matches: [washer_progress, progress_percentage], label: progress }
+      - { id: temperature, kind: entity, domains: [select, sensor], matches: [water_temperature, wash_temperature], label: temperature }
+      - { id: spin, kind: entity, domains: [select, sensor], matches: [spin_level, spin_speed], label: spin }
+      - { id: machine, kind: entity, domains: [sensor], group: other, label: machine }
+      - { id: job, kind: entity, domains: [sensor], group: other, label: job }
+      - { id: completion, kind: entity, domains: [sensor], group: other, label: completion }
+
+cards:
+  - { id: detail, name: card_name, wide: true }
+
+bar_items:
+  - { id: left, label: bar_left, icon: washing-machine, example: bar_example }
+
+settings:
+  - { key: washer_popup, label: setting_popup, hint: setting_popup_hint }

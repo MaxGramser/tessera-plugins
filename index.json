@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-14T06:31:16Z",
+ "generated": "2026-12-21T10:25:32Z",
  "plugin_api": "0.32",
  "blocked": [],
  "featured": [
@@ -197,6 +197,11 @@
    "repo": "https://github.com/kuehnhackel/tessera-radio",
    "repo_id": 1482017530,
    "path": "."
+  },
+  "samsung_washer": {
+   "repo": "https://github.com/maxgramser/tessera-plugins",
+   "repo_id": 1408945265,
+   "path": "plugins/samsung_washer"
   },
   "scmt": {
    "repo": "https://github.com/schumey/scmt",
@@ -3271,6 +3276,313 @@
    "changelog": {
     "en": "# Changelog\n\n## 0.4.0 - 2026-11-15\n\n- The radar can be the whole tile, and is at first: its face reaches every edge, dark in both looks, and what flies over you lies on a card at the bottom, as a map's card does (where it flies, its flight, how far and how high), where the tile is large enough. A tap on an aircraft or on the card opens it, anywhere else the card with the whole sky. The radar with its details, as before, is the other choice of the new View setting. Needs plugin API 0.28. The photo comes at last: its address reached the screen cut at 48 characters, so planespotters answered \"not found\".\n\n## 0.3.0 - 2026-11-15\n\n- What flies over you: under or beside the radar, where the tile has room, the nearest aircraft within a reach you choose (1, 2, 3, 5 or 10 km, or the whole range; 3 km at first), with its route, photo and numbers; farther away, the tile says how far the nearest is. Two new settings: Show what flies over (off: the radar alone, as large as the tile) and Over you is within. A tap on an aircraft of the tile, or on the words and photo of the one shown, opens that aircraft at once; anywhere else the card with the whole sky.\n\n## 0.2.0 - 2026-11-15\n\n- Where an aircraft flies comes first: the tile, the card's list and the popup lead with its route (\"Milan to Chicago\", or its airports' codes where the cities do not fit), with its flight and airline under it, and the radar says where the nearest one goes. The photo comes higher: above the words wherever a tile has room for it, and right under the route in the popup. The count of aircraft moved to the end.\n\n## 0.1.1 - 2026-11-15\n\n- The count says how many aircraft the radar shows, within its range of the place, not how many the service sent.\n\n## 0.1.0 - 2026-11-15\n\n- The first version: a radar of the aircraft around your home, with the nearest one's photo and route, a card with\n  every aircraft and a popup for each. Needs plugin API 0.27.\n",
     "nl": "# Changelog\n\n## 0.4.0 - 2026-11-15\n\n- De radar kan de hele tegel zijn, en is dat eerst: het vlak loopt tot elke rand, donker in beide standen, en wat boven je vliegt ligt op een kaartje onderaan, zoals bij een kaart (waar het heen gaat, de vlucht, hoe ver en hoe hoog), waar de tegel groot genoeg is. Een tik op een toestel of op het kaartje opent het, elders de kaart met de hele lucht. De radar met details, zoals eerst, is de andere keuze van de nieuwe instelling Weergave. Vraagt plugin-API 0.28. De foto komt nu echt: het adres kwam afgekapt op 48 tekens bij het scherm, waardoor planespotters \"niet gevonden\" antwoordde.\n\n## 0.3.0 - 2026-11-15\n\n- Wat er boven je vliegt: onder of naast de radar, waar de tegel ruimte heeft, het dichtstbijzijnde toestel binnen een afstand die je kiest (1, 2, 3, 5 of 10 km, of het hele bereik; eerst 3 km), met route, foto en getallen; verder weg zegt de tegel hoe ver het dichtstbijzijnde is. Twee nieuwe instellingen: Laat zien wat overvliegt (uit: alleen de radar, zo groot als de tegel) en Boven je is binnen. Een tik op een toestel op de tegel, of op de tekst en foto van het getoonde, opent dat toestel meteen; elders de kaart met de hele lucht.\n\n## 0.2.0 - 2026-11-15\n\n- Waar een toestel vandaan komt en heen gaat staat voorop: de tegel, de lijst op de kaart en de pop-up beginnen met de route (\"Milaan naar Chicago\", of de codes van de luchthavens waar de steden niet passen), met vlucht en maatschappij eronder, en de radar zegt waar het dichtstbijzijnde heen gaat. De foto staat hoger: boven de tekst waar een tegel er plek voor heeft, en direct onder de route in de pop-up. Het aantal toestellen staat nu onderaan.\n\n## 0.1.1 - 2026-11-15\n\n- Het getal zegt hoeveel toestellen de radar toont, binnen zijn bereik van de plek, niet hoeveel de dienst stuurde.\n\n## 0.1.0 - 2026-11-15\n\n- De eerste versie: een radar van de vliegtuigen rond je huis, met foto en route van het dichtstbijzijnde, een kaart met\n  alle toestellen en een pop-up per toestel. Heeft plugin-API 0.27 nodig.\n"
+   },
+   "image": "store.png"
+  },
+  {
+   "id": "samsung_washer",
+   "repo": "https://github.com/maxgramser/tessera-plugins",
+   "repo_id": 1408945265,
+   "path": "plugins/samsung_washer",
+   "label": "tessera",
+   "status": "ok",
+   "release": {
+    "version": "0.1.0",
+    "sha": "8ad84cc3394550d80c3f67e1ecd17007f974f0e9",
+    "date": "2026-12-21"
+   },
+   "manifest": {
+    "id": "samsung_washer",
+    "version": "0.1.0",
+    "api": "0.31",
+    "icon": "washing-machine",
+    "maintainer": "MaxGramser",
+    "license": "MIT",
+    "stage": "beta",
+    "topics": [
+     "home"
+    ],
+    "requires": {
+     "esphome": "2026.6.2"
+    },
+    "boards": "any",
+    "flash_kb": 24,
+    "permissions": {
+     "read_entities": [
+      "{machine}",
+      "{job}",
+      "{completion}"
+     ]
+    },
+    "inputs": [
+     {
+      "id": "machine",
+      "kind": "entity",
+      "domains": [
+       "sensor"
+      ],
+      "scope": "all",
+      "label": "machine",
+      "hint": "machine_hint"
+     },
+     {
+      "id": "job",
+      "kind": "entity",
+      "domains": [
+       "sensor"
+      ],
+      "scope": "all",
+      "label": "job",
+      "hint": "job_hint"
+     },
+     {
+      "id": "completion",
+      "kind": "entity",
+      "domains": [
+       "sensor"
+      ],
+      "scope": "all",
+      "label": "completion",
+      "hint": "completion_hint"
+     }
+    ],
+    "tiles": [
+     {
+      "id": "washer",
+      "name": "tile_name",
+      "icon": "washing-machine",
+      "sizes": {
+       "min": "1x1",
+       "max": "4x4"
+      },
+      "memory": 900,
+      "example": "tile_example",
+      "from_device": true,
+      "options": [
+       {
+        "id": "progress",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "matches": [
+         "washer_progress",
+         "progress_percentage"
+        ],
+        "label": "progress"
+       },
+       {
+        "id": "temperature",
+        "kind": "entity",
+        "domains": [
+         "select",
+         "sensor"
+        ],
+        "matches": [
+         "water_temperature",
+         "wash_temperature"
+        ],
+        "label": "temperature"
+       },
+       {
+        "id": "spin",
+        "kind": "entity",
+        "domains": [
+         "select",
+         "sensor"
+        ],
+        "matches": [
+         "spin_level",
+         "spin_speed"
+        ],
+        "label": "spin"
+       },
+       {
+        "id": "machine",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "group": "other",
+        "label": "machine"
+       },
+       {
+        "id": "job",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "group": "other",
+        "label": "job"
+       },
+       {
+        "id": "completion",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "group": "other",
+        "label": "completion"
+       }
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "detail",
+      "name": "card_name",
+      "wide": true
+     }
+    ],
+    "bar_items": [
+     {
+      "id": "left",
+      "label": "bar_left",
+      "icon": "washing-machine",
+      "example": "bar_example"
+     }
+    ],
+    "settings": [
+     {
+      "key": "washer_popup",
+      "label": "setting_popup",
+      "hint": "setting_popup_hint"
+     }
+    ]
+   },
+   "translations": {
+    "en": {
+     "_meta": {
+      "name": "English"
+     },
+     "screen": {
+      "title": "Washing machine",
+      "off": "Off",
+      "off_hint": "Ready for a wash",
+      "delayed": "Starts later",
+      "weigh": "Weighing",
+      "prewash": "Prewash",
+      "wash": "Washing",
+      "rinse": "Rinsing",
+      "spin": "Spinning",
+      "dry": "Drying",
+      "cool": "Cooling down",
+      "care": "Anti-crease",
+      "air": "Air wash",
+      "frost": "Frost guard",
+      "done": "Done",
+      "paused": "Paused",
+      "almost": "Almost done",
+      "waiting": "Waiting",
+      "away": "Not connected",
+      "minutes": "{n} min",
+      "hours": "{h} h {m}",
+      "done_at": "Done at {time}",
+      "since": "Since {time}",
+      "empty_it": "Take it out",
+      "rpm": "{n} rpm",
+      "emptied": "It is empty",
+      "popup": "Popup when done",
+      "steam": "Steaming",
+      "sanitize": "Sanitizing",
+      "drain": "Draining",
+      "started": "Started",
+      "progress": "Progress",
+      "water": "Water",
+      "spin_speed": "Rpm"
+     },
+     "app": {
+      "name": "Samsung washer",
+      "summary": "See what your Samsung washing machine is doing and how long it still takes.",
+      "tile_name": "Washing machine",
+      "tile_example": "Washing, 42 min left",
+      "machine": "Machine state",
+      "machine_hint": "Search for the name of your washing machine and choose \"Machine state\". SmartThings and LocalThings both have it.",
+      "job": "Job state",
+      "job_hint": "What it is doing: \"Job state\" of SmartThings, or \"Progress\" of LocalThings (not the percentage).",
+      "completion": "Completion time",
+      "completion_hint": "When it will be done: \"Completion time\" of SmartThings, or \"Estimated finish\" of LocalThings.",
+      "progress": "Progress",
+      "temperature": "Water temperature",
+      "spin": "Spin speed",
+      "bar_left": "Washing machine: time left",
+      "bar_example": "42 min",
+      "setting_popup": "Popup when the laundry is done",
+      "setting_popup_hint": "Lights up this screen and shows the machine when the wash is done.",
+      "other": "Another washing machine",
+      "card_name": "Washing machine"
+     }
+    },
+    "nl": {
+     "_meta": {
+      "name": "Nederlands"
+     },
+     "screen": {
+      "title": "Wasmachine",
+      "off": "Uit",
+      "off_hint": "Klaar voor een was",
+      "delayed": "Start later",
+      "weigh": "Wegen",
+      "prewash": "Voorwas",
+      "wash": "Wassen",
+      "rinse": "Spoelen",
+      "spin": "Centrifugeren",
+      "dry": "Drogen",
+      "cool": "Afkoelen",
+      "care": "Kreukvrij",
+      "air": "Opfrissen",
+      "frost": "Vorstbeveiliging",
+      "done": "Klaar",
+      "paused": "Pauze",
+      "almost": "Bijna klaar",
+      "waiting": "Wachten",
+      "away": "Geen verbinding",
+      "minutes": "{n} min",
+      "hours": "{h} u {m}",
+      "done_at": "Klaar om {time}",
+      "since": "Sinds {time}",
+      "empty_it": "Haal de was eruit",
+      "rpm": "{n} toeren",
+      "emptied": "Hij is leeg",
+      "popup": "Popup als hij klaar is",
+      "steam": "Stomen",
+      "sanitize": "Ontsmetten",
+      "drain": "Afpompen",
+      "started": "Gestart",
+      "progress": "Voortgang",
+      "water": "Water",
+      "spin_speed": "Toeren"
+     },
+     "app": {
+      "name": "Samsung-wasmachine",
+      "summary": "Zie wat je Samsung-wasmachine doet en hoe lang hij nog moet.",
+      "tile_name": "Wasmachine",
+      "tile_example": "Wassen, nog 42 min",
+      "machine": "Machinestatus",
+      "machine_hint": "Zoek op de naam van je wasmachine en kies de machinestatus. SmartThings en LocalThings hebben die allebei.",
+      "job": "Taakstatus",
+      "job_hint": "Wat hij doet: \"Taakstatus\" van SmartThings, of \"Voortgang\" van LocalThings (niet het percentage).",
+      "completion": "Voltooiingstijd",
+      "completion_hint": "Wanneer hij klaar is: \"Voltooiingstijd\" van SmartThings, of \"Geschatte eindtijd\" van LocalThings.",
+      "progress": "Voortgang",
+      "temperature": "Watertemperatuur",
+      "spin": "Centrifugesnelheid",
+      "bar_left": "Wasmachine: tijd tot klaar",
+      "bar_example": "42 min",
+      "setting_popup": "Popup als de was klaar is",
+      "setting_popup_hint": "Zet dit scherm aan en laat de machine zien als de was klaar is.",
+      "other": "Een andere wasmachine",
+      "card_name": "Wasmachine"
+     }
+    }
+   },
+   "readme": {
+    "en": "# Samsung washer\n\nWhat your Samsung washing machine is doing and how long it still takes, in Home Assistant. It works with the\n**SmartThings** integration and with [LocalThings](https://github.com/mbillow/localthings), which reads the machine over\nyour own network without the cloud.\n\n- **A machine that does what yours does.** The laundry tumbles through soapy water while it washes, through more and clear\n  water while it rinses, and sticks to the wall of the drum while it spins. The ring around the door is how far it is.\n- **The time left**, on the tile and in the top bar, and the time it will be done.\n- **Done stays done.** The tile turns green and stays so until you say on that screen that the machine is empty, until\n  the next wash, or for twelve hours.\n- **A tap opens its card**: the machine large, with when it started, how far it is, the water and the spin speed.\n- **A popup when the laundry is done**, if you turn it on.\n\nHome Assistant has no entity type for a washing machine, so the plugin reads the sensors these two make of one. A washing\nmachine of another make has other sensors and does not work with it.\n\n## Set up\n\n1. Have your washing machine in Home Assistant, through **SmartThings** or **LocalThings**.\n2. Add the plugin to a screen in the Tessera app. It asks for three sensors. Search for the name of your washing machine\n   and choose:\n\n   | The plugin asks | In SmartThings | In LocalThings |\n   |---|---|---|\n   | Machine state | Machine state | Machine state |\n   | Job state | Job state | Progress (not the percentage) |\n   | Completion time | Completion time | Estimated finish |\n\n3. Put the **Washing machine** tile on a page. It shows the machine you just chose.\n4. Optional: in the tile's settings, use **Fill from a device** and pick the washing machine. The tile then also shows\n   the progress the machine gives itself, the temperature and the spin speed.\n5. Optional: add **Washing machine: time left** to a page's top bar. It shows only while there is something to say.\n6. Optional: turn on **Popup when the laundry is done** in the plugin's settings.\n\nYou move from one integration to the other? When the sensors keep their entity ids there is nothing to do. With other\nids, choose the three sensors again in the plugin's settings and build the screen.\n\n## Good to know\n\n- The time left is the machine's own estimate. It moves by a few minutes during a wash.\n- Everything on the machine moves with what it does: water, bubbles, laundry, steam and the display. Only that part of\n  the screen is drawn again, four times a second, and it waits while the screen is busy with your finger.\n",
+    "nl": "# Samsung-wasmachine\n\nWat je Samsung-wasmachine doet en hoe lang hij nog moet, in Home Assistant. Werkt met de integratie **SmartThings** en\nmet [LocalThings](https://github.com/mbillow/localthings), dat de machine over je eigen netwerk uitleest, zonder cloud.\n\n- **Een machine die doet wat de jouwe doet.** De was tuimelt door het sop tijdens het wassen, door meer en helder water\n  tijdens het spoelen, en plakt tegen de trommelwand tijdens het centrifugeren. De ring om de deur is hoe ver hij is.\n- **De tijd die hij nog nodig heeft**, op de tegel en in de bovenbalk, en hoe laat hij klaar is.\n- **Klaar blijft klaar.** De tegel wordt groen en blijft dat tot je op dat scherm zegt dat de machine leeg is, tot de\n  volgende was, of twaalf uur lang.\n- **Een tik opent het detailvenster**: de machine groot, met wanneer hij begon, hoe ver hij is, het water en de toeren.\n- **Een popup als de was klaar is**, als je die aanzet.\n\nHome Assistant heeft geen eigen soort voor een wasmachine, dus de plugin leest de sensoren die deze twee ervan maken. Een\nwasmachine van een ander merk heeft andere sensoren en werkt er niet mee.\n\n## Instellen\n\n1. Zorg dat je wasmachine in Home Assistant staat, via **SmartThings** of **LocalThings**.\n2. Voeg de plugin toe aan een scherm in de Tessera-app. Hij vraagt drie sensoren. Zoek op de naam van je wasmachine en\n   kies:\n\n   | De plugin vraagt | In SmartThings | In LocalThings |\n   |---|---|---|\n   | Machinestatus | Machinestatus | Machinestatus |\n   | Taakstatus | Taakstatus | Voortgang (niet het percentage) |\n   | Voltooiingstijd | Voltooiingstijd | Geschatte eindtijd |\n\n3. Zet de tegel **Wasmachine** op een pagina. Die toont de machine die je net koos.\n4. Optioneel: vul in de instellingen van de tegel de opties vanuit een apparaat en kies de wasmachine. De tegel toont dan\n   ook de voortgang die de machine zelf geeft, de temperatuur en de centrifugesnelheid.\n5. Optioneel: zet **Wasmachine: tijd tot klaar** in de bovenbalk van een pagina. Die staat er alleen als er iets te\n   zeggen is.\n6. Optioneel: zet **Popup als de was klaar is** aan in de instellingen van de plugin.\n\nStap je over van de ene integratie naar de andere? Houden de sensoren hun entiteits-id, dan hoef je niets te doen. Met\nandere id's kies je de drie sensoren opnieuw in de instellingen van de plugin en bouw je het scherm.\n\n## Goed om te weten\n\n- De tijd is de schatting van de machine zelf. Die schuift tijdens een was een paar minuten.\n- Alles aan de machine beweegt mee met wat hij doet: water, bellen, was, stoom en het display. Alleen dat stukje van het\n  scherm wordt opnieuw getekend, vier keer per seconde, en het wacht als het scherm met je vinger bezig is.\n"
+   },
+   "changelog": {
+    "en": "# Changelog\n\n## 0.1.0\n\n- The first version: a tile with a drawn washing machine, the time left in the top bar, and a popup when the laundry is\n  done. For SmartThings and LocalThings.\n",
+    "nl": "# Wijzigingen\n\n## 0.1.0\n\n- De eerste versie: een tegel met een getekende wasmachine, de resterende tijd in de bovenbalk, en een popup als de was\n  klaar is. Voor SmartThings en LocalThings.\n"
    },
    "image": "store.png"
   },

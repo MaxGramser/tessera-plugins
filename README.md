@@ -27,6 +27,7 @@ This repository holds:
 | [Air quality](plugins/air_quality) | One verdict for the air of a room, from the sensors you choose (an AirGradient ONE, or any CO2, particle, VOC, temperature and humidity sensor), judged for the kind of room it is, with a first step when something is off. | All |
 | [Plane radar](plugins/plane_radar) | The aircraft in the sky around your home right now, on a radar, with the nearest one's photo and route. | All |
 | [Waste collection](plugins/waste_collection) | When the next bin goes out, from a calendar in Home Assistant, on a tile, a card and in the top bar. | All |
+| [Samsung washer](plugins/samsung_washer) | What your Samsung washing machine is doing and how long it still takes, as a drawn machine on a tile and the time left in the top bar. From SmartThings or LocalThings. | All |
 | [Voice assistant](plugins/voice_assist) | Home Assistant's Assist on the screen: a wake word on the screen itself, the answer on its speaker, sounds while it listens and thinks. | With a microphone and a speaker |
 | [Screen camera](plugins/screen_camera) | The screen's own camera as a camera in Home Assistant, with a camera in the top bar while it is watched. | With a camera |
 | [Tap sound](plugins/tap_sound) | A short, soft tick on the screen's speaker for every tap. | With a speaker |
