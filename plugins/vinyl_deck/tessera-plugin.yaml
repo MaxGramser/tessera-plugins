@@ -3,7 +3,7 @@
 # play, pause and change the volume while the screen stays in standby. An example of a saver's picture (the address
 # step:), its taps (ui::takes_taps) and wish(). docs/MANIFEST.md has every field.
 id: vinyl_deck
-version: 0.1.0
+version: 0.1.1
 api: "0.14"
 icon: record-player
 maintainer: MaxGramser

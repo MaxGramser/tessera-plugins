@@ -2,7 +2,7 @@
 # that moves on by itself: the film in the middle large with its rating, the films beside it turned towards it, a
 # reflection under each. A board without pictures shows the titles as a list. docs/MANIFEST.md has every field.
 id: cinema
-version: 0.2.0
+version: 0.2.1
 api: "0.17"
 icon: movie-open
 maintainer: MaxGramser

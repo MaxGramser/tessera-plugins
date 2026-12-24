@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.2 - 2026-12-24
+- Added German translation.
+
 ## 0.2.1 - 2026-10-16
 - Builds with the current firmware again: a screen that still had the first 0.2.0 failed its update with
   "on_step marked override, but does not override". Update the plugin, then the screen.

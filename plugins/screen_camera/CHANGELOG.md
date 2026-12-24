@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.6 - 2026-12-24
+- Added German translation.
+
 ## 0.7.5 - 2026-12-08
 - The camera's libraries from Espressif are held at the versions it was built and tested with. A new release of one of
   them no longer changes what a screen builds, so a screen that built yesterday builds the same today. Nothing to set.

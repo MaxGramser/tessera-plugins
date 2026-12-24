@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1
+- Added German translation.
+
 ## 0.2.0
 - What a media player plays now shows on the tile: the picture comes through Home Assistant's own proxy for the
   player, as the screen's media card has it (before, a player's picture address was refused). An image entity and a

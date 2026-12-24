@@ -1,0 +1,48 @@
+{
+  "_meta": {
+    "name": "Deutsch"
+  },
+  "screen": {
+    "loading": "Foto kommt gleich",
+    "no_card": "Steck eine SD-Karte mit Fotos in das Display",
+    "no_folder": "Dieser Ordner ist nicht auf der SD-Karte",
+    "no_photos": "Keine Fotos in diesem Ordner",
+    "unreadable": "Diese SD-Karte ist nicht lesbar. Formatiere sie als exFAT oder FAT32",
+    "no_slot": "Dieses Display hat keinen SD-Kartenslot",
+    "no_pictures": "Dieses Display zeigt keine Bilder",
+    "left_out": "{file} nicht unterstützt. Nimm JPEG",
+    "left_out_more": "{file} +{n} nicht unterstützt. Nimm JPEG"
+  },
+  "app": {
+    "name": "SD-Fotos",
+    "summary": "Ein Bilderrahmen ohne Netzwerk: die Fotos auf der SD-Karte im Display, auf einer Kachel oder als Bildschirmschoner.",
+    "tile_name": "SD-Fotos",
+    "tile_example": "Die Fotos aus dem Ordner Urlaub, jede Minute ein neues",
+    "saver_name": "SD-Fotos",
+    "saver_example": "Die Fotos der SD-Karte über dem ganzen Glas",
+    "folder": "Ordner",
+    "folder_hint": "Der Ordner auf der SD-Karte, zum Beispiel /Urlaub. / ist die ganze Karte. Ordner darin zählen mit.",
+    "seconds": "Sekunden pro Foto",
+    "seconds_hint": "Wie lange jedes Foto stehen bleibt.",
+    "order": "Reihenfolge",
+    "order_hint": "Zufällig zeigt jedes Foto einmal, bevor eines wiederkommt.",
+    "shuffled": "Zufällig",
+    "by_name": "Nach Name",
+    "fit": "Zuschnitt",
+    "fit_hint": "Automatisch füllt die Fläche, wenn das Foto ungefähr ihre Form hat, und zeigt sonst das ganze Foto.",
+    "fit_cover": "Immer füllen",
+    "fit_contain": "Nie zuschneiden",
+    "fit_auto": "Automatisch",
+    "clock": "Uhr",
+    "clock_hint": "Uhrzeit und Datum klein in einer Ecke, über dem Foto.",
+    "clock_none": "Keine",
+    "bottom_left": "Unten links",
+    "bottom_right": "Unten rechts",
+    "top_left": "Oben links",
+    "top_right": "Oben rechts",
+    "change": "Nächstes Foto",
+    "change_hint": "Überblenden lässt ein Foto sanft in das nächste übergehen, auf Displays, die das können (die ESP32-P4-Displays und das 4-Zoll-Guition).",
+    "change_dissolve": "Überblenden",
+    "change_cut": "Sofort"
+  }
+}

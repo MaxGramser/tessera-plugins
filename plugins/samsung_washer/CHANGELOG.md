@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Added German translation.
+
 ## 0.1.1
 
 - The drum turns smoothly: up to thirty steps a second instead of four, on every screen that shows pictures (the 4-inch

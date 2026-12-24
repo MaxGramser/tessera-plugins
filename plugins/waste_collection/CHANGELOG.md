@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.8 - 2026-12-24
+- Added German translation.
+
 ## 1.0.7 - 2026-10-11
 - In Dark mode the tile's "Tomorrow" or "In 3 days" is readable again, also after switching between light and dark. On most screens it stayed dark on a dark tile.
 

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1 - 2026-12-24
+- Added German translation.
+
 ## 0.2.0 - 2026-10-11
 - The Wi-Fi chip's firmware update comes with the plugin (**Wi-Fi chip update**, ticked by default): Home Assistant shows it on the screen's device, and you press Install. Bluetooth needs a recent one; many screens come with one too old.
 - **Bluetooth status** says what the proxy does, in Home Assistant and on the screen's settings page: listening, off, starting, or that the Wi-Fi chip needs its update.
