@@ -1,7 +1,7 @@
 {
  "abi": "5600d530cbe4ab0e",
  "builder": "7be8e862afc3fd62",
- "built": "2026-12-24T10:40:26Z",
+ "built": "2026-12-24T12:57:07Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -75,6 +75,10 @@
    "0.13.1": {
     "bytes": 91073,
     "sha256": "3388cb1929141b9b2e019cebc30e4481d7c487952300bc9ef766463e3cf0d035"
+   },
+   "0.14.0": {
+    "bytes": 91546,
+    "sha256": "aa5b621baa2bc5c6fa6284726ba483fdfe77b69f359f0de2ef1e31d22008155b"
    }
   },
   "energidata_price": {
@@ -343,5 +347,5 @@
    "0.1.1": "wifi_qr: plugin.yaml: lvgl has no stand-in in the preview."
   }
  },
- "tessera": "3d4464a93c6294b920a8f1cbda2a8e5de59c94cb"
+ "tessera": "6a697c527905ba9a00996166535f1c6f34edc43c"
 }
