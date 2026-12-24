@@ -11,7 +11,7 @@
    "likes": 4,
    "rating": 4.8,
    "ratings": 9,
-   "homes": 29
+   "homes": 30
   },
   "birthdays": {
    "likes": 0,
@@ -29,7 +29,7 @@
    "likes": 13,
    "rating": 4.2,
    "ratings": 64,
-   "homes": 56
+   "homes": 55
   },
   "cinema": {
    "likes": 2,
@@ -45,8 +45,8 @@
   },
   "countdown": {
    "likes": 1,
-   "rating": 4.5,
-   "ratings": 4,
+   "rating": 4.4,
+   "ratings": 5,
    "homes": 14
   },
   "creality": {
@@ -63,21 +63,21 @@
   },
   "custom_card": {
    "likes": 44,
-   "rating": 4.7,
-   "ratings": 163,
+   "rating": 4.6,
+   "ratings": 166,
    "homes": 127
   },
   "dwd_rain": {
    "likes": 8,
    "rating": 4.3,
    "ratings": 51,
-   "homes": 40
+   "homes": 39
   },
   "electricity_price": {
    "likes": 9,
    "rating": 4.6,
    "ratings": 27,
-   "homes": 29
+   "homes": 30
   },
   "energidata_price": {
    "likes": 6,
@@ -100,14 +100,14 @@
   "flip_clock": {
    "likes": 52,
    "rating": 4.6,
-   "ratings": 230,
+   "ratings": 232,
    "homes": 134
   },
   "guition_relays": {
    "likes": 11,
    "rating": 5,
-   "ratings": 62,
-   "homes": 39
+   "ratings": 63,
+   "homes": 40
   },
   "ha_task_list": {
    "likes": 5,
@@ -136,8 +136,8 @@
   "ora": {
    "likes": 27,
    "rating": 4.7,
-   "ratings": 90,
-   "homes": 103
+   "ratings": 91,
+   "homes": 104
   },
   "ov_departures": {
    "likes": 5,
@@ -167,7 +167,7 @@
    "likes": 6,
    "rating": 4.7,
    "ratings": 23,
-   "homes": 34
+   "homes": 32
   },
   "plane_radar": {
    "likes": 14,
@@ -209,7 +209,7 @@
    "likes": 5,
    "rating": 4.8,
    "ratings": 9,
-   "homes": 21
+   "homes": 22
   },
   "samsung_washer": {
    "likes": 0,
@@ -226,8 +226,8 @@
   "screen_camera": {
    "likes": 36,
    "rating": 4.7,
-   "ratings": 166,
-   "homes": 130
+   "ratings": 168,
+   "homes": 134
   },
   "sd_photos": {
    "likes": 1,
@@ -244,7 +244,7 @@
   "status_tile": {
    "likes": 19,
    "rating": 4.7,
-   "ratings": 93,
+   "ratings": 94,
    "homes": 89
   },
   "sweden_public_transport": {
@@ -266,9 +266,9 @@
    "homes": 12
   },
   "tap_sound": {
-   "likes": 3,
+   "likes": 4,
    "rating": 4.2,
-   "ratings": 28,
+   "ratings": 29,
    "homes": 31
   },
   "textline": {
@@ -281,7 +281,7 @@
    "likes": 20,
    "rating": 4.6,
    "ratings": 67,
-   "homes": 75
+   "homes": 76
   },
   "timers": {
    "likes": 16,
@@ -311,7 +311,7 @@
    "likes": 25,
    "rating": 4.6,
    "ratings": 81,
-   "homes": 72
+   "homes": 73
   },
   "waste_collection": {
    "likes": 26,
