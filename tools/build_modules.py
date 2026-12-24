@@ -21,8 +21,9 @@ Every release of index.json is built once: one that is already in <folder> is le
 new, and a run that built nothing and learned no new reason leaves index.json as it is (no commit on the branch each
 hour; its `built` is when a module or a reason last changed). A plugin of plugins/ is built from this checkout, a community plugin from its release's commit, fetched from its
 repository (`--own` leaves those out). A plugin that needs or brings hardware has nothing a browser can run, and one
-whose plugin.yaml makes ESPHome entities of its own is not built yet: both are listed under `skipped` with the reason,
-and the editor keeps its drawn placeholder for them. Each module is checked the way the app checks it before a browser
+may be wired to something the preview has no stand-in for: both are listed under `skipped` with the reason, and the
+editor keeps its drawn placeholder for them (docs/PREVIEW.md, "In the app's editor"). A reason holds for as long as
+Tessera's builder is the one that gave it (`builder`): one that learned more tries them again, under the same number. Each module is checked the way the app checks it before a browser
 gets it (Tessera's screen_manager/app/plugin_module.py): it names its plugin, version and preview, and reaches only
 into the preview.
 
@@ -49,13 +50,28 @@ def tessera():
     return Path(tree).resolve()
 
 
+def builder(tree):
+    """What decides whether a plugin can be built: Tessera's builder and the stand-ins it gives a module, as they are
+    written. No part of the preview's number, since a module that was built still fits."""
+    files = sorted(path for path in (tree / 'web/wasm').rglob('*') if path.is_file() and '__pycache__' not in path.parts
+                   and (path.parent == tree / 'web/wasm' and path.suffix == '.py' or 'host_include' in path.parts))
+    said = hashlib.sha256()
+    for path in files:
+        said.update(path.relative_to(tree).as_posix().encode() + b'\0' + path.read_bytes() + b'\0')
+    return said.hexdigest()[:16]
+
+
+# A repository that does not answer holds up the others for this long, and is asked again at the next run.
+FETCH_SECONDS = 120
+
+
 def fetched(repo, sha, work):
     """A plugin's repository at one commit, in a folder of its own."""
     folder = Path(work) / hashlib.sha256(f'{repo}@{sha}'.encode()).hexdigest()[:16]
     if not folder.is_dir():
         folder.mkdir(parents=True)
         for args in (['init', '-q'], ['fetch', '-q', '--depth', '1', repo, sha], ['checkout', '-q', 'FETCH_HEAD']):
-            subprocess.run(['git', *args], cwd=folder, check=True)
+            subprocess.run(['git', *args], cwd=folder, check=True, timeout=FETCH_SECONDS)
     return folder
 
 
@@ -87,8 +103,10 @@ def main():
     folder.mkdir(parents=True, exist_ok=True)
     listing = folder / 'index.json'
     before = json.loads(listing.read_text()) if listing.is_file() else {}
-    modules, skipped = before.get('modules') or {}, before.get('skipped') or {}
+    modules, skipped, made_by = before.get('modules') or {}, before.get('skipped') or {}, builder(tree)
     had = json.dumps([modules, skipped], sort_keys=True)   # as the listing has them, to tell what this run changed
+    if before.get('builder') != made_by:
+        skipped = {}
     built = failed = 0
     with tempfile.TemporaryDirectory() as work:
         for plugin in json.loads(Path(args.index).read_text())['plugins']:
@@ -100,7 +118,7 @@ def main():
                 continue
             try:
                 where = source(plugin, work, args.own)
-            except subprocess.CalledProcessError as error:
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
                 print(f'not fetched  {name} {version}: {error}')
                 failed += 1
                 continue
@@ -133,9 +151,9 @@ def main():
             modules.setdefault(name, {})[version] = {'sha256': hashlib.sha256(body).hexdigest(), 'bytes': len(body)}
             print(f'built        {name} {version}: {len(body)} bytes')
             built += 1
-    if not listing.is_file() or json.dumps([modules, skipped], sort_keys=True) != had:
+    if not listing.is_file() or before.get('builder') != made_by or json.dumps([modules, skipped], sort_keys=True) != had:
         head = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=tree, capture_output=True, text=True).stdout.strip()
-        listing.write_text(json.dumps({'format': 1, 'abi': number, 'tessera': head, 'emscripten': toolchain.compiler(),
+        listing.write_text(json.dumps({'format': 1, 'abi': number, 'tessera': head, 'emscripten': toolchain.compiler(), 'builder': made_by,
                                        'built': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
                                        'modules': modules, 'skipped': skipped}, indent=1, sort_keys=True) + '\n')
     total = sum(len(versions) for versions in modules.values())

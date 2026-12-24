@@ -1,0 +1,38 @@
+# What a screen gets when it takes this plugin. Tessera includes this file from the screen's <name>.plugins.yaml with
+# the three sensors filled in (the inputs chosen when the plugin was added), and adds the components folder beside it.
+defaults:
+  MACHINE: sensor.washer_washer_machine_state
+  JOB: sensor.washer_washer_job_state
+  COMPLETION: sensor.washer_washer_completion_time
+
+# The machine the top bar and the popup follow, straight from Home Assistant, whatever page is on the glass.
+text_sensor:
+  - platform: homeassistant
+    id: samsung_washer_machine
+    entity_id: ${MACHINE}
+    internal: true
+  - platform: homeassistant
+    id: samsung_washer_job
+    entity_id: ${JOB}
+    internal: true
+  - platform: homeassistant
+    id: samsung_washer_completion
+    entity_id: ${COMPLETION}
+    internal: true
+
+# Whether this screen shows a popup when the laundry is done. Off until a person asks for it.
+switch:
+  - platform: template
+    id: samsung_washer_popup
+    name: "Washer popup"
+    icon: mdi:washing-machine
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    entity_category: config
+
+samsung_washer:
+  machine: samsung_washer_machine
+  job: samsung_washer_job
+  completion: samsung_washer_completion
+  popup: samsung_washer_popup
+  job_entity: ${JOB}

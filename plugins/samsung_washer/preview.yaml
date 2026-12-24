@@ -1,0 +1,68 @@
+# What tools/preview.py shows (docs/PREVIEW.md): one wash of a real machine, some of it in the words of SmartThings
+# (run, weight_sensing) and some in those of LocalThings (active, weightsensing). The first machine is the plugin's own
+# (its inputs), which the top bar follows; the others are chosen in a tile's options.
+tiles:
+  # Washing
+  - tile: washer
+    name: Washing machine
+    options: { progress: sensor.washer_progress, temperature: select.washer_water_temperature, spin: select.washer_spin_level }
+    sizes: [2x2, full, 1x1, 2x1, 1x2, 3x2, 4x3]
+  # Spinning
+  - tile: washer
+    name: Washing machine
+    options: { machine: sensor.b_washer_machine_state, job: sensor.b_washer_job_state, completion: sensor.b_completion_time, progress: sensor.b_progress, temperature: select.washer_water_temperature, spin: select.washer_spin_level }
+    sizes: [2x2, 1x1, 3x2]
+  # Rinsing
+  - tile: washer
+    name: Washing machine
+    options: { machine: sensor.b_washer_machine_state, job: sensor.c_washer_job_state, completion: sensor.c_completion_time, progress: sensor.c_progress, temperature: select.washer_water_temperature, spin: select.washer_spin_level }
+    sizes: [2x2, 1x1]
+  # Done
+  - tile: washer
+    name: Washing machine
+    options: { machine: sensor.b_washer_machine_state, job: sensor.d_washer_job_state, completion: sensor.b_completion_time, progress: sensor.d_progress }
+    sizes: [2x2, 2x1]
+  # Weighing
+  - tile: washer
+    name: Washing machine
+    options: { machine: sensor.b_washer_machine_state, job: sensor.w_washer_job_state, completion: sensor.w_completion_time }
+    sizes: [2x1, 1x1]
+  # Drying
+  - tile: washer
+    name: Washing machine
+    options: { machine: sensor.b_washer_machine_state, job: sensor.y_washer_job_state, completion: sensor.w_completion_time }
+    sizes: [2x2]
+  # Paused
+  - tile: washer
+    name: Washing machine
+    options: { machine: sensor.e_washer_machine_state, job: sensor.e_washer_job_state, completion: sensor.washer_washer_completion_time, progress: sensor.washer_progress }
+    sizes: [2x1, 1x1]
+  # Off
+  - tile: washer
+    name: Washing machine
+    options: { machine: sensor.f_washer_machine_state, job: sensor.f_washer_job_state, completion: sensor.w_completion_time }
+    sizes: [2x1, 1x1]
+
+states:
+  sensor.washer_washer_machine_state: { state: run }
+  sensor.washer_washer_job_state: { state: wash }
+  sensor.washer_washer_completion_time: { state: "{epoch+84m}" }
+  sensor.washer_progress: { state: "38" }
+  select.washer_water_temperature: { state: "40" }
+  select.washer_spin_level: { state: "1400" }
+  sensor.b_washer_machine_state: { state: active }
+  sensor.b_washer_job_state: { state: spin }
+  sensor.b_completion_time: { state: "{epoch+12m}" }
+  sensor.b_progress: { state: "88" }
+  sensor.c_washer_job_state: { state: rinse }
+  sensor.c_completion_time: { state: "{epoch+42m}" }
+  sensor.c_progress: { state: "71" }
+  sensor.d_washer_job_state: { state: finish }
+  sensor.d_progress: { state: "100" }
+  sensor.w_washer_job_state: { state: weightsensing }
+  sensor.w_completion_time: { state: "{epoch+143m}" }
+  sensor.y_washer_job_state: { state: drying }
+  sensor.e_washer_machine_state: { state: pause }
+  sensor.e_washer_job_state: { state: wash }
+  sensor.f_washer_machine_state: { state: idle }
+  sensor.f_washer_job_state: { state: idle }

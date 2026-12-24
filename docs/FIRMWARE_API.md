@@ -1,4 +1,4 @@
-# The firmware API (plugin API 0.32)
+# The firmware API (plugin API 0.35)
 
 A plugin's code runs on the screen as an ESPHome component. It talks to Tessera's core through one header:
 
@@ -9,8 +9,8 @@ A plugin's code runs on the screen as an ESPHome component. It talks to Tessera'
 The header lives in the Tessera repository at `components/smart_display/plugin_api.h`; it is the reference, and this
 page explains it. Everything is in namespace `tessera`.
 
-A manifest names the plugin API it was written for: `api: "0.8"`, or `"0.9"` up to `"0.32"` for the parts those
-brought; the plugin API 0.32 is the one the core offers now (on Tessera's dev branch; the release has 0.31 until the next). Which cores a plugin builds on is under "Versions" at the end of this page.
+A manifest names the plugin API it was written for: `api: "0.8"`, or `"0.9"` up to `"0.35"` for the parts those
+brought; the plugin API 0.35 is the one the core offers now (on Tessera's dev branch; the release has 0.32 until the next). Which cores a plugin builds on is under "Versions" at the end of this page.
 
 A plugin adds to the screen in a few kinds of parts: tiles on a page, cards over the page, tap actions for Tessera's own
 tiles, items in the top bar, rows on the settings page, (0.14) screensavers, which the screen shows over the whole
@@ -455,6 +455,25 @@ asked_ = tessera::send(this, request.as<JsonObjectConst>());
 most about 3 KB: longer texts are cut to 48 bytes, and lists shortened from the end only when it does not fit. An answer the manifest maps under `answers` comes as its fields: a day of prices as one
 list of numbers instead of a list of objects ([MANIFEST.md](MANIFEST.md), "Answers").
 
+## Automations (0.35)
+
+The manifest's `events` and `actions` (docs/MANIFEST.md, "For automations") are two calls here:
+
+```cpp
+JsonDocument fields;
+fields["name"] = name_;
+fields["minutes"] = 5;
+tessera::emit(this, "done", fields.as<JsonObjectConst>());   // every field the event declares, 512 bytes together
+
+void on_action(const char *action, JsonObjectConst fields) override {
+  if (!strcmp(action, "start")) start(fields["minutes"] | 1, fields["loud"] | false);
+}
+```
+
+`on_action` gets every field the manifest declares, checked and at its default where the automation said nothing. It also comes
+while the screen rests: call `tessera::wake(this)` when there is something to see. `emit` is false when nothing went out, and
+the app sends at most 30 a minute from a screen: tell what happened, never a value that keeps changing.
+
 ## Sounds
 
 A plugin that needs the feature `speaker` can bring sounds of its own (0.8): WAV files of 16-bit samples, mono or
@@ -560,6 +579,8 @@ Where a picture may come from, checked by the app for every address:
   media player's cover, `camera:<entity>`, a camera's picture (the newest frame of its stream while one runs), and
   `entity:<entity>`, the entity's own picture. The app answers them exactly as it answers Tessera's own tiles, and they
   need no `permissions.network` and no `attributes: [entity_picture]`. Only the entity the tile, card or step shows.
+- (0.33) a JPEG on the SD card in the screen, `sd:/photos/a.jpg`: the screen reads it itself and the app is not asked
+  ("The SD card", below).
 
 The manifest's `pictures` of the tile says how many places it has at most ([MANIFEST.md](MANIFEST.md), "Tiles"); the
 app paints no more. A place that lies outside the card, or has no size, gets no picture.
@@ -602,6 +623,71 @@ void show(const Album &next) { ui::set_picture(cover_, cover_url(next), tessera:
 - `set_picture` with another address keeps the picture the place shows until the next one is there, as on a tile;
   `ui::slide_pictures`, `Turn` and `mirror` work on a card as on a tile.
 - `ui::pictures()` is false on a board without the memory for pictures (the CYD): lay the card out without the place.
+
+## The SD card (0.33)
+
+Some boards have a microSD slot that Tessera drives. A plugin reads what is on the card: the names in a folder, a small
+file whole, and JPEG photos as pictures on its places. No app, no network. The manifest says it needs one:
+
+```yaml
+api: "0.33"
+requires:
+  features: [sd_card]
+```
+
+```cpp
+namespace sd = tessera::sd;
+
+class Photo : public tessera::Tile {
+  void create(const tessera::TileContext &c) override {
+    place_ = ui::picture(c.parent);
+    lv_obj_set_size(place_, c.width, c.height);
+  }
+  void on_tick(uint32_t) override {
+    if (sd::card() != sd::Card::READY) { listed_ = false; return; }   // say so with a label of your own
+    if (listed_) return;
+    listed_ = true;
+    folder_.open("/photos", {"jpg", "jpeg"}, true, [this](bool ok) {
+      if (ok && !folder_.entries().empty())
+        ui::set_picture(place_, sd::address("/photos/" + roomy::plain(folder_.entries()[0].name)));
+    });
+  }
+  lv_obj_t *place_{};
+  bool listed_ = false;
+  sd::Folder folder_;   // a member: when the tile goes, its question goes with it
+};
+```
+
+| Call | What |
+|---|---|
+| `sd::card()` | What the slot holds now: `NO_SLOT` (this board has none), `EMPTY`, `STARTING` (a card is being read for the first time), `READY`, `UNREADABLE` (it does not answer, or it is neither FAT32 nor exFAT). Ask it in `on_tick`. |
+| `sd::Folder` | `open(path, endings, deep, done)` lists a folder: the files with one of the `endings` (`{}` for everything, folders too), with `deep` also those up to four folders below it. `done(ok)` hears it on the screen's loop, and `entries()` has them, sorted by name: `name` from the folder you asked for (`2026/IMG_1.jpg`), `size` in bytes, `folder`. At most 2000, without hidden files. False at once on a board without a slot, or for a path that is none. |
+| `sd::File` | `read(path, done, most)` reads a file whole, at most `most` bytes (64 KB when you say nothing, 1 MB at most). Then `data()` and `size()`; a 0 follows the last byte. |
+| `sd::address(path)` | The address of a photo for `ui::set_picture`: `sd:/photos/a.jpg`. |
+
+**Photos.** The screen reads the file, scales it to the place, turns it the right way up (the camera's own note in the
+file) and cuts it as `Fit` says. `Fit::AUTO` (0.33, for these photos alone) fills the place with a photo of about its
+shape and shows any other whole, as Tessera's own photos on the screensaver. A photo can stay as the phone or the camera made it; a large one takes a few seconds,
+and the place keeps what it shows until then. `on_picture` says what came: `SHOWN`, `NONE` (no card, or no such file) or
+`FAILED` (no JPEG: a PNG or a HEIC is not read; or too large for the memory that is free).
+`Turn` and a reflection do nothing here. The manifest's `pictures` says how many places you make, as for any picture.
+
+**One photo into the next (0.34).** `ui::dissolve(place, ms)`, once after `ui::picture`, lets every next photo come through
+the one before it in `ms` (1000 when you say nothing). The ESP32-P4 screens and the 4-inch Guition (ESP32-S3) do it; on every other, and while a live camera is
+on the glass, the photo changes at once. What lies over the place in the same parent, a clock or a line of words, goes
+along. Something new that comes over the photo ends it there, so wait with words of your own until it is over.
+
+**Rules.**
+
+- **The card is only read.** There is no call that writes, deletes or formats.
+- **Keep `Folder` and `File` as members** of the tile, card or saver that asks. Deleted, they take their question along,
+  so `this` in `done` is always there. Opened again, the question before is dropped.
+- **Ask while you show.** The slot starts at the first question and looks for a card only while something asks.
+- **Open the folder again after the card was out**: `card()` is then something else than `READY` for a while.
+- **FAT32 and exFAT**, so a card as it comes from the shop, a camera or a computer. Anything else is `UNREADABLE`.
+
+The plugin [`sd_photos`](../plugins/sd_photos) is the example: a folder's photos one after the other, on a tile and as a
+screensaver.
 
 ## A screensaver (0.14)
 
@@ -667,7 +753,7 @@ as little light as it can: every role gives its dark value in every call of a sa
 dark grey). Draw with roles as anywhere else; a light block over the whole glass defeats the point.
 
 **It stands still, edge to edge.** The screen draws a saver at 0,0 over the whole glass and leaves it there, as
-Tessera's own clock faces stand in the middle: no screen Tessera supports burns in. (Up to plugin API 0.32 the screen
+Tessera's own clock faces stand in the middle: no screen Tessera supports burns in. (Up to API 0.32 the screen
 moved a saver a millimetre every minute; `moves` in the manifest is still accepted and read no more.)
 
 **Taps.** Nothing of a saver takes a tap unless it is made with `ui::takes_taps`, and only a saver of the manifest's
@@ -770,7 +856,7 @@ tessera::show_popup(this, []() { return new Asked(); });
 | `on_interval(now_ms)`, `on_tick(epoch)`, `on_theme()` | Every 250 ms (words that come one by one), once a second, and when the look changes. |
 | `on_tap()` | A tap on the card, through the touch filter; `tap_point()` in the room's pixels. |
 | `on_state(data)` (0.31) | The data of the tile it was shown from, or of the card's tile: right after `open()` and whenever it changed, also by a wish. Nothing for a popup shown from elsewhere (`on_message`, `on_interval`). |
-| `on_dismiss()` | It goes by itself: its close key, a tap beside the card, the screen going dark, an update, an alert, another plugin's popup. The last call before it is deleted. |
+| `on_dismiss()` | It goes by itself: its close key, a tap beside the card, the screen going dark, an update, another plugin's popup. The last call before it is deleted. An alert, a call, a doorbell's ring and an alarm's keypad do not end it (firmware 0.78.0; before, an alert did): it waits under them, hidden, with its moments running on, and is there again after them. |
 | `ui::animate(part, Motion, period_ms, delay_ms)`, `ui::still(part)` | A part that pulses (`Motion::PULSE`, its opacity), spins (`SPIN`, around its middle) or ripples (`RIPPLE`, growing by half while it fades), again and again, until `still` or until it is deleted. A delay makes parts move one after another. |
 
 Rules of a popup:
@@ -1082,7 +1168,7 @@ ui::rotate(plane_, track - 45);   // in on_tick: the same angle again costs noth
 
 ## Not in the API yet
 
-A plugin's own messages beyond Home Assistant commands, faces of the screensaver's camera step (a plugin has faces
+Faces of the screensaver's camera step (a plugin has faces
 of the clock, the music and the photos, and steps of its own, 0.14), pictures in a popup, and a popup that scrolls.
 Home Assistant gives an ESPHome screen the words of an Assist answer in one piece at its end, never while an AI writes
 them, so a popup cannot show an answer before it is done. Pictures are on tiles (0.10), cards (0.13) and
@@ -1127,7 +1213,7 @@ readout by it, so the pictures, a video and whatever reads the frames all stand 
 
 ## Versions
 
-A manifest names the plugin API it was written for: `api: "0.8"` up to `"0.32"`; the plugin API 0.32 is the one the core offers now (on Tessera's dev branch; the release has 0.31 until the next). When a
+A manifest names the plugin API it was written for: `api: "0.8"` up to `"0.35"`; the plugin API 0.35 is the one the core offers now (on Tessera's dev branch; the release has 0.32 until the next). When a
 screen is built, `smart_display.register_plugin()` compares it with the core's and stops the build with one sentence
 when it does not fit. A plugin fits a core when all three hold:
 
@@ -1193,6 +1279,9 @@ brought:
 | 0.30 | A line that rolls: `ui::marquee(label, on)`, a text too long for its line rolls by as on Tessera's own cards. `tools/check.py` refuses it in a plugin of an older `api`. |
 | 0.31 | Values a finger changes on tiles, cards and popups: `tessera::wish` shows its value in the `on_state` of every plugin tile that hears of the entity, of its open card and of its popup (`Popup::on_state`, new), and knows ten more fields (`SHUFFLE`, `REPEAT`, `VOLUME`, `OPTION`, `NUMBER`, `TEMPERATURE`, `HVAC_MODE`, `FAN_MODE`, `SWING_MODE`, `HUMIDIFIER_MODE`); `tap_repeats()` of a tile, a card and a popup, for keys that take fast taps; `ui::takes_taps` on them, for a key that lights by itself. `tools/check.py` refuses the new fields in a plugin of an older `api`. |
 | 0.32 | The settings page: a `choice` too wide for its row shows its word and a tap shows all its words to choose from; `page.group(title)` for rows in a card of their own; `page.summary` for what the plugin's row says in the list of plugins. |
+| 0.33 | The SD card in the screen: `tessera::sd` (`card()`, `Folder`, `File`, `address()`), the address `sd:/...` for `ui::set_picture`, the feature `sd_card`, and a screensaver step of its own with `when: always` and neither `data` nor `domains`. `tools/check.py` refuses `tessera::sd` in a plugin of an older `api`. |
+| 0.34 | `ui::dissolve(place, ms)`: a photo of the SD card that comes through the one before it, on the ESP32-P4 screens and the 4-inch Guition. `tools/check.py` refuses it in a plugin of an older `api`. |
+| 0.35 | Events and actions for Home Assistant's automations: `tessera::emit` and `Plugin::on_action` ("Automations"). |
 
 A minor of the app's or the manifest's side only still counts: a plugin that uses what it brought needs an app that
 knows it ([MANIFEST.md](MANIFEST.md), "Which minor brought a field").

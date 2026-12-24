@@ -299,6 +299,30 @@ What a saver gets, unless `data` says otherwise (`data` goes over it, field by f
 [`plugins/waste_collection/preview.yaml`](../plugins/waste_collection/preview.yaml) (an entity, a card that asks Home
 Assistant, a top bar item) are complete examples. The template has one to start from.
 
+## In the app's editor
+
+A person who builds pages in the Tessera app sees your tile there as it is on their screen, drawn by your own C++. The
+plugins repository compiles every release of the index for the browser, so there is nothing you have to do. What your
+plugin reads is there too:
+
+- the entities of your `plugin.yaml` (`sensor`, `text_sensor`, `binary_sensor`, `switch`, `number`, `select` and
+  `button`, of the platforms `homeassistant` and `template`) hold the values of that person's screen;
+- `tessera::send` is answered: a fetch of yours, and the commands of `permissions.ha_commands` that only read
+  (`call_service:calendar.get_events`, `history/history_during_period`). One that does something is refused there, since
+  nobody touched a screen;
+- in the library, where nobody set your tile up yet, `preview.yaml` fills in: its `states` and `commands` stand for the
+  entities that home does not have.
+
+Your `to_code` is read for this, never run. Keep it to handing things over: `cg.get_variable`, `cg.add(var.set_x(...))`,
+with `if` and `for` around them. A lambda, a library or another part of ESPHome has no stand-in, and the editor then
+shows your tile's icon and name. To see whether your plugin builds, with Emscripten installed and a checkout of Tessera:
+
+```sh
+python3 ../homeassistant_espscreen/web/wasm/build_plugin.py plugins/my_idea
+```
+
+It names what is in the way, with its line.
+
 ## What the bench cannot show
 
 - **Audio and cameras.** The firmware is built for your computer, which has no speaker, microphone or camera of a

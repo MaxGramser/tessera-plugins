@@ -1,0 +1,3 @@
+# What a screen gets when it takes this plugin: the component, configured. The SD slot is the board's own (the feature
+# sd_card); the plugin reads it through tessera::sd and names nothing of it here.
+sd_photos:
