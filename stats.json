@@ -5,13 +5,13 @@
    "likes": 16,
    "rating": 4.6,
    "ratings": 52,
-   "homes": 50
+   "homes": 49
   },
   "av_wall_panel_controls": {
    "likes": 4,
    "rating": 4.8,
    "ratings": 9,
-   "homes": 28
+   "homes": 29
   },
   "birthdays": {
    "likes": 0,
@@ -27,8 +27,8 @@
   },
   "buienradar": {
    "likes": 13,
-   "rating": 4.1,
-   "ratings": 63,
+   "rating": 4.2,
+   "ratings": 64,
    "homes": 56
   },
   "cinema": {
@@ -45,8 +45,8 @@
   },
   "countdown": {
    "likes": 1,
-   "rating": 5,
-   "ratings": 3,
+   "rating": 4.5,
+   "ratings": 4,
    "homes": 14
   },
   "creality": {
@@ -98,16 +98,16 @@
    "homes": 1
   },
   "flip_clock": {
-   "likes": 51,
+   "likes": 52,
    "rating": 4.6,
-   "ratings": 228,
-   "homes": 133
+   "ratings": 230,
+   "homes": 134
   },
   "guition_relays": {
    "likes": 11,
    "rating": 5,
    "ratings": 62,
-   "homes": 38
+   "homes": 39
   },
   "ha_task_list": {
    "likes": 5,
@@ -131,13 +131,13 @@
    "likes": 9,
    "rating": 4.5,
    "ratings": 27,
-   "homes": 38
+   "homes": 39
   },
   "ora": {
    "likes": 27,
-   "rating": 4.8,
-   "ratings": 88,
-   "homes": 104
+   "rating": 4.7,
+   "ratings": 90,
+   "homes": 103
   },
   "ov_departures": {
    "likes": 5,
@@ -167,12 +167,12 @@
    "likes": 6,
    "rating": 4.7,
    "ratings": 23,
-   "homes": 33
+   "homes": 34
   },
   "plane_radar": {
-   "likes": 13,
+   "likes": 14,
    "rating": 4.4,
-   "ratings": 64,
+   "ratings": 65,
    "homes": 47
   },
   "pollen": {
@@ -188,9 +188,9 @@
    "homes": 1
   },
   "power_origin": {
-   "likes": 1,
-   "rating": 4,
-   "ratings": 8,
+   "likes": 2,
+   "rating": 4.1,
+   "ratings": 9,
    "homes": 14
   },
   "printer_monitor": {
@@ -208,7 +208,7 @@
   "radio": {
    "likes": 5,
    "rating": 4.8,
-   "ratings": 8,
+   "ratings": 9,
    "homes": 21
   },
   "samsung_washer": {
@@ -221,13 +221,13 @@
    "likes": 3,
    "rating": 3.3,
    "ratings": 3,
-   "homes": 17
+   "homes": 16
   },
   "screen_camera": {
-   "likes": 35,
+   "likes": 36,
    "rating": 4.7,
-   "ratings": 163,
-   "homes": 131
+   "ratings": 166,
+   "homes": 130
   },
   "sd_photos": {
    "likes": 1,
@@ -256,7 +256,7 @@
   "swiss_departures": {
    "likes": 5,
    "rating": 5,
-   "ratings": 4,
+   "ratings": 5,
    "homes": 2
   },
   "tankerkoenig": {
@@ -304,26 +304,26 @@
   "vinyl_deck": {
    "likes": 5,
    "rating": 4.8,
-   "ratings": 17,
+   "ratings": 18,
    "homes": 26
   },
   "voice_assist": {
    "likes": 25,
    "rating": 4.6,
-   "ratings": 80,
-   "homes": 71
+   "ratings": 81,
+   "homes": 72
   },
   "waste_collection": {
-   "likes": 25,
+   "likes": 26,
    "rating": 4.6,
-   "ratings": 109,
+   "ratings": 110,
    "homes": 77
   },
   "waste_overview": {
-   "likes": 11,
+   "likes": 12,
    "rating": 4.6,
-   "ratings": 67,
-   "homes": 41
+   "ratings": 68,
+   "homes": 42
   },
   "waze_traveltime": {
    "likes": 8,
@@ -341,7 +341,7 @@
    "likes": 15,
    "rating": 4.6,
    "ratings": 46,
-   "homes": 32
+   "homes": 33
   },
   "world_clock": {
    "likes": 5,
