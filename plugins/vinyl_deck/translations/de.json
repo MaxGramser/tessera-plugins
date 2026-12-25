@@ -1,0 +1,12 @@
+{
+  "_meta": { "name": "Deutsch" },
+  "screen": {},
+  "app": {
+    "name": "Plattenspieler",
+    "summary": "Die laufende Musik als Schallplatte in der Hülle auf dem Bildschirmschoner, mit Tasten für Wiedergabe und Lautstärke.",
+    "saver_name": "Plattenspieler",
+    "saver_example": "Das Cover als Plattenhülle, daneben Titel und Interpret",
+    "keys": "Tasten",
+    "keys_hint": "Wiedergabe, Pause und Lautstärke auf dem Bildschirmschoner. Ein Tippen irgendwo sonst weckt das Display."
+  }
+}

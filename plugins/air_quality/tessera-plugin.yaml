@@ -1,7 +1,7 @@
 # Air quality: one verdict for the air of a room, from the sensors a person chooses (an AirGradient ONE, or any CO2,
 # particle, VOC, NOx, radon, temperature and humidity sensors of Home Assistant), judged for the kind of room it is.
 id: air_quality
-version: 0.3.0
+version: 0.3.1
 api: "0.26"
 icon: air-purifier
 maintainer: MaxGramser

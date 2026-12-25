@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1
+- Added German translation.
+
 ## 0.2.0
 - The covers' places in the flow have no block of their own while a cover comes (plugin API 0.17), so no grey bars
   stand in the flow when the screen fetches its pictures again. Needs a screen with plugin API 0.17.

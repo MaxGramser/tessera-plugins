@@ -1,0 +1,39 @@
+{
+  "_meta": {
+    "name": "Deutsch"
+  },
+  "screen": {
+    "waiting": "Suche neue Musik",
+    "no_artists": "Künstler wählen",
+    "failed": "Gerade keine neue Musik",
+    "none": "Noch nichts erschienen",
+    "old": "Liste evtl. veraltet",
+    "today": "Heute",
+    "new": "Neu",
+    "out": "Erscheint {day}",
+    "album": "Album",
+    "ep": "EP",
+    "single": "Single",
+    "play": "Abspielen",
+    "play_on": "Auf {player} abspielen",
+    "playing": "Läuft",
+    "sent": "Startet",
+    "no_player": "Wähle im Editor einen Music-Assistant-Player für diese Kachel, um hier abzuspielen.",
+    "retry": "Nochmal versuchen"
+  },
+  "app": {
+    "name": "Neue Musik",
+    "summary": "Die neuesten Alben und Singles deiner Künstler als Cover-Flow, aus dem du abspielen kannst.",
+    "tile_name": "Neue Musik",
+    "tile_example": "Die neuesten Veröffentlichungen deiner Künstler",
+    "card_name": "Veröffentlichung",
+    "artists": "Künstler",
+    "artists_hint": "Tippe einen Namen und wähle den Künstler, bis zu acht. Die neuesten Veröffentlichungen aller zusammen werden angezeigt.",
+    "hide": "Anzeigen",
+    "hide_hint": "Lass die Singles weg, um nur Alben und EPs zu sehen.",
+    "hide_none": "Alben, EPs und Singles",
+    "hide_singles": "Alben und EPs",
+    "every": "Nächste Veröffentlichung alle",
+    "every_hint": "Wie oft der Cover-Flow von selbst weiterläuft; 0 hält ihn still."
+  }
+}

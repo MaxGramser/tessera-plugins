@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1
+- Added German translation.
+
 ## 0.2.0
 - Choose the size: Small, Large (the new default, the cards fill half the width) or Whole screen. A small screen
   shows Whole screen as Large.

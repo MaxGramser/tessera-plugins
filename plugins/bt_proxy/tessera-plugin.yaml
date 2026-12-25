@@ -4,7 +4,7 @@
 # follows the board's hardware, so a new P4 board fits without this file changing. The C6 does Wi-Fi and Bluetooth on
 # one radio: a setting turns the proxy off without a build.
 id: bt_proxy
-version: 0.2.0
+version: 0.2.1
 api: "0.8"
 icon: bluetooth
 maintainer: MaxGramser

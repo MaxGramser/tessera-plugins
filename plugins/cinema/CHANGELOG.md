@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1
+- Added German translation.
+
 ## 0.2.0
 - The posters' places have no block of their own while a poster comes (plugin API 0.17), so no long grey bars stand in
   the flow when the screen lets a page's pictures go and fetches them again. Needs a screen with plugin API 0.17.

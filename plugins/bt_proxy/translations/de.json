@@ -1,0 +1,20 @@
+{
+  "_meta": { "name": "Deutsch" },
+  "screen": {
+    "name": "Bluetooth",
+    "proxy": "Bluetooth-Proxy",
+    "status": "Status",
+    "status_on": "Lauscht",
+    "status_off": "Aus",
+    "status_starting": "Startet",
+    "status_old": "Wi-Fi-Chip updaten"
+  },
+  "app": {
+    "name": "Bluetooth-Proxy",
+    "summary": "Home Assistant erreicht Bluetooth-Geräte in der Nähe des Displays. Kostet Wi-Fi-Leistung: Display langsamer, Video ruckelt.",
+    "setting_proxy": "Bluetooth-Proxy",
+    "setting_proxy_hint": "Aus überlässt das Funkmodul allein dem Wi-Fi, für flüssigere Bilder und Kamerastreams. Kein Build nötig.",
+    "part_c6": "Update des Wi-Fi-Chips",
+    "part_c6_hint": "Fügt in Home Assistant eine Installieren-Schaltfläche für die Firmware des Wi-Fi-Chips hinzu. Bluetooth braucht eine aktuelle. Es wird nichts installiert, bis du die Schaltfläche drückst."
+  }
+}

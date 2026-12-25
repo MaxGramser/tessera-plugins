@@ -1,0 +1,31 @@
+{
+  "_meta": {
+    "name": "Deutsch"
+  },
+  "screen": {
+    "name": "Display-Kamera",
+    "sensing": "Lichtstärke und Bewegung",
+    "wake": "Bewegung weckt das Display",
+    "time_out": "Bewegungs-Timeout",
+    "upside_down": "Kamera kopfüber",
+    "field": "Sichtfeld",
+    "field_sharp": "Scharf",
+    "field_full": "Voll"
+  },
+  "app": {
+    "name": "Display-Kamera",
+    "summary": "Die eigene Kamera des Displays in Home Assistant, als Live-Video mit Ton oder als Bilder, und daraus die Lichtstärke und Bewegung im Raum.",
+    "setting_sensing": "Lichtstärke und Bewegung",
+    "setting_sensing_hint": "Die Kamera misst das Licht im Raum und erkennt Bewegung, auf dem Display selbst: Dafür verlässt kein Bild das Gerät. Die Kamera bleibt an, solange das aktiv ist.",
+    "setting_upside_down": "Kamera kopfüber",
+    "setting_upside_down_hint": "Dreht das Bild der Kamera um 180 Grad, für ein Display, das andersherum montiert ist, als es gebaut wurde. Bilder, Video sowie Lichtstärke und Bewegung folgen dem.",
+    "setting_field_of_view": "Sichtfeld der Kamera",
+    "setting_field_of_view_hint": "Voll, die Voreinstellung, zeigt alles, was die Kamera sieht: die ganze Breite und Höhe bei halber Auflösung, 15 Bilder pro Sekunde. Scharf zeigt die Bildmitte in voller Auflösung und mit 30 pro Sekunde, wie bisher. Bei der Kamera der Guition-Displays, mit dem Teil Video; jede andere Kamera bleibt bei Scharf, und ein Modus, der kein Bild liefert, geht von selbst zurück auf Scharf.",
+    "setting_wake": "Bewegung weckt das Display",
+    "setting_wake_hint": "Wer sich vor dem Display bewegt, weckt es auf, wie eine Berührung. Lichtstärke und Bewegung werden dabei ebenfalls eingeschaltet, denn die erkennen die Bewegung.",
+    "setting_time_out": "Bewegungs-Timeout",
+    "setting_time_out_hint": "Wie lange Bewegung nach der letzten Bewegung an bleibt: wenige Sekunden für jemanden, der vorbeigeht, Minuten, um einen leeren Raum zu erkennen.",
+    "part_video": "Video",
+    "part_video_hint": "Live-Video mit Ton in Home Assistant, als Kamera Video am Gerät des Displays. Die Kamera läuft dann von Anfang an; ihre Bilder stammen aus dem Video. Installiere Video einmalig in Home Assistant unter Tesseras Einstellungen."
+  }
+}

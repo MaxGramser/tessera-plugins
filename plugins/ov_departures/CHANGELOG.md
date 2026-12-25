@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.5 - 2026-12-24
+- Added German translation.
+
 ## 1.2.4 - 2026-10-11
 - On a narrow tile (a fine grid) the line with the next times stays on the tile, cut with dots, instead of running under it.
 

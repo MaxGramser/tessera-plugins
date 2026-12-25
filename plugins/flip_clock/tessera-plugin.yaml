@@ -2,7 +2,7 @@
 # the minutes as flip cards in one of the screen's clock digits, the date and the outside temperature under them. No
 # pictures, no taps, and it works on every board, the CYD too. docs/MANIFEST.md, "savers".
 id: flip_clock
-version: 0.2.0
+version: 0.2.1
 # 0.29 for the clocks' digits (Font::DIGITS_LARGE and DIGITS_PAGE), which every screen has already.
 api: "0.29"
 icon: clock-outline

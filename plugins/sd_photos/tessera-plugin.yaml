@@ -2,7 +2,7 @@
 # folder of the SD card in the screen, one after the other, on a tile or over the whole screensaver. The smallest plugin
 # with `tessera::sd`: a folder that is listed, and an address of a file for a place. docs/MANIFEST.md has every field.
 id: sd_photos
-version: 0.2.0
+version: 0.2.1
 api: "0.34"
 icon: image
 maintainer: MaxGramser

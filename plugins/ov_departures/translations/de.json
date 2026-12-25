@@ -1,0 +1,30 @@
+{
+  "_meta": {
+    "name": "Deutsch"
+  },
+  "screen": {
+    "now": "jetzt",
+    "minutes": "{n} Min.",
+    "then": "dann {list}",
+    "none": "Keine Abfahrten",
+    "waiting": "Frage Zeiten ab",
+    "choose_stop": "Haltestelle wählen",
+    "failed": "Gerade keine Zeiten",
+    "old": "Zeiten evtl. veraltet",
+    "late": "+{n}"
+  },
+  "app": {
+    "name": "Nahverkehr (NL)",
+    "summary": "Wann der nächste Bus, die nächste Tram, U-Bahn oder Fähre an deiner Haltestelle abfährt, live von OVapi.",
+    "tile_name": "Nächste Abfahrt",
+    "tile_example": "12 Min. nach Centraal Station",
+    "stop": "Haltestellencode",
+    "stop_hint": "Der Timing-Point-Code der Haltestelle, acht Ziffern. Die README sagt, wo du ihn findest.",
+    "line": "Linie",
+    "line_hint": "Leer zeigt jede Linie, die hier hält.",
+    "walk": "Weg zur Haltestelle",
+    "walk_hint": "Abfahrten, die du nicht mehr schaffst, werden übersprungen.",
+    "late": "Verspätungen zeigen",
+    "late_hint": "Eine Abfahrt, die eine Minute oder mehr Verspätung hat, bekommt „+2“ hinter dem Fahrtziel."
+  }
+}

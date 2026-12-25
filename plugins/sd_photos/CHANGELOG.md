@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1
+- Added German translation.
+
 ## 0.2.0
 - A photo dissolves softly into the next, on a tile and as the screensaver. **Next photo** set to **At once** changes it as
   before. Needs a screen with plugin API 0.34; the ESP32-P4 screens and the 4-inch Guition dissolve, others change at once.

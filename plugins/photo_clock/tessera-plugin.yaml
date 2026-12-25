@@ -3,7 +3,7 @@
 # own photo under the saver, over the whole glass and moving slowly when the person chose Motion: Slow, and the saver
 # draws only what goes over it. docs/MANIFEST.md has every field.
 id: photo_clock
-version: 0.1.0
+version: 0.1.1
 api: "0.14"
 icon: image
 maintainer: MaxGramser

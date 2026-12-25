@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 - 2026-12-24
+
+- Added German translation.
+
 ## 0.3.0 - 2026-12-12
 
 - Radon has a second limit of your own: **Radon poor from**, beside **Radon fine up to**. Countries differ in where

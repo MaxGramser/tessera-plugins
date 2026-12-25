@@ -2,7 +2,7 @@
 # switches of the screen in Home Assistant, and on the screen's own settings page. The first relay is always there;
 # the part `three` adds the second and third for a base that has them.
 id: guition_relays
-version: 0.1.0
+version: 0.1.1
 api: "0.8"
 icon: toggle-switch
 maintainer: MaxGramser

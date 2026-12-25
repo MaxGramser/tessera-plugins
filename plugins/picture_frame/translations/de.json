@@ -1,0 +1,22 @@
+{
+  "_meta": { "name": "Deutsch" },
+  "screen": {
+    "no_picture": "Kein Bild"
+  },
+  "app": {
+    "name": "Bilderrahmen",
+    "summary": "Ein Bild auf einer Kachel: das Foto einer Person, eine Kamera, eine Bild-Entität, was gerade läuft oder ein beliebiges Bild von einer Adresse.",
+    "tile_name": "Bild",
+    "tile_example": "Ein Foto im Rahmen",
+    "url": "Adresse",
+    "url_hint": "Die Adresse eines Bildes auf image.tmdb.org oder images.unsplash.com. Leer lassen, um das eigene Bild der Entität zu zeigen.",
+    "fit": "Anpassung",
+    "fit_hint": "Füllen füllt die Kachel und schneidet Überstehendes ab; Einpassen zeigt das ganze Bild.",
+    "fit_cover": "Füllen",
+    "fit_contain": "Einpassen",
+    "caption": "Name über dem Bild",
+    "caption_hint": "Der Name der Kachel in der Ecke des Bildes.",
+    "live": "Live-Kamera",
+    "live_hint": "Eine Kamera läuft auf Displays, die streamen (die ESP32-P4-Boards), und zeigt anderswo ihre Standbilder. Über einer Live-Kamera wird der Name nicht gezeichnet."
+  }
+}
