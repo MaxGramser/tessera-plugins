@@ -353,8 +353,16 @@ void ScreenVideo::read_(Viewer &v) {
   // What the viewer sent: RTCP over the connection ('$' channel length data), skipped, or RTSP requests.
   while (v.fd >= 0 && !v.pending.empty()) {
     if (v.pending[0] == '$') {
+      if (!v.playing) {  // only a viewer that logged in and plays reports; anyone else's bytes are not kept
+        drop_(v);
+        break;
+      }
       if (v.pending.size() < 4) break;
       const size_t len = (static_cast<uint8_t>(v.pending[2]) << 8) | static_cast<uint8_t>(v.pending[3]);
+      if (len > 4096) {  // no report is this long
+        drop_(v);
+        break;
+      }
       if (v.pending.size() < 4 + len) break;
       v.pending.erase(0, 4 + len);
       continue;

@@ -119,6 +119,8 @@ def community_plugin(path):
             date = subprocess.run(['git', '-C', tmp, 'log', '-1', '--format=%cs'], check=True, capture_output=True,
                                   text=True).stdout.strip()
             folder = Path(tmp) / entry.get('path', '.')
+            if folder.resolve() != Path(tmp).resolve() / normal_path(entry.get('path', '.')):
+                raise ValueError('its path goes through a symbolic link or out of the repository')
             manifest, translations, readme, changelog = check_folder(folder)
             image = picture(folder)
     except (SystemExit, subprocess.SubprocessError, OSError, ValueError, KeyError) as error:

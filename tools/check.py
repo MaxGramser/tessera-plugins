@@ -608,10 +608,26 @@ def check_store_image(folder, name):
     return STORE_IMAGE
 
 
+def check_links(folder, name):
+    """No symbolic link anywhere in a plugin: one can name a file outside it, and the README, the changelog and the
+    texts are published in the index as they are read."""
+    folder = Path(folder)
+    if folder.is_symlink():
+        fail(name, 'the plugin\'s folder is a symbolic link')
+    for where, folders, files in os.walk(folder):
+        if '.git' in folders:
+            folders.remove('.git')
+        for item in folders + files:
+            path = Path(where) / item
+            if path.is_symlink():
+                fail(name, f'{path.relative_to(folder)} is a symbolic link; a plugin holds its files themselves')
+
+
 def check_folder(folder):
     """(raw manifest, translations, readmes, changelogs) of a plugin folder, or SystemExit with what is wrong."""
     folder = Path(folder)
     name = folder.name
+    check_links(folder, name)
     try:
         raw = yaml.safe_load((folder / 'tessera-plugin.yaml').read_text(encoding='utf-8'))
     except (OSError, yaml.YAMLError) as error:

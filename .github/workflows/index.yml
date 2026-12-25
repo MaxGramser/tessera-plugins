@@ -29,6 +29,8 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 0
+          # The plugins of others are read beside this checkout: the token is not on disk, only the push has it.
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -40,6 +42,8 @@ jobs:
           TESSERA_REF: ${{ github.ref_name == 'dev' && 'dev' || 'main' }}
       - run: python3 tools/build_likes.py
       - name: Commit index.json, likes.json and stats.json when they changed
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git add -N stats.json
           if ! git diff --quiet index.json likes.json stats.json; then
@@ -52,5 +56,5 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add index.json likes.json stats.json
             git commit -m "$message"
-            git push
+            git push -q "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" "HEAD:${GITHUB_REF_NAME}"
           fi

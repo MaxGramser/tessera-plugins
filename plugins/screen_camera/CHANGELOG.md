@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.6 - 2026-12-25
+- **The video keeps nothing from a viewer that has not logged in.** Anything on your network could make the screen hold
+  a lot of data before it gave the password. Such a connection is now closed at once. Nothing to set.
+
 ## 0.7.5 - 2026-12-08
 - The camera's libraries from Espressif are held at the versions it was built and tested with. A new release of one of
   them no longer changes what a screen builds, so a screen that built yesterday builds the same today. Nothing to set.

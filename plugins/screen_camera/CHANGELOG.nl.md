@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.7.6 - 2026-12-25
+- **De video bewaart niets van een kijker die niet is ingelogd.** Alles op je netwerk kon het scherm veel gegevens laten
+  vasthouden voordat het wachtwoord was gegeven. Zo'n verbinding wordt nu meteen gesloten. Niets in te stellen.
+
 ## 0.7.5 - 2026-12-08
 - De bibliotheken van Espressif voor de camera blijven op de versies waarmee hij gebouwd en getest is. Een nieuwe
   uitgave van een ervan verandert niet meer wat een scherm bouwt, dus een scherm dat gisteren bouwde, bouwt vandaag
