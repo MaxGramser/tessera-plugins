@@ -5,7 +5,7 @@
    "likes": 17,
    "rating": 4.6,
    "ratings": 54,
-   "homes": 50
+   "homes": 51
   },
   "av_wall_panel_controls": {
    "likes": 4,
@@ -28,7 +28,7 @@
   "buienradar": {
    "likes": 13,
    "rating": 4.2,
-   "ratings": 64,
+   "ratings": 65,
    "homes": 55
   },
   "cinema": {
@@ -70,7 +70,7 @@
   "dwd_rain": {
    "likes": 8,
    "rating": 4.3,
-   "ratings": 51,
+   "ratings": 52,
    "homes": 39
   },
   "electricity_price": {
@@ -100,8 +100,8 @@
   "flip_clock": {
    "likes": 56,
    "rating": 4.6,
-   "ratings": 234,
-   "homes": 136
+   "ratings": 235,
+   "homes": 137
   },
   "guition_relays": {
    "likes": 12,
@@ -136,8 +136,8 @@
   "ora": {
    "likes": 27,
    "rating": 4.7,
-   "ratings": 95,
-   "homes": 104
+   "ratings": 96,
+   "homes": 105
   },
   "ov_departures": {
    "likes": 5,
@@ -155,7 +155,7 @@
    "likes": 3,
    "rating": 4.6,
    "ratings": 26,
-   "homes": 32
+   "homes": 33
   },
   "photo_slideshow": {
    "likes": 8,
@@ -167,12 +167,12 @@
    "likes": 6,
    "rating": 4.7,
    "ratings": 25,
-   "homes": 32
+   "homes": 33
   },
   "plane_radar": {
-   "likes": 14,
+   "likes": 15,
    "rating": 4.4,
-   "ratings": 65,
+   "ratings": 66,
    "homes": 47
   },
   "pollen": {
@@ -189,8 +189,8 @@
   },
   "power_origin": {
    "likes": 2,
-   "rating": 4.1,
-   "ratings": 9,
+   "rating": 4.2,
+   "ratings": 10,
    "homes": 16
   },
   "printer_monitor": {
@@ -208,7 +208,7 @@
   "radio": {
    "likes": 5,
    "rating": 4.7,
-   "ratings": 10,
+   "ratings": 11,
    "homes": 23
   },
   "samsung_washer": {
@@ -226,14 +226,14 @@
   "screen_camera": {
    "likes": 38,
    "rating": 4.7,
-   "ratings": 171,
+   "ratings": 173,
    "homes": 136
   },
   "sd_photos": {
    "likes": 2,
    "rating": null,
    "ratings": 1,
-   "homes": 1
+   "homes": 2
   },
   "select_buttons": {
    "likes": 5,
@@ -257,7 +257,7 @@
    "likes": 5,
    "rating": 5,
    "ratings": 5,
-   "homes": 2
+   "homes": 3
   },
   "tankerkoenig": {
    "likes": 6,
@@ -280,14 +280,14 @@
   "thermo_dial": {
    "likes": 20,
    "rating": 4.6,
-   "ratings": 68,
-   "homes": 76
+   "ratings": 69,
+   "homes": 77
   },
   "timers": {
    "likes": 17,
    "rating": 4.7,
    "ratings": 63,
-   "homes": 67
+   "homes": 66
   },
   "toothbrush": {
    "likes": 5,
@@ -311,12 +311,12 @@
    "likes": 25,
    "rating": 4.6,
    "ratings": 81,
-   "homes": 73
+   "homes": 74
   },
   "waste_collection": {
    "likes": 26,
-   "rating": 4.5,
-   "ratings": 111,
+   "rating": 4.6,
+   "ratings": 112,
    "homes": 78
   },
   "waste_overview": {
