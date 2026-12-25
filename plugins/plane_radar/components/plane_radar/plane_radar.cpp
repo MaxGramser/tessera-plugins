@@ -1,4 +1,5 @@
 #include "plane_radar.h"
+#include "esphome/core/hal.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -17,6 +18,10 @@ namespace ui = tessera::ui;
 
 constexpr int MOST = 16;                 // the fetch's `limit`
 constexpr uint32_t AIRPLANE = 0xF001D;   // mdi:airplane, drawn pointing north-east
+constexpr uint32_t REFRESH = 0xF18F2;    // mdi:refresh-auto
+// How often the positions are asked while they are live: a little over the fetch's `every` (30 s), so the app never
+// answers with the positions it already gave. And how long positions are worth showing: as long as now() moves them.
+constexpr uint32_t ASK_MS = 33000, WORTH_MS = 60000;
 constexpr float PI = 3.14159265f;
 
 struct Plane {
@@ -38,19 +43,21 @@ struct Sky {
   int n = 0;
   float lat0 = 0, lon0 = 0;
   bool placed = false;      // the place has a position
-  bool waiting = true;      // no answer yet
-  bool stale = false;
   uint32_t at = 0;          // when the positions were heard, on the screen's clock
+  // Whether there are positions worth showing, and if not, why: nobody asked for them (paused), they are on their way,
+  // or the service did not give them (failed).
+  bool known = false, paused = true, failed = false;
+  uint32_t serial = 0;      // which answer of the feed this is
 
-  void read(JsonObjectConst data) {
+  // Where the place is, from the tile's data.
+  void read_place(JsonObjectConst data) {
     JsonObjectConst place = data["entities"]["place"]["attributes"];
     placed = place["latitude"].is<float>() && place["longitude"].is<float>();
     if (placed) lat0 = place["latitude"].as<float>(), lon0 = place["longitude"].as<float>();
-    const char *wait = data["wait"] | "";
-    stale = data["stale"] | false;
-    JsonArrayConst items = data["items"];
-    waiting = *wait && items.isNull();
-    if (items.isNull()) return;
+  }
+
+  // The aircraft of an answer.
+  void read(JsonArrayConst items) {
     n = 0;
     for (JsonObjectConst it : items) {
       if (n >= MOST) break;
@@ -72,6 +79,13 @@ struct Sky {
       ++n;
     }
     at = tessera::epoch();
+  }
+
+  // The feed's last answer, while it is worth showing.
+  void follow(const Feed *feed);
+  // Why there is nothing to say about the sky, as a key of the texts; nullptr when there is.
+  const char *why() const {
+    return !placed ? "no_place" : known ? nullptr : paused ? "paused" : failed ? "stale" : "waiting";
   }
 
   // Every aircraft moved along its course for the seconds since it was heard (at most a minute), and where it then is.
@@ -106,6 +120,35 @@ struct Sky {
     return -1;
   }
 };
+
+// The positions of one place and range, asked by the screen itself and only while they are live: after a tap, for as long
+// as the tile's option says, with a tile or the card that shows them on the glass and the screen awake. Tiles of the
+// same place and range, and the card, share one.
+struct Feed : tessera::InPsram {
+  char place[80] = "";      // the entity
+  int range = 0;            // nautical miles
+  Sky sky;                  // the last answer
+  uint32_t question = 0;    // the ask under way
+  uint32_t asked_ms = 0, heard_ms = 0, live_ms = 0, live_for = 0, used_ms = 0;
+  bool asked = false, heard = false, failed = false, always = false;
+
+  bool live(uint32_t now) const { return always || (live_for && now - live_ms < live_for); }
+  bool fresh(uint32_t now) const { return heard && now - heard_ms < WORTH_MS; }
+};
+
+void Sky::follow(const Feed *feed) {
+  const uint32_t ms = millis();
+  known = placed && feed && feed->fresh(ms);
+  paused = !feed || !feed->live(ms);
+  failed = feed && feed->failed;
+  if (!known) {   // never an aircraft that stands still because nobody asked where it is
+    n = 0, serial = 0;
+    return;
+  }
+  if (serial == feed->sky.serial) return;
+  std::copy(feed->sky.p, feed->sky.p + feed->sky.n, p);
+  n = feed->sky.n, at = feed->sky.at, serial = feed->sky.serial;
+}
 
 // The numbers in the tile's units: metric (km, m, km/h, m/s) or aviation (nm, ft, kt, ft/min).
 struct Units {
@@ -172,7 +215,7 @@ static std::string worded(const std::string &value, const char *unit) {
 // The radar's face: a dark disc (the instrument roles, dark in both looks) with two rings, a cross, north, the place in
 // its middle, and an airplane for every aircraft turned along its course. The one it is about glows, with its name.
 struct Scope {
-  lv_obj_t *disc{}, *ring[3]{}, *cross[2]{}, *north{}, *home{}, *range{}, *plane[MOST]{}, *dot[MOST]{}, *tag{};
+  lv_obj_t *disc{}, *ring[3]{}, *cross[2]{}, *north{}, *home{}, *range{}, *plane[MOST]{}, *dot[MOST]{}, *tag{}, *again{};
   int size = 0, glyph = 0, pip = 0;
   int w = 0, h = 0, cx = 0, cy = 0;   // the face and its middle, the place: a disc's or a whole tile's
   bool tags = false;   // the name beside the chosen one
@@ -273,6 +316,12 @@ struct Scope {
       box(plane[i], 0, 0, glyph, glyph);
       show(plane[i], false);
     }
+    // In the place's own spot while the radar is paused: a tap makes it live.
+    again = ui::label(disc, face, theme::INSTRUMENT_GLOW);
+    lv_obj_set_style_text_align(again, LV_TEXT_ALIGN_CENTER, 0);
+    ui::set_text(again, ui::icon(REFRESH));
+    box(again, 0, 0, glyph, glyph);
+    show(again, false);
     tags = d >= ui::px(130);
     if (tags) {
       tag = ui::label(disc, Font::BODY, theme::INSTRUMENT_GLOW);
@@ -289,6 +338,7 @@ struct Scope {
     if (north) ui::set_color(north, theme::INSTRUMENT_MUTED);
     if (range) ui::set_color(range, theme::INSTRUMENT_MUTED);
     if (tag) ui::set_color(tag, theme::INSTRUMENT_GLOW);
+    if (again) ui::set_color(again, theme::INSTRUMENT_GLOW);
   }
 
   // Where an aircraft stands on the disc, in its pixels; false when it lies beyond the range.
@@ -303,6 +353,10 @@ struct Scope {
   // `label`: the words beside the chosen one, "" for its flight.
   void paint(const Sky &sky, int range_nm, int chosen, const Units &units, const std::string &label = "") {
     if (range) ui::set_text(range, units.range(range_nm));
+    const bool asleep = sky.placed && !sky.known && sky.paused;
+    show(again, asleep);
+    show(home, !asleep);
+    if (asleep) move(again, cx - glyph / 2, cy - glyph / 2);
     int tag_x = -1, tag_y = -1;
     for (int i = 0; i < MOST; ++i) {
       int x = 0, y = 0;
@@ -490,7 +544,7 @@ struct About {
   void paint(const tessera::Plugin *plugin, const Sky &sky, int chosen, const Units &units, int range_nm, const Details *d,
              int nearest = -1) {
     const bool any = chosen >= 0;
-    const bool quiet = !any && nearest >= 0 && sky.placed && !sky.waiting;
+    const bool quiet = !any && nearest >= 0 && !sky.why();
     const bool pictured = any && d && *d->photo;
     if (photo) {
       ui::set_picture(photo, pictured ? d->photo : "");
@@ -503,15 +557,17 @@ struct About {
       int within = 0;   // what the radar shows: the aircraft within its range of the place
       for (int i = 0; i < sky.n; ++i)
         if (sky.p[i].dist <= range_nm * 1.02f) ++within;
-      ui::set_text(count, sky.placed && !sky.waiting && (any || quiet) ? tessera::format(plugin->text("nearby"), within) : "");
+      ui::set_text(count, !sky.why() && (any || quiet) ? tessera::format(plugin->text("nearby"), within) : "");
     }
     if (!any) {
-      const char *said = plugin->text(!sky.placed ? "no_place" : sky.waiting ? "waiting" : quiet ? "none_over" : "clear");
+      const char *why = sky.why();
+      const char *said = plugin->text(why ? why : quiet ? "none_over" : "clear");
       ui::set_font(head, head_face == Font::HEADLINE && ui::text_width(said, head_face) > w ? Font::TITLE : head_face);
       ui::set_text(head, said);
       ui::set_text(sub, quiet ? tessera::fill(plugin->text("nearest_at"), "distance",
                                               worded(units.distance(sky.p[nearest].dist), units.distance_unit()).c_str())
-                        : sky.placed && !sky.waiting ? tessera::fill(plugin->text("clear_hint"), "range", units.range(range_nm)) : "");
+                        : !why ? tessera::fill(plugin->text("clear_hint"), "range", units.range(range_nm))
+                        : !strcmp(why, "paused") ? std::string(plugin->text("paused_hint")) : std::string());
       for (int i = 0; i < 3; ++i) {
         if (stat[i]) ui::set_text(stat[i], "");
         if (caption[i]) ui::set_text(caption[i], "");
@@ -631,11 +687,13 @@ struct Sheet {
       if (idle) ui::rotate(icon, 0);
     }
     if (chosen < 0) {
-      const bool quiet = nearest >= 0 && sky.placed && !sky.waiting;
-      say(plugin->text(!sky.placed ? "no_place" : sky.waiting ? "waiting" : quiet ? "none_over" : "clear"));
+      const char *why = sky.why();
+      const bool quiet = nearest >= 0 && !why;
+      say(plugin->text(why ? why : quiet ? "none_over" : "clear"));
       const std::string far = quiet ? worded(units.distance(sky.p[nearest].dist), units.distance_unit()) : "";
       std::string line = quiet ? tessera::fill(plugin->text("nearest_at"), "distance", far.c_str())
-                       : sky.placed && !sky.waiting ? tessera::fill(plugin->text("clear_hint"), "range", units.range(range_nm)) : "";
+                       : !why ? tessera::fill(plugin->text("clear_hint"), "range", units.range(range_nm))
+                       : !strcmp(why, "paused") ? std::string(plugin->text("paused_hint")) : std::string();
       if (quiet && ui::text_width(line, Font::BODY) > text_w) line = far;   // a narrow card: how far, alone
       ui::set_text(sub, line);
       return;
@@ -821,6 +879,8 @@ class RadarTile : public tessera::Tile {
     tile_ = c.tile;
     range_ = atoi(c.options["range"] | "13");
     if (range_ <= 0) range_ = 13;
+    snprintf(place_, sizeof(place_), "%s", c.options["place"] | "zone.home");
+    live_minutes_ = atoi(c.options["live"] | "5");
     units_.aviation = !strcmp(c.options["units"] | "metric", "aviation");
     overhead_ = c.options["overhead"] | true;
     within_nm_ = atoi(c.options["within"] | "3") / 1.852f;   // 0: the whole range
@@ -872,9 +932,12 @@ class RadarTile : public tessera::Tile {
     about_.paint_colours();
   }
 
-  void on_state(JsonObjectConst data) override { sky_.read(data); }
+  void on_state(JsonObjectConst data) override { sky_.read_place(data); }
 
   void on_tick(uint32_t epoch) override {
+    Feed *feed = plugin_->feed(place_, range_);
+    plugin_->tend(feed, sky_, live_minutes_ <= 0);
+    sky_.follow(feed);
     sky_.now(epoch);
     const int nearest = sky_.nearest();
     // What flies over: the nearest within the tile's reach of the place. The one shown keeps its place a little
@@ -913,7 +976,14 @@ class RadarTile : public tessera::Tile {
 
   // A tap on an aircraft of the radar, or on the words and photo of the one shown, opens that aircraft; anywhere else
   // the card with the whole sky.
+  // While the radar is paused a tap makes it live, and nothing else; every other tap keeps it live from then on.
   void on_tap() override {
+    const bool paused = sky_.placed && !sky_.known && sky_.paused;
+    plugin_->wake(plugin_->feed(place_, range_), live_minutes_);
+    if (paused) {
+      tessera::refresh();
+      return;
+    }
     const tessera::Point at = tessera::tap_point();
     int index = -1;
     if (sheet_.contains(at.x, at.y)) index = shown_index_;   // the card lying on the radar: the one it names
@@ -924,6 +994,8 @@ class RadarTile : public tessera::Tile {
       return;
     }
     plugin_->card_range = range_;
+    plugin_->card_live = live_minutes_;
+    snprintf(plugin_->card_place, sizeof(plugin_->card_place), "%s", place_);
     plugin_->card_aviation = units_.aviation;
     tessera::open_card(plugin_->plugin_id(), "sky", "", tile_);
   }
@@ -938,6 +1010,8 @@ class RadarTile : public tessera::Tile {
   bool full_ = true;         // the radar is the whole tile
   lv_obj_t *side_photo_{}, *side_credit_{};
   int range_ = 13, tile_ = -1;
+  char place_[80] = "";
+  int live_minutes_ = 5;     // how long a tap keeps it live, 0 for as long as it shows
   bool overhead_ = true;     // what flies over shows under or beside the radar
   float within_nm_ = 0;      // how near it comes before it does, 0 for the whole range
   char shown_[8] = "";       // the aircraft shown, kept a little beyond the reach
@@ -954,6 +1028,8 @@ class SkyCard : public tessera::Card {
   void open(const tessera::CardContext &c) override {
     range_ = plugin_->card_range;
     units_.aviation = plugin_->card_aviation;
+    live_minutes_ = plugin_->card_live;
+    snprintf(place_, sizeof(place_), "%s", plugin_->card_place);
     const int W = c.width, H = c.height, g = ui::px(ui::large() ? 14 : 8), lb = lh(Font::BODY), lt = lh(Font::TITLE);
     const bool lying = W * 10 >= H * 12;
     d_ = lying ? std::min(H, W * 55 / 100) : std::min(W, H * 55 / 100);
@@ -991,9 +1067,12 @@ class SkyCard : public tessera::Card {
     paint_colours();
   }
 
-  void on_state(JsonObjectConst data) override { sky_.read(data); }
+  void on_state(JsonObjectConst data) override { sky_.read_place(data); }
 
   void on_tick(uint32_t epoch) override {
+    Feed *feed = plugin_->feed(place_, range_);
+    plugin_->tend(feed, sky_, live_minutes_ <= 0);
+    sky_.follow(feed);
     sky_.now(epoch);
     // The list nearest first: the data comes so, but aircraft move.
     int order[MOST];
@@ -1021,14 +1100,18 @@ class SkyCard : public tessera::Card {
       ui::rotate(r.icon, q.track - 45);
       ui::set_color(r.icon, index_[i] == chosen ? theme::ACCENT : theme::MUTED);
     }
-    ui::set_text(hint_, sky_.n ? plugin_->text("tap_plane")
-                               : (sky_.waiting ? plugin_->text("waiting")
-                                               : tessera::fill(plugin_->text("clear_hint"), "range", units_.range(range_))));
+    const char *why = sky_.why();
+    ui::set_text(hint_, sky_.n ? std::string(plugin_->text("tap_plane"))
+                       : !why ? tessera::fill(plugin_->text("clear_hint"), "range", units_.range(range_))
+                       : std::string(plugin_->text(!strcmp(why, "paused") ? "paused_hint" : why)));
   }
 
   void on_theme() override { paint_colours(); }
 
   void on_tap() override {
+    const bool paused = sky_.placed && !sky_.known && sky_.paused;
+    plugin_->wake(plugin_->feed(place_, range_), live_minutes_);
+    if (paused) return;
     const tessera::Point at = tessera::tap_point();
     if (at.x < 0) return;
     int index = -1;
@@ -1042,6 +1125,8 @@ class SkyCard : public tessera::Card {
 
  private:
   static constexpr int ROWS = 8;
+  char place_[80] = "";
+  int live_minutes_ = 5;
   struct Row {
     lv_obj_t *bg{}, *icon{}, *name{}, *dist{};
   };
@@ -1073,6 +1158,64 @@ class SkyCard : public tessera::Card {
 void PlaneRadar::setup() {
   add_tile("radar", [this]() { return new RadarTile(this); });
   add_card("sky", [this]() { return new SkyCard(this); }, true);
+}
+
+Feed *PlaneRadar::feed(const char *place, int range) {
+  const uint32_t now = millis();
+  Feed **oldest = &feeds_[0];
+  for (auto &f : feeds_) {
+    if (f && f->range == range && !strcmp(f->place, place)) {
+      f->used_ms = now;
+      return f;
+    }
+    if (*oldest && (!f || now - f->used_ms > now - (*oldest)->used_ms)) oldest = &f;
+  }
+  if (!*oldest) *oldest = new Feed();   // kept for the next place when this one is no longer shown
+  else **oldest = Feed();
+  Feed *f = *oldest;
+  snprintf(f->place, sizeof(f->place), "%s", place);
+  f->range = range, f->used_ms = now;
+  return f;
+}
+
+void PlaneRadar::wake(Feed *f, int minutes) {
+  if (minutes <= 0) return;   // live as long as it shows: nothing to wake
+  f->live_ms = millis(), f->live_for = minutes * 60000u;
+}
+
+void PlaneRadar::tend(Feed *f, const Sky &where, bool always) {
+  const uint32_t now = millis();
+  f->always = always;
+  if (dark_ || !where.placed || !f->live(now)) return;
+  if (f->asked && now - f->asked_ms < ASK_MS) return;
+  char lat[12], lon[12];
+  snprintf(lat, sizeof(lat), "%.2f", where.lat0);
+  snprintf(lon, sizeof(lon), "%.2f", where.lon0);
+  JsonDocument request;
+  request["ask"] = "fetch:sky";
+  request["data"]["lat"] = lat;
+  request["data"]["lon"] = lon;
+  request["data"]["range"] = f->range;
+  f->question = tessera::send(this, request.as<JsonObjectConst>());
+  f->asked = true;
+  f->asked_ms = f->question ? now : now - ASK_MS + 5000;   // not sent (Home Assistant is away): again in 5 seconds
+}
+
+bool PlaneRadar::heard(uint32_t question, bool ok, JsonObjectConst result) {
+  for (auto *f : feeds_) {
+    if (!f || f->question != question) continue;
+    f->question = 0;
+    // A stale answer holds the positions of an earlier one: as good as none for what flies on.
+    f->failed = !ok || (result["stale"] | false);
+    if (!f->failed) {
+      f->sky.read(result["items"].as<JsonArrayConst>());
+      f->sky.serial = ++serial_;
+      f->heard = true, f->heard_ms = millis();
+    }
+    tessera::refresh();
+    return true;
+  }
+  return false;
 }
 
 const Details *PlaneRadar::details(const char *hex, const char *callsign, bool full) {
@@ -1109,6 +1252,7 @@ void PlaneRadar::on_message(JsonObjectConst message) {
   if (!re) return;
   const bool ok = message["ok"] | false;
   JsonObjectConst r = message["result"];
+  if (heard(re, ok, r)) return;
   for (auto &d : kept_) {
     for (int k = 0; k < 3; ++k) {
       if (d.asked[k] != re) continue;

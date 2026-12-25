@@ -5,7 +5,9 @@ The aircraft in the sky around your home right now, on a radar, with the nearest
 - **A radar that stays dark** in the light look and the dark one, with a ring at a third and two thirds of the range,
   north at the top and your home in the middle. Every aircraft is an airplane turned along its course; the nearest
   glows, with its name beside it.
-- **They move.** Positions come every 30 seconds, and in between the screen moves each aircraft along its course at its
+- **A tap makes it live.** For five minutes, or as long as you choose, and then it pauses until the next tap. A paused
+  radar asks the internet nothing, so adsb.lol has no reason to refuse you.
+- **They move.** While it is live, positions come every half minute, and in between the screen moves each aircraft along its course at its
   own speed, every second.
 - **The larger the tile, the more it says.** One cell shows the radar and the nearest aircraft. Larger tiles add its
   route, its distance, altitude and speed, and its photo where there is room.
@@ -34,7 +36,7 @@ usually flies; on a special day it can be another.
 
 ## What leaves your home
 
-- To adsb.lol, every 30 seconds while a tile shows: your place's position rounded to two decimals, about a kilometre,
+- To adsb.lol, every half minute while the radar is live, on the glass and the screen awake: your place's position rounded to two decimals, about a kilometre,
   and the range. Nothing else.
 - To planespotters.net and adsbdb, for the aircraft a tile, the card or a popup shows: its transponder code and its
   flight number. Your place does not go there.

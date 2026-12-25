@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 - 2026-12-22
+
+- De radar vraagt alleen posities op als iemand kijkt. Een tik maakt hem vijf minuten live (nieuwe instelling Live na een tik: 2, 5 of 10 minuten, of zolang hij in beeld is), daarna pauzeert hij tot de volgende tik. Eerst vroeg de app adsb.lol dag en nacht elke 30 seconden voor elke tegel op een pagina, 2880 keer per dag, en adsb.lol weigerde sommige huizen. Posities ouder dan een minuut blijven niet meer stilstaan op de radar: ze verdwijnen.
+- Duits: de teksten op het scherm, de instellingen en de readme.
+
 ## 0.4.0 - 2026-11-15
 
 - De radar kan de hele tegel zijn, en is dat eerst: het vlak loopt tot elke rand, donker in beide standen, en wat boven je vliegt ligt op een kaartje onderaan, zoals bij een kaart (waar het heen gaat, de vlucht, hoe ver en hoe hoog), waar de tegel groot genoeg is. Een tik op een toestel of op het kaartje opent het, elders de kaart met de hele lucht. De radar met details, zoals eerst, is de andere keuze van de nieuwe instelling Weergave. Vraagt plugin-API 0.28. De foto komt nu echt: het adres kwam afgekapt op 48 tekens bij het scherm, waardoor planespotters "niet gevonden" antwoordde.

@@ -1,8 +1,9 @@
 # Plane radar: the aircraft in the sky around a place right now, on a radar, with the nearest one's photo and route.
 # The place is an entity of Home Assistant (your home zone unless you choose another); its position, rounded to about a
-# kilometre, is what the position service gets. The details of one aircraft are asked when the screen shows it.
+# kilometre, is what the position service gets. The screen asks for the positions itself, and only while someone looks:
+# after a tap, for a few minutes. The details of one aircraft are asked when the screen shows it.
 id: plane_radar
-version: 0.4.0
+version: 0.5.0
 api: "0.28"
 icon: airplane
 maintainer: MaxGramser
@@ -22,9 +23,11 @@ privacy: https://github.com/MaxGramser/tessera-plugins/blob/main/plugins/plane_r
 
 fetch:
   # The aircraft within the range of the place, nearest first: adsb.lol's live ADS-B positions, the range in nautical
-  # miles. The place goes rounded to two decimals (about a kilometre).
+  # miles. The place goes rounded to two decimals (about a kilometre). Asked by the screen (0.27) and not a tile's data:
+  # the app asks a tile's data day and night, also while no screen shows the tile, and adsb.lol then refuses the house.
   - id: sky
-    url: "https://api.adsb.lol/v2/point/{place.latitude:2}/{place.longitude:2}/{range}"
+    url: "https://api.adsb.lol/v2/point/{lat}/{lon}/{range}"
+    asked: [lat, lon, range]
     every: 30s
     map:
       items: "$.ac[*]"
@@ -77,8 +80,7 @@ tiles:
     name: tile_name
     icon: airplane
     sizes: { min: 1x1, max: 4x4 }
-    memory: 600
-    data: sky
+    memory: 700
     pictures: 1
     example: tile_example
     options:
@@ -105,6 +107,16 @@ tiles:
           - { value: "6", label: range_10 }
           - { value: "13", label: range_25 }
           - { value: "27", label: range_50 }
+      - id: live
+        kind: choice
+        label: opt_live
+        hint: opt_live_hint
+        default: "5"
+        choices:
+          - { value: "2", label: live_2 }
+          - { value: "5", label: live_5 }
+          - { value: "10", label: live_10 }
+          - { value: "0", label: live_shown }
       - id: units
         kind: choice
         label: opt_units

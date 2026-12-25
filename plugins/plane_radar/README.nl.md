@@ -5,7 +5,9 @@ De vliegtuigen die nu rond je huis in de lucht zijn, op een radar, met foto en r
 - **Een radar die donker blijft**, in de lichte en de donkere stand, met een ring op een derde en twee derde van het
   bereik, het noorden boven en je huis in het midden. Elk toestel is een vliegtuigje in zijn vliegrichting; het
   dichtstbijzijnde licht op, met zijn naam ernaast.
-- **Ze bewegen.** Elke 30 seconden komen de posities binnen, en daartussen schuift het scherm elk toestel elke seconde
+- **Een tik maakt hem live.** Vijf minuten lang, of zo lang als je kiest, en dan pauzeert hij tot de volgende tik. Een
+  gepauzeerde radar vraagt internet niets, dus heeft adsb.lol geen reden om je te weigeren.
+- **Ze bewegen.** Zolang hij live is komen elke halve minuut de posities binnen, en daartussen schuift het scherm elk toestel elke seconde
   langs zijn koers op, met zijn eigen snelheid.
 - **Hoe groter de tegel, hoe meer hij zegt.** Eén vak toont de radar en het dichtstbijzijnde toestel. Grotere tegels
   geven zijn route, afstand, hoogte en snelheid, en zijn foto als er plek is.
@@ -35,7 +37,7 @@ vliegt; op een bijzondere dag kan het een andere zijn.
 
 ## Wat je huis verlaat
 
-- Naar adsb.lol, elke 30 seconden zolang een tegel in beeld is: de positie van je plek afgerond op twee decimalen,
+- Naar adsb.lol, elke halve minuut zolang de radar live en in beeld is en het scherm wakker: de positie van je plek afgerond op twee decimalen,
   ongeveer een kilometer, en het bereik. Verder niets.
 - Naar planespotters.net en adsbdb, voor het toestel dat een tegel, de kaart of een pop-up toont: zijn
   transpondercode en vluchtnummer. Je plek gaat daar niet heen.
