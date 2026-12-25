@@ -101,7 +101,7 @@
    "likes": 56,
    "rating": 4.6,
    "ratings": 234,
-   "homes": 135
+   "homes": 136
   },
   "guition_relays": {
    "likes": 12,
@@ -207,8 +207,8 @@
   },
   "radio": {
    "likes": 5,
-   "rating": 4.8,
-   "ratings": 9,
+   "rating": 4.7,
+   "ratings": 10,
    "homes": 23
   },
   "samsung_washer": {
@@ -340,7 +340,7 @@
   "wifi_qr": {
    "likes": 16,
    "rating": 4.6,
-   "ratings": 46,
+   "ratings": 47,
    "homes": 33
   },
   "world_clock": {
