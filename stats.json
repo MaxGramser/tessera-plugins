@@ -76,8 +76,8 @@
   "electricity_price": {
    "likes": 9,
    "rating": 4.6,
-   "ratings": 27,
-   "homes": 30
+   "ratings": 28,
+   "homes": 31
   },
   "energidata_price": {
    "likes": 6,
@@ -101,7 +101,7 @@
    "likes": 53,
    "rating": 4.6,
    "ratings": 233,
-   "homes": 134
+   "homes": 135
   },
   "guition_relays": {
    "likes": 11,
@@ -191,7 +191,7 @@
    "likes": 2,
    "rating": 4.1,
    "ratings": 9,
-   "homes": 15
+   "homes": 16
   },
   "printer_monitor": {
    "likes": 1,
@@ -200,9 +200,9 @@
    "homes": 15
   },
   "pv_overview": {
-   "likes": 5,
+   "likes": 6,
    "rating": 4.7,
-   "ratings": 6,
+   "ratings": 7,
    "homes": 22
   },
   "radio": {
@@ -224,10 +224,10 @@
    "homes": 16
   },
   "screen_camera": {
-   "likes": 37,
+   "likes": 38,
    "rating": 4.7,
-   "ratings": 170,
-   "homes": 136
+   "ratings": 171,
+   "homes": 137
   },
   "sd_photos": {
    "likes": 1,
