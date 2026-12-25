@@ -2,7 +2,7 @@
  "format": 1,
  "plugins": {
   "air_quality": {
-   "likes": 16,
+   "likes": 17,
    "rating": 4.6,
    "ratings": 54,
    "homes": 50
@@ -38,7 +38,7 @@
    "homes": 6
   },
   "code_lock": {
-   "likes": 4,
+   "likes": 5,
    "rating": 4.3,
    "ratings": 11,
    "homes": 18
@@ -98,13 +98,13 @@
    "homes": 1
   },
   "flip_clock": {
-   "likes": 53,
+   "likes": 56,
    "rating": 4.6,
-   "ratings": 233,
+   "ratings": 234,
    "homes": 135
   },
   "guition_relays": {
-   "likes": 11,
+   "likes": 12,
    "rating": 5,
    "ratings": 64,
    "homes": 40
@@ -152,13 +152,13 @@
    "homes": 3
   },
   "photo_clock": {
-   "likes": 2,
+   "likes": 3,
    "rating": 4.6,
    "ratings": 26,
    "homes": 32
   },
   "photo_slideshow": {
-   "likes": 7,
+   "likes": 8,
    "rating": 4.4,
    "ratings": 11,
    "homes": 21
@@ -203,13 +203,13 @@
    "likes": 6,
    "rating": 4.7,
    "ratings": 7,
-   "homes": 22
+   "homes": 23
   },
   "radio": {
    "likes": 5,
    "rating": 4.8,
    "ratings": 9,
-   "homes": 22
+   "homes": 23
   },
   "samsung_washer": {
    "likes": 0,
@@ -227,10 +227,10 @@
    "likes": 38,
    "rating": 4.7,
    "ratings": 171,
-   "homes": 137
+   "homes": 136
   },
   "sd_photos": {
-   "likes": 1,
+   "likes": 2,
    "rating": null,
    "ratings": 1,
    "homes": 1
@@ -238,7 +238,7 @@
   "select_buttons": {
    "likes": 5,
    "rating": 4.5,
-   "ratings": 12,
+   "ratings": 13,
    "homes": 34
   },
   "status_tile": {
@@ -287,7 +287,7 @@
    "likes": 17,
    "rating": 4.7,
    "ratings": 63,
-   "homes": 68
+   "homes": 67
   },
   "toothbrush": {
    "likes": 5,
@@ -317,12 +317,12 @@
    "likes": 26,
    "rating": 4.5,
    "ratings": 111,
-   "homes": 77
+   "homes": 78
   },
   "waste_overview": {
-   "likes": 12,
+   "likes": 13,
    "rating": 4.6,
-   "ratings": 68,
+   "ratings": 69,
    "homes": 42
   },
   "waze_traveltime": {
@@ -334,11 +334,11 @@
   "weather_warnings": {
    "likes": 2,
    "rating": 4.6,
-   "ratings": 15,
+   "ratings": 16,
    "homes": 5
   },
   "wifi_qr": {
-   "likes": 15,
+   "likes": 16,
    "rating": 4.6,
    "ratings": 46,
    "homes": 33
