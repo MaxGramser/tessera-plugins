@@ -70,7 +70,7 @@
   "dwd_rain": {
    "likes": 8,
    "rating": 4.3,
-   "ratings": 51,
+   "ratings": 52,
    "homes": 39
   },
   "electricity_price": {
@@ -137,7 +137,7 @@
    "likes": 27,
    "rating": 4.7,
    "ratings": 95,
-   "homes": 104
+   "homes": 105
   },
   "ov_departures": {
    "likes": 5,
@@ -208,7 +208,7 @@
   "radio": {
    "likes": 5,
    "rating": 4.7,
-   "ratings": 10,
+   "ratings": 11,
    "homes": 23
   },
   "samsung_washer": {
@@ -226,7 +226,7 @@
   "screen_camera": {
    "likes": 38,
    "rating": 4.7,
-   "ratings": 171,
+   "ratings": 172,
    "homes": 136
   },
   "sd_photos": {
