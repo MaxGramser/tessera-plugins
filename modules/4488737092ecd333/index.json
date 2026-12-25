@@ -1,7 +1,7 @@
 {
  "abi": "4488737092ecd333",
- "builder": "135dd05f825edac9",
- "built": "2026-12-25T13:54:27Z",
+ "builder": "2ed90caf5a702a05",
+ "built": "2026-12-25T17:51:32Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -320,7 +320,6 @@
    "0.1.0": "guition_relays draws nothing: no tile, card, top bar item or screensaver."
   },
   "screen_camera": {
-   "0.7.5": "screen_camera needs or brings hardware (camera, camera_sensor): it shows on a screen only.",
    "0.7.6": "screen_camera needs or brings hardware (camera, camera_sensor): it shows on a screen only."
   },
   "sd_photos": {
@@ -336,5 +335,5 @@
    "0.1.1": "wifi_qr: plugin.yaml: lvgl has no stand-in in the preview."
   }
  },
- "tessera": "e8a36c058bb38d3982ac1b4bae218c366a92aca9"
+ "tessera": "2ec88777fd53c1c1a1759632edb697cc93425613"
 }
