@@ -100,14 +100,14 @@
   "flip_clock": {
    "likes": 58,
    "rating": 4.6,
-   "ratings": 238,
-   "homes": 137
+   "ratings": 240,
+   "homes": 136
   },
   "guition_relays": {
    "likes": 12,
    "rating": 5,
    "ratings": 64,
-   "homes": 40
+   "homes": 39
   },
   "ha_task_list": {
    "likes": 5,
@@ -119,7 +119,7 @@
    "likes": 0,
    "rating": 3.7,
    "ratings": 3,
-   "homes": 14
+   "homes": 13
   },
   "loctek_desk": {
    "likes": 1,
@@ -131,13 +131,13 @@
    "likes": 9,
    "rating": 4.5,
    "ratings": 27,
-   "homes": 39
+   "homes": 38
   },
   "ora": {
    "likes": 27,
    "rating": 4.7,
    "ratings": 99,
-   "homes": 106
+   "homes": 105
   },
   "ov_departures": {
    "likes": 5,
@@ -159,8 +159,8 @@
   },
   "photo_slideshow": {
    "likes": 8,
-   "rating": 4.4,
-   "ratings": 11,
+   "rating": 4.3,
+   "ratings": 12,
    "homes": 21
   },
   "picture_frame": {
@@ -224,16 +224,16 @@
    "homes": 16
   },
   "screen_camera": {
-   "likes": 39,
+   "likes": 40,
    "rating": 4.7,
-   "ratings": 176,
-   "homes": 135
+   "ratings": 178,
+   "homes": 134
   },
   "sd_photos": {
    "likes": 2,
    "rating": null,
    "ratings": 1,
-   "homes": 2
+   "homes": 3
   },
   "select_buttons": {
    "likes": 6,
@@ -256,7 +256,7 @@
   "swiss_departures": {
    "likes": 6,
    "rating": 5,
-   "ratings": 5,
+   "ratings": 6,
    "homes": 3
   },
   "tankerkoenig": {
@@ -275,7 +275,7 @@
    "likes": 0,
    "rating": null,
    "ratings": 1,
-   "homes": 5
+   "homes": 6
   },
   "thermo_dial": {
    "likes": 21,
@@ -287,7 +287,7 @@
    "likes": 17,
    "rating": 4.7,
    "ratings": 63,
-   "homes": 66
+   "homes": 67
   },
   "toothbrush": {
    "likes": 5,
@@ -309,9 +309,9 @@
   },
   "voice_assist": {
    "likes": 25,
-   "rating": 4.6,
-   "ratings": 81,
-   "homes": 75
+   "rating": 4.5,
+   "ratings": 82,
+   "homes": 76
   },
   "waste_collection": {
    "likes": 26,
@@ -347,7 +347,7 @@
    "likes": 5,
    "rating": 4.7,
    "ratings": 32,
-   "homes": 26
+   "homes": 25
   }
  }
 }
