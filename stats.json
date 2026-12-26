@@ -10,7 +10,7 @@
   "av_wall_panel_controls": {
    "likes": 5,
    "rating": 4.8,
-   "ratings": 9,
+   "ratings": 10,
    "homes": 30
   },
   "birthdays": {
@@ -98,9 +98,9 @@
    "homes": 1
   },
   "flip_clock": {
-   "likes": 57,
+   "likes": 58,
    "rating": 4.6,
-   "ratings": 237,
+   "ratings": 238,
    "homes": 137
   },
   "guition_relays": {
@@ -311,7 +311,7 @@
    "likes": 25,
    "rating": 4.6,
    "ratings": 81,
-   "homes": 74
+   "homes": 75
   },
   "waste_collection": {
    "likes": 26,
