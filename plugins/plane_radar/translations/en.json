@@ -26,7 +26,9 @@
     "toward": "to {to}",
     "photo_by_short": "Photo {name}",
     "none_over": "Nothing over you",
-    "nearest_at": "Nearest {distance} away"
+    "nearest_at": "Nearest {distance} away",
+    "paused": "Paused",
+    "paused_hint": "Tap for live aircraft"
   },
   "app": {
     "name": "Plane radar",
@@ -56,6 +58,12 @@
     "opt_view": "View",
     "opt_view_hint": "The radar as the whole tile, with what flies over on a card at the bottom; or the radar with its details, numbers and photo beside or under it.",
     "view_full": "Radar fills the tile",
-    "view_details": "Radar and details"
+    "view_details": "Radar and details",
+    "opt_live": "Live after a tap",
+    "opt_live_hint": "How long a tap keeps the positions coming, every half minute. Then the radar pauses and asks adsb.lol nothing. While it shows: always, as long as the tile is on the glass and the screen is awake.",
+    "live_2": "2 minutes",
+    "live_5": "5 minutes",
+    "live_10": "10 minutes",
+    "live_shown": "While it shows"
   }
 }

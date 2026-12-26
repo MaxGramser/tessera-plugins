@@ -7,33 +7,46 @@
 tiles:
   - tile: radar
     name: Whole page
-    options: { place: zone.office, range: "13", within: "5" }
+    options: { live: "0", place: zone.office, range: "13", within: "5" }
     sizes: [full]
   - tile: radar
     name: Overhead
-    options: { place: zone.office, range: "13", within: "5" }
+    options: { live: "0", place: zone.office, range: "13", within: "5" }
     sizes: [1x1, 2x1, 1x2, 2x2, 3x2, 4x3]
   - tile: radar
     name: Quiet sky
-    options: { place: zone.home, range: "13" }
+    options: { live: "0", place: zone.home, range: "13" }
     sizes: [2x2]
   - tile: radar
     name: Photo
-    options: { view: details, place: zone.office, range: "13", within: "5" }
+    options: { live: "0", view: details, place: zone.office, range: "13", within: "5" }
     sizes: [2x2, 3x2]
   - tile: radar
     name: Tap through
-    options: { place: zone.office, range: "13", within: "5" }
+    options: { live: "0", place: zone.office, range: "13", within: "5" }
     sizes: [2x2]
     then: [[0.5, 0.69]]
   - tile: radar
     name: Radar only
-    options: { place: zone.home, range: "13", overhead: false }
+    options: { live: "0", place: zone.home, range: "13", overhead: false }
     sizes: [2x2]
   - tile: radar
     name: Aviation units
-    options: { view: details, place: zone.home, range: "13", units: aviation }
+    options: { live: "0", view: details, place: zone.home, range: "13", units: aviation }
     sizes: [2x1]
+  - tile: radar
+    name: Paused
+    options: { place: zone.home, range: "13" }
+    sizes: [1x1, 2x1, 2x2]
+  - tile: radar
+    name: Paused details
+    options: { view: details, place: zone.home, range: "13" }
+    sizes: [2x1, 2x2]
+  - tile: radar
+    name: Woken by a tap
+    options: { place: zone.home, range: "27" }
+    sizes: [2x2]
+    then: [[0.5, 0.5]]
 
 pictures:
   "https://t.plnspttrs.net/14826/1987264_f128154c87_280.jpg": preview/plane.jpg
