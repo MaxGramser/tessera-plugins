@@ -1,7 +1,7 @@
 {
  "abi": "4488737092ecd333",
  "builder": "2ed90caf5a702a05",
- "built": "2026-12-26T03:08:40Z",
+ "built": "2026-12-26T06:51:32Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -335,5 +335,5 @@
    "0.1.1": "wifi_qr: plugin.yaml: lvgl has no stand-in in the preview."
   }
  },
- "tessera": "2ec88777fd53c1c1a1759632edb697cc93425613"
+ "tessera": "be51631585297db0c949e6cd5529abfea613f8e2"
 }
