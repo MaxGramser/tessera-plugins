@@ -9,6 +9,7 @@
 #include "esphome/components/esp_video_camera/esp_video_camera.h"
 #include "esphome/components/smart_display/plugin_api.h"
 #include "frame_hub.h"
+#include "motion.h"
 #ifdef USE_SENSOR
 #include "esphome/components/sensor/sensor.h"
 #endif
@@ -65,6 +66,10 @@ class ScreenCamera : public Component,
   void set_sensing(bool on);
   // Motion wakes the screen or not (the setting, off by default).
   void set_wake_on_motion(bool on) { wake_on_motion_ = on; }
+  // How much must change to be motion (the setting "Camera motion sensitivity", Normal by default; motion.h).
+  void set_sensitivity(int index) {
+    if (index >= 0 && index <= 2) sensitivity_.store(static_cast<Sensitivity>(index));
+  }
   // The screen is mounted the other way round (the setting "Camera upside down", off by default): the picture turns
   // half way on top of the core's answer (picture_turn.h), at the next second.
   void set_upside_down(bool on) { upside_down_ = on; }
@@ -76,6 +81,7 @@ class ScreenCamera : public Component,
   }
 #ifdef USE_SELECT
   void set_field_select(select::Select *s) { field_select_ = s; }
+  void set_sensitivity_select(select::Select *s) { sensitivity_select_ = s; }
 #endif
   // The settings' own entities (plugin.yaml), for the rows on the screen's settings page (settings).
 #ifdef USE_SWITCH
@@ -107,6 +113,7 @@ class ScreenCamera : public Component,
   // The coarse grid sensing reads: 32 x 18 cells, each the mean of 4 x 4 points.
   static constexpr int GRID_W = 32;
   static constexpr int GRID_H = 18;
+  static_assert(GRID_W * GRID_H == Motion::CELLS);
 
   void apply_sensing_();
   void publish_sensing_();
@@ -128,7 +135,7 @@ class ScreenCamera : public Component,
   bool wake_on_motion_{false};
   bool upside_down_{false};
 #ifdef USE_SELECT
-  select::Select *field_select_{};
+  select::Select *field_select_{}, *sensitivity_select_{};
 #endif
 #ifdef USE_SWITCH
   switch_::Switch *sensing_switch_{}, *wake_switch_{}, *upside_down_switch_{};
@@ -147,8 +154,8 @@ class ScreenCamera : public Component,
   bool video_watched_{false};
   bool dot_watched_{false};  // the core's dot as this plugin told it: CAMERA
   bool dot_sensing_{false};  // and SENSING
-  uint8_t grid_[GRID_W * GRID_H]{};
-  bool grid_valid_{false};
+  Motion motion_grid_;
+  std::atomic<Sensitivity> sensitivity_{Sensitivity::NORMAL};
   uint32_t last_sample_ms_{0};
   float last_exposure_product_{0};
   uint32_t settle_until_ms_{0};   // no motion before this: the light changed and the camera is settling

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 - 2026-12-26
+- **Motion works in ordinary and dim light again.** The darker the room, the more had to change in the picture before it
+  counted as motion, so someone walking past was often not noticed, and a flashlight was. Now the same small change is
+  enough in any light. A lamp going on or off still does not count.
+- New setting **Motion sensitivity**: Low, Normal (to start with) or High, on the screen, in Tessera and in Home
+  Assistant. High for a dark room or a screen people pass at a distance, Low when only who comes close should count.
+
 ## 0.7.6 - 2026-12-25
 - **The video keeps nothing from a viewer that has not logged in.** Anything on your network could make the screen hold
   a lot of data before it gave the password. Such a connection is now closed at once. Nothing to set.

@@ -100,6 +100,19 @@ select:
     entity_category: config
     on_value:
       - lambda: 'id(screen_camera_plugin).set_field(i);'
+  # How much must change in the picture to be motion (components/screen_camera/motion.h): High for a dark room or a
+  # screen far from where people pass, Low for one that should notice only who comes close.
+  - platform: template
+    id: screen_camera_sensitivity
+    name: "Camera motion sensitivity"
+    icon: mdi:tune
+    optimistic: true
+    options: ["Low", "Normal", "High"]
+    initial_option: "Normal"
+    restore_value: true
+    entity_category: config
+    on_value:
+      - lambda: 'id(screen_camera_plugin).set_sensitivity(i);'
 
 # How long Motion stays on after the last movement: seconds for "someone walked past", minutes for "the room is empty".
 number:
@@ -124,6 +137,7 @@ screen_camera:
   wake_on_motion: screen_camera_wake
   upside_down: screen_camera_upside_down
   motion_time_out: screen_camera_motion_time_out
+  motion_sensitivity: screen_camera_sensitivity
   illuminance:
     name: "Light level"
   motion:

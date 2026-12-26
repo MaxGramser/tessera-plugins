@@ -56,8 +56,9 @@ Off until you switch it on. While it is on, the camera keeps running and the scr
   in proportion (twice the light reads about twice the lux), not exact: pick the thresholds of your automations by
   looking at what it reads in your room. It updates every ten seconds, and at once when a light goes on or off.
 - **Motion**, from the picture compared in a coarse grid a few times a second; on when part of it changes, and for
-  **Motion time-out** after (ten seconds to start with, five seconds to ten minutes). A light switched on or off (most of the picture brighter or darker at once) is not motion: for three
-  seconds after it, while the camera adjusts, motion is not judged.
+  **Motion time-out** after (ten seconds to start with, five seconds to ten minutes). A light switched on or off (most of the picture brighter or darker at once) is not motion.
+  **Motion sensitivity** says how much must change: Normal suits most rooms, High is for a dark room or a screen people
+  pass at a distance, Low for one that should notice only who comes close.
 
 No picture is encoded or sent for them: only the two values leave the screen. The dot in the top right corner is a ring
 while it runs, and solid once someone watches. While nobody watches, the camera makes 5 pictures a second, enough for
