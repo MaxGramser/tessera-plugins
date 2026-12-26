@@ -60,7 +60,9 @@ Uit tot je het aanzet. Zolang het aan staat blijft de camera draaien en bepaalt 
   meteen als er een lamp aan- of uitgaat.
 - **Motion**, uit het beeld dat een paar keer per seconde in een grof raster wordt vergeleken; aan als een deel ervan
   verandert, en daarna nog **Beweging blijft aan** lang (eerst tien seconden, van vijf seconden tot tien minuten). Een lamp die aan- of uitgaat (het grootste deel van het beeld tegelijk lichter of
-  donkerder) is geen beweging: drie seconden daarna, terwijl de camera zich aanpast, wordt beweging niet beoordeeld.
+  donkerder) is geen beweging. **Bewegingsgevoeligheid** bepaalt hoeveel er moet veranderen: Normal past bij de
+  meeste kamers, High is voor een donkere kamer of een scherm waar mensen op afstand langslopen, Low voor een scherm dat
+  alleen moet merken wie dichtbij komt.
 
 Hiervoor wordt geen beeld gemaakt of verstuurd: alleen de twee waarden verlaten het scherm. De stip in de
 rechterbovenhoek is een ring zolang het draait, en dicht zodra iemand kijkt. Zolang niemand kijkt maakt de camera 5

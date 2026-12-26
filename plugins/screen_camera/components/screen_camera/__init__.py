@@ -31,6 +31,7 @@ CONF_SENSING = "sensing"
 CONF_WAKE_ON_MOTION = "wake_on_motion"
 CONF_UPSIDE_DOWN = "upside_down"
 CONF_MOTION_TIME_OUT = "motion_time_out"
+CONF_MOTION_SENSITIVITY = "motion_sensitivity"
 SETTING_SWITCHES = {CONF_SENSING: "set_sensing_switch", CONF_WAKE_ON_MOTION: "set_wake_switch", CONF_UPSIDE_DOWN: "set_upside_down_switch"}
 
 screen_camera_ns = cg.esphome_ns.namespace("screen_camera")
@@ -57,6 +58,7 @@ CONFIG_SCHEMA = cv.Schema(
         cv.Optional(CONF_FIELD_OF_VIEW): cv.use_id(select.Select),
         **{cv.Optional(key): cv.use_id(switch.Switch) for key in SETTING_SWITCHES},
         cv.Optional(CONF_MOTION_TIME_OUT): cv.use_id(number.Number),
+        cv.Optional(CONF_MOTION_SENSITIVITY): cv.use_id(select.Select),
     }
 ).extend(cv.COMPONENT_SCHEMA)
 
@@ -78,3 +80,5 @@ async def to_code(config):
             cg.add(getattr(var, setter)(await cg.get_variable(config[key])))
     if CONF_MOTION_TIME_OUT in config:
         cg.add(var.set_time_out_number(await cg.get_variable(config[CONF_MOTION_TIME_OUT])))
+    if CONF_MOTION_SENSITIVITY in config:
+        cg.add(var.set_sensitivity_select(await cg.get_variable(config[CONF_MOTION_SENSITIVITY])))

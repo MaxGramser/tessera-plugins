@@ -16,17 +16,8 @@ static const char *const TAG = "screen_camera";
 static constexpr uint32_t WAKE_EVERY_MS = 2000;
 // Sensing reads a frame at most this often; the camera delivers a few a second (plugin.yaml's max_framerate).
 static constexpr uint32_t SAMPLE_MS = 400;
-// A cell counts as changed when it moved more than this (0..255, after the frame's own shift in brightness is taken
-// off), plus a little more as gain, and with it noise, rises.
-static constexpr int MOTION_CELL_THRESHOLD = 14;
-// Motion: at least this many of the 576 cells changed between two samples.
-static constexpr int MOTION_CELLS = 6;
 // Exposure x gain moving more than this between two samples is auto exposure at work, not motion.
 static constexpr float EXPOSURE_STEP = 0.10f;
-// 40% of the cells or more changing the same way at once (all brighter, or all darker) is a light switched on or off,
-// not someone moving: a lamp lights the room unevenly, a person changes one part of it, some cells brighter and some
-// darker.
-static constexpr int LIGHT_CHANGE_CELLS = 32 * 18 * 2 / 5;
 // After a light change auto exposure, white balance and the gamma take a few seconds to settle, and every frame of it
 // looks different: no motion is judged for this long.
 static constexpr uint32_t SETTLE_MS = 3000;
@@ -79,7 +70,7 @@ void ScreenCamera::apply_sensing_() {
   const bool on = sensing_wanted_;
   if (on == sensing_on_) return;
   if (on) {
-    grid_valid_ = false;
+    motion_grid_.reset();
     light_level_ = -1.0f;
     last_exposure_product_ = 0;
     settle_until_ms_ = millis() + SETTLE_MS;
@@ -149,7 +140,7 @@ void ScreenCamera::consume_raw_video_frame(const esp_video_camera::RawVideoFrame
   const uint32_t turns = frames_.turns();
   if (turns != seen_turns_) {
     seen_turns_ = turns;
-    grid_valid_ = false;
+    motion_grid_.reset();
     settle_until_ms_ = now + SETTLE_MS;
   }
   const FrameReader reader(frame.data, yuv ? Layout::YUV420_OUYY_EVYY : Layout::RGB565_LE, frame.width, frame.stride_bytes);
@@ -177,37 +168,15 @@ void ScreenCamera::consume_raw_video_frame(const esp_video_camera::RawVideoFrame
   const bool exposure_known = video_()->read_sensor_exposure(&exposure_us, &gain);
   const float product = exposure_known ? exposure_us * gain : 0;
 
-  // A light change: auto exposure moving, or most of the frame brighter or darker at once (below). Then the camera
-  // settles first.
+  // Auto exposure moving much at once, after a light change: the camera settles first.
   if (exposure_known && last_exposure_product_ > 0 &&
       std::fabs(product - last_exposure_product_) > EXPOSURE_STEP * last_exposure_product_) {
     settle_until_ms_ = now + SETTLE_MS;
   }
   const bool settled = static_cast<int32_t>(now - settle_until_ms_) >= 0;
 
-  // Motion: cells that changed by more than the whole frame did.
-  if (grid_valid_ && settled) {
-    const int threshold = MOTION_CELL_THRESHOLD + static_cast<int>(exposure_known ? gain : 1.0f);
-    int shift = 0, brighter = 0, darker = 0;
-    for (int i = 0; i < GRID_W * GRID_H; i++) {
-      const int d = grid[i] - grid_[i];
-      shift += d;
-      if (d > threshold) brighter++;
-      if (d < -threshold) darker++;
-    }
-    shift /= GRID_W * GRID_H;
-    int changed = 0;
-    for (int i = 0; i < GRID_W * GRID_H; i++) {
-      if (std::abs(grid[i] - grid_[i] - shift) > threshold) changed++;
-    }
-    if (brighter >= LIGHT_CHANGE_CELLS || darker >= LIGHT_CHANGE_CELLS) {
-      settle_until_ms_ = now + SETTLE_MS;
-    } else if (changed >= MOTION_CELLS) {
-      last_motion_ms_.store(now == 0 ? 1 : now);
-    }
-  }
-  memcpy(grid_, grid, sizeof(grid_));
-  grid_valid_ = true;
+  // Motion, or a lamp (motion.h).
+  if (motion_grid_.sample(grid, settled, sensitivity_.load())) last_motion_ms_.store(now == 0 ? 1 : now);
   last_exposure_product_ = product;
 
   // Light level.
@@ -296,6 +265,13 @@ bool ScreenCamera::settings(tessera::SettingsPage &page) {
   };
   toggle(text("sensing"), sensing_switch_);
   toggle(text("wake"), wake_switch_);
+#endif
+#ifdef USE_SELECT
+  if (sensitivity_select_ != nullptr) {
+    select::Select *s = sensitivity_select_;
+    page.choice(text("sensitivity"), {text("sensitivity_low"), text("sensitivity_normal"), text("sensitivity_high")},
+                [s] { return (int) s->active_index().value_or(1); }, [s](int index) { s->make_call().set_index(index).perform(); });
+  }
 #endif
 #ifdef USE_NUMBER
   if (time_out_number_ != nullptr) {

@@ -1,5 +1,17 @@
 # Wijzigingen
 
+## 0.8.0 - 2026-12-26
+- **Beweging werkt weer bij gewoon en weinig licht.** Hoe donkerder de kamer, hoe meer er in het beeld moest veranderen
+  voordat het als beweging telde. Wie langsliep werd daardoor vaak niet gezien, een zaklamp wel. Nu is bij elk licht
+  dezelfde kleine verandering genoeg. Een lamp die aan- of uitgaat telt nog steeds niet.
+- Nieuwe instelling **Bewegingsgevoeligheid**: Low, Normal (om mee te beginnen) of High, op het scherm, in Tessera en in
+  Home Assistant. High voor een donkere kamer of een scherm waar mensen op afstand langslopen, Low als alleen telt wie
+  dichtbij komt.
+
+## 0.7.6 - 2026-12-25
+- **De video bewaart niets van een kijker die niet is ingelogd.** Alles op je netwerk kon het scherm veel gegevens laten
+  vasthouden voordat het wachtwoord was gegeven. Zo'n verbinding wordt nu meteen gesloten. Niets in te stellen.
+
 ## 0.7.5 - 2026-12-08
 - De bibliotheken van Espressif voor de camera blijven op de versies waarmee hij gebouwd en getest is. Een nieuwe
   uitgave van een ervan verandert niet meer wat een scherm bouwt, dus een scherm dat gisteren bouwde, bouwt vandaag
