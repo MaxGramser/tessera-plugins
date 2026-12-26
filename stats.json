@@ -136,7 +136,7 @@
   "ora": {
    "likes": 27,
    "rating": 4.7,
-   "ratings": 98,
+   "ratings": 99,
    "homes": 106
   },
   "ov_departures": {
@@ -224,10 +224,10 @@
    "homes": 16
   },
   "screen_camera": {
-   "likes": 38,
+   "likes": 39,
    "rating": 4.7,
    "ratings": 176,
-   "homes": 136
+   "homes": 135
   },
   "sd_photos": {
    "likes": 2,
@@ -347,7 +347,7 @@
    "likes": 5,
    "rating": 4.7,
    "ratings": 32,
-   "homes": 25
+   "homes": 26
   }
  }
 }
