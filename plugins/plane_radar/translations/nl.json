@@ -26,7 +26,9 @@
     "toward": "naar {to}",
     "photo_by_short": "Foto {name}",
     "none_over": "Niets boven je",
-    "nearest_at": "Dichtstbij op {distance}"
+    "nearest_at": "Dichtstbij op {distance}",
+    "paused": "Gepauzeerd",
+    "paused_hint": "Tik voor live vliegtuigen"
   },
   "app": {
     "name": "Vliegtuigradar",
@@ -56,6 +58,12 @@
     "opt_view": "Weergave",
     "opt_view_hint": "De radar als de hele tegel, met wat overvliegt op een kaartje onderaan; of de radar met details, getallen en foto ernaast of eronder.",
     "view_full": "Radar vult de tegel",
-    "view_details": "Radar met details"
+    "view_details": "Radar met details",
+    "opt_live": "Live na een tik",
+    "opt_live_hint": "Hoe lang na een tik de posities blijven komen, elke halve minuut. Daarna pauzeert de radar en vraagt hij adsb.lol niets. Zolang hij in beeld is: altijd, zolang de tegel te zien is en het scherm wakker is.",
+    "live_2": "2 minuten",
+    "live_5": "5 minuten",
+    "live_10": "10 minuten",
+    "live_shown": "Zolang hij in beeld is"
   }
 }
