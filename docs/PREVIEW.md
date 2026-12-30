@@ -129,7 +129,8 @@ python3 tools/preview.py plugins/<id> --strict    # or from the plugin's folder:
   words. It draws nothing, so it replaces no bench.
 - **Never `--window` or `--watch`.** Both wait for a person and never end on their own.
 - **The check comes first.** The bench runs `tools/check.py` on the plugin with its own Python (which has PyYAML) and
-  stops when it fails, so a plugin the app would refuse is never benched.
+  stops when it fails, so a plugin the app would refuse is never benched. What a new plugin still has from its example (the
+  README's line, the LICENSE's name, the maintainer) it only says: that must be right before you share it, not before you look.
 - **The exit code says it.** 0: every screen built and nothing to fix. 1: the check or a build failed, or the plugin
   cannot be benched (its reason is printed). 2 (with `--strict`): it built, and a finding is a warning.
 - **Read the findings first.** They are printed at the end, one line each (`warning: guition, Waste 2x1, page 1,
