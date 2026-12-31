@@ -21,9 +21,9 @@ tiles:
   - { tile: print, name: Idle, entity: image.b_cover, sizes: [2x2, full], options: { <<: *read, status: sensor.i_status, nozzle: sensor.i_nozzle, bed: sensor.i_bed, nozzle_to: sensor.gone, bed_to: sensor.gone, layer: sensor.gone } }
   - { tile: print, name: Off, entity: image.gone, sizes: [1x1, 2x1, 2x2], options: { status: sensor.gone } }
   # With a smart plug: a tap on the power key in the window's bar, first in the middle of a print, then at rest. (The points are the bar's right corner.)
-  - { tile: print, name: Plug at work, entity: image.p_cover, sizes: [2x2], options: { <<: *bambu, power: switch.p_plug, notices: binary_sensor.e_notices }, then: [[0.94, 0.06]] }
+  - { tile: print, name: Plug at work, entity: image.p_cover, sizes: [2x2, full], options: { <<: *bambu, power: switch.p_plug, notices: binary_sensor.e_notices }, then: [[0.94, 0.06]] }
   - { tile: print, name: Plug without keys, entity: image.b_cover, sizes: [2x2], options: { <<: *read, power: switch.p_plug, light: light.p_light, camera: sensor.gone, status: sensor.i_status, nozzle: sensor.i_nozzle, bed: sensor.i_bed, nozzle_to: sensor.gone, bed_to: sensor.gone, layer: sensor.gone }, then: [[0.94, 0.06]] }
-  - { tile: print, name: Plug off, entity: image.p_cover, sizes: [2x2], options: { <<: *bambu, power: switch.o_plug } }
+  - { tile: print, name: Plug off, entity: image.p_cover, sizes: [2x2, full], options: { <<: *bambu, power: switch.o_plug }, then: [[0.94, 0.06]] }
   - { tile: print, name: Plug just on, entity: image.gone, sizes: [2x2, 1x1], options: { status: sensor.gone, power: switch.p_plug } }
 
 states:
