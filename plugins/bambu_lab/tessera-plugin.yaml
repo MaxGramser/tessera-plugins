@@ -1,8 +1,8 @@
 # A Bambu Lab printer as an instrument: the model on its plate as it is being built, how far, when it is done, layer, temperatures, spools
 # and its keys. Every name, label and hint is a key into translations/<language>.json, part "app"; docs/MANIFEST.md has every field.
 id: bambu_lab
-version: 0.1.0
-api: "0.40"
+version: 0.2.0
+api: "0.41"
 icon: printer-3d
 maintainer: MaxGramser
 license: MIT
@@ -15,7 +15,7 @@ boards: any
 flash_kb: 95
 
 permissions:
-  home_assistant_actions: [button.press, light.turn_on, light.turn_off, select.select_option]
+  home_assistant_actions: [button.press, input_boolean.turn_on, input_boolean.turn_off, light.turn_on, light.turn_off, select.select_option, switch.turn_on, switch.turn_off]
   ha_commands: ["recorder/statistics_during_period"]   # the last hour of a temperature
 
 answers:
@@ -48,6 +48,8 @@ tiles:
       - { id: speed, kind: entity, domains: [select], matches: [printing_speed], attributes: [options], label: speed, group: keys }
       - { id: light, kind: entity, domains: [light], matches: [chamber_light], label: light, group: keys }
       - { id: camera, kind: entity, domains: [camera], matches: [camera], label: camera, hint: camera_hint, group: keys }
+      # The plug is no part of the printer, so nothing fills it in: it is there for who chooses one.
+      - { id: power, kind: entity, domains: [switch, input_boolean, light], label: power, hint: power_hint, group: keys }
       # What went wrong, in the printer's own words and in the language of Home Assistant.
       - { id: fault, kind: entity, domains: [binary_sensor], matches: [print_error], texts: [error, code], label: fault, hint: fault_hint, group: faults }
       - { id: notices, kind: entity, domains: [binary_sensor], matches: [hms_errors, hms], texts: [1-Error, 1-Code, 1-Severity], label: notices, hint: notices_hint, group: faults }

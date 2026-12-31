@@ -20,6 +20,11 @@ tiles:
   - { tile: print, name: No picture, entity: image.n_cover, sizes: [full, 2x2, 1x2, 1x1], options: { <<: *read } }
   - { tile: print, name: Idle, entity: image.b_cover, sizes: [2x2, full], options: { <<: *read, status: sensor.i_status, nozzle: sensor.i_nozzle, bed: sensor.i_bed, nozzle_to: sensor.gone, bed_to: sensor.gone, layer: sensor.gone } }
   - { tile: print, name: Off, entity: image.gone, sizes: [1x1, 2x1, 2x2], options: { status: sensor.gone } }
+  # With a smart plug: a tap on the power key in the window's bar, first in the middle of a print, then at rest. (The points are the bar's right corner.)
+  - { tile: print, name: Plug at work, entity: image.p_cover, sizes: [2x2], options: { <<: *bambu, power: switch.p_plug, notices: binary_sensor.e_notices }, then: [[0.94, 0.06]] }
+  - { tile: print, name: Plug without keys, entity: image.b_cover, sizes: [2x2], options: { <<: *read, power: switch.p_plug, light: light.p_light, camera: sensor.gone, status: sensor.i_status, nozzle: sensor.i_nozzle, bed: sensor.i_bed, nozzle_to: sensor.gone, bed_to: sensor.gone, layer: sensor.gone }, then: [[0.94, 0.06]] }
+  - { tile: print, name: Plug off, entity: image.p_cover, sizes: [2x2], options: { <<: *bambu, power: switch.o_plug } }
+  - { tile: print, name: Plug just on, entity: image.gone, sizes: [2x2, 1x1], options: { status: sensor.gone, power: switch.p_plug } }
 
 states:
   image.p_cover: { state: "{now-50m}", attributes: { entity_picture: /api/image_proxy/image.p_cover } }
@@ -46,6 +51,8 @@ states:
   select.p_speed: { state: standard, attributes: { options: [silent, standard, sport, ludicrous] } }
   light.p_light: { state: "on" }
   camera.p_camera: { state: streaming }
+  switch.p_plug: { state: "on" }
+  switch.o_plug: { state: "off" }
   # Sentences of our own, as long as Bambu Lab's: half of theirs are under 120 characters, nine in ten under 210.
   binary_sensor.e_fault: { state: "on", attributes: { code: 0300_8014, error: "The nozzle is covered with filament, or the plate does not lie straight. Clean the nozzle and lay the plate against the stops at the back. Then choose Resume, or stop the print when the part has come loose from the plate." } }
   binary_sensor.r_fault: { state: "on", attributes: { code: 0700_8011, error: "The filament of this slot has run out. Put a new spool of the same filament in it and choose Resume." } }

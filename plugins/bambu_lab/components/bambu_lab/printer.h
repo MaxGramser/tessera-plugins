@@ -29,7 +29,7 @@ struct Trouble {
   explicit operator bool() const { return !words.empty(); }
 };
 
-constexpr uint32_t ICON_LIGHT = 0xF0335, ICON_CAMERA = 0xF07AE, ICON_TROUBLE = 0xF05D6;
+constexpr uint32_t ICON_LIGHT = 0xF0335, ICON_CAMERA = 0xF07AE, ICON_TROUBLE = 0xF05D6, ICON_POWER = 0xF0425;
 
 class Printer {
  public:
@@ -45,6 +45,9 @@ class Printer {
   void tick(uint32_t now);
   void ask(Ask what);
   void switch_light() const { tessera::wish(roomy::plain(light), tessera::Wish::ON_OFF, light_on ? "off" : "on"); }
+  void switch_power() const { tessera::wish(roomy::plain(power), tessera::Wish::ON_OFF, power_on ? "off" : "on"); }
+  // Whether switching the plug off would end a print that is under way.
+  bool cuts_a_print() const { return plugged && power_on && busy(); }
   bool can_look() const { return camera_on && tessera::ui::pictures(); }
   // What the one key does: pause, or go on.
   Ask main() const { return pause.empty() && resume.empty() ? NOTHING : state_ == PRINTING ? PAUSE : state_ == PAUSED || state_ == NEEDS_YOU ? RESUME : NOTHING; }
@@ -59,7 +62,7 @@ class Printer {
   uint32_t end() const { return end_; }     // 0 for not known
 
   // `made`: when the slicer's picture came. Empty in the first seconds of a print: the last one is gone, the new one not there yet.
-  tessera::Text status, pause, resume, stop, speed, light, above, job, made, camera, name;
+  tessera::Text status, pause, resume, stop, speed, light, above, job, made, camera, power, name;
   int layer = 0, layers = 0;
   Heat nozzle, bed;
   Spool spools[SPOOLS];
@@ -69,6 +72,7 @@ class Printer {
   bool light_on = false, no_answer = false;
   bool course_came = false;  // the hour of a temperature is here, and nobody drew it yet
   bool camera_on = false;
+  bool plugged = false, power_on = false;  // the smart plug it hangs on answers; it gives power
   Trouble fault, notice;     // what stopped it; what it wants looked at while it goes on
   bool pressing = false;     // that notice is one to act on, not one to know
   Why why = UNKNOWN;

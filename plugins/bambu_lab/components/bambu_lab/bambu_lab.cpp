@@ -71,20 +71,23 @@ class Window : public tessera::Card {
     if (!panel_.tap(tessera::tap_point()) && (printer_->fault || printer_->notice)) show_trouble(plugin_, printer_);
   }
   void on_bar_key(int place) override {
+    if (keys_[place] == POWER) switch_power(plugin_, printer_);
     if (keys_[place] == LIGHT) printer_->switch_light();
     if (keys_[place] == CAMERA) look_inside(*printer_);
     if (keys_[place] == TROUBLE) show_trouble(plugin_, printer_);
   }
 
  private:
-  enum BarKey : uint8_t { NONE, LIGHT, CAMERA, TROUBLE };
-  // What belongs to the printer and not to the print stands in the bar: its lamp, the view inside, and what is wrong. That one comes
-  // last, so the other two stay where a finger knows them.
+  enum BarKey : uint8_t { NONE, POWER, LIGHT, CAMERA, TROUBLE };
+  // What belongs to the printer and not to the print stands in the bar: its power where every device of Tessera has it, its lamp, the
+  // view inside, and what is wrong. That one comes last, so the others stay where a finger knows them. The bar has three places: with a
+  // smart plug the lamp's key is in the window itself (Panel::light_here).
   void bar() {
     const Printer &p = *printer_;
     int n = 0;
     const auto put = [&](BarKey key, uint32_t icon, tessera::Tone tone) { keys_[n] = key, tessera::set_bar_key(n++, icon, tone); };
-    if (p.state() > Printer::OFFLINE && !p.light.empty()) put(LIGHT, ICON_LIGHT, p.light_on ? tessera::Tone::ACCENT : tessera::Tone::NORMAL);
+    if (p.plugged) put(POWER, ICON_POWER, p.power_on ? tessera::Tone::ACCENT : tessera::Tone::NORMAL);
+    if (p.power.empty() && p.state() > Printer::OFFLINE && !p.light.empty()) put(LIGHT, ICON_LIGHT, p.light_on ? tessera::Tone::ACCENT : tessera::Tone::NORMAL);
     if (p.can_look()) put(CAMERA, ICON_CAMERA, tessera::Tone::NORMAL);
     if (p.fault || p.notice)
       put(TROUBLE, ICON_TROUBLE, p.state() == Printer::FAILED ? tessera::Tone::ALERT : p.fault || p.pressing ? tessera::Tone::BUSY : tessera::Tone::NORMAL);
@@ -116,7 +119,7 @@ Said said(const BambuLab *plugin, const Printer &p) {
   Said s;
   switch (p.state()) {
     case Printer::UNSET: s.hero = text("choose"), s.when = text("choose_where"); return s;
-    case Printer::OFFLINE: s.hero = text("offline"); return s;
+    case Printer::OFFLINE: s.hero = text(p.power_on ? "no_link" : "offline"); return s;
     case Printer::EMPTY: s.hero = text("free"); return s;
     case Printer::DONE:
       s.name = p.job.c_str(), s.hero = text("done");

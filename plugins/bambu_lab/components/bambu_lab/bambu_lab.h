@@ -36,6 +36,8 @@ inline int wrapped_height(const std::string &words, tessera::Font font, int w) {
 }
 // What went wrong, whole, in a popup over the tile or the window.
 void show_trouble(BambuLab *plugin, Printer *printer);
+// The smart plug the printer hangs on: on, or off, which is asked first in the middle of a print.
+void switch_power(BambuLab *plugin, Printer *printer);
 // The view inside, as Tessera shows any camera.
 void look_inside(const Printer &printer);
 Said said(const BambuLab *plugin, const Printer &p);

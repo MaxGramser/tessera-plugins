@@ -10,6 +10,7 @@ glows, and what is still to come is glass.
   own explanation with its code.
 - **A look inside.** A key opens the printer's camera.
 - **The keys**, where Home Assistant may control the printer: pause and resume, the speed, the light, and stop, which asks a second time.
+- **On and off**, when your printer is on a smart plug: a power key in the bar at the top of the window.
 
 A tap on a small tile opens the window with everything in it. The light, the camera and what is wrong have a key in the bar at its top.
 
@@ -27,6 +28,14 @@ key for the camera stays away.
 2. Add this plugin to a screen in the Tessera app, and let the screen update.
 3. Put the tile on a page and choose the **cover image** of your printer as its entity.
 4. Under **Fill from a device** choose your printer. It fills in every sensor, the light, the camera, the keys and the spools of the AMS.
+
+## A smart plug
+
+A Bambu Lab printer cannot switch itself on or off. Is yours on a smart plug, then choose that plug under **Keys** in the tile's settings. The
+window then has a power key at the right of its top bar, lit while the plug is on; the key of the light moves into the window. In the middle
+of a print the key asks first, because without power the print stops. Without a plug there is no power key.
+
+After you turn it on, the printer needs a minute or so before Home Assistant reaches it. Until then the tile says that it is not connected yet.
 
 ## The model in 3D
 

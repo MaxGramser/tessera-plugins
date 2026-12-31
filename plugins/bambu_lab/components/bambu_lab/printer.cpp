@@ -61,6 +61,7 @@ void Printer::set_up(JsonObjectConst options) {
   status = entity;
   pause = options["pause"] | "", resume = options["resume"] | "", stop = options["stop"] | "";
   speed = options["speed"] | "", light = options["light"] | "", camera = options["camera"] | "", above = options["above"] | "";
+  power = options["power"] | "";
   for (const auto &[heat, option] : {std::pair{&nozzle, "nozzle"}, {&bed, "bed"}})
     if (const char *id = options[option] | ""; heat->entity != id) *heat = {}, heat->entity = id;
 }
@@ -100,6 +101,8 @@ const char *Printer::step_from(const char *stage) {
 
 void Printer::read(JsonObjectConst data) {
   now_ = read_ = tessera::epoch();
+  const char *plug = state_of(data, "power");
+  plugged = *plug, power_on = !std::strcmp(plug, "on");
   if (status.empty()) return;
   progress_ = std::clamp(number_of(data, "progress") / 100, 0.0f, 1.0f);
   const float at = known(data, "layer");
@@ -114,6 +117,7 @@ void Printer::read(JsonObjectConst data) {
   const bool by_hand = cancelled(fault) || !std::strcmp(stage, "paused_user");
   if (cancelled(fault)) fault = {};
   State now = state_from(state_of(data, "status"));
+  if (plugged && !power_on) now = OFFLINE, notice = {}, pressing = false;  // Home Assistant may take minutes to miss it
   if (now == PAUSED && !by_hand && (why != UNKNOWN || fault)) now = NEEDS_YOU;  // it paused by itself
   if (now == FAILED && by_hand) now = STOPPED;
   if (now != NEEDS_YOU && now != FAILED) fault = {};  // Home Assistant keeps the last one after it is over
@@ -134,7 +138,7 @@ void Printer::read(JsonObjectConst data) {
   for (JsonVariantConst o : data["entities"]["speed"]["attributes"]["options"].as<JsonArrayConst>())
     if (speeds.size() < 4) speeds.push_back(tessera::Text(o | ""));
   light_on = !std::strcmp(state_of(data, "light"), "on");
-  camera_on = !camera.empty() && *state_of(data, "camera");
+  camera_on = !camera.empty() && *state_of(data, "camera") && (!plugged || power_on);
 
   const bool answered = asked_ == PAUSE ? state_ != PRINTING : asked_ == RESUME ? state_ == PRINTING || state_ == WARMING : asked_ == STOP ? !busy() : false;
   if (answered) asked_ = NOTHING;

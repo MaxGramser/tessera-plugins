@@ -57,8 +57,8 @@ class Panel {
   void reels(int x, int y, int w, int h);
   int note(int x, int y, int w, int room, bool from_foot);
   bool any_key() const;
-  // In the window these two stand in its top bar.
-  bool light_here() const { return !room_.page && printer_->state() > Printer::OFFLINE && !printer_->light.empty(); }
+  // In the window these two stand in its top bar; with a smart plug the light gives its place there to the power.
+  bool light_here() const { return (!room_.page || !printer_->power.empty()) && printer_->state() > Printer::OFFLINE && !printer_->light.empty(); }
   bool camera_here() const { return !room_.page && printer_->can_look(); }
   void corner_key(int x, int y, int side);
   // Something is wrong, or wants a look, and its words do not stand there: a sign in the colour of it. Returns what it takes of the line.
