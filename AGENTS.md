@@ -46,7 +46,7 @@ into what is behind them. Mend the design, never the check.
    carries out the plugin's `fetch` (JSON from a web service) with its own code.
 4. A tile of a plugin is `plugin:<plugin id>.<tile id>` in a screen's layout. The core gives it a card's drawing area
    while its page is on the glass, hands it the data the app sent (`on_state`), and ticks it once a second (`on_tick`).
-5. The plugin API is 0.40 now (this branch's Tessera: main goes with the release, dev with Tessera's dev). A manifest names the lowest minor whose
+5. The plugin API is 0.41 now (this branch's Tessera: main goes with the release, dev with Tessera's dev). A manifest names the lowest minor whose
    parts it uses: `api: "0.8"`, `"0.9"` for `Font::DIGITS`, `ui::covers`, `Tone::GOOD`, `ui::set_fill` and
    `ui::tone_color`, `"0.10"` for pictures on a tile, `ui::text` and `tap_point()`, `"0.11"` for `on_press` and
    `on_step`, `"0.12"` for options that keep lists (`multiple`, `search`), a fetch with `each` or `{name|,}`,
@@ -60,7 +60,7 @@ into what is behind them. Mend the design, never the check.
    camera on a tile of its own), `"0.23"` for `Capture::SOUND` (someone hears the microphone: the live tiles slow), and `"0.26"` for a card's own
    colour (`ui::set_card_color`), entity options that say which entities they are for (`device_class`, `matches`), a
    tile one device fills (`from_device`), options in a `group`, numbers that may stay empty (`optional`,
-   `placeholder_from`) and up to 24 options, and `"0.27"` for pictures in a popup (the manifest's `popups`),
+   `placeholder_from`) and up to 24 options (32 from 0.41), and `"0.27"` for pictures in a popup (the manifest's `popups`),
    `ui::rotate`, the instrument roles that stay dark (`theme::INSTRUMENT...`), a fetch that uses an entity's
    attribute (`{place.latitude:2}`) and a fetch the screen asks for (`asked`, `fetch:<id>`), and `"0.28"` for a card that is an
    instrument's face (`CardColor::INSTRUMENT`) and a picture's address whole in a fetch (`as: url`), and `"0.29"` for the

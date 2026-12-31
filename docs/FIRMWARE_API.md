@@ -1,4 +1,4 @@
-# The firmware API (plugin API 0.40)
+# The firmware API (plugin API 0.41)
 
 A plugin's code runs on the screen as an ESPHome component. It talks to Tessera's core through one header:
 
@@ -9,8 +9,8 @@ A plugin's code runs on the screen as an ESPHome component. It talks to Tessera'
 The header lives in the Tessera repository at `components/smart_display/plugin_api.h`; it is the reference, and this
 page explains it. Everything is in namespace `tessera`.
 
-A manifest names the plugin API it was written for: `api: "0.8"`, or `"0.9"` up to `"0.40"` for the parts those
-brought; the plugin API 0.40 is the one the core offers now (this branch's Tessera: main goes with the release, dev with Tessera's dev). Which cores a plugin builds on is under "Versions" at the end of this page.
+A manifest names the plugin API it was written for: `api: "0.8"`, or `"0.9"` up to `"0.41"` for the parts those
+brought; the plugin API 0.41 is the one the core offers now (this branch's Tessera: main goes with the release, dev with Tessera's dev). Which cores a plugin builds on is under "Versions" at the end of this page.
 
 A plugin adds to the screen in a few kinds of parts: tiles on a page, cards over the page, tap actions for Tessera's own
 tiles, items in the top bar, rows on the settings page, (0.14) screensavers, which the screen shows over the whole
@@ -1395,7 +1395,7 @@ readout by it, so the pictures, a video and whatever reads the frames all stand 
 
 ## Versions
 
-A manifest names the plugin API it was written for: `api: "0.8"` up to `"0.40"`; the plugin API 0.40 is the one the core offers now (this branch's Tessera: main goes with the release, dev with Tessera's dev). When a
+A manifest names the plugin API it was written for: `api: "0.8"` up to `"0.41"`; the plugin API 0.41 is the one the core offers now (this branch's Tessera: main goes with the release, dev with Tessera's dev). When a
 screen is built, `smart_display.register_plugin()` compares it with the core's and stops the build with one sentence
 when it does not fit. A plugin fits a core when all three hold:
 
@@ -1469,6 +1469,7 @@ brought:
 | 0.38 | A tile over the whole page that takes the page over: `TileContext::backdrop`, the scenery behind the bars ("Taking the page over"). |
 | 0.39 | The parts that draw data: `ui::graph`, `ui::bars`, `ui::ring`, `ui::level`, `ui::tape`, `ui::badge`, `ui::value`, colours by `Hue`, and `ui::put`, `ui::show`, `ui::fit` to lay them out ("Drawing data"). A part a finger drags: `ui::takes_drag`, `on_drag`, `ui::detent`. The room of a tile has the same margin on all four sides, also on the compact look. |
 | 0.40 | A 3D print as it is being built: the address `model:<image entity>` of a picture place, drawn by the app from the slicer's picture ("Pictures on a tile"). Keys in a card's top bar: `tessera::set_bar_key`, `Card::on_bar_key`. `tessera::open_camera`, Tessera's own full view of a camera. In the manifest `texts` of an entity option, attributes that are sentences. In the editor a device picked with **Fill from a device** brings the devices that hang under it. |
+| 0.41 | Nothing in the C++. In the manifest up to 32 options for a tile, together 1600 bytes ([MANIFEST.md](MANIFEST.md)). |
 
 A minor of the app's or the manifest's side only still counts: a plugin that uses what it brought needs an app that
 knows it ([MANIFEST.md](MANIFEST.md), "Which minor brought a field").

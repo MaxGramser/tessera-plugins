@@ -71,7 +71,7 @@ A plugin that is not in the list can be added with a link to its GitHub reposito
 stays on the commit it was built with: a newer version shows as an update on the screen's Plugins tab, and one tap
 builds it.
 
-Plugins are part of the Tessera app. The plugin API is 0.40 in the dev version and may be older in the release, and a
+Plugins are part of the Tessera app. The plugin API is 0.41 in the dev version and may be older in the release, and a
 plugin names the version it was written for. While the API is 0.x
 a minor may still change a name: the core lists the minors that did (only 0.4 so far), a plugin written before one no
 longer builds and says so, and Tessera's own plugins move with it ([docs/FIRMWARE_API.md](docs/FIRMWARE_API.md),

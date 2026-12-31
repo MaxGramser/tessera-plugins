@@ -87,7 +87,7 @@ fetch:
       label: [LinePublicNumber, DestinationName50]
 ```
 
-It names `api: "0.7"` and builds on today's core, which offers plugin API 0.40: no minor after 0.7 changed a name
+It names `api: "0.7"` and builds on today's core, which offers plugin API 0.41: no minor after 0.7 changed a name
 ([FIRMWARE_API.md](FIRMWARE_API.md), "Versions"). The fetch is plain `http` because OVapi offers nothing else and the
 fetch carries no secret.
 
@@ -109,7 +109,7 @@ fetch carries no secret.
 |---|---|---|
 | `id` | yes | The plugin's id. Unique in the index, the same as its folder and its component, and never changed. |
 | `version` | yes | Three numbers, `1.0.0`. Raise it for every change that reaches screens, and give it a `## 1.0.0` heading with its lines at the top of `CHANGELOG.md` ([MAKING_A_PLUGIN.md](MAKING_A_PLUGIN.md#the-changelog)). |
-| `api` | yes | The plugin API it was written for, as major and minor in quotes: `"0.8"`; the plugin API 0.40 is the one the core offers now (this branch's Tessera: main goes with the release, dev with Tessera's dev). Without quotes YAML reads a number, which the check refuses. It builds on a core with the same major and at least that minor, unless a minor after its own up to the core's is listed as a break (0.4, where a name changed its meaning; a form a minor takes away, as 0.24 did four, fails in the compiler at its call instead); `tools/check.py` refuses an `api` newer than the core it checks against, and one from before such a minor ([FIRMWARE_API.md](FIRMWARE_API.md), "Versions"). |
+| `api` | yes | The plugin API it was written for, as major and minor in quotes: `"0.8"`; the plugin API 0.41 is the one the core offers now (this branch's Tessera: main goes with the release, dev with Tessera's dev). Without quotes YAML reads a number, which the check refuses. It builds on a core with the same major and at least that minor, unless a minor after its own up to the core's is listed as a break (0.4, where a name changed its meaning; a form a minor takes away, as 0.24 did four, fails in the compiler at its call instead); `tools/check.py` refuses an `api` newer than the core it checks against, and one from before such a minor ([FIRMWARE_API.md](FIRMWARE_API.md), "Versions"). |
 | `icon` | yes | <a id="icon"></a>A Material Design Icons name from Tessera's icon set (`screen_manager/app/tile_icons.py` in the Tessera repository, such as `bus`, `train`, `calendar`, `thermometer`, `lightbulb`). The screen's icon font holds only that set. Tiles and top bar items take it when they name no icon of their own. |
 | `maintainer` | yes | The GitHub name of whoever looks after the plugin, 1 to 39 characters. `tools/check.py` refuses the template's `your-github-name` in any folder but `template/`. |
 | `license` | yes | An SPDX name that goes with AGPL-3.0: `MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `MPL-2.0`, `LGPL-2.1-or-later`, `LGPL-3.0-or-later`, `GPL-3.0-or-later`, `GPL-3.0-only`, `AGPL-3.0-or-later`, `AGPL-3.0-only`, `Unlicense`, `0BSD`, `CC0-1.0`. |
@@ -289,7 +289,7 @@ still offers every sensor that has one. Only the list: the tile keeps its entity
 | `example` | no | Text key: a line the editor shows on the tile's placeholder. |
 | `preview` | no | How the editor draws the tile from its data, so the page in the editor looks like the glass (it cannot run your C++). Only with `data` or `domains`. Any of `badge`, `title`, `value` and `countdown`, each a text of 1 to 64 characters. `badge`, `title` and `value` are templates of the first item's fields (`"{line}"`, `"{to}"`; for a tile of an entity `{state}`, `{name}`, its `attributes` and its `fields`), and every `{name}` in them must be such a field. `countdown` names a field with `as: epoch` (for a tile of an entity also an attribute named `..._at`, `..._time` or `...date`), and the editor counts down to it in whole minutes (the editor's clock moves every 30 seconds). `value` or `countdown`, not both. Without a preview the editor shows the icon, the name and `example`. |
 | `from_device` | no | `true` (0.26): the inspector offers **Fill from a device** above the options, for a tile that reads several sensors one device often has together (a weather station, an energy meter, an air quality monitor). It needs at least two options of kind `entity` that say which entities they are for (`device_class` or `matches`, below). "Entities of one kind, and one device that fills them", below. |
-| `options` | no | At most 24 options the inspector shows (12 before 0.26), below. |
+| `options` | no | At most 32 options the inspector shows (24 before 0.41, 12 before 0.26), below. |
 
 An option:
 
@@ -318,7 +318,7 @@ Options are also the placeholders of the tile's fetch: `{stop}` in a URL is the 
 or one found by `search`, keeps **picks**: `{"value": "9635624", "label": "Billie Eilish"}`, the label being the words the
 person saw in the list. A list from a fetch may be gone or other next week, so the words are kept with the value; for the
 plugin's own `choices` the label is the choice's text in the editor's language. Each value and label is at most 64
-characters, and a list holds each value once. All options of a tile together are at most 1280 bytes of JSON: they travel
+characters, and a list holds each value once. All options of a tile together are at most 1600 bytes of JSON (1280 before 0.41): they travel
 to the screen with the tile's data in one message, and the editor refuses a value that would not fit.
 
 An option of kind `entity` (0.15) keeps the id of the entity chosen, `"sensor.grid_power"`, or `""`. The inspector offers
@@ -744,6 +744,7 @@ These are the fields whose minor the core records:
 | 0.35 | `events`, `actions` |
 | 0.36 | a tile's `places`, a fetch's `format`, a field's `most`, `as: pages` with `page` |
 | 0.38 | `takeover: true` in a tile's `sizes` |
+| 0.41 | More than 24 options on a tile |
 
 What each minor brought to the C++ is in [FIRMWARE_API.md](FIRMWARE_API.md), "Versions".
 
@@ -770,13 +771,13 @@ What each minor brought to the C++ is in [FIRMWARE_API.md](FIRMWARE_API.md), "Ve
 | A tile's `pictures`, a card's | 8, each from an address of at most 512 characters, at most 2 MB |
 | Attributes of a tile's entity | 16, and 12 `fields` (8 before 0.27), 8 `has_attributes` |
 | A text of a `preview` | 64 characters |
-| Options per tile | 24 (12 before 0.26, and for a screensaver) |
+| Options per tile | 32 (24 before 0.41, 12 before 0.26 and for a screensaver) |
 | Device classes of an entity option, and its `matches` | 8 each |
 | Values of a `placeholder_from` | 48 |
 | Choices of an option | 48, each value 64 characters |
 | A text option's value | 64 characters |
 | Values of a list option (`multiple`) | 16, each value and label 64 characters |
-| A tile's options together | 1280 bytes of JSON |
+| A tile's options together | 1600 bytes of JSON (1280 before 0.41) |
 | What a person types in a search | 64 characters, asked from 2 |
 | A number option's unit | 8 characters |
 | Fetches | 8 |

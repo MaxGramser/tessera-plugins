@@ -321,7 +321,7 @@ A whole article is too long for one answer. Ask it a page at a time, with an ask
 ## Size on the screen
 
 A tile's data travels in one message of at most 4 KB, with the rest of the tile and its options. The app keeps the data
-under about 2.6 KB, less beside options that take much of their 1280 bytes (about 2 KB at the most), by dropping the last
+under about 2.6 KB, less beside options that take much of their 1600 bytes (about 2 KB at the most), by dropping the last
 items of a list. Ask only for the fields the tile shows, and set `limit` to what fits on
 the largest size of your tile: the bus plugin asks for six departures.
 
