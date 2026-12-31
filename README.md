@@ -32,6 +32,7 @@ This repository holds:
 | `transfers.yaml` | Plugin ids that moved to another repository. |
 | `likes.json` | How many people like each plugin, copied from Tessera's website every hour by `tools/build_likes.py`. |
 | `stats.json` | Per plugin its likes, rating, ratings and the homes that use it, copied with the likes. |
+| `board-stats.json` | The same per community board of `community-boards.json`. |
 
 ## The plugins
 

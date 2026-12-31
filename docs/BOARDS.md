@@ -70,6 +70,12 @@ first, also after a rename.
 **A board that does harm** is blocked in `boards.yaml`, for one release or as a whole. The app then offers it to nobody and
 says why on the screens that have it.
 
+## What people think of it
+
+Anyone can give your board a heart in the app; a home with a screen of it can give it one to five stars. The app shows the
+average from three ratings, and in how many homes it is, of those who agreed to be counted. The same rules as for plugins
+hold, and the numbers are copied here every hour into `board-stats.json` ([PUBLISHING.md](PUBLISHING.md)).
+
 ## From here into Tessera
 
 A board many people use and that has proven itself can become one of Tessera's own. `board.yaml` is written the same way, so
