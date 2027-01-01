@@ -71,11 +71,11 @@ class RideCard : public tessera::Card {
     const Ride &r = rides_.all[i];
     if (key_ != r.key) steady_.forget(), key_ = r.key;
     const uint32_t goes = steady_.follow(r.at, now);
-    if (r.live) plugin_->want(r.key.c_str(), now);
+    if (r.live && !r.starts) plugin_->want(r.key.c_str(), now);
 
     // Which of its stops is this one, and is it on its way there?
     const auto &stops = plugin_->stops();
-    const bool heard = r.live && plugin_->has(r.key.c_str());
+    const bool heard = r.live && !r.starts && plugin_->has(r.key.c_str());
     int mine = -1;
     for (size_t n = 0; heard && n < stops.size(); ++n)
       if (stops[n].nth == r.nth) mine = n;
@@ -91,6 +91,11 @@ class RideCard : public tessera::Card {
       away = n < 1 ? std::string(say("at_stop")) : tessera::format(say("stops"), n);
       if (there > 0 && there != here && here >= 0) said = tessera::fill(tessera::fill(say(!here ? "now_caught" : there > here ? "now_late" : "now_grows"), "now", std::to_string(there)).c_str(), "here", std::to_string(here));
       else said = !here ? std::string(say("is_on_time")) : tessera::format(say(here > 0 ? "is_late" : "is_early"), std::abs(here));
+    } else if (r.starts) {  // no stops before this one: what comes after it is the news
+      away = say("starts_here");
+      size_t next = i + 1;
+      while (next < rides_.all.size() && (rides_.all[next].cancelled || rides_.all[next].line != r.line)) ++next;
+      said = next < rides_.all.size() ? tessera::fill(say("next_at"), "time", tessera::clock_text(rides_.all[next].at)) : std::string(say("no_next"));
     } else if (!r.live || mine >= 0) {
       away = say("not_yet");
       said = mine >= 0 && !stops.empty() ? tessera::fill(tessera::fill(say("starts"), "time", tessera::clock_text(stops[0].at)).c_str(), "stop", stops[0].name.c_str()) : std::string(say("not_live"));
@@ -138,7 +143,7 @@ class RideCard : public tessera::Card {
     const int seconds = int(goes) - int(now_);
     count_.set(plugin_, seconds, in_seconds(Seconds::NEAR, r.live && !rides_.stale, seconds), goes);
     ui::show(caption_, true);
-    ui::set_text(caption_, say(seconds >= 3600 ? "here_at" : "here_in"));
+    ui::set_text(caption_, say(r.starts ? (seconds >= 3600 ? "goes_at" : "goes_in") : seconds >= 3600 ? "here_at" : "here_in"));
     int y = h + std::max(ui::mm(2), (foot - h) / 12);
     const bool roomy = foot - y > ui::cap_height(big_) + ui::mm(8);
     ui::show(caption_, roomy);

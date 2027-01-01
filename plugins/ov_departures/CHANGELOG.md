@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.1 - 2027-01-01
+- The large countdown clock says what it counts to once you have to run: the departure, and no longer the moment to leave home.
+- The large countdown clock says "Times may be old" in full where there is room for it.
+- "No times found" no longer blames your stop code alone: before the first answer, an outage of the service looks the same.
+- At the stop where a ride starts (a ferry, a terminus) the tile no longer says it leaves early while it only lies waiting.
+- There the card says that it starts here, and when the next one goes.
+- The size on a 4 MB screen is given as it was measured: 90 KB.
+
 ## 2.0.0 - 2027-01-01
 - New design, and a new name: Timey. The tile counts down to when you have to leave home, large, with the delay, the walk and the next ride, on every size from one cell to the whole page.
 - The card turns orange when it is time to walk, and red when you have to run.

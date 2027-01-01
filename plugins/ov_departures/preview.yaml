@@ -35,6 +35,12 @@ tiles:
     options: { stop: "30005002", line: "36", walk: 4 }
     sizes: [1x1, 2x1, 1x2]
     answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+8m}", TargetDepartureTime: "{now+10m}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 41352 }, p1: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+21m}", TargetDepartureTime: "{now+21m}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 2 } } } } }
+  # A ferry that lies waiting: the service says it leaves now, and it leaves by the timetable.
+  - tile: next
+    name: Ferry
+    options: { stop: "30009905" }
+    sizes: [1x1, 2x1, 2x2]
+    answers: { departures: { "30009905": { Passes: { p0: { LinePublicNumber: F3, DestinationName50: Buiksloterweg, ExpectedDepartureTime: "{now+20s}", TargetDepartureTime: "{now+3m}", TripStopStatus: ARRIVED, TransportType: BOAT, JourneyStopType: FIRST, UserStopOrderNumber: 1, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "901", JourneyNumber: 67965 }, p1: { LinePublicNumber: F3, DestinationName50: Buiksloterweg, ExpectedDepartureTime: "{now+7m}", TargetDepartureTime: "{now+7m}", TripStopStatus: DRIVING, TransportType: BOAT, JourneyStopType: FIRST, UserStopOrderNumber: 1, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "901", JourneyNumber: 67967 }, p2: { LinePublicNumber: F3, DestinationName50: Buiksloterweg, ExpectedDepartureTime: "{now+11m}", TargetDepartureTime: "{now+11m}", TripStopStatus: UNKNOWN, TransportType: BOAT, JourneyStopType: FIRST, UserStopOrderNumber: 1, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "901", JourneyNumber: 67969 } } } } }
   - tile: next
     name: Timetable
     options: { stop: "30005002", line: "391", walk: 4 }

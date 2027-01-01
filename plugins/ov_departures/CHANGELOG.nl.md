@@ -1,5 +1,13 @@
 # Wijzigingen
 
+## 2.0.1 - 2027-01-01
+- De grote aftelklok zegt waar hij naartoe telt zodra je moet rennen: het vertrek, en niet langer het moment om de deur uit te gaan.
+- De grote aftelklok zegt voluit "Tijden mogelijk oud" als daar ruimte voor is.
+- "Geen tijden gevonden" geeft niet langer alleen je haltecode de schuld: vóór het eerste antwoord ziet een storing van de dienst er hetzelfde uit.
+- Bij de halte waar een rit begint (een pont, een eindpunt) zegt de tegel niet meer dat hij te vroeg vertrekt terwijl hij alleen ligt te wachten.
+- De kaart zegt daar dat hij er begint, en wanneer de volgende gaat.
+- De grootte op een scherm van 4 MB staat er zoals gemeten: 90 KB.
+
 ## 2.0.0 - 2027-01-01
 - Nieuw ontwerp, en een nieuwe naam: Timey. De tegel telt groot af tot je de deur uit moet, met de vertraging, het lopen en de volgende rit, op elk formaat van één cel tot de hele pagina.
 - De kaart wordt oranje als je moet gaan lopen, en rood als je moet rennen.

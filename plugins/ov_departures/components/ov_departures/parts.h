@@ -13,7 +13,7 @@ struct Ride {
   tessera::Text line, to, key;
   uint32_t at = 0, plan = 0;
   int nth = 0;
-  bool live = false, cancelled = false, rails = false;
+  bool live = false, cancelled = false, rails = false, starts = false;
   int late() const { return live ? minutes_late(at, plan) : 0; }
 };
 
@@ -33,6 +33,10 @@ struct Rides {
       const std::string state = item["state"] | "", kind = item["kind"] | "";
       r.live = state == "DRIVING" || state == "ARRIVED", r.cancelled = state == "CANCEL";
       r.rails = kind == "TRAM" || kind == "METRO" || kind == "TRAIN";
+      // Where a ride starts, the vehicle lies waiting, and the service gives the moment of now as its departure until it goes: it
+      // leaves by the timetable, or later.
+      r.starts = std::string(item["place"] | "") == "FIRST";
+      if (r.starts) r.at = std::max(r.at, r.plan);
       // The journey's own key, as the service names it: operator, day, route, trip, and 0 for the first vehicle of it.
       std::string day = item["day"] | "";
       day.erase(std::remove(day.begin(), day.end(), '-'), day.end());

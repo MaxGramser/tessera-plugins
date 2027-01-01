@@ -295,6 +295,12 @@ class NextTile : public tessera::Tile {
     else word_.put(x + w - wide, y);
     return wide;
   }
+  // Above the number that counts on: from running on it counts to the departure and no longer to your own door, so it says so.
+  std::string urge(int w) const {
+    if (haste_ != Haste::RUN) return say("walk");
+    const std::string whole = say("run_goes");
+    return ui::text_width(whole, to_face()) <= w ? whole : say("run");
+  }
   // The number and little else, as large as the tile takes it. Beside its badge stands what you must know, or else where it goes.
   void clock() {
     const bool loud = haste_ != Haste::CALM, low = h_ < ui::mm(10);
@@ -310,8 +316,8 @@ class NextTile : public tessera::Tile {
       return ui::put(to_, w_ - wide, h_ - ui::cap_height(to_face()), wide + 1), void();
     }
     const int x = badge + gap, y = (h - ui::cap_height(to_face())) / 2;
-    if (!loud && (bad() || old_)) put_note(x, (h - ui::cap_height(quiet_)) / 2, w_ - x, true);
-    else if (loud) ui::show(to_, true), ui::set_color(to_, theme::INK), ui::set_text(to_, say(haste_ == Haste::RUN ? "run" : "walk")), ui::put(to_, x, y, w_ - x);
+    if (!loud && (bad() || old_)) put_note(x, (h - ui::cap_height(quiet_)) / 2, w_ - x, false);
+    else if (loud) ui::show(to_, true), ui::set_color(to_, theme::INK), ui::set_text(to_, urge(w_ - x)), ui::put(to_, x, y, w_ - x);
     else if (shorter_fits(w_ - x)) put_to(x, y, w_ - x);
     hero(0, h + ui::mm(2), w_, h_);
     // On a glass much higher than the number is, it stands in the middle of what is left, and says what it counts to.
