@@ -69,6 +69,9 @@ OLD_FLAGS = re.compile(r'\blv_obj_(?:add|clear|remove|has|set|update)_flag(?:_an
 FLAGS = ('hidden|click(?:able|_focusable)|checkable|scrollable|scroll_(?:elastic|momentum|one|chain(?:_hor|_ver)?|on_focus|with_arrow)'
          '|snappable|press_lock|(?:event|gesture)_bubble|(?:event|state)_trickle|adv_hittest|ignore_layout|floating'
          '|send_draw_task_events|overflow_visible|flex_in_new_track')
+# The new form names an older api in plugins the store has offered since before this was looked at: a hint as well, for they
+# build on every Tessera of the last months, and a refusal would take them out of the index.
+NEW_FLAGS = re.compile(rf'\blv_obj_(?:set|is)_(?:{FLAGS})\s*\(|\blv_obj_[sg]et_user_flag\s*\(')
 API_PARTS = [((0, 9), re.compile(r'Font::DIGITS|\bui::covers\s*\(|Tone::GOOD|\bui::set_fill\s*\(|\bui::tone_color\s*\('),
                'Font::DIGITS, ui::covers, Tone::GOOD, ui::set_fill and ui::tone_color'),
              # A screensaver (docs/FIRMWARE_API.md, "A screensaver"): the manifest's `savers` needs 0.14 as well.
@@ -96,9 +99,6 @@ API_PARTS = [((0, 9), re.compile(r'Font::DIGITS|\bui::covers\s*\(|Tone::GOOD|\bu
              # More fields of a wish (docs/FIRMWARE_API.md, "Values a finger changes").
              ((0, 31), re.compile(r'\bWish::(?:SHUFFLE|REPEAT|VOLUME|OPTION|NUMBER|TEMPERATURE|HVAC_MODE|FAN_MODE|SWING_MODE|HUMIDIFIER_MODE)\b'),
               'the fields of tessera::wish besides PLAYING, MUTED and ON_OFF'),
-             # LVGL 9.6, which Tessera builds with since 0.4.114.
-             ((0, 32), re.compile(rf'\blv_obj_(?:set|is)_(?:{FLAGS})\s*\(|\blv_obj_[sg]et_user_flag\s*\('),
-              "LVGL 9.6's function per flag (lv_obj_set_hidden, lv_obj_is_hidden and their kin)"),
              # The SD card (docs/FIRMWARE_API.md, "The SD card").
              ((0, 33), re.compile(r'\b(?:tessera::sd\b|sd::(?:card|address)\s*\(|sd::(?:Folder|File)\b)'), 'the SD card (tessera::sd)'),
              ((0, 34), re.compile(r'\bui::dissolve\s*\('), 'a photo that dissolves into the next (ui::dissolve)'),
@@ -969,6 +969,10 @@ def main():
         if kept:
             hint += (f' (keeps {kept} in the memory inside the chip: tessera::Text and tessera::List keep it in PSRAM, '
                      'docs/FIRMWARE_API.md "Memory")')
+        new = first_line(folder, NEW_FLAGS) if tuple(int(n) for n in str(manifest['api']).split('.')) < (0, 32) else None
+        if new:
+            hint += (f" (uses LVGL 9.6's function per flag in {new}, which a Tessera before 0.4.114 does not build: name api "
+                     '"0.32")')
         old = first_line(folder, OLD_FLAGS)
         if old:
             hint += (f' (sets a flag the old way in {old}, a warning in every build: lv_obj_set_hidden(obj, true) and its kin, '
