@@ -1,7 +1,7 @@
 {
  "abi": "15a3378cbf4726c7",
  "builder": "a22800521fb0c900",
- "built": "2027-01-01T17:20:33Z",
+ "built": "2027-01-01T17:32:52Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -9,6 +9,12 @@
    "0.3.0": {
     "bytes": 72151,
     "sha256": "3e724c4e23965736110b41252ef7d5e3c5f2e5eaf9e0eae82c5e2d087f3ac90a"
+   }
+  },
+  "aemet": {
+   "0.2.1": {
+    "bytes": 76198,
+    "sha256": "d6afc7e5c5db3e7b804229a7e909bb840ede0c536aeb39ea6bb8ba77374127c1"
    }
   },
   "air_quality": {
@@ -93,6 +99,12 @@
    "1.2.1": {
     "bytes": 31394,
     "sha256": "38bcdd84939eb9fd651aa2aacfc817086c96abdc7fa6bcdc1ba79373d65895ef"
+   }
+  },
+  "egg_timer": {
+   "0.2.3": {
+    "bytes": 73094,
+    "sha256": "c57aa6a20f192bdcd569f91415fce0dda44d2c5396546846ad221964fe9e6f8c"
    }
   },
   "electricity_price": {
@@ -285,6 +297,12 @@
     "sha256": "1756fa35ab97290c634395730dfbc040cf8c418f4a7f31c33232d4e3761cba46"
    }
   },
+  "tessera_sensor_pair": {
+   "0.5.5": {
+    "bytes": 24981,
+    "sha256": "4145d29e3a1bad3b071922681d59dc91f2d009cedba1635d8bf4010893d9d2a2"
+   }
+  },
   "textline": {
    "0.2.1": {
     "bytes": 26072,
@@ -309,6 +327,12 @@
     "sha256": "ee25be355684764c18329f086be4f3364d86380e1f4954fd5f509de804530779"
    }
   },
+  "transit_departures": {
+   "1.0.5": {
+    "bytes": 64360,
+    "sha256": "1abe0da70a246569d7e8bf4a3dd86c9b45a5113d20622b36f509799c4c8ed219"
+   }
+  },
   "utility_stats": {
    "0.2.1": {
     "bytes": 59466,
@@ -319,6 +343,12 @@
    "0.1.1": {
     "bytes": 21878,
     "sha256": "4f018b4e7981d3f49d73ffea6ac7d87f5118fc759b4d9d9fb988bad21a1e0d91"
+   }
+  },
+  "wasmoment": {
+   "0.4.0": {
+    "bytes": 153326,
+    "sha256": "4ff2c867698c22792ffebf605e38e71fac3ff8d726b61d4f6f972b173fbc61bc"
    }
   },
   "waste_collection": {
@@ -337,6 +367,12 @@
    "0.2.2": {
     "bytes": 70370,
     "sha256": "ccbc13192cddb999f9b58eef24b54574b9591df6a3f8ac52a59c26d1ba32a2e8"
+   }
+  },
+  "weather_pane": {
+   "0.9.0": {
+    "bytes": 392512,
+    "sha256": "d0e584d61139872672fb72bc7577d8815087584435e86425f49f5030a45a452f"
    }
   },
   "weather_warnings": {
@@ -367,6 +403,9 @@
   },
   "guition_relays": {
    "0.1.0": "guition_relays draws nothing: no tile, card, top bar item or screensaver."
+  },
+  "hang_tez": {
+   "0.6.0": "it does not compile for the browser: /tmp/tmptrlaeybv/boot.cpp:109:11: error: no member named 'set_pause_switch' in 'esphome::hang_tez::HangTezPlugin'"
   },
   "recover_screensaver": {
    "0.2.0": "recover_screensaver: __init__.py line 27: plugin.yaml has no entity 'gpio_backlight_pwm' the preview knows."
