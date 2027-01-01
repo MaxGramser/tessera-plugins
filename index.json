@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2027-01-01T17:22:39Z",
+ "generated": "2027-01-01T17:29:54Z",
  "plugin_api": "0.40",
  "blocked": [],
  "featured": [
@@ -362,6 +362,11 @@
    "repo": "https://github.com/maxgramser/tessera-plugins",
    "repo_id": 1408945265,
    "path": "plugins/voice_assist"
+  },
+  "wasmoment": {
+   "repo": "https://github.com/stampertje-w/tessera-plugins",
+   "repo_id": 1517977318,
+   "path": "plugins/wasmoment"
   },
   "waste_collection": {
    "repo": "https://github.com/maxgramser/tessera-plugins",
@@ -29981,6 +29986,662 @@
    "changelog": {
     "de": "## 0.2.1\n\n- Kacheln mit Standardnamen zeigen die Energiequelle über dem heutigen Wert.\n- Kompakter Verlauf ab 2×2, sofern auf dem Display genug Platz vorhanden ist.\n- Schwellenwert direkt per Texteingabe setzen. Komma und Punkt werden als Dezimaltrennzeichen unterstützt.\n\n## 0.2.0\n\n- Mehrere PV- und Gaszähler, Hausbilanz und Stromwerte in kWh. Diagramme mit zwei bis sieben Tagen, Tageswerten, Farbauswahl, Schwelle und Linienansicht.\n\n## 0.1.0\n\n- Tageswerte für Strom, Photovoltaik, Akku, Gas und Wasser aus Home Assistant.\n- Vergleich mit gestern und Wochenverlauf auf höheren Kacheln.\n- Automatische Zuordnung aus dem Energie-Dashboard, Sensorauswahl oder direkte Statistik-ID.\n",
     "en": "## 0.2.1\n\n- Tiles with a default name show the source above today’s value.\n- Compact chart starting at 2×2 where the screen has room.\n- Type a threshold directly with either a decimal point or comma.\n\n## 0.2.0\n\n- Aggregate dashboard meters, calculate home usage and display electricity in kWh. Choose two to seven days, labels, chart colour, threshold and bars or lines.\n\n## 0.1.0\n\n- Show daily electricity, PV, battery, gas and water statistics from Home Assistant.\n- Compare today with yesterday and show seven completed days on taller tiles.\n- Discover the dashboard meter or select a statistic ID per tile. Includes English and German.\n"
+   },
+   "image": "store.png"
+  },
+  {
+   "id": "wasmoment",
+   "repo": "https://github.com/stampertje-w/tessera-plugins",
+   "repo_id": 1517977318,
+   "path": "plugins/wasmoment",
+   "label": "community",
+   "status": "ok",
+   "release": {
+    "version": "0.4.0",
+    "sha": "d8b7a4db2e40b521ab6f7778be87088da1a4d130",
+    "date": "2027-01-01",
+    "tag": "v0.4.0"
+   },
+   "manifest": {
+    "id": "wasmoment",
+    "version": "0.4.0",
+    "api": "0.31",
+    "icon": "washing-machine",
+    "maintainer": "stampertje-w",
+    "license": "AGPL-3.0-or-later",
+    "stage": "beta",
+    "topics": [
+     "home",
+     "energy"
+    ],
+    "requires": {
+     "esphome": "2026.6.2"
+    },
+    "boards": "any",
+    "flash_kb": 40,
+    "permissions": {
+     "home_assistant_actions": [
+      "timer.start",
+      "timer.cancel"
+     ],
+     "ha_commands": [
+      "call_service:tibber.get_prices",
+      "call_service:nordpool.get_prices_for_date"
+     ]
+    },
+    "answers": [
+     {
+      "command": "call_service:tibber.get_prices",
+      "fields": {
+       "prices": {
+        "path": "prices[:1][*].price",
+        "as": "numbers"
+       },
+       "start": {
+        "path": "prices[:1][0].start_time",
+        "as": "epoch"
+       },
+       "next": {
+        "path": "prices[:1][1].start_time",
+        "as": "epoch"
+       }
+      }
+     },
+     {
+      "command": "call_service:nordpool.get_prices_for_date",
+      "fields": {
+       "prices": {
+        "path": "[:1][*].price",
+        "as": "numbers"
+       },
+       "start": {
+        "path": "[:1][0].start",
+        "as": "epoch"
+       },
+       "next": {
+        "path": "[:1][1].start",
+        "as": "epoch"
+       }
+      }
+     }
+    ],
+    "tiles": [
+     {
+      "id": "wash",
+      "name": "tile_name",
+      "icon": "washing-machine",
+      "sizes": {
+       "min": "1x1",
+       "max": "5x5"
+      },
+      "memory": 8000,
+      "example": "tile_example",
+      "options": [
+       {
+        "id": "washer_status",
+        "kind": "entity",
+        "domains": [
+         "input_select",
+         "sensor",
+         "select",
+         "binary_sensor"
+        ],
+        "label": "washer_status"
+       },
+       {
+        "id": "washer_power",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "label": "washer_power"
+       },
+       {
+        "id": "dryer_status",
+        "kind": "entity",
+        "domains": [
+         "input_select",
+         "sensor",
+         "select",
+         "binary_sensor"
+        ],
+        "label": "dryer_status"
+       },
+       {
+        "id": "dryer_power",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "label": "dryer_power"
+       },
+       {
+        "id": "running_w",
+        "kind": "number",
+        "min": 2,
+        "max": 500,
+        "step": 1,
+        "unit": "W",
+        "default": 15,
+        "label": "running_w"
+       },
+       {
+        "id": "prices",
+        "kind": "choice",
+        "default": "none",
+        "label": "prices",
+        "choices": [
+         {
+          "value": "none",
+          "label": "prices_none"
+         },
+         {
+          "value": "tibber",
+          "label": "prices_tibber"
+         },
+         {
+          "value": "nordpool",
+          "label": "prices_nordpool"
+         }
+        ]
+       },
+       {
+        "id": "nordpool_entry",
+        "kind": "text",
+        "label": "nordpool_entry",
+        "hint": "nordpool_entry_hint"
+       },
+       {
+        "id": "markup",
+        "kind": "number",
+        "min": 0,
+        "max": 100,
+        "step": 0.1,
+        "unit": "ct",
+        "default": 0,
+        "label": "markup"
+       },
+       {
+        "id": "vat",
+        "kind": "number",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "%",
+        "default": 0,
+        "label": "vat"
+       },
+       {
+        "id": "wash_hours",
+        "kind": "number",
+        "min": 0.25,
+        "max": 6,
+        "step": 0.25,
+        "unit": "h",
+        "default": 1.5,
+        "label": "wash_hours"
+       },
+       {
+        "id": "wash_kwh",
+        "kind": "number",
+        "min": 0.1,
+        "max": 10,
+        "step": 0.1,
+        "unit": "kWh",
+        "default": 1,
+        "label": "wash_kwh"
+       },
+       {
+        "id": "dry_hours",
+        "kind": "number",
+        "min": 0,
+        "max": 6,
+        "step": 0.25,
+        "unit": "h",
+        "default": 1.5,
+        "label": "dry_hours"
+       },
+       {
+        "id": "dry_kwh",
+        "kind": "number",
+        "min": 0,
+        "max": 10,
+        "step": 0.1,
+        "unit": "kWh",
+        "default": 1.5,
+        "label": "dry_kwh"
+       },
+       {
+        "id": "wash_hours_from",
+        "kind": "entity",
+        "domains": [
+         "input_number",
+         "number",
+         "sensor"
+        ],
+        "label": "wash_hours_from",
+        "hint": "wash_hours_from_hint",
+        "attributes": [
+         "phase",
+         "confidence",
+         "eta_at",
+         "earliest_at",
+         "latest_at"
+        ]
+       },
+       {
+        "id": "dry_hours_from",
+        "kind": "entity",
+        "domains": [
+         "input_number",
+         "number",
+         "sensor"
+        ],
+        "label": "dry_hours_from"
+       },
+       {
+        "id": "wash_kwh_from",
+        "kind": "entity",
+        "domains": [
+         "input_number",
+         "number",
+         "sensor"
+        ],
+        "label": "wash_kwh_from"
+       },
+       {
+        "id": "dry_kwh_from",
+        "kind": "entity",
+        "domains": [
+         "input_number",
+         "number",
+         "sensor"
+        ],
+        "label": "dry_kwh_from"
+       },
+       {
+        "id": "day_from",
+        "kind": "number",
+        "min": 0,
+        "max": 23,
+        "step": 1,
+        "default": 7,
+        "label": "day_from"
+       },
+       {
+        "id": "day_to",
+        "kind": "number",
+        "min": 1,
+        "max": 24,
+        "step": 1,
+        "default": 23,
+        "label": "day_to"
+       },
+       {
+        "id": "night",
+        "kind": "toggle",
+        "default": true,
+        "label": "night"
+       },
+       {
+        "id": "max_wait",
+        "kind": "number",
+        "min": 0,
+        "max": 12,
+        "step": 0.25,
+        "unit": "h",
+        "default": 3,
+        "label": "max_wait"
+       },
+       {
+        "id": "timer_start",
+        "kind": "entity",
+        "domains": [
+         "timer"
+        ],
+        "label": "timer_start"
+       },
+       {
+        "id": "timer_dry",
+        "kind": "entity",
+        "domains": [
+         "timer"
+        ],
+        "label": "timer_dry"
+       },
+       {
+        "id": "done_popup",
+        "kind": "toggle",
+        "default": true,
+        "label": "done_popup"
+       }
+      ]
+     }
+    ],
+    "settings": [
+     {
+      "key": "wasmoment_language",
+      "label": "setting_language",
+      "hint": "setting_language_hint"
+     },
+     {
+      "key": "wasmoment_tile_look",
+      "label": "setting_style",
+      "hint": "setting_style_hint"
+     }
+    ],
+    "cards": [
+     {
+      "id": "moments",
+      "name": "card_name",
+      "wide": true
+     }
+    ]
+   },
+   "translations": {
+    "de": {
+     "screen": {
+      "best": "Beste Zeit",
+      "washer": "Waschmaschine",
+      "dryer": "Trockner",
+      "off": "Aus",
+      "standby": "Standby",
+      "running": "Läuft",
+      "done": "Fertig",
+      "unknown": "Unbekannt",
+      "left": "noch {h}",
+      "hours_min": "{h} Std. {m}",
+      "today": "Heute",
+      "tomorrow": "Morgen",
+      "night": "Nachtwäsche",
+      "set_delay": "Fertig in {n} h einstellen",
+      "start_now": "jetzt starten",
+      "dryer_at": "Trockner {t}",
+      "cheaper": "{p} günstiger als jetzt",
+      "reminding": "Erinnerung {t} · abbrechen",
+      "started": "Läuft jetzt",
+      "decimal": ",",
+      "no_prices": "Keine Preise",
+      "loading": "Preise werden geladen",
+      "choose": "Waschmaschine im Editor wählen",
+      "ok": "OK",
+      "pop_wash": "Zeit zu waschen",
+      "pop_wash_body": "In 10 Minuten beginnt die günstigste Zeit.",
+      "pop_dry": "Zeit für den Trockner",
+      "pop_dry_body": "Jetzt ist die günstigste Zeit.",
+      "pop_done": "Wäsche fertig",
+      "pop_done_body": "Ab in den Trockner.",
+      "remind": "Erinnern",
+      "cancel": "Abbrechen",
+      "wash_span": "Waschen {t}",
+      "price_today": "Preis heute",
+      "price_tomorrow": "Preis morgen",
+      "stats": "Ø {avg} · min {min} · max {max} ct",
+      "now_is": "jetzt {now} ct",
+      "above": "{n}% über dem Schnitt",
+      "below": "{n}% unter dem Schnitt",
+      "cheap": "günstig",
+      "expensive": "teuer",
+      "wash_moment": "Waschzeit",
+      "help": "Wie wird gerechnet?",
+      "help_body": "Kosten = Stromverbrauch der Wäsche × Preis beim Waschen, plus Verbrauch des Trockners × die günstigste Trockenzeit danach. Die beste Zeit ist die günstigste aus den Tagzeiten und der Nachtwäsche. Eine Nachtwäsche ist zwischen 07:00 und 08:00 fertig.",
+      "phase_heating": "Heizen",
+      "phase_washing": "Waschen",
+      "phase_spinning": "Schleudern",
+      "phase_rinsing": "Spülen",
+      "phase_final_spin": "Endschleudern",
+      "phase_probably_done": "Wohl fertig",
+      "done_at": "fertig {t}",
+      "done_about": "fertig ~{t}",
+      "sure_rough": "grobe Schätzung",
+      "sure_fair": "ziemlich sicher",
+      "sure_reliable": "zuverlässig"
+     },
+     "app": {
+      "name": "Wasmoment",
+      "summary": "Waschmaschine und Trockner auf einen Blick, und die günstigste Zeit zum Waschen.",
+      "tile_name": "Waschzeit",
+      "tile_example": "Nachtwäsche 02:30",
+      "card_name": "Waschzeiten",
+      "washer_status": "Waschmaschine: Status-Entität",
+      "washer_power": "Waschmaschine: Leistungssensor",
+      "dryer_status": "Trockner: Status-Entität",
+      "dryer_power": "Trockner: Leistungssensor",
+      "running_w": "Läuft ab",
+      "prices": "Preisquelle",
+      "prices_none": "Keine",
+      "prices_tibber": "Tibber",
+      "prices_nordpool": "Nord Pool",
+      "nordpool_entry": "Nord-Pool-Config-Entry-ID",
+      "nordpool_entry_hint": "Nur für Nord Pool.",
+      "markup": "Aufschlag pro kWh",
+      "vat": "Mehrwertsteuer obendrauf",
+      "wash_hours": "Waschen dauert",
+      "wash_kwh": "Waschen verbraucht",
+      "dry_hours": "Trocknen dauert",
+      "dry_kwh": "Trocknen verbraucht",
+      "wash_hours_from": "Waschdauer aus Entität",
+      "dry_hours_from": "Trockendauer aus Entität",
+      "wash_kwh_from": "Waschverbrauch aus Entität",
+      "dry_kwh_from": "Trockenverbrauch aus Entität",
+      "day_from": "Tagsüber waschen ab (Uhr)",
+      "day_to": "Bis (Uhr)",
+      "night": "Nachtwäsche erlauben",
+      "max_wait": "Wäsche darf auf den Trockner warten",
+      "timer_start": "Timer für die Waschen-Erinnerung",
+      "timer_dry": "Timer für die Trockner-Erinnerung",
+      "done_popup": "Meldung, wenn die Wäsche fertig ist",
+      "setting_language": "Sprache",
+      "setting_language_hint": "Dieses Plugins auf dem Bildschirm.",
+      "setting_style": "Aussehen der Kachel",
+      "setting_style_hint": "Ein Rahmen mit der besten Zeit, oder ein Preisverlauf.",
+      "wash_hours_from_hint": "Ein Sensor in Stunden. Mit den Prognose-Attributen zeigt die Kachel auch Phase und Ende."
+     }
+    },
+    "en": {
+     "screen": {
+      "best": "Best moment",
+      "washer": "Washer",
+      "dryer": "Dryer",
+      "off": "Off",
+      "standby": "Standby",
+      "running": "Running",
+      "done": "Done",
+      "unknown": "Unknown",
+      "left": "{h} left",
+      "hours_min": "{h} h {m}",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "night": "Night wash",
+      "set_delay": "set ready in {n} h",
+      "start_now": "start now",
+      "dryer_at": "dryer {t}",
+      "cheaper": "{p} cheaper than now",
+      "reminding": "Reminder {t} · cancel",
+      "started": "Washing now",
+      "decimal": ".",
+      "no_prices": "No prices",
+      "loading": "Loading prices",
+      "choose": "Choose the washer in the editor",
+      "ok": "OK",
+      "pop_wash": "Time to wash",
+      "pop_wash_body": "The cheapest moment starts in 10 minutes.",
+      "pop_dry": "Time for the dryer",
+      "pop_dry_body": "This is the cheapest moment.",
+      "pop_done": "Washing is done",
+      "pop_done_body": "Move it to the dryer.",
+      "remind": "Remind me",
+      "cancel": "Cancel",
+      "wash_span": "wash {t}",
+      "price_today": "Price today",
+      "price_tomorrow": "Price tomorrow",
+      "stats": "avg {avg} · min {min} · max {max} ct",
+      "now_is": "now {now} ct",
+      "above": "{n}% above average",
+      "below": "{n}% below average",
+      "cheap": "cheap",
+      "expensive": "expensive",
+      "wash_moment": "wash moment",
+      "help": "How is this calculated?",
+      "help_body": "Cost = wash energy × the price while washing, plus dryer energy × the cheapest time to dry after it. The best moment is the cheapest of the day moments and the night wash. A night wash is ready between 07:00 and 08:00.",
+      "phase_heating": "Heating",
+      "phase_washing": "Washing",
+      "phase_spinning": "Spinning",
+      "phase_rinsing": "Rinsing",
+      "phase_final_spin": "Final spin",
+      "phase_probably_done": "Probably done",
+      "done_at": "ready {t}",
+      "done_about": "ready ~{t}",
+      "sure_rough": "rough estimate",
+      "sure_fair": "fairly sure",
+      "sure_reliable": "reliable"
+     },
+     "app": {
+      "name": "Wasmoment",
+      "summary": "Washer and dryer at a glance, and the cheapest moment to wash.",
+      "tile_name": "Wash moment",
+      "tile_example": "Night wash 02:30",
+      "card_name": "Wash moments",
+      "washer_status": "Washer: status entity",
+      "washer_power": "Washer: power sensor",
+      "dryer_status": "Dryer: status entity",
+      "dryer_power": "Dryer: power sensor",
+      "running_w": "Running above",
+      "prices": "Price source",
+      "prices_none": "None",
+      "prices_tibber": "Tibber",
+      "prices_nordpool": "Nord Pool",
+      "nordpool_entry": "Nord Pool config entry id",
+      "nordpool_entry_hint": "Only for Nord Pool.",
+      "markup": "Markup per kWh",
+      "vat": "VAT on top",
+      "wash_hours": "Wash takes",
+      "wash_kwh": "Wash uses",
+      "dry_hours": "Drying takes",
+      "dry_kwh": "Drying uses",
+      "wash_hours_from": "Wash duration from entity",
+      "dry_hours_from": "Drying duration from entity",
+      "wash_kwh_from": "Wash energy from entity",
+      "dry_kwh_from": "Drying energy from entity",
+      "day_from": "Wash by day from (hour)",
+      "day_to": "Until (hour)",
+      "night": "Allow a night wash",
+      "max_wait": "Laundry may wait for the dryer",
+      "timer_start": "Timer for the wash reminder",
+      "timer_dry": "Timer for the dryer reminder",
+      "done_popup": "Message when washing is done",
+      "setting_language": "Language",
+      "setting_language_hint": "Of this plugin on the screen.",
+      "setting_style": "Look of the tile",
+      "setting_style_hint": "A box with the best moment, or a price timeline.",
+      "wash_hours_from_hint": "A sensor in hours. With the forecast attributes the tile also shows the phase and end time."
+     }
+    },
+    "nl": {
+     "screen": {
+      "best": "Beste moment",
+      "washer": "Wasmachine",
+      "dryer": "Droger",
+      "off": "Uit",
+      "standby": "Stand-by",
+      "running": "Draait",
+      "done": "Klaar",
+      "unknown": "Onbekend",
+      "left": "{h} te gaan",
+      "hours_min": "{h} u {m}",
+      "today": "Vandaag",
+      "tomorrow": "Morgen",
+      "night": "Nachtwas",
+      "set_delay": "zet klaar over {n} u",
+      "start_now": "nu starten",
+      "dryer_at": "droger {t}",
+      "cheaper": "{p} goedkoper dan nu",
+      "reminding": "Herinnering {t} · annuleer",
+      "started": "Was nu gestart",
+      "decimal": ",",
+      "no_prices": "Geen prijzen",
+      "loading": "Prijzen laden",
+      "choose": "Kies de wasmachine in de editor",
+      "ok": "OK",
+      "pop_wash": "Zo wassen",
+      "pop_wash_body": "Over 10 minuten begint het goedkoopste moment.",
+      "pop_dry": "Tijd voor de droger",
+      "pop_dry_body": "Nu is het goedkoopste moment.",
+      "pop_done": "Was klaar",
+      "pop_done_body": "Zet de was in de droger.",
+      "remind": "Herinner me",
+      "cancel": "Annuleer",
+      "wash_span": "was {t}",
+      "price_today": "Prijs vandaag",
+      "price_tomorrow": "Prijs morgen",
+      "stats": "gem {avg} · min {min} · max {max} ct",
+      "now_is": "nu {now} ct",
+      "above": "{n}% boven gemiddeld",
+      "below": "{n}% onder gemiddeld",
+      "cheap": "goedkoop",
+      "expensive": "duur",
+      "wash_moment": "wasmoment",
+      "help": "Hoe wordt dit berekend?",
+      "help_body": "Kosten = verbruik van de was × de prijs tijdens het wassen, plus verbruik van de droger × het goedkoopste droogmoment daarna. Het beste moment is het goedkoopste van de dagmomenten en de nachtwas. Een nachtwas is klaar tussen 07:00 en 08:00.",
+      "phase_heating": "Opwarmen",
+      "phase_washing": "Wassen",
+      "phase_spinning": "Centrifugeren",
+      "phase_rinsing": "Spoelen",
+      "phase_final_spin": "Eindcentrifuge",
+      "phase_probably_done": "Waarschijnlijk klaar",
+      "done_at": "klaar om {t}",
+      "done_about": "klaar ~{t}",
+      "sure_rough": "ruwe schatting",
+      "sure_fair": "redelijk zeker",
+      "sure_reliable": "betrouwbaar"
+     },
+     "app": {
+      "name": "Wasmoment",
+      "summary": "Wasmachine en droger in één blik, en het goedkoopste moment om te wassen.",
+      "tile_name": "Wasmoment",
+      "tile_example": "Nachtwas 02:30",
+      "card_name": "Wasmomenten",
+      "washer_status": "Wasmachine: statusentiteit",
+      "washer_power": "Wasmachine: vermogenssensor",
+      "dryer_status": "Droger: statusentiteit",
+      "dryer_power": "Droger: vermogenssensor",
+      "running_w": "Draait boven",
+      "prices": "Prijsbron",
+      "prices_none": "Geen",
+      "prices_tibber": "Tibber",
+      "prices_nordpool": "Nord Pool",
+      "nordpool_entry": "Nord Pool config-entry-id",
+      "nordpool_entry_hint": "Alleen voor Nord Pool.",
+      "markup": "Opslag per kWh",
+      "vat": "Btw erbovenop",
+      "wash_hours": "Was duurt",
+      "wash_kwh": "Was verbruikt",
+      "dry_hours": "Drogen duurt",
+      "dry_kwh": "Drogen verbruikt",
+      "wash_hours_from": "Wasduur uit entiteit",
+      "dry_hours_from": "Droogduur uit entiteit",
+      "wash_kwh_from": "Wasverbruik uit entiteit",
+      "dry_kwh_from": "Droogverbruik uit entiteit",
+      "day_from": "Overdag wassen vanaf (uur)",
+      "day_to": "Tot (uur)",
+      "night": "Nachtwas toestaan",
+      "max_wait": "Was mag wachten op de droger",
+      "timer_start": "Timer voor de was-herinnering",
+      "timer_dry": "Timer voor de droger-herinnering",
+      "done_popup": "Melding als de was klaar is",
+      "setting_language": "Taal",
+      "setting_language_hint": "Van deze plugin op het scherm.",
+      "setting_style": "Uiterlijk van de tile",
+      "setting_style_hint": "Een kader met het beste moment, of een prijstijdlijn.",
+      "wash_hours_from_hint": "Een sensor in uren. Met de voorspel-attributen toont de tegel ook de fase en eindtijd."
+     }
+    }
+   },
+   "readme": {
+    "en": "# Wasmoment\n\n![Wasmoment](store.png)\n\nA [Tessera](https://github.com/MaxGramser/homeassistant_espscreen) plugin: washer and dryer on one tile, the cheapest\nmoment to wash, a reminder, and a message when the washing is done. The screen works out the moments itself.\n\n## Set up\n\n1. In Tessera open **Plugins**, choose **Add with a link** and paste\n   `https://github.com/stampertje-w/tessera-plugins/tree/main/plugins/wasmoment`.\n2. Add the plugin to your screen and build the firmware.\n3. Put the **Wash moment** tile on a page and fill in its options (below). 3x3 or larger shows everything.\n\nNothing has to be made in Home Assistant first: a power sensor per machine is enough, plus a price integration.\n\n## What you need\n\n| Thing | Needed? | What it is for |\n|---|---|---|\n| A power sensor per machine (a smart plug with metering), or a status entity | Yes | Off, standby, running, done |\n| The **Tibber** or **Nord Pool** integration | For prices | The best moments and the price graph |\n| Screen allowed to perform actions (**Settings > Devices & services > ESPHome**, the screen's options; Tessera normally turns this on) | For timers | Starting and cancelling your timers |\n| Two timer helpers | No | A notification on your phone |\n| Four number helpers | No | Your own measured duration and energy |\n\n### Status entity\n\nChoose one only if you already have it (an `input_select`, `sensor`, `select` or `binary_sensor`). These states are\nunderstood, in any case:\n\n- running: `running`, `run`, `on`, `wash`, `washing`, `drying`, `draait`\n- done: `done`, `finished`, `finish`, `complete`, `completed`, `end`, `klaar`\n- off: `off`, `uit`\n- anything else counts as standby\n\nWith only a power sensor, a machine runs above **Running above** (15 W) and is done after 5 minutes below it.\n\n### Price source\n\n- **Tibber**: add the Tibber integration and choose Tibber. Nothing else to fill in.\n- **Nord Pool**: add the Nord Pool integration, choose Nord Pool and paste its config entry id (**Developer tools >\n  Actions**, pick `nordpool.get_prices_for_date`, choose your entry, switch to YAML mode and copy `config_entry`). Fill\n  in **Markup per kWh** (cents) and **VAT**.\n\nAmounts are always shown in euros (€). Prices in another currency are not converted.\n\n### Timer helpers (optional)\n\nUnder **Settings > Devices & services > Helpers > Create helper > Timer** make two timers, for example\n`timer.wash_start` and `timer.wash_dryer`, with **Restore** on. Choose them as **Timer for the wash reminder** and\n**Timer for the dryer reminder**. **Remind me** starts them: the first ends 10 minutes before a day wash, the second when\nthe dryer should start. A night wash starts no first timer, as you set it on the machine right away.\n\nA timer only counts down; this automation sends the message:\n\n```yaml\nalias: Wash reminders\ntriggers:\n  - trigger: event\n    event_type: timer.finished\n    event_data:\n      entity_id: timer.wash_start\n    id: wash\n  - trigger: event\n    event_type: timer.finished\n    event_data:\n      entity_id: timer.wash_dryer\n    id: dryer\nactions:\n  - action: notify.mobile_app_your_phone\n    data:\n      message: >-\n        {{ 'The cheapest wash starts in 10 minutes.' if trigger.id == 'wash' else 'Good moment to start the dryer.' }}\n```\n\nChange `notify.mobile_app_your_phone` to your own phone's action.\n\n### Number helpers (optional)\n\nWithout them the tile uses the fixed values **Wash takes / uses** and **Drying takes / uses**. To use your own\nmeasurements, make **Number** helpers (or choose existing sensors) for wash hours, wash kWh, drying hours and drying kWh,\nand pick them in the four **... from entity** options. Hours are decimal (1.5 is an hour and a half). The plugin only\nreads them: fill them in yourself or with your own automation.\n\n## Phase and learned end time (optional)\n\nWith a forecasting sensor the tile shows, while washing, the phases (heating, washing, rinsing, spinning) with the\nrunning one in blue, and when the whole wash is ready: \"ready ~14:32\", with the margin and how sure underneath. A\nfinished wash shows one green bar. A tile without room for the bar says it in words: \"Spinning · ready ~14:32\".\n\n**Install** [`ha/washer_forecast.yaml`](ha/washer_forecast.yaml). All it needs is a power sensor on the washing machine.\n\n1. Have packages on in `configuration.yaml`: `homeassistant:` with `packages: !include_dir_named packages`.\n2. Copy the file to `config/packages/` and change `sensor.washing_machine_power` in it to your sensor.\n3. Restart Home Assistant. In the tile's options choose **Washer forecast** at **Wash duration from**.\n\nIt learns from your own washes: no forecast for the first one, and \"reliable\" needs at least five alike. Its value is\nyour usual wash duration, which the tile also uses to plan. Programs without a long last spin (delicates, quick wash)\nstay rough. The thresholds under `cfg` were set on one machine, so no accuracy is promised for yours.\n\n**Your own sensor** works too: a state in hours, and the attributes `phase` (`heating`, `washing`, `spinning`,\n`rinsing`, `final_spin`, `probably_done`, `idle`), `confidence` (`rough`, `fair`, `reliable`) and `eta_at`,\n`earliest_at`, `latest_at` (seconds since 1970, or a date and time with its time zone). The Dutch words work as well.\nThe tile ignores an end time from before the wash began, or one more than five minutes past the latest.\n\n## Tile options\n\n| Option | Default | |\n|---|---|---|\n| Washer / Dryer: status entity, power sensor | | Leave the dryer empty if you have none |\n| Price source | None | Without prices the tile shows the machines only |\n| Wash takes / uses | 1.5 h / 1 kWh | |\n| Drying takes / uses | 1.5 h / 1.5 kWh | |\n| Wash by day from / until | 7 / 23 | Hours in which a day wash may start |\n| Allow a night wash | On | Ready between 07:00 and 08:00 |\n| Laundry may wait for the dryer | 3 h | |\n| Message when washing is done | On | Turn off if your own automation already does this |\n\n## Settings on the screen\n\nIn the screen's **Plugins** tab in Tessera, under Settings (no new build needed):\n\n- **Language**: the screen's own, English, Nederlands or Deutsch. It covers the text on the tile, the full screen and the messages; the title bar and\n  the option labels in the editor follow Tessera's language.\n- **Look of the tile**: a box with the best moment, or a price timeline.\n\n## Good to know\n\n- Run on real hardware: the 10.1\" Guition (JC8012P4A1). Only rendered, not tried on a device: CYD 2.8\", Guition 4\", Waveshare 4.3\".\n- An update keeps the options of your tiles and the settings on the screen.\n- A reminder on the screen is lost when the screen restarts; a Home Assistant timer is not.\n- Without a timer or a status that reaches the screen, a message only shows once the tile's page has been drawn.\n- Nord Pool prices are bare market prices: fill in your markup and VAT.\n- Nord Pool support has not been tried against a live account.\n\n## License\n\nCopyright (C) 2026 stampertje-w. [AGPL-3.0-or-later](LICENSE): free to use and change; whoever passes it on, sold or\nnot, gives the source along under the same license.\n"
+   },
+   "changelog": {
+    "en": "## 0.4.0\n\n- While washing, the tile shows the phases side by side with the running one in blue, the expected end time, and\n  the margin and how sure when there is room. A finished wash shows one green bar. A small tile says it in words.\n  It reads them from the sensor chosen at \"Wash duration from\"; any other sensor or number works as before.\n- New optional package `ha/washer_forecast.yaml`: a sensor that learns your machine from its power sensor.\n\n## 0.3.1\n\n- The time left follows the chosen language: \"1 h 25\", \"1 u 25\", \"1 Std. 25\".\n- Prices are also asked for when the clock does not move, as in the preview.\n\n## 0.3.0\n\n- The tile shows the machines and the best moment in a box with a reminder key; the price timeline is a setting.\n- A Language setting: the screen's own, English, Dutch or German.\n- The hours are written under the price graphs.\n- A new full screen: the best moment with its buttons, the other moments, and the day's prices in colour. Drag over the graph to read a price.\n- The delay reads \"set ready in\".\n\n## 0.2.0\n\n- New look: a large start time, the next 24 hours of prices with the wash in green, and a bell for the reminder.\n- The card that opens on a tap has the same style.\n- A reminder without a dryer can be cancelled again.\n\n## 0.1.1\n\n- The energy a wash and a drying run use can come from an entity, such as a measured average.\n\n## 0.1.0\n\n- First version.\n"
    },
    "image": "store.png"
   },
