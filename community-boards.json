@@ -1,9 +1,227 @@
 {
  "format": 1,
- "generated": "2026-12-31T11:54:22Z",
- "tessera": "0.4.139",
+ "generated": "2027-01-01T13:27:59Z",
+ "tessera": "0.4.140",
  "blocked": [],
- "boards": [],
- "claims": {},
+ "boards": [
+  {
+   "id": "crowpanel5p4",
+   "repo": "https://github.com/mjcumming/tessera-board-crowpanel5p4",
+   "repo_id": 1519824494,
+   "path": ".",
+   "maintainer": "mjcumming",
+   "photo": "photo.jpg",
+   "release": {
+    "version": "0.1",
+    "sha": "cc643079e126a31ab52ec8313c973bedcd6c5331",
+    "date": "2026-12-31",
+    "tag": "v0.1"
+   },
+   "about": {
+    "name": "CrowPanel",
+    "model": "Advanced 5 inch ESP32-P4 (DHE04005D)",
+    "works": [
+     "Picture, standing up and lying down",
+     "Touch, in all four corners",
+     "Backlight that dims, standby, and waking by touch",
+     "The BOOT key as the standby key",
+     "Wi-Fi through the ESP32-C6, back after a restart, and updates over Wi-Fi",
+     "Album covers"
+    ],
+    "does_not_work": [
+     "SD card, battery reading, camera port and radio socket: this board file does not set them up"
+    ],
+    "not_tested": [
+     "Swiping between pages",
+     "The board's own speakers and microphone",
+     "Live camera pictures",
+     "A run of days"
+    ]
+   },
+   "chip": "ESP32-P4",
+   "touch": "GT911",
+   "glass": {
+    "width": 800,
+    "height": 480,
+    "columns": 3,
+    "rows": 3,
+    "inch": 5.0
+   },
+   "changelog": "## 0.1\n\n- The first version: picture, touch, a backlight that dims, the BOOT key as the standby key, and Wi-Fi.\n- Tried standing up and lying down.\n- The speakers and the microphone are wired in but were never tried.\n",
+   "built": {
+    "tessera": "0.4.140",
+    "at": "2027-01-01T13:27:59Z"
+   }
+  },
+  {
+   "id": "cyd35r",
+   "repo": "https://github.com/emmpunkt/tessera-board-cyd35r",
+   "repo_id": 1519679182,
+   "path": ".",
+   "maintainer": "Emmpunkt",
+   "photo": "photo.jpg",
+   "release": {
+    "version": "0.6",
+    "sha": "8e5737a9fbe0f8d50105edeb50642ae9dd9ccf4a",
+    "date": "2026-12-31",
+    "tag": "v0.6"
+   },
+   "about": {
+    "name": "CYD 3.5 inch",
+    "model": "ESP32-035, resistive touch (type ESP32-3248S035R)",
+    "works": [
+     "Picture: colours, direction and all four edges",
+     "Standing up, with tiles",
+     "Touch with a finger, after the calibration",
+     "Wi-Fi",
+     "RGB LED: red, green and blue",
+     "Speaker connector: the tick under a finger",
+     "Tones from Home Assistant: notice, doorbell and alarm",
+     "Light sensor: 0 % covered, 100 % in a lit room"
+    ],
+    "does_not_work": [
+     "Touch with a stylus: it was not felt; the cause is not known",
+     "Sounds and music: ESPHome has no driver for the ESP32's own DAC, so the speaker only gives plain tones",
+     "SD card: left out, Tessera's photos need PSRAM, which this board does not have",
+     "Light sensor: a lit room is always 100 %, it does not see how bright"
+    ],
+    "not_tested": [
+     "A touch anywhere silences the alarm",
+     "The volume of the tones",
+     "Lying down, with tiles",
+     "Backlight at its lowest and highest, standby and waking",
+     "Battery connector",
+     "The version with capacitive touch (ESP32-3248S035C): it needs another board file",
+     "A run of days"
+    ]
+   },
+   "chip": "ESP32",
+   "touch": "XPT2046",
+   "glass": {
+    "width": 480,
+    "height": 320,
+    "columns": 2,
+    "rows": 3,
+    "inch": 3.5
+   },
+   "changelog": "## 0.6\n\n- A touch anywhere on the glass silences the alarm. No tile under the finger acts on that touch.\n\n## 0.5\n\n- A volume for the tones and the tick, in Home Assistant and on the screen's settings page.\n\n## 0.4\n\n- Tones to start from Home Assistant: a notice and a doorbell as buttons, an alarm as a switch.\n\n## 0.3\n\n- The first version for everyone: what was seen working is written down. The firmware is that of 0.2.\n\n## 0.2\n\n- The RGB LED as a light, the photoresistor as a rough light sensor, and a tick on the speaker under a finger.\n\n## 0.1\n\n- The first version: picture, touch and Wi-Fi.\n",
+   "built": {
+    "tessera": "0.4.140",
+    "at": "2027-01-01T13:27:59Z"
+   }
+  },
+  {
+   "id": "lanbon-l8",
+   "repo": "https://github.com/mrecosse/tessera-board-lanbon-l8",
+   "repo_id": 1515221712,
+   "path": ".",
+   "maintainer": "MrEcosse",
+   "photo": "photo.jpg",
+   "release": {
+    "version": "1.0.1",
+    "sha": "00418e5f4630246ab44b5e873bdca8d04383aac3",
+    "date": "2026-12-31",
+    "tag": "v1.0.1"
+   },
+   "about": {
+    "name": "Lanbon",
+    "model": "L8-HS",
+    "works": [
+     "Picture, standing up and lying down",
+     "Touch across the glass, to the very edges",
+     "Backlight, dimming and a fully dark standby",
+     "Mood light (RGB on GPIO26, 32 and 33)",
+     "The three relays, as switches in Home Assistant",
+     "Pictures (album covers and cameras)",
+     "The 8 MB extras: energy flow, weather chart, clock faces"
+    ],
+    "does_not_work": [
+     "The energy counter: no support yet"
+    ],
+    "not_tested": [
+     "Units with the newer WS2811 mood light"
+    ]
+   },
+   "chip": "ESP32",
+   "touch": "FT63X6",
+   "glass": {
+    "width": 320,
+    "height": 240,
+    "columns": 2,
+    "rows": 3,
+    "inch": 2.8
+   },
+   "changelog": "## 1.0.1\n\n- A photo and this list of changes, for Tessera's Boards page. Nothing changes on the switch.\n\n## 1.0.0\n\n- A board per model, each with its base built in from the first install: the L8-HS's three relays, the L8-HB's boiler\n  relay, the L8-HD's dimmer (EU or AU-US), and the screen alone for the L8-HT.\n- Album covers, camera pictures, the energy flow, the weather chart and every clock face, seen working on L8-HS\n  switches.\n\n## 0.0.2\n\n- The first release: the screen, touch, backlight and mood light, with the relays in the Override YAML.\n",
+   "built": {
+    "tessera": "0.4.140",
+    "at": "2027-01-01T13:27:59Z"
+   }
+  },
+  {
+   "id": "waveshare164",
+   "repo": "https://github.com/cfenner/tessera-board-waveshare-1.64",
+   "repo_id": 1517323725,
+   "path": ".",
+   "maintainer": "CFenner",
+   "photo": "photo.jpg",
+   "release": {
+    "version": "0.1.0",
+    "sha": "7391e0f9826a42767ad6e722bd2cfd1b70b6de7b",
+    "date": "2026-12-31",
+    "tag": "v0.1.0"
+   },
+   "about": {
+    "name": "Waveshare",
+    "model": "ESP32-S3-Touch-AMOLED-1.64",
+    "works": [
+     "V1.1: display, touch, brightness and BOOT standby",
+     "Wake-on-movement after automatic standby",
+     "Wake-on-movement after standby by hand",
+     "Display orientation changes when the device is turned"
+    ],
+    "does_not_work": [],
+    "not_tested": [
+     "V1 PCB and its GPIO9 display chip select",
+     "Connected battery"
+    ]
+   },
+   "chip": "ESP32-S3",
+   "touch": "FT3168",
+   "glass": {
+    "width": 456,
+    "height": 280,
+    "columns": 1,
+    "rows": 1,
+    "inch": 2.3
+   },
+   "changelog": "## 0.1.0\n\n- First community release. Tested on PCB V1.1: display, touch, brightness, BOOT standby, wake-on-movement, and display orientation.\n- PCB V1 and battery operation have not been tested.\n",
+   "built": {
+    "tessera": "0.4.140",
+    "at": "2027-01-01T13:27:59Z"
+   }
+  }
+ ],
+ "claims": {
+  "crowpanel5p4": {
+   "repo": "https://github.com/mjcumming/tessera-board-crowpanel5p4",
+   "repo_id": 1519824494,
+   "path": "."
+  },
+  "cyd35r": {
+   "repo": "https://github.com/emmpunkt/tessera-board-cyd35r",
+   "repo_id": 1519679182,
+   "path": "."
+  },
+  "lanbon-l8": {
+   "repo": "https://github.com/mrecosse/tessera-board-lanbon-l8",
+   "repo_id": 1515221712,
+   "path": "."
+  },
+  "waveshare164": {
+   "repo": "https://github.com/cfenner/tessera-board-waveshare-1.64",
+   "repo_id": 1517323725,
+   "path": "."
+  }
+ },
  "tries": {}
 }
