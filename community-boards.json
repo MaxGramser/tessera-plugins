@@ -1,9 +1,66 @@
 {
  "format": 1,
- "generated": "2027-01-01T13:13:56Z",
+ "generated": "2027-01-01T13:26:41Z",
  "tessera": "0.4.140",
  "blocked": [],
  "boards": [
+  {
+   "id": "cyd35r",
+   "repo": "https://github.com/emmpunkt/tessera-board-cyd35r",
+   "repo_id": 1519679182,
+   "path": ".",
+   "maintainer": "Emmpunkt",
+   "photo": "photo.jpg",
+   "release": {
+    "version": "0.6",
+    "sha": "8e5737a9fbe0f8d50105edeb50642ae9dd9ccf4a",
+    "date": "2026-12-31",
+    "tag": "v0.6"
+   },
+   "about": {
+    "name": "CYD 3.5 inch",
+    "model": "ESP32-035, resistive touch (type ESP32-3248S035R)",
+    "works": [
+     "Picture: colours, direction and all four edges",
+     "Standing up, with tiles",
+     "Touch with a finger, after the calibration",
+     "Wi-Fi",
+     "RGB LED: red, green and blue",
+     "Speaker connector: the tick under a finger",
+     "Tones from Home Assistant: notice, doorbell and alarm",
+     "Light sensor: 0 % covered, 100 % in a lit room"
+    ],
+    "does_not_work": [
+     "Touch with a stylus: it was not felt; the cause is not known",
+     "Sounds and music: ESPHome has no driver for the ESP32's own DAC, so the speaker only gives plain tones",
+     "SD card: left out, Tessera's photos need PSRAM, which this board does not have",
+     "Light sensor: a lit room is always 100 %, it does not see how bright"
+    ],
+    "not_tested": [
+     "A touch anywhere silences the alarm",
+     "The volume of the tones",
+     "Lying down, with tiles",
+     "Backlight at its lowest and highest, standby and waking",
+     "Battery connector",
+     "The version with capacitive touch (ESP32-3248S035C): it needs another board file",
+     "A run of days"
+    ]
+   },
+   "chip": "ESP32",
+   "touch": "XPT2046",
+   "glass": {
+    "width": 480,
+    "height": 320,
+    "columns": 2,
+    "rows": 3,
+    "inch": 3.5
+   },
+   "changelog": "## 0.6\n\n- A touch anywhere on the glass silences the alarm. No tile under the finger acts on that touch.\n\n## 0.5\n\n- A volume for the tones and the tick, in Home Assistant and on the screen's settings page.\n\n## 0.4\n\n- Tones to start from Home Assistant: a notice and a doorbell as buttons, an alarm as a switch.\n\n## 0.3\n\n- The first version for everyone: what was seen working is written down. The firmware is that of 0.2.\n\n## 0.2\n\n- The RGB LED as a light, the photoresistor as a rough light sensor, and a tick on the speaker under a finger.\n\n## 0.1\n\n- The first version: picture, touch and Wi-Fi.\n",
+   "built": {
+    "tessera": "0.4.140",
+    "at": "2027-01-01T13:26:41Z"
+   }
+  },
   {
    "id": "lanbon-l8",
    "repo": "https://github.com/mrecosse/tessera-board-lanbon-l8",
@@ -50,12 +107,65 @@
     "tessera": "0.4.140",
     "at": "2027-01-01T13:13:56Z"
    }
+  },
+  {
+   "id": "waveshare164",
+   "repo": "https://github.com/cfenner/tessera-board-waveshare-1.64",
+   "repo_id": 1517323725,
+   "path": ".",
+   "maintainer": "CFenner",
+   "photo": "photo.jpg",
+   "release": {
+    "version": "0.1.0",
+    "sha": "7391e0f9826a42767ad6e722bd2cfd1b70b6de7b",
+    "date": "2026-12-31",
+    "tag": "v0.1.0"
+   },
+   "about": {
+    "name": "Waveshare",
+    "model": "ESP32-S3-Touch-AMOLED-1.64",
+    "works": [
+     "V1.1: display, touch, brightness and BOOT standby",
+     "Wake-on-movement after automatic standby",
+     "Wake-on-movement after standby by hand",
+     "Display orientation changes when the device is turned"
+    ],
+    "does_not_work": [],
+    "not_tested": [
+     "V1 PCB and its GPIO9 display chip select",
+     "Connected battery"
+    ]
+   },
+   "chip": "ESP32-S3",
+   "touch": "FT3168",
+   "glass": {
+    "width": 456,
+    "height": 280,
+    "columns": 1,
+    "rows": 1,
+    "inch": 2.3
+   },
+   "changelog": "## 0.1.0\n\n- First community release. Tested on PCB V1.1: display, touch, brightness, BOOT standby, wake-on-movement, and display orientation.\n- PCB V1 and battery operation have not been tested.\n",
+   "built": {
+    "tessera": "0.4.140",
+    "at": "2027-01-01T13:26:41Z"
+   }
   }
  ],
  "claims": {
+  "cyd35r": {
+   "repo": "https://github.com/emmpunkt/tessera-board-cyd35r",
+   "repo_id": 1519679182,
+   "path": "."
+  },
   "lanbon-l8": {
    "repo": "https://github.com/mrecosse/tessera-board-lanbon-l8",
    "repo_id": 1515221712,
+   "path": "."
+  },
+  "waveshare164": {
+   "repo": "https://github.com/cfenner/tessera-board-waveshare-1.64",
+   "repo_id": 1517323725,
    "path": "."
   }
  },
