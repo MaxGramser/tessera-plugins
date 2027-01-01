@@ -222,7 +222,7 @@ class NextTile : public tessera::Tile {
   int hero(int x, int top, int w, int foot) {
     word_.away();
     count_.show(true);
-    count_.fit(w, foot - top);
+    count_.fit(w, foot - top, form_ != CLOCK);
     count_.put(x, foot - count_.cap());
     return count_.width();
   }

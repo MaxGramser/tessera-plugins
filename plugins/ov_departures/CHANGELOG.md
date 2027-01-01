@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1 - 2027-01-01
+- The drawing no longer jumps while the time counts down. Every digit now has the same width, and the vehicle, the stop and the words beside the time stay in their place from the first minute to the last second.
+- The road and the rails are darker, so the card keeps a clear edge at its foot.
+
 ## 2.1.0 - 2027-01-01
 - **Your bus, tram, metro, train or ferry is on the tile.** It drives in from the edge in the last ten minutes and stands at the stop when it leaves, so you see at a glance how close it is. They are drawn after the real ones, in the colours of the company that runs your line: GVB, RET, HTM, EBS, Qbuzz, Connexxion, Arriva, Keolis and the trams of Utrecht.
 - A bus and a tram stop at the blue sign with the H, a metro at the station's clock, which tells the time.

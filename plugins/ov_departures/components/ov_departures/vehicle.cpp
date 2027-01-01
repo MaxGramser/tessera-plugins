@@ -435,7 +435,9 @@ void Vehicle::road(const Pen &pen) const {
     }
     return slab(pen, 0, rail_ + 1, w_, deep - 1, {}, {}, top, low);
   }
-  const lv_color_t soft = lv_color_mix(ink, card_, 30), line = lv_color_mix(ink, card_, kind_ == Kind::BUS ? 60 : 130);
+  // Darker than the page behind the card, or the card looks cut off at its foot.
+  const bool dark = lv_color_brightness(card_) < 128;
+  const lv_color_t soft = lv_color_mix(ink, card_, dark ? 60 : 92), line = lv_color_mix(ink, card_, kind_ == Kind::BUS ? 145 : 170);
   const int thick = std::max(1, ui::px(kind_ == Kind::BUS ? 2 : 3));
   if (ground_) slab(pen, 0, rail_, w_, deep, {}, {}, soft, soft);
   slab(pen, 0, rail_, w_, thick, {}, {}, line, line);
