@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 - 2027-01-01
+
+- Builds without the warnings of an older way to call LVGL. Nothing on the screen changes. Needs Tessera 0.4.114 or
+  newer.
+
 ## 0.2.0
 - What a media player plays now shows on the tile: the picture comes through Home Assistant's own proxy for the
   player, as the screen's media card has it (before, a player's picture address was refused). An image entity and a

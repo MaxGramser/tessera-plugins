@@ -67,7 +67,7 @@ class Course : public tessera::Tile {
       ui::put(change_, 0, ui::FOOT, text);
       ui::put(price_, 0, h_ - foot - ui::cap_height(face));
     } else {
-      lv_obj_add_flag(change_, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_hidden(change_, true);
       ui::put(price_, 0, ui::FOOT);
     }
     lv_obj_set_size(line_, w_ - text - gap, h_);

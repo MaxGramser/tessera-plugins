@@ -85,8 +85,8 @@ class VoicePopup : public tessera::Popup {
     lv_obj_set_pos(heard_, 0, text_top_);
     box_ = lv_obj_create(c.parent);
     lv_obj_remove_style_all(box_);
-    lv_obj_remove_flag(box_, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_remove_flag(box_, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_clickable(box_, false);
+    lv_obj_set_scrollable(box_, false);
     said_ = ui::label(box_, Font::BODY_LARGE, theme::INK);
     lv_label_set_long_mode(said_, LV_LABEL_LONG_WRAP);
     lv_obj_set_width(said_, width_);
@@ -166,8 +166,7 @@ class VoicePopup : public tessera::Popup {
     return c;
   }
   static void hide(lv_obj_t *part, bool hidden) {
-    if (hidden) lv_obj_add_flag(part, LV_OBJ_FLAG_HIDDEN);
-    else lv_obj_remove_flag(part, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(part, hidden);
   }
   // How many lines a text takes at the room's width.
   int lines(const std::string &text, tessera::Font font) const {

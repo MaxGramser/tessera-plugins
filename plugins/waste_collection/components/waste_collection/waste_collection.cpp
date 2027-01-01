@@ -189,7 +189,7 @@ class UpcomingCard : public tessera::Card {
       ui::set_text(note_, plugin_->text("none"));
       return;
     }
-    lv_obj_add_flag(note_, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(note_, true);
     // A row per collection, as many as fit: its colour, what goes out, and the day on the right.
     const int line = std::max(ui::line_height(Font::BODY_LARGE), ui::line_height(Font::BODY));
     const int gap = ui::px(ui::large() ? 14 : 8), dot = ui::px(ui::large() ? 12 : 8), step = line + gap;

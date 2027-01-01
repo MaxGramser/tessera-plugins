@@ -90,8 +90,8 @@ class Drawing {
   void make(lv_obj_t *parent) {
     obj_ = lv_obj_create(parent);
     lv_obj_remove_style_all(obj_);
-    lv_obj_remove_flag(obj_, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_remove_flag(obj_, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_clickable(obj_, false);
+    lv_obj_set_scrollable(obj_, false);
     lv_obj_add_event_cb(obj_, [](lv_event_t *e) {
       auto *o = static_cast<lv_obj_t *>(lv_event_get_current_target(e));
       theme::LookOf look(o);

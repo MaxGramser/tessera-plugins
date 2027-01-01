@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 - 2027-01-01
+
+- Builds without the warnings of an older way to call LVGL. Nothing on the screen changes. Needs Tessera 0.4.114 or
+  newer.
+
 ## 0.3.1 - 2026-12-29
 
 - On a 2.8-inch screen the tile of two rows keeps its ring beside the values, also with the even margins plugins get from Tessera's next version on.

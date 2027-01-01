@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 - 2027-01-01
+
+- Builds without the warnings of an older way to call LVGL. Nothing on the screen changes. Needs Tessera 0.4.114 or
+  newer.
+
 ## 0.2.1
 - A long title keeps its two lines on a tile of one cell on a small screen, also with the wider margin of a newer Tessera.
 

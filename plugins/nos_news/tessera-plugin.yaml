@@ -1,7 +1,7 @@
 # NOS news: the latest headlines of NOS, with their photos, in the column of widgets of a large screen. A tap opens the
 # whole article over the page.
 id: nos_news
-version: 0.1.0
+version: 0.1.1
 api: "0.36"
 icon: newspaper-variant-outline
 maintainer: MaxGramser

@@ -563,7 +563,7 @@ bool Panel::tap(tessera::Point at) {
   Printer &p = *printer_;
   const int n = p.speeds.size();
   const auto choose = [&p](int i) { tessera::wish(roomy::plain(p.speed), tessera::Wish::OPTION, p.speeds[i].c_str()); };
-  if (track_ && !lv_obj_has_flag(track_, LV_OBJ_FLAG_HIDDEN) && at.y >= track_y_ && at.x >= track_x_ && at.x < track_x_ + track_w_)
+  if (track_ && !lv_obj_is_hidden(track_) && at.y >= track_y_ && at.x >= track_x_ && at.x < track_x_ + track_w_)
     return choose(std::clamp((at.x - track_x_) * std::min<int>(n, CHOICES) / std::max(1, track_w_), 0, n - 1)), true;
   for (int i = 0; i < KEYS; ++i) {
     const Place &k = key_[i];

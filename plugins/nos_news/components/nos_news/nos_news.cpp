@@ -127,8 +127,7 @@ class HeadlinesTile : public tessera::Tile {
 
   static void show(lv_obj_t *o, bool on) {
     if (!o) return;
-    if (on) lv_obj_remove_flag(o, LV_OBJ_FLAG_HIDDEN);
-    else lv_obj_add_flag(o, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(o, !on);
   }
 
   // Every photo is as large as the next, so they stand under each other as one column: two lines and the time beside it.

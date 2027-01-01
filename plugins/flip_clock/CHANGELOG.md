@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 - 2027-01-01
+
+- Builds without the warnings of an older way to call LVGL. Nothing on the screen changes. Needs Tessera 0.4.114 or
+  newer.
+
 ## 0.2.0
 - Choose the size: Small, Large (the new default, the cards fill half the width) or Whole screen. A small screen
   shows Whole screen as Large.

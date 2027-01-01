@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1 - 2027-01-01
+
+- Builds without the warnings of an older way to call LVGL. Nothing on the screen changes. Needs Tessera 0.4.114 or
+  newer.
+
 ## 0.6.0 - 2026-12-07
 - A new Assistant tile. While a timer runs it shows a ring that empties as the time runs out, the time left in large digits inside it, and beside it the timer's name and when it is done. Other timers stand in rows beside or under it, each with its time left and a bar; on a small tile a badge counts them.
 - At rest the tile says how to ask, with a microphone in a pale blue disc. During a question the disc is blue while it listens and answers and amber while it thinks, with what it heard or the answer beside it. A timer that went off turns the whole tile blue, with a bell and how to stop it.

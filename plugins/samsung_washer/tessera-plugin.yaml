@@ -4,8 +4,8 @@
 # when the laundry is done. Home Assistant has no entity type for a washing machine, so it reads the sensors either of
 # them makes of one.
 id: samsung_washer
-version: 0.1.2
-api: "0.31"
+version: 0.1.3
+api: "0.32"
 icon: washing-machine
 maintainer: MaxGramser
 license: MIT

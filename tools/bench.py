@@ -78,7 +78,7 @@ BENCH_ACTIONS = '''    - action: render_settings
             lv_obj_update_layout(lv_screen_active());
             lv_area_t a{{0, 0, -2, -2}};
             for (auto &w : runtime_tiles::widgets)
-              if (w.tile && w.index == (size_t) index && !lv_obj_has_flag(w.tile, LV_OBJ_FLAG_HIDDEN)) lv_obj_get_coords(w.tile, &a);
+              if (w.tile && w.index == (size_t) index && !lv_obj_is_hidden(w.tile)) lv_obj_get_coords(w.tile, &a);
             ESP_LOGI("render", "tile_box index=%d box=%d,%d,%d,%d", index, (int) a.x1, (int) a.y1, (int) a.x2, (int) a.y2);
     - action: render_open_card
       variables:
@@ -139,7 +139,7 @@ BENCH_ACTIONS = '''    - action: render_settings
               return std::max<int>(0, after ? int(g.adv_w) - g.ofs_x - g.box_w : g.ofs_x);
             }};
             std::function<void(lv_obj_t *, const lv_area_t &, Count &, bool)> walk = [&](lv_obj_t *o, const lv_area_t &room, Count &n, bool own) {{
-              if (!o || lv_obj_has_flag(o, LV_OBJ_FLAG_HIDDEN)) return;
+              if (!o || lv_obj_is_hidden(o)) return;
               ++n.objects;
               lv_area_t a; lv_obj_get_coords(o, &a);
               const bool label = lv_obj_check_type(o, &lv_label_class);
@@ -166,7 +166,7 @@ BENCH_ACTIONS = '''    - action: render_settings
               // lets it overflow), as the two halves of a split-flap card each show half of their digits.
               lv_area_t seen = a;
               for (lv_obj_t *p = lv_obj_get_parent(o); p && lv_obj_get_parent(p); p = lv_obj_get_parent(p)) {{
-                if (lv_obj_has_flag(p, LV_OBJ_FLAG_OVERFLOW_VISIBLE)) continue;
+                if (lv_obj_is_overflow_visible(p)) continue;
                 lv_area_t c; lv_obj_get_coords(p, &c);
                 seen.x1 = std::max(seen.x1, c.x1); seen.y1 = std::max(seen.y1, c.y1);
                 seen.x2 = std::min(seen.x2, c.x2); seen.y2 = std::min(seen.y2, c.y2);
@@ -339,7 +339,7 @@ BENCH_ACTIONS = '''    - action: render_settings
                   if (!b.label && b.own && k.x1 <= mx && k.x2 >= mx && k.y1 <= my && k.y2 >= my &&
                       (k.x2 - k.x1 < room.x2 - room.x1 - 8 || k.y2 - k.y1 < room.y2 - room.y1 - 8)) key = b.o;
                 }}
-                if (!key || !lv_obj_has_flag(key, LV_OBJ_FLAG_CLICKABLE)) continue;
+                if (!key || !lv_obj_is_clickable(key)) continue;
                 lv_area_t k; lv_obj_get_coords(key, &k);
                 const lv_area_t at = words_at(p.o);
                 const int least = std::min<int>((k.y2 - k.y1 + 1) / 4, tessera::ui::mm(3) / 2);
@@ -383,14 +383,14 @@ BENCH_ACTIONS = '''    - action: render_settings
               return;
             }}
             for (auto &w : runtime_tiles::widgets) {{
-              if (w.drawn != runtime_tiles::Drawn::PLUGIN || !w.tile || lv_obj_has_flag(w.tile, LV_OBJ_FLAG_HIDDEN)) continue;
+              if (w.drawn != runtime_tiles::Drawn::PLUGIN || !w.tile || lv_obj_is_hidden(w.tile)) continue;
               Count n; lv_area_t room; lv_obj_get_coords(w.tile, &room);
             #ifdef SD_MOD_TAKEOVER
               backdrop = plugin_host::backdrop(w);
               // Words are never scenery: they belong in the safe area (docs/FIRMWARE_API.md, "Taking the page over").
               // An icon (a character of the private use areas) may be: a cloud, a star.
               std::function<void(lv_obj_t *)> scenery = [&](lv_obj_t *o) {{
-                if (lv_obj_has_flag(o, LV_OBJ_FLAG_HIDDEN)) return;
+                if (lv_obj_is_hidden(o)) return;
                 if (lv_obj_check_type(o, &lv_label_class)) {{
                   const std::string text = lv_label_get_text(o);
                   if (std::any_of(text.begin(), text.end(), [](char c) {{ return std::isalnum((unsigned char) c); }})) {{

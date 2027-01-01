@@ -63,6 +63,12 @@ SCREEN_CODE = re.compile(r'plugin_api\.h|\btessera::|\blv_')
 # the memory inside the chip, which Wi-Fi needs, where tessera::Text and tessera::List keep it in PSRAM (plugin API 0.10,
 # docs/FIRMWARE_API.md, "Memory"). A hint, not a failure: a short word costs little.
 KEPT_IN_CHIP = re.compile(r'^\s+(?:const\s+)?std::(?:string|vector<[^;]*>)\s+\w+_\s*(?:[;={]|,)', re.M)
+# LVGL 9.6 (Tessera 0.4.114, plugin API 0.32) has a function per flag of an object and warns at every call of the old form,
+# so many times in one build that the error which stops it is hard to find. A hint too: the old form still builds.
+OLD_FLAGS = re.compile(r'\blv_obj_(?:add|clear|remove|has|set|update)_flag(?:_any)?\s*\(')
+FLAGS = ('hidden|click(?:able|_focusable)|checkable|scrollable|scroll_(?:elastic|momentum|one|chain(?:_hor|_ver)?|on_focus|with_arrow)'
+         '|snappable|press_lock|(?:event|gesture)_bubble|(?:event|state)_trickle|adv_hittest|ignore_layout|floating'
+         '|send_draw_task_events|overflow_visible|flex_in_new_track')
 API_PARTS = [((0, 9), re.compile(r'Font::DIGITS|\bui::covers\s*\(|Tone::GOOD|\bui::set_fill\s*\(|\bui::tone_color\s*\('),
                'Font::DIGITS, ui::covers, Tone::GOOD, ui::set_fill and ui::tone_color'),
              # A screensaver (docs/FIRMWARE_API.md, "A screensaver"): the manifest's `savers` needs 0.14 as well.
@@ -90,6 +96,9 @@ API_PARTS = [((0, 9), re.compile(r'Font::DIGITS|\bui::covers\s*\(|Tone::GOOD|\bu
              # More fields of a wish (docs/FIRMWARE_API.md, "Values a finger changes").
              ((0, 31), re.compile(r'\bWish::(?:SHUFFLE|REPEAT|VOLUME|OPTION|NUMBER|TEMPERATURE|HVAC_MODE|FAN_MODE|SWING_MODE|HUMIDIFIER_MODE)\b'),
               'the fields of tessera::wish besides PLAYING, MUTED and ON_OFF'),
+             # LVGL 9.6, which Tessera builds with since 0.4.114.
+             ((0, 32), re.compile(rf'\blv_obj_(?:set|is)_(?:{FLAGS})\s*\(|\blv_obj_[sg]et_user_flag\s*\('),
+              "LVGL 9.6's function per flag (lv_obj_set_hidden, lv_obj_is_hidden and their kin)"),
              # The SD card (docs/FIRMWARE_API.md, "The SD card").
              ((0, 33), re.compile(r'\b(?:tessera::sd\b|sd::(?:card|address)\s*\(|sd::(?:Folder|File)\b)'), 'the SD card (tessera::sd)'),
              ((0, 34), re.compile(r'\bui::dissolve\s*\('), 'a photo that dissolves into the next (ui::dissolve)'),
@@ -923,8 +932,8 @@ def read_transfers():
     return out
 
 
-def kept_in_chip(folder):
-    """The first member a component of the plugin API keeps as a std::string or a std::vector, as `file:line`, or None.
+def first_line(folder, pattern):
+    """The first line of a component of the plugin API that `pattern` finds something in, as `file:line`, or None.
     A driver beside it that never touches the screen is not asked (its buffers are its own business)."""
     components = Path(folder) / 'components'
     if not components.is_dir():
@@ -936,7 +945,7 @@ def kept_in_chip(folder):
         if not SCREEN_CODE.search(raw):
             continue
         for number, line in enumerate(raw.splitlines(), 1):
-            if not line.lstrip().startswith('//') and KEPT_IN_CHIP.match(line):
+            if not line.lstrip().startswith('//') and pattern.search(line):
                 return f'{path.relative_to(folder)}:{number}'
     return None
 
@@ -956,10 +965,14 @@ def main():
         hint = '' if template or (Path(folder) / STORE_IMAGE).is_file() else \
             f' (no {STORE_IMAGE} yet: python3 tools/store_image.py {folder} makes its picture on the Plugins page)'
         # Text and List came with plugin API 0.10: an older plugin keeps building on released screens as it is.
-        kept = kept_in_chip(folder) if tuple(int(n) for n in str(manifest['api']).split('.')) >= (0, 10) else None
+        kept = first_line(folder, KEPT_IN_CHIP) if tuple(int(n) for n in str(manifest['api']).split('.')) >= (0, 10) else None
         if kept:
             hint += (f' (keeps {kept} in the memory inside the chip: tessera::Text and tessera::List keep it in PSRAM, '
                      'docs/FIRMWARE_API.md "Memory")')
+        old = first_line(folder, OLD_FLAGS)
+        if old:
+            hint += (f' (sets a flag the old way in {old}, a warning in every build: lv_obj_set_hidden(obj, true) and its kin, '
+                     'with api 0.32)')
         print(f'{folder.name}: ok{hint}')
     # What the plugins need, against the index as it would be: the community plugins of the committed index.json, this
     # repository's own plugins, and the folders checked (the template needs nothing and brings nothing).

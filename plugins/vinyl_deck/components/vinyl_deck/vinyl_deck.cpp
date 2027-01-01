@@ -80,7 +80,7 @@ class DeckSaver : public tessera::Saver {
       lv_obj_set_width(icon, key);
       lv_obj_set_style_text_align(icon, LV_TEXT_ALIGN_CENTER, 0);
       lv_obj_set_pos(icon, 0, (key - ui::line_height(Font::ICON)) / 2);
-      lv_obj_add_flag(k, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_hidden(k, true);
       if (keys_on_) ui::takes_taps(k);
     }
     key_ = key;
@@ -155,11 +155,11 @@ class DeckSaver : public tessera::Saver {
     int x = keys_w_ ? keys_x_ + (keys_w_ - row) / 2 : keys_x_;
     for (int i = 0; i < KEYS; ++i) {
       if (!shown[i]) {
-        lv_obj_add_flag(keys_[i], LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(keys_[i], true);
         continue;
       }
       lv_obj_set_pos(keys_[i], x, keys_y_);
-      lv_obj_remove_flag(keys_[i], LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_hidden(keys_[i], false);
       ui::set_text(lv_obj_get_child(keys_[i], 0), ui::icon(icons[i]));
       x += key_ + gap_;
     }
@@ -169,7 +169,7 @@ class DeckSaver : public tessera::Saver {
   Key key_at(tessera::Point p) const {
     const int slack = ui::px(6);
     for (int i = 0; i < KEYS; ++i) {
-      if (lv_obj_has_flag(keys_[i], LV_OBJ_FLAG_HIDDEN)) continue;
+      if (lv_obj_is_hidden(keys_[i])) continue;
       lv_area_t a;
       lv_obj_get_coords(keys_[i], &a);
       if (p.x >= a.x1 - slack && p.x <= a.x2 + slack && p.y >= a.y1 - slack && p.y <= a.y2 + slack)

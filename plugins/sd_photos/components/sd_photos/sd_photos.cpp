@@ -49,7 +49,7 @@ class Frame {
     note_high_ = note_high;
     note_ = ui::block(parent, theme::CAMERA_PAGE);
     lv_obj_set_style_bg_opa(note_, LV_OPA_70, 0);
-    lv_obj_add_flag(note_, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(note_, true);
     note_words_ = ui::text(note_, Font::BODY, theme::CAMERA_INK);
     lv_obj_set_style_text_align(note_words_, LV_TEXT_ALIGN_CENTER, 0);
   }
@@ -157,14 +157,14 @@ class Frame {
     lv_obj_set_size(note_words_, room, high - 2 * pad);
     lv_obj_set_pos(note_words_, pad, pad);
     ui::set_text(note_words_, text);
-    lv_obj_remove_flag(note_, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(note_, false);
     const uint32_t now = millis();
     noted_at_ = now ? now : 1;
   }
   void hide_note() {
     if (!noted_at_) return;
     noted_at_ = 0;
-    lv_obj_add_flag(note_, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(note_, true);
   }
   // Every photo once before any comes again, and never the one that stands now first: it would come twice in a row.
   void shuffle() {
@@ -222,7 +222,7 @@ class Clock {
     top_ = std::strncmp(corner, "top", 3) == 0;
     shade_ = ui::block(parent, theme::CAMERA_PAGE);
     lv_obj_set_style_bg_opa(shade_, LV_OPA_50, 0);
-    lv_obj_add_flag(shade_, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(shade_, true);
     time_ = ui::label(shade_, Font::HEADLINE, theme::INK);
     date_ = ui::label(shade_, Font::BODY, theme::INK_SOFT);
   }
@@ -242,7 +242,7 @@ class Clock {
     lv_obj_set_pos(date_, right_ ? w - pad - dw : pad, pad + th);
     lv_obj_set_size(shade_, w, h);
     lv_obj_set_pos(shade_, right_ ? width_ - edge - w : edge, top_ ? edge : height_ - edge - h);
-    lv_obj_remove_flag(shade_, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(shade_, false);
   }
 
  private:

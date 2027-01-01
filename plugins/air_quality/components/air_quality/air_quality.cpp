@@ -279,9 +279,8 @@ static int lh(Font f) { return ui::line_height(f); }
 
 static void show(lv_obj_t *o, bool on) {
   if (!o) return;
-  if (on == !lv_obj_has_flag(o, LV_OBJ_FLAG_HIDDEN)) return;
-  if (on) lv_obj_remove_flag(o, LV_OBJ_FLAG_HIDDEN);
-  else lv_obj_add_flag(o, LV_OBJ_FLAG_HIDDEN);
+  if (on == !lv_obj_is_hidden(o)) return;
+  lv_obj_set_hidden(o, !on);
 }
 static void fill(lv_obj_t *o, lv_color_t c) {
   if (o && !lv_color_eq(lv_obj_get_style_bg_color(o, LV_PART_MAIN), c)) lv_obj_set_style_bg_color(o, c, 0);
@@ -390,7 +389,7 @@ struct Hero {
     for (int i = 0; i < n; ++i) {
       lv_obj_t *a = arc[i] = lv_arc_create(parent);
       lv_obj_remove_style_all(a);
-      lv_obj_remove_flag(a, LV_OBJ_FLAG_CLICKABLE);
+      lv_obj_set_clickable(a, false);
       lv_obj_set_style_arc_opa(a, LV_OPA_COVER, LV_PART_MAIN);
       lv_obj_set_style_arc_opa(a, LV_OPA_COVER, LV_PART_INDICATOR);
       lv_obj_set_style_arc_rounded(a, true, LV_PART_MAIN);
@@ -588,7 +587,7 @@ class Face {
 
   // What a tap on the card at (x, y) asks about: a measure, or -1 for nothing.
   int hit(int x, int y) const {
-    if (key_ && !lv_obj_has_flag(key_, LV_OBJ_FLAG_HIDDEN) && x >= key_x_ - g_ && x < key_x_ + key_w_ + g_ && y >= key_y_ - g_ &&
+    if (key_ && !lv_obj_is_hidden(key_) && x >= key_x_ - g_ && x < key_x_ + key_w_ + g_ && y >= key_y_ - g_ &&
         y < key_y_ + key_h_ + g_)
       return air.worst;
     for (int i = 0; i < shown_; ++i)

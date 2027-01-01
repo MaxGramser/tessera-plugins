@@ -36,7 +36,7 @@ class PictureTile : public tessera::Tile {
     lv_obj_set_pos(label_, 0, place_ ? c.height - ui::line_height(Font::BODY) : (c.height - ui::line_height(Font::BODY)) / 2);
     if (!place_) lv_obj_set_style_text_align(label_, LV_TEXT_ALIGN_CENTER, 0);
     ui::set_text(label_, place_ ? (named() ? roomy::plain(name_) : "") : plugin_->text("no_picture"));
-    if (place_ && !named()) lv_obj_add_flag(label_, LV_OBJ_FLAG_HIDDEN);
+    if (place_ && !named()) lv_obj_set_hidden(label_, true);
   }
 
   void on_state(JsonObjectConst data) override {
@@ -53,8 +53,7 @@ class PictureTile : public tessera::Tile {
     lv_obj_set_y(label_, missing_ ? (height_ - ui::line_height(Font::BODY)) / 2 : height_ - ui::line_height(Font::BODY));
     ui::set_text(label_, missing_ ? plugin_->text("no_picture") : (named() ? roomy::plain(name_) : ""));
     // Nothing over a live camera's picture, not even an empty label: it would stop the stream.
-    if (missing_ || named()) lv_obj_remove_flag(label_, LV_OBJ_FLAG_HIDDEN);
-    else lv_obj_add_flag(label_, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(label_, !(missing_ || named()));
     on_theme();
   }
 

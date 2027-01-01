@@ -93,9 +93,8 @@ static const char *name_of(const Plane &q) { return *q.flight ? q.flight : *q.re
 
 static int lh(Font f) { return ui::line_height(f); }
 static void show(lv_obj_t *o, bool on) {
-  if (!o || on == !lv_obj_has_flag(o, LV_OBJ_FLAG_HIDDEN)) return;
-  if (on) lv_obj_remove_flag(o, LV_OBJ_FLAG_HIDDEN);
-  else lv_obj_add_flag(o, LV_OBJ_FLAG_HIDDEN);
+  if (!o || on == !lv_obj_is_hidden(o)) return;
+  lv_obj_set_hidden(o, !on);
 }
 static void box(lv_obj_t *o, int x, int y, int w, int h) {
   if (!o) return;

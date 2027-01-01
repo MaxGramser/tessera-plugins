@@ -459,7 +459,7 @@ tap (a tap on another spot is not). `tessera::tap_point()` says where the finger
 top left of `c.parent`), so a list knows its row: switch the entity of that row with `tessera::action`. The back key in
 the top bar is `on_back`, never `on_tap`. The objects `tessera::ui` makes take no taps, so a tap on a label or a block
 reaches the card; an LVGL object of your own takes the tap itself when it is clickable (`lv_obj_create` makes it so:
-`lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICKABLE)`), and an LVGL slider on the card keeps its drags. The card may close
+`lv_obj_set_clickable(obj, false)`), and an LVGL slider on the card keeps its drags. The card may close
 itself or open another from `on_tap`, as from any of its calls.
 
 **Keys in the top bar** (0.40): `tessera::set_bar_key(place, icon, tone)` puts a round key at the right of the open card's

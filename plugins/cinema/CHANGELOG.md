@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 - 2027-01-01
+
+- Builds without the warnings of an older way to call LVGL. Nothing on the screen changes. Needs Tessera 0.4.114 or
+  newer.
+
 ## 0.2.0
 - The posters' places have no block of their own while a poster comes (plugin API 0.17), so no long grey bars stand in
   the flow when the screen lets a page's pictures go and fetches them again. Needs a screen with plugin API 0.17.

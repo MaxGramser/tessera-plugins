@@ -103,8 +103,7 @@ struct Vinyl {
   }
   void place(int x, int y) const { lv_obj_set_pos(body, x, y); }
   void show(bool on) const {
-    if (on) lv_obj_remove_flag(body, LV_OBJ_FLAG_HIDDEN);
-    else lv_obj_add_flag(body, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(body, !on);
   }
   // The colours, again with every change of the look.
   void paint(const Release &r) const {
@@ -121,8 +120,8 @@ struct Vinyl {
  private:
   static lv_obj_t *round(lv_obj_t *parent, theme::Role fill, int d) {
     lv_obj_t *o = ui::block(parent, fill);
-    lv_obj_remove_flag(o, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_remove_flag(o, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_clickable(o, false);
+    lv_obj_set_scrollable(o, false);
     lv_obj_set_style_pad_all(o, 0, 0);
     lv_obj_set_size(o, d, d);
     lv_obj_set_style_radius(o, LV_RADIUS_CIRCLE, 0);
@@ -404,13 +403,13 @@ class ReleasesTile : public tessera::Tile {
     }
     badge_ = ui::block(parent, theme::CAMERA_PAGE);
     lv_obj_set_style_bg_opa(badge_, LV_OPA_80, 0);
-    lv_obj_remove_flag(badge_, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_remove_flag(badge_, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_clickable(badge_, false);
+    lv_obj_set_scrollable(badge_, false);
     lv_obj_set_style_pad_all(badge_, 0, 0);
     badge_dot_ = ui::block(badge_, theme::INK);
-    lv_obj_remove_flag(badge_dot_, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_set_clickable(badge_dot_, false);
     badge_text_ = ui::label(badge_, Font::BODY, theme::CAMERA_INK);
-    lv_obj_add_flag(badge_, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(badge_, true);
   }
 
   void badge(const Release *r) {
@@ -434,7 +433,7 @@ class ReleasesTile : public tessera::Tile {
                ui::px(7) * 2 + ui::px(8) + ui::px(5) + ui::text_width(words, Font::TITLE) <= across * 2 / 3;
     const Font font = big ? Font::TITLE : Font::BODY;
     if (words.empty() || !ui::covers(words, font)) {
-      lv_obj_add_flag(badge_, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_hidden(badge_, true);
       return;
     }
     ui::set_font(badge_text_, font);
@@ -454,7 +453,7 @@ class ReleasesTile : public tessera::Tile {
     lv_obj_set_pos(badge_text_, pad + dot + space, (h - ui::line_height(font)) / 2);
     lv_obj_set_width(badge_text_, tw);
     ui::set_text(badge_text_, words);
-    lv_obj_remove_flag(badge_, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(badge_, false);
   }
 
   // One column, two rows or more: the cover as wide as the card, how new it is on it, its title and words under it.
@@ -509,8 +508,7 @@ class ReleasesTile : public tessera::Tile {
                                : slot.offset < 0 ? tessera::Turn::RIGHT : tessera::Turn::LEFT;
       if (slot.place) {
         ui::set_picture(slot.place, there ? cover_url(releases_[i]) : "", tessera::Fit::COVER, turn, flow);
-        if (there) lv_obj_remove_flag(slot.place, LV_OBJ_FLAG_HIDDEN);
-        else lv_obj_add_flag(slot.place, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(slot.place, !there);
       } else if (slot.vinyl.body) {
         if (there) slot.vinyl.paint(releases_[i]);
         slot.vinyl.show(there);
@@ -619,8 +617,8 @@ class ReleaseCard : public tessera::Card {
     lv_obj_set_pos(artist_, x0_, y);
     // The key, as wide as its words, a finger high at least.
     key_ = ui::block(c.parent, theme::ACCENT);
-    lv_obj_remove_flag(key_, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_remove_flag(key_, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_clickable(key_, false);
+    lv_obj_set_scrollable(key_, false);
     lv_obj_set_style_pad_all(key_, 0, 0);
     lv_obj_set_style_radius(key_, key_h_ / 2, 0);
     key_icon_ = ui::label(key_, Font::ICON_SMALL, theme::ON_ACCENT);
@@ -722,8 +720,7 @@ class ReleaseCard : public tessera::Card {
     lv_obj_set_width(key_text_, tw);
     lv_obj_set_pos(key_text_, inner + icon_w + space, (key_h_ - ui::line_height(Font::BODY_LARGE)) / 2);
     ui::set_text(key_text_, words);
-    if (player_.empty()) lv_obj_add_flag(key_, LV_OBJ_FLAG_HIDDEN);
-    else lv_obj_remove_flag(key_, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(key_, player_.empty());
     // The key's colour says it too: green while it plays, amber when Home Assistant was not reached.
     ui::set_fill(key_, now ? tessera::Tone::GOOD : sent_ == Sent::FAILED ? tessera::Tone::BUSY : tessera::Tone::NORMAL,
                  theme::ACCENT);

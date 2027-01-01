@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 1.0.8 - 2027-01-01
+
+- Bouwt zonder de waarschuwingen van een oudere manier om LVGL aan te roepen. Op het scherm verandert niets. Vraagt
+  Tessera 0.4.114 of nieuwer.
+
 ## 1.0.7 - 2026-10-11
 - In de donkere modus is "Morgen" of "Over 3 dagen" op de tegel weer leesbaar, ook na wisselen tussen licht en donker. Op de meeste schermen bleef het donker op een donkere tegel.
 

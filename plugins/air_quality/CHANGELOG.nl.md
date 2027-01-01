@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 - 2027-01-01
+
+- Bouwt zonder de waarschuwingen van een oudere manier om LVGL aan te roepen. Op het scherm verandert niets. Vraagt
+  Tessera 0.4.114 of nieuwer.
+
 ## 0.3.0 - 2026-12-12
 
 - Radon heeft een tweede eigen grens: **Radon slecht vanaf**, naast **Radon goed tot**. Waar slecht begint verschilt

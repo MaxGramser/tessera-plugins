@@ -26,8 +26,8 @@ class Bathroom : public tessera::Tile {
     // The line under the word stands on the drawing; a ground of its own in the same colour says what it is read on.
     ground_ = lv_obj_create(c.parent);
     lv_obj_remove_style_all(ground_);
-    lv_obj_remove_flag(ground_, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_remove_flag(ground_, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_clickable(ground_, false);
+    lv_obj_set_scrollable(ground_, false);
     lv_obj_set_style_bg_opa(ground_, LV_OPA_COVER, 0);
     line_ = ui::label(ground_, Font::BODY);
     build();

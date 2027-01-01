@@ -87,7 +87,7 @@ class FlipSaver : public tessera::Saver {
     }
     if (dot_blinks_)
       for (lv_obj_t *d : dots_)
-        if (d) lv_obj_add_flag(d, LV_OBJ_FLAG_HIDDEN);
+        if (d) lv_obj_set_hidden(d, true);
 
     // AM or PM on a 12-hour screen, small at the foot of the last card, outside it.
     suffix_ = ui::label(c.parent, Font::BODY, night_ ? theme::BEDSIDE : theme::MUTED);
@@ -97,8 +97,8 @@ class FlipSaver : public tessera::Saver {
     date_ = ui::label(c.parent, row_font_, theme::INK_SOFT);
     temperature_ = ui::label(c.parent, row_font_, theme::MUTED);
     if (!show_date_) {
-      lv_obj_add_flag(date_, LV_OBJ_FLAG_HIDDEN);
-      lv_obj_add_flag(temperature_, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_hidden(date_, true);
+      lv_obj_set_hidden(temperature_, true);
     }
   }
 
@@ -131,9 +131,8 @@ class FlipSaver : public tessera::Saver {
     if (dot_blinks_) {
       const bool on = still || epoch % 2 == 0 || !seconds_apart;
       for (lv_obj_t *d : dots_)
-        if (d && on == lv_obj_has_flag(d, LV_OBJ_FLAG_HIDDEN)) {
-          if (on) lv_obj_remove_flag(d, LV_OBJ_FLAG_HIDDEN);
-          else lv_obj_add_flag(d, LV_OBJ_FLAG_HIDDEN);
+        if (d && on == lv_obj_is_hidden(d)) {
+          lv_obj_set_hidden(d, !on);
         }
     }
     // The seconds card turns whole each second; on a still glass it stays empty.

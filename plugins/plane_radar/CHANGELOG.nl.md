@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.3 - 2027-01-01
+
+- Bouwt zonder de waarschuwingen van een oudere manier om LVGL aan te roepen. Op het scherm verandert niets.
+
 ## 0.5.1 - 2026-12-29
 
 - De radar zit niet meer halverwege de dag zonder vliegtuigen. De gratis dienst erachter, adsb.lol, staat nu 500 vragen per dag per huis toe, en die gingen op doordat de radar elke 30 seconden vroeg, ook als niemand keek. Hij vraagt nu alleen als hij in beeld is op een scherm dat wakker is: eerst elke minuut, en elke drie minuten als hij tien minuten in beeld is. Daartussen vliegt elk toestel verder langs zijn koers, zoals voorheen.

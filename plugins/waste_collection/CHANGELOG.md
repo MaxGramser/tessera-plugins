@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.8 - 2027-01-01
+
+- Builds without the warnings of an older way to call LVGL. Nothing on the screen changes. Needs Tessera 0.4.114 or
+  newer.
+
 ## 1.0.7 - 2026-10-11
 - In Dark mode the tile's "Tomorrow" or "In 3 days" is readable again, also after switching between light and dark. On most screens it stayed dark on a dark tile.
 

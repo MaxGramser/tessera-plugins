@@ -141,8 +141,7 @@ class BigClock {
  private:
   static int lh(tessera::Font f) { return tessera::ui::line_height(f); }
   static void hide(lv_obj_t *part, bool hidden) {
-    if (hidden) lv_obj_add_flag(part, LV_OBJ_FLAG_HIDDEN);
-    else lv_obj_remove_flag(part, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(part, hidden);
   }
   // Where a digit's ink starts and ends below the top of its line (the glyph of "0").
   static int digit_top(const lv_font_t *f) {
@@ -168,7 +167,7 @@ class AssistFace {
     w_ = width, h_ = height;
     ring_ = lv_arc_create(parent);
     lv_obj_remove_style_all(ring_);
-    lv_obj_remove_flag(ring_, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_set_clickable(ring_, false);
     lv_obj_set_style_arc_opa(ring_, LV_OPA_COVER, LV_PART_MAIN);
     lv_obj_set_style_arc_opa(ring_, LV_OPA_COVER, LV_PART_INDICATOR);
     lv_obj_set_style_arc_rounded(ring_, true, LV_PART_MAIN);
@@ -222,8 +221,7 @@ class AssistFace {
   };
 
   static void hide(lv_obj_t *part, bool hidden) {
-    if (hidden) lv_obj_add_flag(part, LV_OBJ_FLAG_HIDDEN);
-    else lv_obj_remove_flag(part, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(part, hidden);
   }
   static void box(lv_obj_t *part, int x, int y, int w, int h) {
     lv_obj_set_pos(part, x, y);

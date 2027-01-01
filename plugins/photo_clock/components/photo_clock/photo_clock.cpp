@@ -26,7 +26,7 @@ class PhotoSaver : public tessera::Saver {
     // The shade, made after the photo so it lies over it, and the two lines in it.
     shade_ = ui::block(c.parent, theme::CAMERA_PAGE);
     lv_obj_set_style_bg_opa(shade_, LV_OPA_50, 0);
-    lv_obj_add_flag(shade_, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(shade_, true);
     time_ = ui::label(shade_, Font::HEADLINE, theme::INK);
     date_ = ui::label(shade_, Font::BODY, theme::INK_SOFT);
   }
@@ -50,7 +50,7 @@ class PhotoSaver : public tessera::Saver {
     lv_obj_set_pos(date_, right_ ? w - pad - dw : pad, pad + th);
     lv_obj_set_size(shade_, w, h);
     lv_obj_set_pos(shade_, right_ ? width_ - m - w : m, top_ ? m : height_ - m - h);
-    lv_obj_remove_flag(shade_, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(shade_, false);
   }
 
  private:

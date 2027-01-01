@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.3 - 2027-01-01
+
+- Builds without the warnings of an older way to call LVGL. Nothing on the screen changes.
+
 ## 0.5.2 - 2026-12-29
 
 - On a 2.8-inch screen the radar over the whole page keeps the card that says what flies over you, also with the even margins plugins get from Tessera's next version on.

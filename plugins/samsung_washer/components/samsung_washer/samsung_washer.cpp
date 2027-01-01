@@ -22,9 +22,8 @@ static void box(lv_obj_t *o, int x, int y, int w, int h) {
   lv_obj_set_size(o, std::max(1, w), std::max(1, h));
 }
 static void show(lv_obj_t *o, bool on) {
-  if (!o || on == !lv_obj_has_flag(o, LV_OBJ_FLAG_HIDDEN)) return;
-  if (on) lv_obj_remove_flag(o, LV_OBJ_FLAG_HIDDEN);
-  else lv_obj_add_flag(o, LV_OBJ_FLAG_HIDDEN);
+  if (!o || on == !lv_obj_is_hidden(o)) return;
+  lv_obj_set_hidden(o, !on);
 }
 static void ink(lv_obj_t *l, lv_color_t c) {
   if (l && !lv_color_eq(lv_obj_get_style_text_color(l, LV_PART_MAIN), c)) lv_obj_set_style_text_color(l, c, 0);
@@ -490,7 +489,7 @@ struct EmptiedKey {
   bool hit() const {
     const auto at = tessera::tap_point();
     const int g = ui::px(8);
-    return !lv_obj_has_flag(key, LV_OBJ_FLAG_HIDDEN) && at.x >= x - g && at.x <= x + w + g && at.y >= y - g && at.y <= y + h + g;
+    return !lv_obj_is_hidden(key) && at.x >= x - g && at.x <= x + w + g && at.y >= y - g && at.y <= y + h + g;
   }
 };
 
@@ -507,8 +506,8 @@ class WasherCard : public tessera::Card {
     box(panel_, 0, 0, c.width, h);
     lv_obj_t *room = lv_obj_create(panel_);
     lv_obj_remove_style_all(room);
-    lv_obj_remove_flag(room, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_remove_flag(room, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_clickable(room, false);
+    lv_obj_set_scrollable(room, false);
     box(room, pad, pad, c.width - 2 * pad, h - 2 * pad);
     face_.make(room, view_.plugin, "", c.width - 2 * pad, h - 2 * pad, Place::CARD);
     row_.make(c.parent, view_.plugin, 0, h + gap, c.width, row_h);
@@ -560,8 +559,8 @@ class WasherPopup : public tessera::Popup {
     const int h = std::min(most, c.width >= ui::px(large ? 360 : 200) ? c.width * 45 / 100 : c.width);
     lv_obj_t *room = lv_obj_create(c.parent);
     lv_obj_remove_style_all(room);
-    lv_obj_remove_flag(room, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_remove_flag(room, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_clickable(room, false);
+    lv_obj_set_scrollable(room, false);
     box(room, 0, top, c.width, h);
     face_.make(room, view_.plugin, "", c.width, h, Place::POPUP);
     key_.make(c.parent, view_.plugin, c.width, top + h + g);

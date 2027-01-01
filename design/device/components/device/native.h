@@ -71,7 +71,7 @@ class Native {
     fill_ = round(OWN);
     knob_ = ui::block(room_, theme::KNOB);
     lv_obj_set_style_radius(knob_, 2, 0);
-    lv_obj_add_flag(track_, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_set_clickable(track_, true);
     ui::takes_drag(track_, tessera::Drags::ACROSS);
     value_ = ui::label(room_, Font::BODY);
   }

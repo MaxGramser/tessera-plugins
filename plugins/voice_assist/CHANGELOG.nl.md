@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.6.1 - 2027-01-01
+
+- Bouwt zonder de waarschuwingen van een oudere manier om LVGL aan te roepen. Op het scherm verandert niets. Vraagt
+  Tessera 0.4.114 of nieuwer.
+
 ## 0.6.0 - 2026-12-07
 - Een nieuwe Assistent-tegel. Terwijl een timer loopt, toont hij een ring die leegloopt naarmate de tijd verstrijkt, met de resterende tijd in grote cijfers erin en ernaast de naam van de timer en wanneer hij klaar is. Andere timers staan in rijen ernaast of eronder, elk met de resterende tijd en een balk; op een kleine tegel telt een badge ze.
 - In rust zegt de tegel hoe je iets vraagt, met een microfoon in een lichtblauwe schijf. Tijdens een vraag is de schijf blauw zolang hij luistert en antwoordt en amber zolang hij nadenkt, met ernaast wat hij hoorde of het antwoord. Een timer die afliep maakt de hele tegel blauw, met een bel en hoe je hem stopt.

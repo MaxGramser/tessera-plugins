@@ -133,7 +133,7 @@ class FilmsTile : public tessera::Tile {
         int nearest = SIDE + 1;
         for (const auto &slot : slots_) {
           const int far = slot.offset < 0 ? -slot.offset : slot.offset;
-          if (!slot.place || lv_obj_has_flag(slot.place, LV_OBJ_FLAG_HIDDEN) || far >= nearest) continue;
+          if (!slot.place || lv_obj_is_hidden(slot.place) || far >= nearest) continue;
           if (p.x >= slot.x && p.x < slot.x + slot.w) {
             nearest = far;
             by = slot.offset ? slot.offset : 1;
@@ -264,13 +264,13 @@ class FilmsTile : public tessera::Tile {
   void make_badge(lv_obj_t *parent) {
     badge_ = ui::block(parent, theme::CAMERA_PAGE);
     lv_obj_set_style_bg_opa(badge_, LV_OPA_70, 0);
-    lv_obj_remove_flag(badge_, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_remove_flag(badge_, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_clickable(badge_, false);
+    lv_obj_set_scrollable(badge_, false);
     lv_obj_set_style_pad_all(badge_, 0, 0);
     badge_dot_ = ui::block(badge_, theme::INK);
-    lv_obj_remove_flag(badge_dot_, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_set_clickable(badge_dot_, false);
     badge_text_ = ui::label(badge_, badge_font(), theme::CAMERA_INK);
-    lv_obj_add_flag(badge_, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(badge_, true);
   }
   Font badge_font() const { return mode_ == Mode::FLOW ? Font::TITLE : Font::BODY; }
 
@@ -278,7 +278,7 @@ class FilmsTile : public tessera::Tile {
   void badge(const Film *f) {
     if (!badge_) return;
     if (!f || !f->rated()) {
-      lv_obj_add_flag(badge_, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_hidden(badge_, true);
       return;
     }
     char r[8];
@@ -300,7 +300,7 @@ class FilmsTile : public tessera::Tile {
     lv_obj_set_pos(badge_text_, pad + dot + space, (h - ui::line_height(font)) / 2);
     lv_obj_set_width(badge_text_, ui::text_width(r, font) + 1);
     ui::set_text(badge_text_, r);
-    lv_obj_remove_flag(badge_, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(badge_, false);
   }
 
   // Without pictures, two rows or more: as many films as fit, each its title with its rating (or day) at the right.
@@ -406,8 +406,7 @@ class FilmsTile : public tessera::Tile {
       const tessera::Turn turn = !flow || !slot.offset ? tessera::Turn::NONE
                                : slot.offset < 0 ? tessera::Turn::RIGHT : tessera::Turn::LEFT;
       ui::set_picture(slot.place, url, tessera::Fit::COVER, turn, flow);
-      if (there) lv_obj_remove_flag(slot.place, LV_OBJ_FLAG_HIDDEN);
-      else lv_obj_add_flag(slot.place, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_hidden(slot.place, !there);
     }
     texts();
   }

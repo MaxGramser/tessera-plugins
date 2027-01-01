@@ -37,15 +37,15 @@ struct Machine {
   void make(lv_obj_t *parent) {
     obj = lv_obj_create(parent);
     lv_obj_remove_style_all(obj);
-    lv_obj_remove_flag(obj, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_clickable(obj, false);
+    lv_obj_set_scrollable(obj, false);
     lv_obj_add_event_cb(obj, [](lv_event_t *e) { static_cast<Machine *>(lv_event_get_user_data(e))->draw(e); },
                         LV_EVENT_DRAW_MAIN, this);
     door_ = lv_obj_create(obj);
     lv_obj_remove_style_all(door_);
-    lv_obj_remove_flag(door_, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_remove_flag(door_, LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_add_flag(door_, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_clickable(door_, false);
+    lv_obj_set_scrollable(door_, false);
+    lv_obj_set_hidden(door_, true);
     lv_obj_add_event_cb(door_, [](lv_event_t *e) { static_cast<Machine *>(lv_event_get_user_data(e))->show_door(e); },
                         LV_EVENT_DRAW_MAIN, this);
     lv_obj_add_event_cb(door_, [](lv_event_t *e) { static_cast<Machine *>(lv_event_get_user_data(e))->covers(e); },
@@ -122,7 +122,7 @@ struct Machine {
   // The drum stands: the machine draws its door itself again, and the picture's memory goes.
   void stop() {
     if (pixels_.empty()) return;
-    lv_obj_add_flag(door_, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(door_, true);
     tessera::List<uint16_t>().swap(pixels_);
     tessera::List<float>().swap(line_);
     side_ = 0;
@@ -160,7 +160,7 @@ struct Machine {
       image_.data = reinterpret_cast<const uint8_t *>(pixels_.data());
       lv_obj_set_pos(door_, x, y);
       lv_obj_set_size(door_, side, side);
-      lv_obj_remove_flag(door_, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_set_hidden(door_, false);
     }
     inner_ = {d.x - x, d.y - y, d.r};
     Picture picture(pixels_.data(), side, side);
