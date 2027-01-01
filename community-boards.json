@@ -1,9 +1,58 @@
 {
  "format": 1,
- "generated": "2027-01-01T13:26:41Z",
+ "generated": "2027-01-01T13:35:52Z",
  "tessera": "0.4.140",
  "blocked": [],
  "boards": [
+  {
+   "id": "crowpanel5p4",
+   "repo": "https://github.com/mjcumming/tessera-board-crowpanel5p4",
+   "repo_id": 1519824494,
+   "path": ".",
+   "maintainer": "mjcumming",
+   "photo": "photo.jpg",
+   "release": {
+    "version": "0.1",
+    "sha": "cc643079e126a31ab52ec8313c973bedcd6c5331",
+    "date": "2026-12-31",
+    "tag": "v0.1"
+   },
+   "about": {
+    "name": "CrowPanel",
+    "model": "Advanced 5 inch ESP32-P4 (DHE04005D)",
+    "works": [
+     "Picture, standing up and lying down",
+     "Touch, in all four corners",
+     "Backlight that dims, standby, and waking by touch",
+     "The BOOT key as the standby key",
+     "Wi-Fi through the ESP32-C6, back after a restart, and updates over Wi-Fi",
+     "Album covers"
+    ],
+    "does_not_work": [
+     "SD card, battery reading, camera port and radio socket: this board file does not set them up"
+    ],
+    "not_tested": [
+     "Swiping between pages",
+     "The board's own speakers and microphone",
+     "Live camera pictures",
+     "A run of days"
+    ]
+   },
+   "chip": "ESP32-P4",
+   "touch": "GT911",
+   "glass": {
+    "width": 800,
+    "height": 480,
+    "columns": 3,
+    "rows": 3,
+    "inch": 5.0
+   },
+   "changelog": "## 0.1\n\n- The first version: picture, touch, a backlight that dims, the BOOT key as the standby key, and Wi-Fi.\n- Tried standing up and lying down.\n- The speakers and the microphone are wired in but were never tried.\n",
+   "built": {
+    "tessera": "0.4.140",
+    "at": "2027-01-01T13:35:52Z"
+   }
+  },
   {
    "id": "cyd35r",
    "repo": "https://github.com/emmpunkt/tessera-board-cyd35r",
@@ -153,6 +202,11 @@
   }
  ],
  "claims": {
+  "crowpanel5p4": {
+   "repo": "https://github.com/mjcumming/tessera-board-crowpanel5p4",
+   "repo_id": 1519824494,
+   "path": "."
+  },
   "cyd35r": {
    "repo": "https://github.com/emmpunkt/tessera-board-cyd35r",
    "repo_id": 1519679182,
