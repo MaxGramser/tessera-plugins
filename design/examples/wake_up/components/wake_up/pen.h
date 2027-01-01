@@ -365,6 +365,18 @@ class BigWord : public Drawing {
   // a word that stands on its side and reads upwards, along an edge. From the outlines, so a board without PSRAM and a letter
   // they do not have keep the plain word: look at the CYD too.
   void cut(float narrow, bool upwards = false) { narrow_ = narrow, upwards_ = upwards; }
+  // A number that counts stands in cells: in this shape ("88:88") every 8 is a cell as wide as the widest digit, and the room it
+  // takes is the shape's whatever it says, so neither its digits nor what stands beside it moves. fit() the shape, then say().
+  void cells(const std::string &shape) { shape_.assign(shape.data(), shape.size()); }
+  // Another number of the same shape in the same place. False when there was no memory to draw it: fit() again.
+  bool say(const std::string &line) {
+    if (line == line_.c_str()) return true;
+    line_.assign(line.data(), line.size());
+    if (is_label_) return ui::set_text(label_, line), true;
+    if (!drawn(scale_)) return false;
+    again();
+    return true;
+  }
   // Make the thing's own mask first: the word takes what is left, and is the screen's own letters where that is too little.
   // As large as it goes in this room; what is seen of it is width() by height(). `most`: its capitals no higher than this.
   void fit(const std::string &line, int w, int h, int most = 10000) {
@@ -462,11 +474,13 @@ class BigWord : public Drawing {
     w_ = std::max(1, int(std::ceil((x2_ - x1_) * scale)));
     h_ = std::max(1, int(std::ceil((y2_ - y1_) * scale)));
     tail_ = std::max(0, int(std::lround(y2_ * scale)));
-    bool drawn;
-    if constexpr (OUTLINES) drawn = cut_ ? outline(scale) : enlarge(scale);
-    else drawn = enlarge(scale);
-    if (!drawn) return plain(line, w, h);  // no room for it now: the screen's own letters, never a restart
+    scale_ = scale;
+    if (!drawn(scale)) return plain(line, w, h);  // no room for it now: the screen's own letters, never a restart
     again();
+  }
+  bool drawn(float scale) {
+    if constexpr (OUTLINES) if (cut_) return outline(scale);
+    return enlarge(scale);
   }
   void plain(const std::string &line, int w, int h) {
     mask_.drop();
@@ -498,7 +512,7 @@ class BigWord : public Drawing {
       next = lv_text_encoded_next(line_.c_str(), &at);  // for the room between the two
       lv_font_glyph_dsc_t g{};
       if (!lv_font_get_glyph_dsc(face, &g, letter, next)) continue;
-      if (first) x = -g.ofs_x;  // it starts at its first letter's ink
+      if (first && shape_.empty()) x = -g.ofs_x;  // it starts at its first letter's ink, in cells at its cell
       first = false;
       each(g, x + g.ofs_x, -g.ofs_y - g.box_h);
       x += g.adv_w;
@@ -506,6 +520,21 @@ class BigWord : public Drawing {
   }
   void measure() {
     x1_ = y1_ = 1e6f, x2_ = y2_ = -1e6f;
+    if (shape_.empty()) {
+      bounds();
+    } else {  // the room every digit has in every cell
+      const tessera::Text line = line_;
+      for (char digit = '0'; digit <= '9'; ++digit) {
+        line_ = shape_;
+        std::replace(line_.begin(), line_.end(), '8', digit);
+        bounds();
+      }
+      line_ = line;
+      lead_ = int(x1_);
+    }
+    if (x2_ <= x1_ || y2_ <= y1_) x1_ = y1_ = 0, x2_ = y2_ = 1;
+  }
+  void bounds() {
     bool first = true;
     if constexpr (OUTLINES) if (cut_) return strokes([&](float ax, float ay, float bx, float by) {
         x1_ = std::min({x1_, ax, bx}), y1_ = std::min({y1_, ay, by}), x2_ = std::max({x2_, ax, bx}), y2_ = std::max({y2_, ay, by});
@@ -517,7 +546,6 @@ class BigWord : public Drawing {
       x1_ = std::min<float>(x1_, x), y1_ = std::min<float>(y1_, y);
       x2_ = std::max<float>(x2_, x + g.box_w), y2_ = std::max<float>(y2_, y + g.box_h);
     });
-    if (x2_ <= x1_ || y2_ <= y1_) x1_ = y1_ = 0, x2_ = y2_ = 1;
   }
   static const letters::Letter *find(const letters::Face &cut, uint32_t code) {
     const letters::Letter *end = cut.letters + cut.count;
@@ -549,7 +577,7 @@ class BigWord : public Drawing {
     while (uint32_t code = lv_text_encoded_next(line_.c_str(), &at)) {
       const letters::Letter *letter = find(*cut_, code);
       if (!letter) continue;
-      if (cut_ == &letters::WORD) x += closer(before, code);
+      if (cut_ == &letters::WORD && shape_.empty()) x += closer(before, code);
       before = code;
       for (int p = 0; p < letter->parts; ++p) {
         const letters::Part &part = cut_->parts[letter->part + p];
@@ -755,11 +783,11 @@ class BigWord : public Drawing {
   bool tinted_ = false, is_label_ = false, whole_ = true, upwards_ = false, among_words_ = false;
   float narrow_ = 1;
   Hue top_ = Hue::INK, foot_ = Hue::INK;
-  tessera::Text line_;
+  tessera::Text line_, shape_;
   const letters::Face *cut_ = nullptr;  // the outlines it is drawn from, when it is
   Font face_ = Font::VALUE;
   int w_ = 0, h_ = 0, tail_ = 0, lead_ = 0, cap_ = 0, most_ = 10000;
-  float x1_ = 0, y1_ = 0, x2_ = 0, y2_ = 0;
+  float x1_ = 0, y1_ = 0, x2_ = 0, y2_ = 0, scale_ = 1;
   Mask mask_;
 };
 

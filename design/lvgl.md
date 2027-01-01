@@ -8,7 +8,7 @@ draw something of your own.
 | Labels placed by their box: uneven air over and under | `ui::put`: by the top of the capitals and their foot |
 | A number and its unit in one font | `ui::value`: the unit smaller, quieter, on the same foot or at the top |
 | A large number a little further in than the name over it, its unit floating off | A digit has air at both sides, up to 10 px at the largest step. `ui::value` takes it off, sets the unit at the right gap and brings the digits of "11" together; a `ui::label` of digits does none of it. Measure with `ui::value_width` |
-| Numbers that jump when a digit changes | Their right edge fixed: `ui::put(part, w_ - ui::text_width(text, font), y)`; the digits of Tessera's fonts are equally wide |
+| Numbers that jump when a digit changes | Their right edge fixed: `ui::put(part, w_ - ui::text_width(text, font), y)`; the digits of Tessera's fonts are equally wide. Larger than a font: `BigWord` in cells, `cells("88:88")`, `fit("88:88", ...)`, then `say("9:41")`, and what stands beside it is placed by that room, never by what the number says now |
 | `lv_chart` with its grid, its ticks and its dots | `ui::graph`, `ui::bars` |
 | A line of `lv_line` with beads at its joints | `ui::graph`, one mask, soft edges |
 | `lv_bar` in its default blue, with a border | `ui::level` |

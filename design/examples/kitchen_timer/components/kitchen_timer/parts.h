@@ -21,7 +21,8 @@ inline Font fitting(const std::string &words, int width, int cap) {
   return Font::BODY;
 }
 
-// "23:10". The minutes and the seconds are apart, so the colon stands still and only what changes is drawn again.
+// "23:10". The minutes and the seconds are apart, so only what changes is drawn again. Each digit stands in a cell of one width,
+// so nothing moves but the digit itself; only from 10 to 9 minutes the number takes less room.
 class Digits {
  public:
   void make(lv_obj_t *parent, int width, int cap) {
@@ -29,6 +30,7 @@ class Digits {
     for (auto *&d : dot_) d = ui::block(parent, theme::INK), lv_obj_set_style_radius(d, LV_RADIUS_CIRCLE, 0);
     // How large it may be, by the widest it gets.
     cap_ = cap;
+    number_[1].cells("88");
     for (int i = 0; i < 2; ++i) {
       number_[1].fit("00", width, cap * 2, cap_);
       wide_ = number_[1].width(), cap_ = number_[1].cap();
@@ -51,6 +53,10 @@ class Digits {
       value_[i] = value[i];
       char text[8];
       snprintf(text, sizeof text, i ? "%02d" : "%d", value[i]);
+      const size_t count = strlen(text);
+      if (count == digits_[i] && number_[i].say(text)) continue;
+      digits_[i] = count;
+      number_[i].cells(std::string(count, '8'));
       number_[i].fit(text, 1000, cap_ * 2, cap_);
     }
     if (centred) x -= width() / 2;
@@ -67,6 +73,7 @@ class Digits {
   BigWord number_[2];
   lv_obj_t *dot_[2]{};
   int value_[2] = {-1, -1}, cap_ = 0, wide_ = 0;
+  size_t digits_[2] = {0, 0};
 };
 
 // A key and where a finger finds it.

@@ -88,7 +88,7 @@ anything yourself: they are smooth, they know both looks, and they take any card
 |---|---|
 | `ui::value(parent, font)`, `ui::set_value(v, "21.4", "\u00b0C")` | The hero when it is a number: the unit small and quiet on its foot, a currency before it. Its box is exactly the digits |
 | `ui::fit(text, width, height, unit)` | The largest font the hero fits in |
-| `BigWord` in `recipes/components/recipes/pen.h` (copy it and `letters.h`) | A hero larger than the screen's largest font: on a page and on a 10-inch tile it nearly always is, and a word has no font over `Font::VALUE` at all |
+| `BigWord` in `recipes/components/recipes/pen.h` (copy it and `letters.h`) | A hero larger than the screen's largest font: on a page and on a 10-inch tile it nearly always is, and a word has no font over `Font::VALUE` at all. A number that counts stands in `cells("88:88")`, so nothing moves with it |
 | `Headline` in the same `pen.h` | A few words that are the answer ("Open a window", "Time to stand up"): over one to three lines of one size, broken where that leaves them largest |
 | `Key` in `recipes/components/recipes/key.h` (copy it along) | Every key: a word, an icon or both, with air to its ends and the ink that reads on its ground |
 | `Dots` in `recipes/components/recipes/dots.h` (copy it along) | Letters and small pictures of lamps or pixels: a board, a pocket game, a receipt |
