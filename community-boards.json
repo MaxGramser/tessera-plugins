@@ -1,9 +1,63 @@
 {
  "format": 1,
- "generated": "2026-12-31T20:10:14Z",
+ "generated": "2027-01-01T13:13:56Z",
  "tessera": "0.4.140",
  "blocked": [],
- "boards": [],
- "claims": {},
+ "boards": [
+  {
+   "id": "lanbon-l8",
+   "repo": "https://github.com/mrecosse/tessera-board-lanbon-l8",
+   "repo_id": 1515221712,
+   "path": ".",
+   "maintainer": "MrEcosse",
+   "photo": "photo.jpg",
+   "release": {
+    "version": "1.0.1",
+    "sha": "00418e5f4630246ab44b5e873bdca8d04383aac3",
+    "date": "2026-12-31",
+    "tag": "v1.0.1"
+   },
+   "about": {
+    "name": "Lanbon",
+    "model": "L8-HS",
+    "works": [
+     "Picture, standing up and lying down",
+     "Touch across the glass, to the very edges",
+     "Backlight, dimming and a fully dark standby",
+     "Mood light (RGB on GPIO26, 32 and 33)",
+     "The three relays, as switches in Home Assistant",
+     "Pictures (album covers and cameras)",
+     "The 8 MB extras: energy flow, weather chart, clock faces"
+    ],
+    "does_not_work": [
+     "The energy counter: no support yet"
+    ],
+    "not_tested": [
+     "Units with the newer WS2811 mood light"
+    ]
+   },
+   "chip": "ESP32",
+   "touch": "FT63X6",
+   "glass": {
+    "width": 320,
+    "height": 240,
+    "columns": 2,
+    "rows": 3,
+    "inch": 2.8
+   },
+   "changelog": "## 1.0.1\n\n- A photo and this list of changes, for Tessera's Boards page. Nothing changes on the switch.\n\n## 1.0.0\n\n- A board per model, each with its base built in from the first install: the L8-HS's three relays, the L8-HB's boiler\n  relay, the L8-HD's dimmer (EU or AU-US), and the screen alone for the L8-HT.\n- Album covers, camera pictures, the energy flow, the weather chart and every clock face, seen working on L8-HS\n  switches.\n\n## 0.0.2\n\n- The first release: the screen, touch, backlight and mood light, with the relays in the Override YAML.\n",
+   "built": {
+    "tessera": "0.4.140",
+    "at": "2027-01-01T13:13:56Z"
+   }
+  }
+ ],
+ "claims": {
+  "lanbon-l8": {
+   "repo": "https://github.com/mrecosse/tessera-board-lanbon-l8",
+   "repo_id": 1515221712,
+   "path": "."
+  }
+ },
  "tries": {}
 }
