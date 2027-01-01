@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2027-01-01T15:42:06Z",
+ "generated": "2027-01-01T16:22:18Z",
  "plugin_api": "0.40",
  "blocked": [],
  "featured": [
@@ -96,6 +96,11 @@
   "dwd_rain": {
    "repo": "https://github.com/hflocki/tessera-dwd-rain",
    "repo_id": 1425984852,
+   "path": "."
+  },
+  "egg_timer": {
+   "repo": "https://github.com/redmanc35/tessera_eggtimer_plugin",
+   "repo_id": 1519516187,
    "path": "."
   },
   "electricity_price": {
@@ -12417,6 +12422,138 @@
    },
    "changelog": {
     "en": "# Changelog\n\n## 1.2.1\n- A change between the light and the dark look paints the words, the icon and its circle again, so they are not too\n  faint on a screen that keeps its pages.\n\n## 1.2.0\n- A second tile, **Rain (DWD Precipitation)**, for the \"precipitation expected\" binary sensor of the DWD Precipitation\n  integration (with its \"extra state attributes\" option on): the tile reads when the rain starts and stops from its\n  five-minute forecast.\n\n## 1.1.4\n- The README links to the DWD precipitation forecast sensor the tile needs.\n\n## 1.1.3\n- On a small 1 x 1, one line of words and a smaller circle, so nothing lies under the tile's edge.\n\n## 1.1.2\n- The icon sits inside its circle as one part, and an idle circle is lighter, so the grey icon reads in the light look too.\n- Amber and yellow words and icons take the ink on the light look, where they were too faint to read; the dark look keeps its colours.\n\n## 1.1.1\n- Opacities are written only when they change, so the tile is not redrawn every second.\n\n## 1.1.0\n- The tile takes any size from 1 x 1 to 6 x 3: on one column it shows the circle and the sentence under it.\n\n## 1.0.0\n- First version: when it rains in the next two hours and for how long, from a DWD precipitation forecast sensor, with\n  the forecast as bars.\n"
+   },
+   "image": "store.png"
+  },
+  {
+   "id": "egg_timer",
+   "repo": "https://github.com/redmanc35/tessera_eggtimer_plugin",
+   "repo_id": 1519516187,
+   "path": ".",
+   "label": "community",
+   "status": "ok",
+   "release": {
+    "version": "0.2.3",
+    "sha": "15bdca98bbd5c4667e56c3db4640b3b5545728f5",
+    "date": "2026-12-31",
+    "tag": "v0.2.3"
+   },
+   "manifest": {
+    "id": "egg_timer",
+    "version": "0.2.3",
+    "api": "0.39",
+    "icon": "timer-outline",
+    "maintainer": "chris",
+    "license": "MIT",
+    "stage": "beta",
+    "topics": [
+     "time",
+     "home"
+    ],
+    "requires": {
+     "esphome": "2026.6.2"
+    },
+    "boards": "any",
+    "flash_kb": 30,
+    "permissions": {
+     "home_assistant_actions": [
+      "timer.start",
+      "timer.cancel"
+     ]
+    },
+    "tiles": [
+     {
+      "id": "eggs",
+      "name": "tile_name",
+      "icon": "timer-outline",
+      "sizes": {
+       "min": "1x1",
+       "max": "2x2"
+      },
+      "memory": 2200,
+      "domains": [
+       "timer"
+      ],
+      "attributes": [
+       "duration",
+       "remaining",
+       "finishes_at"
+      ],
+      "example": "tile_example",
+      "preview": {
+       "title": "{name}",
+       "value": "{state}"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "eggs",
+      "name": "card_name",
+      "wide": true
+     }
+    ],
+    "settings": [
+     {
+      "key": "egg_time_adjustment",
+      "label": "set_adjust",
+      "hint": "set_adjust_hint"
+     }
+    ]
+   },
+   "translations": {
+    "en": {
+     "_meta": {
+      "name": "English"
+     },
+     "screen": {
+      "name": "Eggs",
+      "boiling": "Boiling water",
+      "cold": "Cold water",
+      "boiling_brief": "Boiling",
+      "cold_brief": "Cold",
+      "room": "Room temp",
+      "fridge": "Fridge",
+      "room_brief": "Room",
+      "s": "S",
+      "m": "M",
+      "l": "L",
+      "xl": "XL",
+      "soft": "Soft",
+      "jammy": "Jammy",
+      "firm": "Firm",
+      "hard": "Hard",
+      "when_in": "Start when the eggs go in",
+      "when_boils": "Start when it boils",
+      "start": "Start",
+      "starting": "Starting",
+      "cancel": "Cancel",
+      "done": "Ready",
+      "cool": "Cool them in cold water",
+      "ok": "Done",
+      "ready_at": "Ready at {time}",
+      "other": "Another timer is running",
+      "paused": "Paused",
+      "choose": "Choose a timer in Layout",
+      "gone": "Timer not available",
+      "failed": "Did not start. Try again"
+     },
+     "app": {
+      "name": "Egg timer",
+      "summary": "Boiled eggs the way you like them: pick the water, the egg size and the yolk, and tap Start.",
+      "tile_name": "Eggs",
+      "tile_example": "6:00 Jammy",
+      "card_name": "Eggs",
+      "set_adjust": "Egg time adjustment",
+      "set_adjust_hint": "Seconds added to every egg time, or taken off."
+     }
+    }
+   },
+   "readme": {
+    "en": "# Egg timer\n\n![Egg timer, a Tessera plugin for Home Assistant screens](images/social-preview.png)\n\nBoiled eggs on a Tessera screen. Choose the water, where the eggs were kept, the egg size and the yolk, then tap Start.\nIt starts a timer helper in Home Assistant, so automations that listen to that helper work as they are.\n\n## The tile\n\nThe egg on the tile matches your choices: its yolk goes from soft to hard, and its size from S to XL.\n\n<img src=\"images/tile.png\" alt=\"The Eggs tile showing 6:00 for a jammy large egg, and the egg drawn soft, jammy, firm and hard\" width=\"484\">\n\n## Set up\n\n1. In Home Assistant, go to Settings, Devices & services, Helpers and create a **Timer**, such as \"Egg timer\". The\n   plugin sets its length each time.\n2. In Tessera, open Plugins and choose **Add with a link**. Paste\n   `https://github.com/redmanc35/Tessera_EggTimer_Plugin` and add it to your screen. The screen builds once.\n3. In Layout, place the **Eggs** tile and choose your timer as its entity, such as `timer.egg_timer`.\n4. Add an automation to tell you when the eggs are ready (below).\n\nTo change the plugin yourself, copy this folder to `/config/tessera-plugins/egg_timer/` instead. A local copy does not\nget updates.\n\n## Tell me when they are ready\n\nThe tile and card show **Ready**, but the plugin makes no sound and sends no notification. For that, add an automation\nin Home Assistant. This one shows a flashing alert on every Tessera screen:\n\n```yaml\nalias: Eggs are ready\ntriggers:\n  - trigger: event\n    event_type: timer.finished\n    event_data:\n      entity_id: timer.egg_timer\nactions:\n  - event: esp_screens_show_alert\n    event_data:\n      title: \"Eggs are ready\"\n      subtitle: \"Cool them in cold water\"\n      icon: egg\n      color: orange\n      timeout: 0\n      flash: true\n```\n\nUse your own timer's name. You can add other actions, such as a phone notification or a message on a speaker. It does\nnot run when you cancel the timer. If you use the timer for other things too, it runs for those as well.\n\n## Screens\n\nTried on the Guition 4 inch (ESP32-S3) and the Guition 10 inch (ESP32-P4), at every tile size, in light and dark. Other\nscreens should work too, but it has not been tried on one without PSRAM, such as the CYD.\n\n## Times\n\nFor a large egg, in minutes:\n\n| | Soft | Jammy | Firm | Hard |\n|---|---|---|---|---|\n| Boiling water, room temperature | 5:00 | 6:00 | 7:30 | 9:00 |\n| Boiling water, fridge | 6:00 | 7:00 | 8:30 | 10:00 |\n| Cold water, room temperature | 3:00 | 4:00 | 5:00 | 7:00 |\n| Cold water, fridge | 3:30 | 4:30 | 5:30 | 7:30 |\n\nSizes are UK/EU sizes. Elsewhere, weigh an egg in its shell and choose by weight:\n\n| Size | Weight | Compared with large |\n|---|---|---|\n| S | under 53 g | 1 minute less |\n| M | 53 to 63 g | 30 seconds less |\n| L | 63 to 73 g | the times above |\n| XL | 73 g and over | 30 seconds more |\n\nUS sizes are lighter: a US Large is roughly an M here.\n\nWith boiling water, start when the eggs go in.\nWith cold water, start when the water boils.\n\n**Egg time adjustment** in the plugin's settings moves every time by up to 2 minutes. To change one time, edit\n`components/egg_timer/times.h` and build again.\n\n## Good to know\n\n- One timer at a time. If the helper is already running for something else, the card says so.\n- The choices are remembered, also after a restart.\n"
+   },
+   "changelog": {
+    "en": "# Changelog\n\n## 0.2.3\n- The time is larger on most tiles, and on a large tile it fills the room beside the egg.\n- While the eggs cook, the tile says when they are ready, such as \"Ready at 17:41\", where it fits.\n- Without a timer, or when it did not start, the tile says so in large words instead of showing a time.\n- On the card only Start is blue now, so it stands out from your choices. When the eggs are ready, the card shows your egg.\n\n## 0.2.2\n- The memory stated for the tile now counts the egg picture, so the memory bar in Layout shows a little fuller than before.\n- On the smallest screens, Cancel no longer covers the time the eggs are ready.\n- The README says how to add the plugin with a link, how to get an alert when the eggs are ready, and which screens it was\n  tried on.\n\n## 0.2.1\n- Egg sizes are described as UK/EU sizes, with their weights in the README.\n- Two Eggs tiles can use different timers without mixing them up.\n- Another timer is no longer mistaken for your eggs.\n- Start no longer covers the yolk choices on short screens.\n- A long tile name ends before the egg.\n- The egg still appears on screens without PSRAM.\n\n## 0.2.0\n- The tile shows a boiled egg: its yolk and its size are the ones you chose.\n\n## 0.1.0\n- First version: water, fridge or room temperature, UK size and yolk, with one adjustment for all times.\n"
    },
    "image": "store.png"
   },

@@ -5,7 +5,7 @@
    "likes": 0,
    "rating": null,
    "ratings": 0,
-   "homes": 4
+   "homes": 5
   },
   "air_quality": {
    "likes": 19,
@@ -40,8 +40,8 @@
   "buienradar": {
    "likes": 16,
    "rating": 4.1,
-   "ratings": 79,
-   "homes": 60
+   "ratings": 80,
+   "homes": 59
   },
   "charades": {
    "likes": 0,
@@ -71,7 +71,7 @@
    "likes": 1,
    "rating": 4.6,
    "ratings": 7,
-   "homes": 13
+   "homes": 14
   },
   "creality": {
    "likes": 2,
@@ -161,7 +161,7 @@
    "likes": 4,
    "rating": null,
    "ratings": 2,
-   "homes": 16
+   "homes": 17
   },
   "new_music": {
    "likes": 9,
@@ -185,7 +185,7 @@
    "likes": 5,
    "rating": 4,
    "ratings": 6,
-   "homes": 7
+   "homes": 6
   },
   "pentair_pool": {
    "likes": 1,
@@ -233,7 +233,7 @@
    "likes": 4,
    "rating": 4.4,
    "ratings": 14,
-   "homes": 20
+   "homes": 19
   },
   "printer_monitor": {
    "likes": 4,
@@ -323,7 +323,7 @@
    "likes": 4,
    "rating": 4.2,
    "ratings": 29,
-   "homes": 37
+   "homes": 36
   },
   "textline": {
    "likes": 0,
@@ -393,8 +393,8 @@
   },
   "weather_warnings": {
    "likes": 2,
-   "rating": 4.6,
-   "ratings": 17,
+   "rating": 4.7,
+   "ratings": 18,
    "homes": 7
   },
   "wifi_qr": {
