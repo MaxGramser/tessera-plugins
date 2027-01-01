@@ -1,7 +1,7 @@
 {
  "abi": "3b5a3e5f62fc9622",
  "builder": "9609656fc3dde882",
- "built": "2027-01-01T16:23:16Z",
+ "built": "2027-01-01T16:28:57Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -353,6 +353,12 @@
    "0.4.0": {
     "bytes": 58220,
     "sha256": "b3501c9873afafff2eeb6ed77597cc75ff1f325280015b0a173219bd9cd09675"
+   }
+  },
+  "transit_departures": {
+   "1.0.5": {
+    "bytes": 64360,
+    "sha256": "a102f946018153957133f093e66ea4fd2e1e7c70364160189f3c9bcfebfcd78a"
    }
   },
   "upcoming_events": {
