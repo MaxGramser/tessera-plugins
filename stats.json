@@ -161,7 +161,7 @@
    "likes": 5,
    "rating": null,
    "ratings": 2,
-   "homes": 19
+   "homes": 20
   },
   "new_music": {
    "likes": 9,
@@ -178,14 +178,14 @@
   "ora": {
    "likes": 29,
    "rating": 4.8,
-   "ratings": 110,
+   "ratings": 111,
    "homes": 117
   },
   "ov_departures": {
    "likes": 5,
    "rating": 4,
    "ratings": 6,
-   "homes": 5
+   "homes": 6
   },
   "pentair_pool": {
    "likes": 1,
@@ -238,13 +238,13 @@
   "printer_monitor": {
    "likes": 4,
    "rating": 4.8,
-   "ratings": 5,
+   "ratings": 6,
    "homes": 21
   },
   "pv_overview": {
    "likes": 9,
    "rating": 4.7,
-   "ratings": 17,
+   "ratings": 18,
    "homes": 35
   },
   "radio": {
@@ -272,9 +272,9 @@
    "homes": 16
   },
   "screen_camera": {
-   "likes": 46,
+   "likes": 47,
    "rating": 4.7,
-   "ratings": 217,
+   "ratings": 218,
    "homes": 146
   },
   "sd_photos": {
@@ -377,7 +377,7 @@
    "likes": 0,
    "rating": null,
    "ratings": 0,
-   "homes": 1
+   "homes": 2
   },
   "waste_collection": {
    "likes": 31,
