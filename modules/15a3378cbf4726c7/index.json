@@ -1,7 +1,7 @@
 {
  "abi": "15a3378cbf4726c7",
  "builder": "a22800521fb0c900",
- "built": "2027-01-01T17:32:52Z",
+ "built": "2027-01-01T17:37:30Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -135,6 +135,12 @@
    "0.2.1": {
     "bytes": 18264,
     "sha256": "065e02ef0cb22fea6e9a3f904689b0452c760f061ecb0025d8d58981ac01526c"
+   }
+  },
+  "glow_underline": {
+   "0.4.1": {
+    "bytes": 26695,
+    "sha256": "cfdb27d2948e6a34cb958bd7f9cd3a30b08be99ebfee2a4285af3f1d49b76b2e"
    }
   },
   "ha_task_list": {
@@ -283,6 +289,12 @@
    "0.4.1": {
     "bytes": 40094,
     "sha256": "7fc7d4b452137b1a98490eaa6d2c9748c6885b5d20e74acdb2b13667c6dc7cad"
+   }
+  },
+  "sweden_public_transport": {
+   "0.3.0": {
+    "bytes": 58972,
+    "sha256": "22a4cda2f9bb3e2e8d909c1a512d381e161938366817ede32e5c3b6d830ac577"
    }
   },
   "swiss_departures": {
