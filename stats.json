@@ -17,7 +17,7 @@
    "likes": 6,
    "rating": 4.8,
    "ratings": 12,
-   "homes": 29
+   "homes": 30
   },
   "bambu_lab": {
    "likes": 2,
@@ -94,7 +94,7 @@
   "datetime_input": {
    "likes": 0,
    "rating": null,
-   "ratings": 0,
+   "ratings": 1,
    "homes": 2
   },
   "dwd_rain": {
@@ -131,7 +131,7 @@
    "likes": 62,
    "rating": 4.6,
    "ratings": 271,
-   "homes": 145
+   "homes": 146
   },
   "guition_relays": {
    "likes": 15,
@@ -269,7 +269,7 @@
    "likes": 46,
    "rating": 4.7,
    "ratings": 216,
-   "homes": 146
+   "homes": 147
   },
   "sd_photos": {
    "likes": 4,
