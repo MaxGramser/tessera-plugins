@@ -1,0 +1,35 @@
+{
+  "_meta": {
+    "name": "Deutsch"
+  },
+  "screen": {
+    "name": "Waste collection",
+    "today": "Heute",
+    "none": "Nichts geplant",
+    "waiting": "Abfrage Kalender",
+    "upcoming": "Anstehende Abholungen",
+    "failed": "Kalender antwortet nicht",
+    "in_bar": "In der Titelzeile",
+    "days_ahead": "Tage im Voraus",
+    "open_card": "Anstehende Abholungen",
+    "bar_today": "Heute: {what}",
+    "bar_tomorrow": "Morgen: {what}",
+    "bar_later": "{when}: {what}"
+  },
+  "app": {
+    "name": "Waste collection",
+    "summary": "Zeige auf einer Kachel oder in die Titelzeile den nächsten Termin aus einem Home Assistant Abfallkalender.",
+    "input_calendar": "Abfallkalender",
+    "input_calendar_hint": "Der Kalender mit den Abholterminen (Waste Collection Schedule, Afvalwijzer, oder ein eigener Kalender).",
+    "tile_name": "Nächste Abholung",
+    "tile_example": "Papier, morgen",
+    "card_name": "Anstehende Abholungen",
+    "tap_upcoming": "Zeige anstehende Abholungen",
+    "bar_soon": "Nächste Abholung",
+    "bar_example": "Morgen: Papier",
+    "setting_in_bar": "In Titelzeile",
+    "setting_in_bar_hint": "Nächsten Abholtermin in der Titelzeile anzeigen.",
+    "setting_days_ahead": "Tage im Voraus",
+    "setting_days_ahead_hint": "Tage im Voraus, ab dem der Termin in der Titelzeile gezeigt wird."
+  }
+}
