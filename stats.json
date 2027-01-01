@@ -40,7 +40,7 @@
   "buienradar": {
    "likes": 16,
    "rating": 4.1,
-   "ratings": 80,
+   "ratings": 81,
    "homes": 59
   },
   "charades": {
@@ -158,7 +158,7 @@
    "homes": 1
   },
   "ma_controller": {
-   "likes": 4,
+   "likes": 5,
    "rating": null,
    "ratings": 2,
    "homes": 19
@@ -185,7 +185,7 @@
    "likes": 5,
    "rating": 4,
    "ratings": 6,
-   "homes": 6
+   "homes": 5
   },
   "pentair_pool": {
    "likes": 1,
@@ -383,7 +383,7 @@
    "likes": 31,
    "rating": 4.6,
    "ratings": 124,
-   "homes": 87
+   "homes": 88
   },
   "waste_overview": {
    "likes": 16,
