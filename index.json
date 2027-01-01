@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2027-01-01T16:22:18Z",
+ "generated": "2027-01-01T16:27:50Z",
  "plugin_api": "0.40",
  "blocked": [],
  "featured": [
@@ -336,6 +336,11 @@
   "toothbrush": {
    "repo": "https://github.com/heronimonimo/tessera-toothbrush",
    "repo_id": 1424210507,
+   "path": "."
+  },
+  "transit_departures": {
+   "repo": "https://github.com/helmerj/tessera-transit-departures",
+   "repo_id": 1518351554,
    "path": "."
   },
   "upcoming_events": {
@@ -27456,6 +27461,320 @@
    },
    "changelog": {
     "en": "# Changelog\n\n## 0.4.0\n- The brush's entities are the tile's options now (plugin API 0.15): choose the toothbrush, and its other entities\n  for the readings you want, in the tile's inspector. Tessera sends them and follows them; another choice needs no\n  build and no restart.\n- Each tile has its own brush, so one screen can show several.\n- Needs a Tessera with plugin API 0.15 (its dev branch until the next release).\n- Update: the toothbrush input and the entity settings are gone; choose the same entities in each tile's options.\n\n## 0.3.0\n- One field when you add the plugin: the toothbrush. Tessera asks for every field it shows, so the other seven are\n  gone from there, and the plugin can be applied with the toothbrush alone.\n- Another entity for a reading is now a setting: the plugin's details on the screen's Plugins tab, On this screen.\n  Leave it empty to find it beside the toothbrush; the screen restarts once when you change one.\n- Update: if you filled in the other fields before, fill the same entity ids into the settings.\n\n## 0.2.1\n- A wide tile on a small screen shows only the lines that fit: the zone first, then the name, a line of detail and the\n  chips.\n- A small ring shows the timer's icon where a word would not fit.\n- The names around the card's ring are the side alone (Left, Front, Right), and go away where even those would crowd\n  the ring.\n- Tried on the preview bench: the CYD, the Guition 4-inch, the Waveshare 4.3-inch standing up and the Guition 10.1-inch,\n  light and dark, on their own grids and the finest ones.\n\n## 0.2.0\n- Choose your toothbrush once: pick its main entity, and the plugin finds the brush's other entities itself (Oral-B,\n  Sonicare, Laifen and Xiaomi, by their English entity names).\n- The other inputs are optional now: fill one in only when your entity has another name (a Home Assistant in another\n  language, a renamed entity, or a Sonicare's brush head).\n- Update: open the plugin's details on the screen's Plugins tab, choose the toothbrush entity, and build once.\n\n## 0.1.0\n- First version: your electric toothbrush live on a tile, with the zones as a ring of 4 or 6 arcs, the time, battery\n  and pressure, and a full-screen card with every reading.\n- Reads the brush's own entities directly: choose them when you add the plugin to a screen. Nothing to set up in Home\n  Assistant.\n"
+   },
+   "image": "store.png"
+  },
+  {
+   "id": "transit_departures",
+   "repo": "https://github.com/helmerj/tessera-transit-departures",
+   "repo_id": 1518351554,
+   "path": ".",
+   "label": "community",
+   "status": "ok",
+   "release": {
+    "version": "1.0.5",
+    "sha": "0b64a0b8992abc046b0a6625f02840d553b7974e",
+    "date": "2027-01-01",
+    "tag": "v1.0.5"
+   },
+   "manifest": {
+    "id": "transit_departures",
+    "version": "1.0.5",
+    "api": "0.39",
+    "icon": "bus",
+    "maintainer": "helmerj",
+    "license": "MIT",
+    "stage": "beta",
+    "topics": [
+     "travel"
+    ],
+    "requires": {
+     "esphome": "2026.6.2"
+    },
+    "boards": "any",
+    "flash_kb": 16,
+    "permissions": {
+     "network": [
+      "api.transitous.org"
+     ]
+    },
+    "attributes": [
+     "cloud"
+    ],
+    "privacy": "https://github.com/helmerj/tessera-transit-departures#privacy",
+    "tiles": [
+     {
+      "id": "next",
+      "name": "tile_name",
+      "icon": "bus",
+      "sizes": {
+       "min": "1x1",
+       "max": "3x3",
+       "full": true
+      },
+      "memory": 1400,
+      "data": "departures",
+      "example": "tile_example",
+      "preview": {
+       "badge": "{line}",
+       "title": "{to}",
+       "countdown": "at"
+      },
+      "options": [
+       {
+        "id": "stop",
+        "kind": "choice",
+        "options_from": "stops",
+        "search": true,
+        "label": "stop",
+        "hint": "stop_hint"
+       },
+       {
+        "id": "lines",
+        "kind": "choice",
+        "multiple": 12,
+        "options_from": "lines",
+        "label": "lines",
+        "hint": "lines_hint"
+       },
+       {
+        "id": "walk",
+        "kind": "number",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "min",
+        "default": 0,
+        "label": "walk",
+        "hint": "walk_hint"
+       },
+       {
+        "id": "stop_2",
+        "kind": "choice",
+        "options_from": "stops",
+        "search": true,
+        "label": "stop_2",
+        "hint": "stop_2_hint"
+       },
+       {
+        "id": "lines_2",
+        "kind": "choice",
+        "multiple": 12,
+        "options_from": "lines_2",
+        "label": "lines_2",
+        "hint": "lines_hint"
+       },
+       {
+        "id": "walk_2",
+        "kind": "number",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "min",
+        "default": 0,
+        "label": "walk_2",
+        "hint": "walk_hint"
+       },
+       {
+        "id": "late",
+        "kind": "toggle",
+        "default": true,
+        "label": "late",
+        "hint": "late_hint"
+       }
+      ]
+     }
+    ],
+    "fetch": [
+     {
+      "id": "departures",
+      "url": "https://api.transitous.org/api/v5/stoptimes?stopId={stop}&n=16&withAlerts=false",
+      "headers": {
+       "User-Agent": "tessera-transit-departures/1.0.5 (+https://github.com/helmerj/tessera-transit-departures)"
+      },
+      "every": "60s",
+      "map": {
+       "items": "$.stopTimes[*]",
+       "fields": {
+        "line": "routeShortName",
+        "color": "routeColor",
+        "dir": "directionId",
+        "to": "headsign",
+        "at": {
+         "path": "place.departure",
+         "as": "epoch"
+        },
+        "plan": {
+         "path": "place.scheduledDeparture",
+         "as": "epoch"
+        },
+        "cancelled": "cancelled"
+       },
+       "sort": "at",
+       "limit": 16
+      }
+     },
+     {
+      "id": "departures_2",
+      "url": "https://api.transitous.org/api/v5/stoptimes?stopId={stop}&n=16&withAlerts=false",
+      "headers": {
+       "User-Agent": "tessera-transit-departures/1.0.5 (+https://github.com/helmerj/tessera-transit-departures)"
+      },
+      "asked": [
+       "stop"
+      ],
+      "every": "60s",
+      "map": {
+       "items": "$.stopTimes[*]",
+       "fields": {
+        "line": "routeShortName",
+        "color": "routeColor",
+        "dir": "directionId",
+        "to": "headsign",
+        "at": {
+         "path": "place.departure",
+         "as": "epoch"
+        },
+        "plan": {
+         "path": "place.scheduledDeparture",
+         "as": "epoch"
+        },
+        "cancelled": "cancelled"
+       },
+       "sort": "at",
+       "limit": 20
+      }
+     },
+     {
+      "id": "stops",
+      "url": "https://api.transitous.org/api/v1/geocode?text={search}&type=STOP",
+      "headers": {
+       "User-Agent": "tessera-transit-departures/1.0.5 (+https://github.com/helmerj/tessera-transit-departures)"
+      },
+      "every": "1d",
+      "map": {
+       "items": "$[*]",
+       "value": "id",
+       "label": "name"
+      }
+     },
+     {
+      "id": "lines",
+      "url": "https://api.transitous.org/api/v5/stoptimes?stopId={stop}&n=16&withAlerts=false",
+      "headers": {
+       "User-Agent": "tessera-transit-departures/1.0.5 (+https://github.com/helmerj/tessera-transit-departures)"
+      },
+      "every": "1h",
+      "map": {
+       "items": "$.stopTimes[*]",
+       "value": [
+        "routeShortName",
+        "directionId"
+       ],
+       "label": [
+        "routeShortName",
+        "headsign"
+       ]
+      }
+     },
+     {
+      "id": "lines_2",
+      "url": "https://api.transitous.org/api/v5/stoptimes?stopId={stop_2}&n=16&withAlerts=false",
+      "headers": {
+       "User-Agent": "tessera-transit-departures/1.0.5 (+https://github.com/helmerj/tessera-transit-departures)"
+      },
+      "every": "1h",
+      "map": {
+       "items": "$.stopTimes[*]",
+       "value": [
+        "routeShortName",
+        "directionId"
+       ],
+       "label": [
+        "routeShortName",
+        "headsign"
+       ]
+      }
+     }
+    ]
+   },
+   "translations": {
+    "de": {
+     "_meta": {
+      "name": "Deutsch"
+     },
+     "screen": {
+      "now": "jetzt",
+      "minutes": "{n} min",
+      "then": "dann {list}",
+      "none": "Keine Abfahrten",
+      "waiting": "Zeiten werden geholt",
+      "choose_stop": "Haltestelle wählen",
+      "failed": "Gerade keine Zeiten",
+      "old": "Zeiten evtl. veraltet",
+      "late": "+{n}",
+      "cancelled": "fällt aus"
+     },
+     "app": {
+      "name": "Abfahrten",
+      "summary": "Die nächsten Busse und Bahnen an ein oder zwei Haltestellen in deiner Nähe, live, nur deine Linien.",
+      "tile_name": "Nächste Abfahrt",
+      "tile_example": "U7 nach Rudow in 4 min",
+      "stop": "Haltestelle",
+      "stop_hint": "Namen eintippen, etwa Hermannplatz, und aus der Liste wählen.",
+      "lines": "Linien und Richtungen",
+      "lines_hint": "Jeder Eintrag ist eine Linie in eine Richtung. Für beide Richtungen wähle beide Einträge der Linie. Leer zeigt jede Linie und Richtung der Haltestelle.",
+      "walk": "Fußweg zur Haltestelle",
+      "walk_hint": "Abfahrten, die du nicht mehr schaffst, werden übersprungen.",
+      "stop_2": "Zweite Haltestelle",
+      "stop_2_hint": "Eine zweite Haltestelle auf derselben Tafel, etwa die Bushaltestelle neben der U-Bahn.",
+      "lines_2": "Linien und Richtungen an der zweiten Haltestelle",
+      "walk_2": "Fußweg zur zweiten Haltestelle",
+      "late": "Verspätung zeigen",
+      "late_hint": "Eine Abfahrt, die eine Minute oder mehr zu spät ist, bekommt \"+2\" hinter dem Ziel."
+     }
+    },
+    "en": {
+     "_meta": {
+      "name": "English"
+     },
+     "screen": {
+      "now": "now",
+      "minutes": "{n} min",
+      "then": "then {list}",
+      "none": "No departures",
+      "waiting": "Asking for times",
+      "choose_stop": "Choose a stop",
+      "failed": "No times right now",
+      "old": "Times may be old",
+      "late": "+{n}",
+      "cancelled": "cancelled"
+     },
+     "app": {
+      "name": "Departures",
+      "summary": "The next buses and trains of one or two stops near you, live, only the lines and directions you take.",
+      "tile_name": "Next departure",
+      "tile_example": "U7 to Rudow in 4 min",
+      "stop": "Stop",
+      "stop_hint": "Type its name, such as Hermannplatz, and pick it from the list.",
+      "lines": "Lines and directions",
+      "lines_hint": "Each entry is one line in one direction. For both directions, pick both entries of the line. Empty shows every line and direction of the stop.",
+      "walk": "Walk to the stop",
+      "walk_hint": "Departures you can no longer make are skipped.",
+      "stop_2": "Second stop",
+      "stop_2_hint": "A second stop on the same board, such as the bus stop beside the U-Bahn.",
+      "lines_2": "Lines and directions at the second stop",
+      "walk_2": "Walk to the second stop",
+      "late": "Show delays",
+      "late_hint": "A departure that runs a minute or more late gets \"+2\" behind where it goes."
+     }
+    }
+   },
+   "readme": {
+    "en": "# Departures\n\nA tile that shows when the next bus, tram, U-Bahn, S-Bahn or train leaves the stops near you, live, with the walk to\neach stop already taken off. One tile holds two stops, such as the U-Bahn station and the bus stop in front of your\nhouse, and shows only the lines and directions you choose: the ones the kids take to school, for instance.\n\nThe times come from [Transitous](https://transitous.org), the free, community-run timetable service that the Home\nAssistant integration [Public Transport Departures](https://github.com/alex-jung/ha-departures) also reads. It covers\nBerlin (BVG and the rest of VBB) and many other regions of the world, and needs no account and no key.\n\nOn a single cell the tile shows the next departure you can make, as big as the cell allows, with its line and\ndestination above it and the two after it below. On a tile of two columns or more it is a departure board: one row per\ndeparture of both stops together, soonest first, as many as fit.\n\n## Set up\n\n1. Add the plugin to a screen in Tessera (Plugins, or the Plugins tab of the screen). The screen builds once.\n2. In Layout, place the **Next departure** tile from the library's Plugins group. Two columns wide gives a departure\n   board; one cell shows the next departure large.\n3. In the inspector, under **Stop**, type the name of your stop (such as *Hermannplatz*) and pick it from the list.\n   Search with the town when the name is common (*Hauptstraße Berlin*).\n4. Under **Lines and directions**, pick the ones you take. Each line is listed once per direction, with where it goes:\n   *U7 · U Rudow (Berlin)* and *U7 · S+U Rathaus Spandau (Berlin)*. For both directions of a line, pick both of its\n   entries; for three lines both ways, pick six (up to 12 per stop). Leave it empty to see every departure of the stop.\n5. Set **Walk to the stop** to the minutes you need. Departures you can no longer make are skipped.\n6. For a second stop, fill in **Second stop** below the first stop's settings in the same way: its stop, its lines and directions, its walk.\n\n## Good to know\n\n- Tessera asks Transitous once a minute per stop, for every screen and tile together. The screen counts down on its own\n  clock in between: the next departure you can make to the second (12:05, then 0:42), the ones after it in minutes.\n- A direction is the line's own, not its last stop: a U7 to Rudow that ends early at Britz-Süd still shows when you\n  chose *U7 · U Rudow*.\n- A time an hour or more away is shown as a time of day; a departure that is due says \"now\".\n- A departure that runs a minute or more late gets \"+2\" behind where it goes. Turn **Show delays** off to leave that\n  out. A cancelled trip says so in place of its time and is never counted as your next departure.\n- When Transitous does not answer, the tile keeps the last times it had and says they may be old.\n- The list of lines and directions shows the lines of the stop's next 16 departures. A line that runs rarely may be\n  missing from it for a while: open the list again later.\n- The tile looks at the next 16 departures of each stop. At a large station where your line leaves rarely, it may\n  show fewer of yours than fit.\n- Each line's badge has the line's colour from the timetable, as near as the screen's own colours come (a U4 yellow, a\n  U7 blue), with its number in black or white, whichever reads better. A line without a colour keeps the accent.\n- Works on every board, the CYD included.\n\n## Privacy\n\nTessera (the app in Home Assistant, not the screen) asks `api.transitous.org` for the stops you search for and the\ndepartures of the stops you chose. Transitous sees the address of your Home Assistant, those stop names and stop codes,\nand a note that the request comes from this plugin (its name, version and this page, as Transitous asks of every\nclient). No key, account or personal data is sent. Transitous' own privacy statement:\n[transitous.org/privacy](https://transitous.org/privacy/).\n\n## Credits\n\n- **Max Gramser**, [tessera-plugins](https://github.com/MaxGramser/tessera-plugins) (MIT): this plugin started as his\n  `ov_departures` example, and its tools, docs and design rules made it. Parts of the tile are his, under his copyright\n  notice in LICENSE.\n- **Alex Jung**, [ha-departures](https://github.com/alex-jung/ha-departures) and\n  [ha-departures-card](https://github.com/alex-jung/ha-departures-card) (MIT): the idea, the choice of Transitous, and\n  what a departure row shows. No code was copied.\n- **Transitous** ([transitous.org](https://transitous.org)): the departures and the stop search. The data comes from\n  [its sources](https://transitous.org/sources/); for Berlin that is VBB Verkehrsverbund Berlin-Brandenburg (CC BY 4.0),\n  and the stop search uses OpenStreetMap (© OpenStreetMap contributors, ODbL).\n\n## How it works\n\n- `tessera-plugin.yaml`: the tile, its options, and the fetches the app carries out: the departures of each stop\n  (Transitous' `stoptimes`), the stop search (`geocode`), and a stop's lines and directions for the inspector's list.\n- `components/transit_departures/`: the ESPHome component that draws the tile, keeps the chosen lines and directions,\n  asks for the second stop's departures, and counts down. What it decides apart from what it draws (which departures,\n  how late, what it says instead, when it asks again) is `departures.h`, plain C++.\n- `translations/`: the words on the screen (`screen`) and in the app (`app`), in English and German.\n\n## Tests\n\n`tests/run.sh` runs both, with the bench of [tessera-plugins](https://github.com/MaxGramser/tessera-plugins) checked out\nbeside this repository:\n\n- `tests/test_departures.cpp`: the tile's logic on a PC (the lines chosen per stop, the walk, delays, cancelled trips,\n  two stops in one list, what it says when it has nothing, when it asks again for the second stop).\n- `tests/test_fetches.py`: every fetch against Transitous' live answers for large Berlin stations, through the Tessera\n  app's own code: each answer under the app's 64 KB, a list of lines that is not empty, stop ids the app takes for the\n  second stop, and enough departures left after the app cuts them to a screen's message.\n\n`preview.yaml` holds the bench's examples: two stops, one stop, a bus stop, the full list of Berlin Hauptbahnhof, the\nsecond stop alone, the second stop failing, no departures and no answer (`python3 tools/preview.py <this folder>\n--strict` in tessera-plugins).\n"
+   },
+   "changelog": {
+    "en": "# Changelog\n\n## 1.0.5\n\n- The picture on the Plugins page shows the lines in their colours: the U4 yellow, the M46 green, the M43 blue.\n  Nothing changes on the screen.\n\n## 1.0.4\n\n- Each line's badge takes the colour of the line, as the timetable gives it: the U4 yellow, the U7 blue, the M41\n  green. The screen shows the nearest of its own colours, and the number in black or white, whichever reads better.\n- A line without a colour in the timetable keeps the screen's accent, as before.\n- Needs a screen with Tessera's plugin API 0.39 or newer.\n- The hint under **Lines and directions** says how to get both directions of a line: pick both of its entries.\n\n## 1.0.3\n- Fixed: at large stations such as Berlin Hauptbahnhof the list of lines and directions could stay empty, and the\n  departures could fail, because Transitous' answer came close to or over the 64 KB the app takes. The plugin now asks\n  for the next 16 departures and leaves out the service's disruption notices, which the tile does not show.\n- Long destinations on narrow boards (\"Sonnenallee/Baumschulenstr.\") take a smaller font, and when that is not\n  enough show their first words, instead of ending in dots.\n- On a board, a delay that does not fit beside the line's badge goes behind the destination; and \"Times may be old\"\n  shows under the departures whenever there is room, also on a board whose rows are not all filled.\n\n## 1.0.2\n- The second stop is always shown in the tile's settings, under the first stop's, no longer in a folded section.\n\n## 1.0.1\n- Fixed: the list of lines and directions stayed empty (\"Nothing found\"). It now lists the lines of the stop's next 20\n  departures; open the list again later if a rare line is missing.\n\n## 1.0.0\n- First version: the next departures of one or two stops on one tile, live from Transitous, for Berlin (BVG, VBB) and\n  every other region Transitous covers.\n- Choose the lines and directions you take at each stop, and the walk to each stop.\n- Started from ov_departures of Max Gramser's tessera-plugins.\n"
    },
    "image": "store.png"
   },
