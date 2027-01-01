@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2027-01-01T13:27:59Z",
+ "generated": "2027-01-01T13:35:52Z",
  "tessera": "0.4.140",
  "blocked": [],
  "boards": [
@@ -50,7 +50,7 @@
    "changelog": "## 0.1\n\n- The first version: picture, touch, a backlight that dims, the BOOT key as the standby key, and Wi-Fi.\n- Tried standing up and lying down.\n- The speakers and the microphone are wired in but were never tried.\n",
    "built": {
     "tessera": "0.4.140",
-    "at": "2027-01-01T13:27:59Z"
+    "at": "2027-01-01T13:35:52Z"
    }
   },
   {
@@ -107,7 +107,7 @@
    "changelog": "## 0.6\n\n- A touch anywhere on the glass silences the alarm. No tile under the finger acts on that touch.\n\n## 0.5\n\n- A volume for the tones and the tick, in Home Assistant and on the screen's settings page.\n\n## 0.4\n\n- Tones to start from Home Assistant: a notice and a doorbell as buttons, an alarm as a switch.\n\n## 0.3\n\n- The first version for everyone: what was seen working is written down. The firmware is that of 0.2.\n\n## 0.2\n\n- The RGB LED as a light, the photoresistor as a rough light sensor, and a tick on the speaker under a finger.\n\n## 0.1\n\n- The first version: picture, touch and Wi-Fi.\n",
    "built": {
     "tessera": "0.4.140",
-    "at": "2027-01-01T13:27:59Z"
+    "at": "2027-01-01T13:26:41Z"
    }
   },
   {
@@ -154,7 +154,7 @@
    "changelog": "## 1.0.1\n\n- A photo and this list of changes, for Tessera's Boards page. Nothing changes on the switch.\n\n## 1.0.0\n\n- A board per model, each with its base built in from the first install: the L8-HS's three relays, the L8-HB's boiler\n  relay, the L8-HD's dimmer (EU or AU-US), and the screen alone for the L8-HT.\n- Album covers, camera pictures, the energy flow, the weather chart and every clock face, seen working on L8-HS\n  switches.\n\n## 0.0.2\n\n- The first release: the screen, touch, backlight and mood light, with the relays in the Override YAML.\n",
    "built": {
     "tessera": "0.4.140",
-    "at": "2027-01-01T13:27:59Z"
+    "at": "2027-01-01T13:13:56Z"
    }
   },
   {
@@ -197,7 +197,7 @@
    "changelog": "## 0.1.0\n\n- First community release. Tested on PCB V1.1: display, touch, brightness, BOOT standby, wake-on-movement, and display orientation.\n- PCB V1 and battery operation have not been tested.\n",
    "built": {
     "tessera": "0.4.140",
-    "at": "2027-01-01T13:27:59Z"
+    "at": "2027-01-01T13:26:41Z"
    }
   }
  ],
