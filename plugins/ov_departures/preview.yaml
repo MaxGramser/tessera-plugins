@@ -1,22 +1,142 @@
-# What tools/preview.py shows (docs/PREVIEW.md): a stop with three lines, its answer in OVapi's own shape. The moments
-# are made from the time of the render ("{now+4m}"), so the countdown never runs out.
+# What tools/preview.py shows (docs/PREVIEW.md): the answers of OVapi in its own shape, taken from real ones of bus 36 in
+# Amsterdam on 1 January 2027 and filled with moments from the time of the render, so the countdown never runs out.
 tiles:
   - tile: next
-    name: Centraal Station
-    options: { stop: "30005002" }
+    name: Late
+    options: { stop: "30005002", line: "36", walk: 4 }
+    answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+752s}", TargetDepartureTime: "{now+640s}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 41352 }, p1: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+1361s}", TargetDepartureTime: "{now+1260s}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 41396 }, p2: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+2160s}", TargetDepartureTime: "{now+2160s}", TripStopStatus: PLANNED, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 41400 } } } } }
   - tile: next
-    name: Line 2 only
-    options: { stop: "30005002", line: "2", walk: 3 }
-    sizes: [2x1]
+    name: Every line
+    options: { stop: "30005002", line: "", walk: 3 }
+    sizes: [1x1, 2x1, 2x2, full]
+    answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "20", DestinationName50: "Nieuwegein", ExpectedDepartureTime: "{now+432s}", TargetDepartureTime: "{now+370s}", TripStopStatus: DRIVING, TransportType: TRAM, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 4, DataOwnerCode: CXX, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 41352 }, p1: { LinePublicNumber: "12", DestinationName50: "Utrecht Science Park", ExpectedDepartureTime: "{now+520s}", TargetDepartureTime: "{now+520s}", TripStopStatus: PLANNED, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: CXX, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 2 }, p2: { LinePublicNumber: "28", DestinationName50: "De Meern Oost via Leidsche Rijn", ExpectedDepartureTime: "{now+700s}", TargetDepartureTime: "{now+690s}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: CXX, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 3 }, p3: { LinePublicNumber: "7", DestinationName50: "Lunetten", ExpectedDepartureTime: "{now+19m}", TargetDepartureTime: "{now+19m}", TripStopStatus: CANCEL, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: CXX, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 4 }, p4: { LinePublicNumber: "20", DestinationName50: "Nieuwegein", ExpectedDepartureTime: "{now+1130s}", TargetDepartureTime: "{now+1130s}", TripStopStatus: DRIVING, TransportType: TRAM, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: CXX, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 5 }, p5: { LinePublicNumber: "12", DestinationName50: "Utrecht Science Park", ExpectedDepartureTime: "{now+1310s}", TargetDepartureTime: "{now+1130s}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: CXX, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 6 }, p6: { LinePublicNumber: "28", DestinationName50: "De Meern Oost via Leidsche Rijn", ExpectedDepartureTime: "{now+34m}", TargetDepartureTime: "{now+34m}", TripStopStatus: PLANNED, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: CXX, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 7 }, p7: { LinePublicNumber: "20", DestinationName50: "Nieuwegein", ExpectedDepartureTime: "{now+44m}", TargetDepartureTime: "{now+44m}", TripStopStatus: PLANNED, TransportType: TRAM, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: CXX, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 8 }, p8: { LinePublicNumber: "7", DestinationName50: "Lunetten", ExpectedDepartureTime: "{now+49m}", TargetDepartureTime: "{now+49m}", TripStopStatus: PLANNED, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: CXX, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 9 } } } } }
+  - tile: next
+    name: Metro
+    options: { stop: "30005002", line: "52", walk: 3 }
+    sizes: [1x1, 2x1, 2x2]
+    answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "52", DestinationName50: "Noord", ExpectedDepartureTime: "{now+345s}", TargetDepartureTime: "{now+345s}", TripStopStatus: DRIVING, TransportType: METRO, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "52", JourneyNumber: 1 }, p1: { LinePublicNumber: "52", DestinationName50: "Noord", ExpectedDepartureTime: "{now+705s}", TargetDepartureTime: "{now+705s}", TripStopStatus: DRIVING, TransportType: METRO, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "52", JourneyNumber: 2 } } } } }
+  # A ferry that lies waiting: the service says it leaves now, and it leaves by the timetable.
+  - tile: next
+    name: Ferry
+    options: { stop: "30009905" }
+    sizes: [1x1, 2x1, 2x2]
+    answers: { departures: { "30009905": { Passes: { p0: { LinePublicNumber: F3, DestinationName50: Buiksloterweg, ExpectedDepartureTime: "{now+20s}", TargetDepartureTime: "{now+3m}", TripStopStatus: ARRIVED, TransportType: BOAT, JourneyStopType: FIRST, UserStopOrderNumber: 1, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "901", JourneyNumber: 67965 }, p1: { LinePublicNumber: F3, DestinationName50: Buiksloterweg, ExpectedDepartureTime: "{now+7m}", TargetDepartureTime: "{now+7m}", TripStopStatus: DRIVING, TransportType: BOAT, JourneyStopType: FIRST, UserStopOrderNumber: 1, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "901", JourneyNumber: 67967 }, p2: { LinePublicNumber: F3, DestinationName50: Buiksloterweg, ExpectedDepartureTime: "{now+11m}", TargetDepartureTime: "{now+11m}", TripStopStatus: UNKNOWN, TransportType: BOAT, JourneyStopType: FIRST, UserStopOrderNumber: 1, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "901", JourneyNumber: 67969 } } } } }
+  - tile: next
+    name: Go now
+    options: { stop: "30005002", line: "36", walk: 4 }
+    sizes: [1x1, 2x1, 2x2, full]
+    answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+272s}", TargetDepartureTime: "{now+160s}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 41352 }, p1: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+21m}", TargetDepartureTime: "{now+21m}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 2 } } } } }
+  - tile: next
+    name: Too late
+    options: { stop: "30005002", line: "36", walk: 3.5 }
+    sizes: [1x1, 2x1, 2x2]
+    answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+197s}", TargetDepartureTime: "{now+85s}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 41352 }, p1: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+21m}", TargetDepartureTime: "{now+21m}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 2 } } } } }
+  - tile: next
+    name: On time
+    options: { stop: "30005002", line: "15", walk: 4 }
+    sizes: [1x1, 2x1, 2x2]
+    answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "15", DestinationName50: "Station Sloterdijk", ExpectedDepartureTime: "{now+9m}", TargetDepartureTime: "{now+9m}", TripStopStatus: DRIVING, TransportType: TRAM, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 1 }, p1: { LinePublicNumber: "15", DestinationName50: "Station Sloterdijk", ExpectedDepartureTime: "{now+17m}", TargetDepartureTime: "{now+17m}", TripStopStatus: DRIVING, TransportType: TRAM, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 2 } } } } }
+  - tile: next
+    name: Cancelled
+    options: { stop: "30005002", line: "36", walk: 4 }
+    sizes: [1x1, 2x1, 2x2]
+    answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+6m}", TargetDepartureTime: "{now+6m}", TripStopStatus: CANCEL, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 1 }, p1: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+1040s}", TargetDepartureTime: "{now+940s}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 2 } } } } }
+  - tile: next
+    name: Early
+    options: { stop: "30005002", line: "36", walk: 4 }
+    sizes: [1x1, 2x1, 1x2]
+    answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+8m}", TargetDepartureTime: "{now+10m}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 41352 }, p1: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+21m}", TargetDepartureTime: "{now+21m}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 2 } } } } }
+  # The same four trams twice, for who takes nine and a half minutes: all of them, and in smart mode only what you still make.
+  - tile: next
+    name: All departures
+    options: { stop: "30005002", line: "15", walk: 9.5, show: more }
+    sizes: [1x1, 2x1, 2x2, full]
+    answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "15", DestinationName50: "Station Sloterdijk", ExpectedDepartureTime: "{now+170s}", TargetDepartureTime: "{now+3m}", TripStopStatus: DRIVING, TransportType: TRAM, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "15", JourneyNumber: 1 }, p1: { LinePublicNumber: "15", DestinationName50: "Station Sloterdijk", ExpectedDepartureTime: "{now+7m}", TargetDepartureTime: "{now+7m}", TripStopStatus: DRIVING, TransportType: TRAM, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "15", JourneyNumber: 2 }, p2: { LinePublicNumber: "15", DestinationName50: "Station Sloterdijk", ExpectedDepartureTime: "{now+675s}", TargetDepartureTime: "{now+11m}", TripStopStatus: DRIVING, TransportType: TRAM, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "15", JourneyNumber: 3 }, p3: { LinePublicNumber: "15", DestinationName50: "Station Sloterdijk", ExpectedDepartureTime: "{now+15m}", TargetDepartureTime: "{now+15m}", TripStopStatus: PLANNED, TransportType: TRAM, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "15", JourneyNumber: 4 } } } } }
+  - tile: next
+    name: Smart
+    options: { stop: "30005002", line: "15", walk: 9.5, smart: true, show: more }
+    sizes: [1x1, 2x1, 2x2, full]
+    answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "15", DestinationName50: "Station Sloterdijk", ExpectedDepartureTime: "{now+170s}", TargetDepartureTime: "{now+3m}", TripStopStatus: DRIVING, TransportType: TRAM, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "15", JourneyNumber: 1 }, p1: { LinePublicNumber: "15", DestinationName50: "Station Sloterdijk", ExpectedDepartureTime: "{now+7m}", TargetDepartureTime: "{now+7m}", TripStopStatus: DRIVING, TransportType: TRAM, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "15", JourneyNumber: 2 }, p2: { LinePublicNumber: "15", DestinationName50: "Station Sloterdijk", ExpectedDepartureTime: "{now+675s}", TargetDepartureTime: "{now+11m}", TripStopStatus: DRIVING, TransportType: TRAM, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "15", JourneyNumber: 3 }, p3: { LinePublicNumber: "15", DestinationName50: "Station Sloterdijk", ExpectedDepartureTime: "{now+15m}", TargetDepartureTime: "{now+15m}", TripStopStatus: PLANNED, TransportType: TRAM, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "15", JourneyNumber: 4 } } } } }
+  # None of them to make: the first all the same, in red.
+  - tile: next
+    name: Smart and none to make
+    options: { stop: "30005002", line: "15", walk: 20, smart: true }
+    sizes: [1x1, 2x1, 2x2]
+    answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "15", DestinationName50: "Station Sloterdijk", ExpectedDepartureTime: "{now+170s}", TargetDepartureTime: "{now+3m}", TripStopStatus: DRIVING, TransportType: TRAM, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "15", JourneyNumber: 1 }, p1: { LinePublicNumber: "15", DestinationName50: "Station Sloterdijk", ExpectedDepartureTime: "{now+7m}", TargetDepartureTime: "{now+7m}", TripStopStatus: DRIVING, TransportType: TRAM, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "15", JourneyNumber: 2 }, p2: { LinePublicNumber: "15", DestinationName50: "Station Sloterdijk", ExpectedDepartureTime: "{now+675s}", TargetDepartureTime: "{now+11m}", TripStopStatus: DRIVING, TransportType: TRAM, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "15", JourneyNumber: 3 }, p3: { LinePublicNumber: "15", DestinationName50: "Station Sloterdijk", ExpectedDepartureTime: "{now+15m}", TargetDepartureTime: "{now+15m}", TripStopStatus: PLANNED, TransportType: TRAM, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "15", JourneyNumber: 4 } } } } }
+  - tile: next
+    name: Train
+    options: { stop: "30005002", line: "RS1", walk: 5 }
+    sizes: [1x1, 2x1, 2x2]
+    answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "RS1", DestinationName50: "Groningen", ExpectedDepartureTime: "{now+498s}", TargetDepartureTime: "{now+378s}", TripStopStatus: DRIVING, TransportType: TRAIN, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: ARR, OperationDate: "2027-01-01", LinePlanningNumber: "RS1", JourneyNumber: 1 }, p1: { LinePublicNumber: "RS1", DestinationName50: "Groningen", ExpectedDepartureTime: "{now+2298s}", TargetDepartureTime: "{now+2298s}", TripStopStatus: DRIVING, TransportType: TRAIN, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: ARR, OperationDate: "2027-01-01", LinePlanningNumber: "RS1", JourneyNumber: 2 } } } } }
+  - tile: next
+    name: Timetable
+    options: { stop: "30005002", line: "391", walk: 4 }
+    sizes: [1x1, 2x1, 1x2, 2x2]
+    answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "391", DestinationName50: "Zaandam Station via Zaanse Schans", ExpectedDepartureTime: "{now+14m}", TargetDepartureTime: "{now+14m}", TripStopStatus: PLANNED, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 1 }, p1: { LinePublicNumber: "391", DestinationName50: "Zaandam Station via Zaanse Schans", ExpectedDepartureTime: "{now+44m}", TargetDepartureTime: "{now+44m}", TripStopStatus: PLANNED, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 2 } } } } }
+  - tile: next
+    name: Tonight
+    options: { stop: "30005002", line: "N47", walk: 0 }
+    sizes: [1x1, 2x1, 2x2]
+    answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "N47", DestinationName50: "Hoofddorp, Station", ExpectedDepartureTime: "{now+83m}", TargetDepartureTime: "{now+83m}", TripStopStatus: PLANNED, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 41352 } } } } }
+  - tile: next
+    name: Nothing
+    options: { stop: "30005002", line: "36", walk: 4 }
+    sizes: [1x1, 2x1, 2x2]
+    answers: { departures: { "30005002": { Passes: {  } } } }
+  - tile: next
+    name: No stop yet
+    sizes: [1x1, 2x1, 2x2]
+  - tile: next
+    name: Failed
+    options: { stop: "30005002", walk: 4 }
+    sizes: [1x1, 2x1]
+    data: { wait: failed }
+  - tile: next
+    name: Clock
+    options: { stop: "30005002", line: "36", walk: 4, show: clock }
+    sizes: [1x1, 2x1, 1x2, 2x2, full]
+    answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+8m}", TargetDepartureTime: "{now+8m}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 41352 }, p1: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+21m}", TargetDepartureTime: "{now+21m}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 2 } } } } }
+  - tile: next
+    name: Clock in minutes
+    options: { stop: "30005002", line: "36", walk: 4, show: clock, seconds: near }
+    sizes: [1x1, 2x1, 2x2, full]
+    answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+752s}", TargetDepartureTime: "{now+640s}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 41352 }, p1: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+1361s}", TargetDepartureTime: "{now+1260s}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 41396 }, p2: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+2160s}", TargetDepartureTime: "{now+2160s}", TripStopStatus: PLANNED, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 41400 } } } } }
+  - tile: next
+    name: Clock when you go
+    options: { stop: "30005002", line: "36", walk: 4, show: clock }
+    sizes: [1x1, 2x1, 2x2]
+    answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+272s}", TargetDepartureTime: "{now+160s}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 41352 }, p1: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+21m}", TargetDepartureTime: "{now+21m}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 2 } } } } }
+  - tile: next
+    name: More departures
+    options: { stop: "30005002", line: "36", walk: 4, show: more }
+    sizes: [1x1, 2x1, 1x2, 2x2, full]
+    answers: { departures: { "30005002": { Passes: { p0: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+752s}", TargetDepartureTime: "{now+640s}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 41352 }, p1: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+1361s}", TargetDepartureTime: "{now+1260s}", TripStopStatus: DRIVING, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 41396 }, p2: { LinePublicNumber: "36", DestinationName50: "Olof Palmeplein", ExpectedDepartureTime: "{now+2160s}", TargetDepartureTime: "{now+2160s}", TripStopStatus: PLANNED, TransportType: BUS, JourneyStopType: INTERMEDIATE, UserStopOrderNumber: 9, DataOwnerCode: GVB, OperationDate: "2027-01-01", LinePlanningNumber: "36", JourneyNumber: 41400 } } } } }
+  - tile: next
+    name: Not a stop code
+    options: { stop: "Dam", walk: 4 }
+    sizes: [1x1, 2x1, 2x2]
+    answers: { departures: { "30005002": { Passes: {} } } }
+  - tile: next
+    name: Service silent
+    options: { stop: "30005002", line: "36", walk: 4 }
+    sizes: [1x1, 2x1, 2x2]
+    data: { items: [], stale: true }
 
 answers:
-  departures:
-    "30005002":
-      Stop: { TimingPointName: "Centraal Station", TimingPointTown: "Utrecht" }
-      Passes:
-        p1: { LinePublicNumber: "2", DestinationName50: "Nieuwegein-Zuid", ExpectedDepartureTime: "{now+4m}", TargetDepartureTime: "{now+3m}", TripStopStatus: DRIVING }
-        p2: { LinePublicNumber: "12", DestinationName50: "Uithof", ExpectedDepartureTime: "{now+7m}", TargetDepartureTime: "{now+7m}", TripStopStatus: PLANNED }
-        p3: { LinePublicNumber: "28", DestinationName50: "Overvecht", ExpectedDepartureTime: "{now+11m}", TargetDepartureTime: "{now+11m}", TripStopStatus: PLANNED }
-        p4: { LinePublicNumber: "2", DestinationName50: "Nieuwegein-Zuid", ExpectedDepartureTime: "{now+19m}", TargetDepartureTime: "{now+19m}", TripStopStatus: PLANNED }
-        p5: { LinePublicNumber: "12", DestinationName50: "Uithof", ExpectedDepartureTime: "{now+22m}", TargetDepartureTime: "{now+22m}", TripStopStatus: PLANNED }
-        p6: { LinePublicNumber: "2", DestinationName50: "Nieuwegein-Zuid", ExpectedDepartureTime: "{now+34m}", TargetDepartureTime: "{now+34m}", TripStopStatus: PLANNED }
+  departures: { "30005002": { Passes: {} } }
+  lines: { "30005002": { Passes: {} } }
+  # Real: GVB line 36, ride 41352, with its stops as they were late that day.
+  stops:
+    GVB_20261231_36_41352_0:
+      ServerTime: "{now}"
+      Stops:
+        "1": { TimingPointName: "Amsterdam, La Guardiaweg", UserStopOrderNumber: 1, ExpectedDepartureTime: "{now-60s}", TargetDepartureTime: "{now-272s}", TripStopStatus: PASSED }
+        "2": { TimingPointName: "Amsterdam, Basisweg", UserStopOrderNumber: 2, ExpectedDepartureTime: "{now+34s}", TargetDepartureTime: "{now-238s}", TripStopStatus: DRIVING }
+        "3": { TimingPointName: "Amsterdam, Oostzanerdijk", UserStopOrderNumber: 3, ExpectedDepartureTime: "{now+289s}", TargetDepartureTime: "{now+144s}", TripStopStatus: DRIVING }
+        "4": { TimingPointName: "Amsterdam, Bovenkruier", UserStopOrderNumber: 4, ExpectedDepartureTime: "{now+335s}", TargetDepartureTime: "{now+189s}", TripStopStatus: DRIVING }
+        "5": { TimingPointName: "Amsterdam, Petmolen", UserStopOrderNumber: 5, ExpectedDepartureTime: "{now+378s}", TargetDepartureTime: "{now+235s}", TripStopStatus: DRIVING }
+        "6": { TimingPointName: "Amsterdam, Standerdmolen", UserStopOrderNumber: 6, ExpectedDepartureTime: "{now+454s}", TargetDepartureTime: "{now+351s}", TripStopStatus: DRIVING }
+        "7": { TimingPointName: "Amsterdam, Appelweg", UserStopOrderNumber: 7, ExpectedDepartureTime: "{now+510s}", TargetDepartureTime: "{now+390s}", TripStopStatus: DRIVING }
+        "8": { TimingPointName: "Amsterdam, Druivenstraat", UserStopOrderNumber: 8, ExpectedDepartureTime: "{now+589s}", TargetDepartureTime: "{now+480s}", TripStopStatus: DRIVING }
+        "9": { TimingPointName: "Amsterdam, Ananasplein", UserStopOrderNumber: 9, ExpectedDepartureTime: "{now+752s}", TargetDepartureTime: "{now+640s}", TripStopStatus: DRIVING }
+        "10": { TimingPointName: "Amsterdam, Kersenstraat", UserStopOrderNumber: 10, ExpectedDepartureTime: "{now+820s}", TargetDepartureTime: "{now+688s}", TripStopStatus: DRIVING }
