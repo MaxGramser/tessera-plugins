@@ -1,7 +1,7 @@
 {
  "abi": "15a3378cbf4726c7",
  "builder": "a22800521fb0c900",
- "built": "2027-01-01T15:43:41Z",
+ "built": "2027-01-01T17:20:33Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -171,6 +171,10 @@
    "2.0.1": {
     "bytes": 169327,
     "sha256": "624effcf75657b03243619778eac2298a89113771281c5294943f1eb0f1ec1d3"
+   },
+   "2.1.0": {
+    "bytes": 192898,
+    "sha256": "9618ae529d0a52574a9dbfaa5994192488c6eae53c2bd4ed96eb128b2042a75d"
    }
   },
   "pentair_pool": {
