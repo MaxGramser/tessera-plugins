@@ -1,7 +1,7 @@
 {
  "abi": "3b5a3e5f62fc9622",
  "builder": "9609656fc3dde882",
- "built": "2027-01-01T12:23:21Z",
+ "built": "2027-01-01T13:04:54Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -187,6 +187,10 @@
    "2.0.0": {
     "bytes": 167362,
     "sha256": "5a11eb323c4947ac7e0f92e6571e0a808d66ba90eee97b105081b6455386e323"
+   },
+   "2.0.1": {
+    "bytes": 169326,
+    "sha256": "618019abd03ddd063e77842d9b219865a791a00827adebf7d4b375e0bfb9fad7"
    }
   },
   "pentair_pool": {
@@ -416,5 +420,5 @@
    "0.1.1": "wifi_qr: plugin.yaml: lvgl has no stand-in in the preview."
   }
  },
- "tessera": "34531f3ace1d1ef3272ebbb1b4b3f36ec99ae574"
+ "tessera": "15dcd510c3c893944a0df42015d84889f6cf9597"
 }
