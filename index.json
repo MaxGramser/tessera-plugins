@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2027-01-01T17:19:32Z",
+ "generated": "2027-01-01T17:31:50Z",
  "plugin_api": "0.41",
  "blocked": [],
  "featured": [
@@ -11,6 +11,11 @@
   "action_pane": {
    "repo": "https://github.com/ukuederli/tessera-plugin-action-pane",
    "repo_id": 1510208482,
+   "path": "."
+  },
+  "aemet": {
+   "repo": "https://github.com/elalemanyo/tessera-aemet",
+   "repo_id": 1501905301,
    "path": "."
   },
   "air_quality": {
@@ -93,6 +98,11 @@
    "repo_id": 1425984852,
    "path": "."
   },
+  "egg_timer": {
+   "repo": "https://github.com/redmanc35/tessera_eggtimer_plugin",
+   "repo_id": 1519516187,
+   "path": "."
+  },
   "electricity_price": {
    "repo": "https://github.com/heronimonimo/tessera-electricity-price",
    "repo_id": 1421748188,
@@ -131,6 +141,11 @@
   "ha_task_list": {
    "repo": "https://github.com/woldhek/tessera-plugin-task-list",
    "repo_id": 1452723640,
+   "path": "."
+  },
+  "hang_tez": {
+   "repo": "https://github.com/skullzarmy/hang-tez",
+   "repo_id": 1501422146,
    "path": "."
   },
   "jellyfin": {
@@ -293,6 +308,11 @@
    "repo_id": 1408945265,
    "path": "plugins/tap_sound"
   },
+  "tessera_sensor_pair": {
+   "repo": "https://github.com/oplab7482/tessera_sensor_pair",
+   "repo_id": 1500904112,
+   "path": "."
+  },
   "textline": {
    "repo": "https://github.com/kuehnhackel/tessera-textline",
    "repo_id": 1480351236,
@@ -311,6 +331,11 @@
   "toothbrush": {
    "repo": "https://github.com/heronimonimo/tessera-toothbrush",
    "repo_id": 1424210507,
+   "path": "."
+  },
+  "transit_departures": {
+   "repo": "https://github.com/helmerj/tessera-transit-departures",
+   "repo_id": 1518351554,
    "path": "."
   },
   "upcoming_events": {
@@ -333,6 +358,11 @@
    "repo_id": 1408945265,
    "path": "plugins/voice_assist"
   },
+  "wasmoment": {
+   "repo": "https://github.com/stampertje-w/tessera-plugins",
+   "repo_id": 1517977318,
+   "path": "plugins/wasmoment"
+  },
   "waste_collection": {
    "repo": "https://github.com/maxgramser/tessera-plugins",
    "repo_id": 1408945265,
@@ -346,6 +376,11 @@
   "waze_traveltime": {
    "repo": "https://github.com/heronimonimo/tessera-waze-traveltime",
    "repo_id": 1425525382,
+   "path": "."
+  },
+  "weather_pane": {
+   "repo": "https://github.com/ukuederli/tessera-plugin-weather-pane",
+   "repo_id": 1512532172,
    "path": "."
   },
   "weather_warnings": {
@@ -8038,6 +8073,367 @@
    "image": "store.png"
   },
   {
+   "id": "aemet",
+   "repo": "https://github.com/elalemanyo/tessera-aemet",
+   "repo_id": 1501905301,
+   "path": ".",
+   "label": "community",
+   "status": "ok",
+   "release": {
+    "version": "0.2.1",
+    "sha": "9134dbabfa7b221221be7a1f78b6041215bfeca9",
+    "date": "2026-12-31",
+    "tag": "v0.2.1"
+   },
+   "manifest": {
+    "id": "aemet",
+    "version": "0.2.1",
+    "api": "0.27",
+    "icon": "weather-cloudy-alert",
+    "maintainer": "elalemanyo",
+    "license": "MIT",
+    "stage": "beta",
+    "topics": [
+     "weather"
+    ],
+    "requires": {
+     "esphome": "2026.6.2"
+    },
+    "boards": "any",
+    "flash_kb": 22,
+    "permissions": {
+     "ha_commands": [
+      "call_service:weather.get_forecasts"
+     ]
+    },
+    "answers": [
+     {
+      "command": "call_service:weather.get_forecasts",
+      "fields": {
+       "rain": {
+        "path": "[*].forecast[*].precipitation",
+        "as": "numbers"
+       },
+       "chance": {
+        "path": "[*].forecast[*].precipitation_probability",
+        "as": "numbers"
+       },
+       "start": {
+        "path": "[*].forecast[0].datetime",
+        "as": "epoch"
+       }
+      }
+     }
+    ],
+    "tiles": [
+     {
+      "id": "warnings",
+      "name": "tile_warnings",
+      "icon": "weather-cloudy-alert",
+      "sizes": {
+       "min": "1x1",
+       "max": "4x3",
+       "full": true
+      },
+      "memory": 2200,
+      "domains": [
+       "sensor",
+       "binary_sensor"
+      ],
+      "attributes": [
+       "summary",
+       "zone",
+       "description",
+       "onset",
+       "expires",
+       "awareness_level",
+       "awareness_type",
+       "event"
+      ],
+      "fields": {
+       "w1_level": "warnings[0].level",
+       "w1_kind": "warnings[0].phenomenon",
+       "w1_from": {
+        "path": "warnings[0].onset",
+        "as": "epoch"
+       },
+       "w1_to": {
+        "path": "warnings[0].expires",
+        "as": "epoch"
+       },
+       "w2_level": "warnings[1].level",
+       "w2_kind": "warnings[1].phenomenon",
+       "w2_from": {
+        "path": "warnings[1].onset",
+        "as": "epoch"
+       },
+       "w2_to": {
+        "path": "warnings[1].expires",
+        "as": "epoch"
+       },
+       "w3_level": "warnings[2].level",
+       "w3_kind": "warnings[2].phenomenon",
+       "w3_from": {
+        "path": "warnings[2].onset",
+        "as": "epoch"
+       },
+       "w3_to": {
+        "path": "warnings[2].expires",
+        "as": "epoch"
+       }
+      },
+      "example": "tile_warnings_example",
+      "preview": {
+       "title": "{name}",
+       "value": "{state}"
+      }
+     },
+     {
+      "id": "rain",
+      "name": "tile_rain",
+      "icon": "weather-rainy",
+      "sizes": {
+       "min": "1x1",
+       "max": "4x3",
+       "full": true
+      },
+      "memory": 5600,
+      "domains": [
+       "weather"
+      ],
+      "example": "tile_rain_example",
+      "options": [
+       {
+        "id": "hours",
+        "kind": "choice",
+        "default": "12",
+        "label": "hours",
+        "hint": "hours_hint",
+        "choices": [
+         {
+          "value": "6",
+          "label": "hours_6"
+         },
+         {
+          "value": "12",
+          "label": "hours_12"
+         },
+         {
+          "value": "24",
+          "label": "hours_24"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "warnings",
+      "name": "card_warnings",
+      "wide": true
+     }
+    ],
+    "savers": [
+     {
+      "id": "warning",
+      "name": "saver_warning",
+      "icon": "weather-cloudy-alert",
+      "step": "own",
+      "memory": 1200,
+      "example": "saver_warning_example",
+      "domains": [
+       "sensor",
+       "binary_sensor"
+      ],
+      "attributes": [
+       "summary",
+       "zone",
+       "description",
+       "onset",
+       "expires",
+       "awareness_level",
+       "awareness_type",
+       "event"
+      ],
+      "fields": {
+       "w1_level": "warnings[0].level",
+       "w1_kind": "warnings[0].phenomenon",
+       "w1_from": {
+        "path": "warnings[0].onset",
+        "as": "epoch"
+       },
+       "w1_to": {
+        "path": "warnings[0].expires",
+        "as": "epoch"
+       },
+       "w2_level": "warnings[1].level",
+       "w2_kind": "warnings[1].phenomenon",
+       "w2_from": {
+        "path": "warnings[1].onset",
+        "as": "epoch"
+       },
+       "w2_to": {
+        "path": "warnings[1].expires",
+        "as": "epoch"
+       },
+       "w3_level": "warnings[2].level",
+       "w3_kind": "warnings[2].phenomenon",
+       "w3_from": {
+        "path": "warnings[2].onset",
+        "as": "epoch"
+       },
+       "w3_to": {
+        "path": "warnings[2].expires",
+        "as": "epoch"
+       }
+      },
+      "when": {
+       "state": [
+        "yellow",
+        "orange",
+        "red",
+        "on"
+       ]
+      }
+     }
+    ]
+   },
+   "translations": {
+    "en": {
+     "_meta": {
+      "name": "English"
+     },
+     "screen": {
+      "warnings": "Warnings",
+      "none": "No warnings",
+      "choose": "Choose a warnings sensor",
+      "no_data": "No data from the sensor",
+      "level_1": "Yellow",
+      "level_2": "Orange",
+      "level_3": "Red",
+      "kind_wind": "Wind",
+      "kind_coastal": "Coastal",
+      "kind_rain": "Rain",
+      "kind_storm": "Storms",
+      "kind_snow": "Snow",
+      "kind_heat": "Heat",
+      "kind_cold": "Cold",
+      "kind_fog": "Fog",
+      "kind_avalanche": "Avalanches",
+      "kind_dust": "Dust",
+      "kind_rissaga": "Rissaga",
+      "kind_fire": "Fire risk",
+      "kind_flood": "Floods",
+      "kind_other": "Warning",
+      "from": "from {time}",
+      "until": "until {time}",
+      "tomorrow": "tomorrow {time}",
+      "more": "+{n} more",
+      "rain": "Rain",
+      "dry": "No rain in {n} h",
+      "dry_brief": "Dry",
+      "rain_now": "Raining now",
+      "rain_from": "Rain from {time}",
+      "chance": "{n} %",
+      "mm": "{n} mm",
+      "choose_weather": "Choose a weather entity",
+      "asking": "Asking for the forecast",
+      "failed": "No forecast",
+      "stale": "Forecast out of date",
+      "stale_brief": "Out of date",
+      "too_many": "Too many rain tiles",
+      "decimal": "."
+     },
+     "app": {
+      "name": "AEMET",
+      "summary": "Spain's weather warnings (avisos) in their colours, and the rain of the coming hours, from Home Assistant.",
+      "tile_warnings": "Weather warnings",
+      "tile_warnings_example": "Yellow · Coastal, until 17:59",
+      "tile_rain": "Rain, coming hours",
+      "tile_rain_example": "Rain from 15:00 · 80 %",
+      "hours": "Hours ahead",
+      "hours_hint": "How many hours of the forecast the chart shows.",
+      "hours_6": "6 hours",
+      "hours_12": "12 hours",
+      "hours_24": "24 hours",
+      "card_warnings": "Weather warnings",
+      "saver_warning": "Weather warning",
+      "saver_warning_example": "While a warning is in force, it shows large in standby"
+     }
+    },
+    "es": {
+     "_meta": {
+      "name": "Español"
+     },
+     "screen": {
+      "warnings": "Avisos",
+      "none": "Sin avisos",
+      "choose": "Elige un sensor de avisos",
+      "no_data": "Sin datos del sensor",
+      "level_1": "Amarillo",
+      "level_2": "Naranja",
+      "level_3": "Rojo",
+      "kind_wind": "Viento",
+      "kind_coastal": "Costeros",
+      "kind_rain": "Lluvia",
+      "kind_storm": "Tormentas",
+      "kind_snow": "Nieve",
+      "kind_heat": "Calor",
+      "kind_cold": "Frío",
+      "kind_fog": "Niebla",
+      "kind_avalanche": "Aludes",
+      "kind_dust": "Polvo",
+      "kind_rissaga": "Rissaga",
+      "kind_fire": "Incendios",
+      "kind_flood": "Inundaciones",
+      "kind_other": "Aviso",
+      "from": "desde {time}",
+      "until": "hasta {time}",
+      "tomorrow": "mañana {time}",
+      "more": "+{n} más",
+      "rain": "Lluvia",
+      "dry": "Sin lluvia en {n} h",
+      "dry_brief": "Seco",
+      "rain_now": "Lloviendo",
+      "rain_from": "Lluvia desde {time}",
+      "chance": "{n} %",
+      "mm": "{n} mm",
+      "choose_weather": "Elige una entidad del tiempo",
+      "asking": "Pidiendo la previsión",
+      "failed": "Sin previsión",
+      "stale": "Previsión caducada",
+      "stale_brief": "Caducada",
+      "too_many": "Demasiados mosaicos de lluvia",
+      "decimal": ","
+     },
+     "app": {
+      "name": "AEMET",
+      "summary": "Los avisos de AEMET en sus colores y la lluvia de las próximas horas, desde Home Assistant.",
+      "tile_warnings": "Avisos meteorológicos",
+      "tile_warnings_example": "Amarillo · Costeros, hasta 17:59",
+      "tile_rain": "Lluvia, próximas horas",
+      "tile_rain_example": "Lluvia desde 15:00 · 80 %",
+      "hours": "Horas",
+      "hours_hint": "Cuántas horas de la previsión muestra el gráfico.",
+      "hours_6": "6 horas",
+      "hours_12": "12 horas",
+      "hours_24": "24 horas",
+      "card_warnings": "Avisos meteorológicos",
+      "saver_warning": "Aviso meteorológico",
+      "saver_warning_example": "Mientras hay un aviso, se ve en grande en reposo"
+     }
+    }
+   },
+   "readme": {
+    "en": "# AEMET\n\nSpain's official weather warnings (avisos) from AEMET in their colours, and the rain of the coming hours, on your\nTessera screen. Everything comes from Home Assistant: the plugin reaches no web service itself.\n\n- **Weather warnings** tile: the strongest warning in force or to come, with its phenomenon (wind, coastal, rain,\n  storms, heat, ...), its level (yellow, orange, red) and until when, the whole tile in the level's colour. From two\n  rows high it lists up to three warnings with the words of the strongest. A green shield while there is none. A tap\n  opens a card with every warning.\n- **Rain, coming hours** tile: when the rain starts (\"Rain from 15:00\"), the highest chance, and a bar per hour for the\n  next 6, 12 or 24 hours (the chance as a soft column, the millimetres in front of it).\n- **Weather warning** screensaver step: while a warning is in force, it shows large in standby, in its level's colour.\n\n## Screenshots\n\nOn the 4-inch square screen (Guition ESP32-S3-4848S040), rendered with Tessera's preview bench:\n\n| Warning, light | Warning, dark |\n|---|---|\n| ![A yellow coastal warning on a 2x1 tile](docs/warning-yellow-light.png) | ![The same warning in the dark look](docs/warning-yellow-dark.png) |\n\n| Every warning (2x2) | The card a tap opens | The screensaver step |\n|---|---|---|\n| ![Three warnings, red, orange and yellow, in a list](docs/warnings-list-light.png) | ![The warnings card](docs/card.png) | ![A warning large in standby](docs/screensaver.png) |\n\n| Rain, light | Rain, dark |\n|---|---|\n| ![Rain of the next 12 hours as bars](docs/rain-light.png) | ![The same chart in the dark look](docs/rain-dark.png) |\n\n## Set up\n\n1. Have a warnings entity in Home Assistant (\"The warnings sensor\" below says how), and a weather entity with an\n   hourly forecast, such as the AEMET integration's `weather.aemet`.\n2. Add the plugin to a screen in Tessera. The screen builds once.\n3. In Layout, place the **Weather warnings** tile from the library's Plugins group and choose your warnings entity.\n4. Place the **Rain, coming hours** tile, choose your weather entity, and in the inspector choose how many hours it\n   shows.\n5. For the screensaver, open the screen's Screensaver settings, add the **Weather warning** step above the clock, and\n   choose the same warnings entity. It shows only while a warning is in force; otherwise the next step shows.\n\n## The warnings sensor\n\nThe warnings tile and the screensaver step read one of two kinds of entity.\n\n### AEMET's warnings, with the script of this repository (recommended)\n\n[`homeassistant/aemet_warnings.py`](homeassistant/aemet_warnings.py) reads AEMET's public warnings feed (no API key,\nabout 100 KB every 15 minutes) and keeps the warnings for your place, with AEMET's own phenomena and up to three at a\ntime. Coastal warnings (wind and waves at sea) count when the sea zone lies within 5 km.\n\n1. Copy `aemet_warnings.py` into your Home Assistant configuration folder (beside `configuration.yaml`).\n2. Add this sensor to `configuration.yaml` and restart Home Assistant:\n\n   ```yaml\n   command_line:\n     - sensor:\n         name: AEMET warnings\n         unique_id: aemet_warnings\n         command: \"python3 /config/aemet_warnings.py {{ state_attr('zone.home', 'latitude') }} {{ state_attr('zone.home', 'longitude') }} --lang es\"\n         value_template: \"{{ value_json.level }}\"\n         json_attributes: [summary, zone, event, description, instruction, onset, expires, warnings]\n         scan_interval: 900\n         command_timeout: 60\n   ```\n\n3. Choose `sensor.aemet_warnings` on the tile and on the screensaver step.\n\n`--lang en` gives AEMET's English event names; AEMET writes the descriptions in Spanish either way. `--coast-km 10`\nwidens the reach of coastal warnings. The sensor's state is the strongest level now (`none`, `yellow`, `orange` or\n`red`), and its attribute `warnings` a list, the strongest first:\n\n```yaml\nstate: yellow\nattributes:\n  zone: Litoral de Málaga\n  description: Viento del oeste con intervalos de 50 a 60 km/h (fuerza 7).\n  warnings:\n    - level: yellow           # yellow, orange or red (amarillo, naranja, rojo also work)\n      phenomenon: CO          # AEMET's code: VI wind, CO coastal, PR rain, TO storms, NE snow, AT heat, BT cold,\n                              # NI fog, AL avalanches, VS and PO dust, RM rissaga, IN fire risk\n      onset: \"2026-12-18T12:00:00+01:00\"\n      expires: \"2026-12-18T23:59:00+01:00\"\n```\n\nAny sensor of this shape works, made however you like.\n\n### Home Assistant's MeteoAlarm integration\n\nThe [MeteoAlarm](https://www.home-assistant.io/integrations/meteoalarm/) integration (Spain and most of Europe) makes\n`binary_sensor.meteoalarm`. It knows one warning at a time: the tile reads its `awareness_level`, `awareness_type`,\n`onset`, `expires` and `description`.\n\n## Good to know\n\n- The rain tile asks Home Assistant for the hourly forecast (`weather.get_forecasts`) every half hour while it is on the\n  glass. A weather entity without an hourly forecast shows \"No forecast\".\n- An hour counts as wet from 0.1 mm or a chance of 50 %. Ten millimetres or more in an hour shows in purple.\n- A warning disappears from the tile on its own once its end has passed, even before the sensor updates.\n- Times are the screen's own time zone.\n- Tessera sends a screen at most 48 bytes of a text, so a longer description ends in \"...\".\n- Up to four rain tiles on one page may show four different weather entities. A fifth says \"Too many rain tiles\"\n  instead of asking Home Assistant again and again.\n- An hour the forecast does not have never counts as dry: a forecast with four hours left says \"No rain in 4 h\", and\n  one whose hours have all passed (Home Assistant has not answered for a while) says \"Forecast out of date\".\n- While the warnings sensor is unavailable or unknown (the script failed, Home Assistant restarts) the tile, the card\n  and the screensaver say \"No data from the sensor\" with a grey shield, never \"No warnings\".\n\n## Credits\n\nBased in part on [tessera-weather-warnings](https://github.com/hflocki/tessera-weather-warnings) by hflocki (MIT):\nthe warnings tile, its card and some of their drawing started from that plugin. The rain chart follows the bars of\n[tessera-dwd-rain](https://github.com/hflocki/tessera-dwd-rain), by the same author.\n"
+   },
+   "changelog": {
+    "en": "# Changelog\n\n## 0.2.1\n- A warnings sensor that is unavailable or unknown now shows \"No data from the sensor\" with a grey shield, on the\n  tile, the card and the screensaver, instead of \"No warnings\".\n- Up to four rain tiles of different weather entities on one page; they no longer push each other out and ask Home\n  Assistant for the forecast again and again.\n- The rain tile counts only the hours the forecast has: \"No rain in 4 h\" when four are left, \"Forecast out of date\"\n  when none are, and the chart's base line stops where the forecast does.\n- The warnings script skips a malformed file or an area without a polygon instead of stopping.\n\n## 0.2.0\n- The warnings sensor comes with the plugin: `homeassistant/aemet_warnings.py` and the README's few lines of YAML make\n  it from AEMET's public feed, no key needed. Home Assistant's MeteoAlarm sensor works as well.\n- The rain tile fits from 1 x 1, so it can stand on screens of one column (the 4.3 inches standing up).\n- On a narrow tile a line says less rather than being cut: the time alone, or without the level the colour shows.\n- Two rain tiles may show two different weather entities.\n\n## 0.1.5\n- The warnings tile as a banner: the outlined triangle alone in the level's colour, no disc, as deep as it must be to\n  read on the card (a warm amber on yellow); the shield the same way while there is none.\n- The level's words and icons in the list take that colour too, instead of black, on a tile and on the card.\n\n## 0.1.4\n- AEMET's own colours: yellow, orange and red are now clearly three colours (orange was amber before).\n- Shorter times: \"tomorrow 20:40 – 02:40\", and on a one-row tile only \"from\" or \"until\", so the line fits.\n- The rain tile says how much falls in the hours it shows; on one row the chart takes the room of the hour labels.\n- The screensaver shows the strongest of three warnings, and a cut description ends in \"...\".\n\n## 0.1.3\n- The warning as a sign: a solid circle in the level's colour with the triangle in a dark or light ink that reads on it, on the tile and in standby. A solid green shield while there is none.\n\n## 0.1.2\n- The warnings tile colours its whole card in the warning's level (yellow, orange, red), with the card's rounded corners.\n- A warning triangle on the tile and the screensaver, and for coastal warnings instead of a drop.\n\n## 0.1.1\n- A warning icon (a cloud with a warning sign) for the plugin, and a warning triangle for a warning of another kind.\n\n## 0.1.0\n- First version: a tile of AEMET's weather warnings (avisos) in their colours, with a card of every warning.\n- A tile of the rain of the coming hours, from the hourly forecast of a weather entity.\n- A screensaver step that shows a warning large while one is in force.\n"
+   },
+   "image": "store.png"
+  },
+  {
    "id": "av_wall_panel_controls",
    "repo": "https://github.com/mrecosse/tessera-plugin-av-wall-panel-controls",
    "repo_id": 1428153427,
@@ -12279,6 +12675,138 @@
    "image": "store.png"
   },
   {
+   "id": "egg_timer",
+   "repo": "https://github.com/redmanc35/tessera_eggtimer_plugin",
+   "repo_id": 1519516187,
+   "path": ".",
+   "label": "community",
+   "status": "ok",
+   "release": {
+    "version": "0.2.3",
+    "sha": "15bdca98bbd5c4667e56c3db4640b3b5545728f5",
+    "date": "2026-12-31",
+    "tag": "v0.2.3"
+   },
+   "manifest": {
+    "id": "egg_timer",
+    "version": "0.2.3",
+    "api": "0.39",
+    "icon": "timer-outline",
+    "maintainer": "chris",
+    "license": "MIT",
+    "stage": "beta",
+    "topics": [
+     "time",
+     "home"
+    ],
+    "requires": {
+     "esphome": "2026.6.2"
+    },
+    "boards": "any",
+    "flash_kb": 30,
+    "permissions": {
+     "home_assistant_actions": [
+      "timer.start",
+      "timer.cancel"
+     ]
+    },
+    "tiles": [
+     {
+      "id": "eggs",
+      "name": "tile_name",
+      "icon": "timer-outline",
+      "sizes": {
+       "min": "1x1",
+       "max": "2x2"
+      },
+      "memory": 2200,
+      "domains": [
+       "timer"
+      ],
+      "attributes": [
+       "duration",
+       "remaining",
+       "finishes_at"
+      ],
+      "example": "tile_example",
+      "preview": {
+       "title": "{name}",
+       "value": "{state}"
+      }
+     }
+    ],
+    "cards": [
+     {
+      "id": "eggs",
+      "name": "card_name",
+      "wide": true
+     }
+    ],
+    "settings": [
+     {
+      "key": "egg_time_adjustment",
+      "label": "set_adjust",
+      "hint": "set_adjust_hint"
+     }
+    ]
+   },
+   "translations": {
+    "en": {
+     "_meta": {
+      "name": "English"
+     },
+     "screen": {
+      "name": "Eggs",
+      "boiling": "Boiling water",
+      "cold": "Cold water",
+      "boiling_brief": "Boiling",
+      "cold_brief": "Cold",
+      "room": "Room temp",
+      "fridge": "Fridge",
+      "room_brief": "Room",
+      "s": "S",
+      "m": "M",
+      "l": "L",
+      "xl": "XL",
+      "soft": "Soft",
+      "jammy": "Jammy",
+      "firm": "Firm",
+      "hard": "Hard",
+      "when_in": "Start when the eggs go in",
+      "when_boils": "Start when it boils",
+      "start": "Start",
+      "starting": "Starting",
+      "cancel": "Cancel",
+      "done": "Ready",
+      "cool": "Cool them in cold water",
+      "ok": "Done",
+      "ready_at": "Ready at {time}",
+      "other": "Another timer is running",
+      "paused": "Paused",
+      "choose": "Choose a timer in Layout",
+      "gone": "Timer not available",
+      "failed": "Did not start. Try again"
+     },
+     "app": {
+      "name": "Egg timer",
+      "summary": "Boiled eggs the way you like them: pick the water, the egg size and the yolk, and tap Start.",
+      "tile_name": "Eggs",
+      "tile_example": "6:00 Jammy",
+      "card_name": "Eggs",
+      "set_adjust": "Egg time adjustment",
+      "set_adjust_hint": "Seconds added to every egg time, or taken off."
+     }
+    }
+   },
+   "readme": {
+    "en": "# Egg timer\n\n![Egg timer, a Tessera plugin for Home Assistant screens](images/social-preview.png)\n\nBoiled eggs on a Tessera screen. Choose the water, where the eggs were kept, the egg size and the yolk, then tap Start.\nIt starts a timer helper in Home Assistant, so automations that listen to that helper work as they are.\n\n## The tile\n\nThe egg on the tile matches your choices: its yolk goes from soft to hard, and its size from S to XL.\n\n<img src=\"images/tile.png\" alt=\"The Eggs tile showing 6:00 for a jammy large egg, and the egg drawn soft, jammy, firm and hard\" width=\"484\">\n\n## Set up\n\n1. In Home Assistant, go to Settings, Devices & services, Helpers and create a **Timer**, such as \"Egg timer\". The\n   plugin sets its length each time.\n2. In Tessera, open Plugins and choose **Add with a link**. Paste\n   `https://github.com/redmanc35/Tessera_EggTimer_Plugin` and add it to your screen. The screen builds once.\n3. In Layout, place the **Eggs** tile and choose your timer as its entity, such as `timer.egg_timer`.\n4. Add an automation to tell you when the eggs are ready (below).\n\nTo change the plugin yourself, copy this folder to `/config/tessera-plugins/egg_timer/` instead. A local copy does not\nget updates.\n\n## Tell me when they are ready\n\nThe tile and card show **Ready**, but the plugin makes no sound and sends no notification. For that, add an automation\nin Home Assistant. This one shows a flashing alert on every Tessera screen:\n\n```yaml\nalias: Eggs are ready\ntriggers:\n  - trigger: event\n    event_type: timer.finished\n    event_data:\n      entity_id: timer.egg_timer\nactions:\n  - event: esp_screens_show_alert\n    event_data:\n      title: \"Eggs are ready\"\n      subtitle: \"Cool them in cold water\"\n      icon: egg\n      color: orange\n      timeout: 0\n      flash: true\n```\n\nUse your own timer's name. You can add other actions, such as a phone notification or a message on a speaker. It does\nnot run when you cancel the timer. If you use the timer for other things too, it runs for those as well.\n\n## Screens\n\nTried on the Guition 4 inch (ESP32-S3) and the Guition 10 inch (ESP32-P4), at every tile size, in light and dark. Other\nscreens should work too, but it has not been tried on one without PSRAM, such as the CYD.\n\n## Times\n\nFor a large egg, in minutes:\n\n| | Soft | Jammy | Firm | Hard |\n|---|---|---|---|---|\n| Boiling water, room temperature | 5:00 | 6:00 | 7:30 | 9:00 |\n| Boiling water, fridge | 6:00 | 7:00 | 8:30 | 10:00 |\n| Cold water, room temperature | 3:00 | 4:00 | 5:00 | 7:00 |\n| Cold water, fridge | 3:30 | 4:30 | 5:30 | 7:30 |\n\nSizes are UK/EU sizes. Elsewhere, weigh an egg in its shell and choose by weight:\n\n| Size | Weight | Compared with large |\n|---|---|---|\n| S | under 53 g | 1 minute less |\n| M | 53 to 63 g | 30 seconds less |\n| L | 63 to 73 g | the times above |\n| XL | 73 g and over | 30 seconds more |\n\nUS sizes are lighter: a US Large is roughly an M here.\n\nWith boiling water, start when the eggs go in.\nWith cold water, start when the water boils.\n\n**Egg time adjustment** in the plugin's settings moves every time by up to 2 minutes. To change one time, edit\n`components/egg_timer/times.h` and build again.\n\n## Good to know\n\n- One timer at a time. If the helper is already running for something else, the card says so.\n- The choices are remembered, also after a restart.\n"
+   },
+   "changelog": {
+    "en": "# Changelog\n\n## 0.2.3\n- The time is larger on most tiles, and on a large tile it fills the room beside the egg.\n- While the eggs cook, the tile says when they are ready, such as \"Ready at 17:41\", where it fits.\n- Without a timer, or when it did not start, the tile says so in large words instead of showing a time.\n- On the card only Start is blue now, so it stands out from your choices. When the eggs are ready, the card shows your egg.\n\n## 0.2.2\n- The memory stated for the tile now counts the egg picture, so the memory bar in Layout shows a little fuller than before.\n- On the smallest screens, Cancel no longer covers the time the eggs are ready.\n- The README says how to add the plugin with a link, how to get an alert when the eggs are ready, and which screens it was\n  tried on.\n\n## 0.2.1\n- Egg sizes are described as UK/EU sizes, with their weights in the README.\n- Two Eggs tiles can use different timers without mixing them up.\n- Another timer is no longer mistaken for your eggs.\n- Start no longer covers the yolk choices on short screens.\n- A long tile name ends before the egg.\n- The egg still appears on screens without PSRAM.\n\n## 0.2.0\n- The tile shows a boiled egg: its yolk and its size are the ones you chose.\n\n## 0.1.0\n- First version: water, fridge or room temperature, UK size and yolk, with one adjustment for all times.\n"
+   },
+   "image": "store.png"
+  },
+  {
    "id": "electricity_price",
    "repo": "https://github.com/heronimonimo/tessera-electricity-price",
    "repo_id": 1421748188,
@@ -14874,6 +15402,778 @@
    },
    "changelog": {
     "en": "# Changelog\n\n## 0.4.0\n- New tile option: Ask before ticking off (off by default). A popup with the task's name asks first, on the tile and\n  on the card, so a task is not ticked off (or opened again) by accident.\n- Needs Tessera with plugin API 0.18 or later (the release 0.4.91 has 0.24).\n## 0.3.0\n- New tile option: Tasks can be ticked off (on by default). Turn it off for a list that is only to read: a tap then\n  opens the whole list, and the card does not tick tasks either.\n## 0.2.1\n- The tile takes half the memory it did (2.9 KB instead of 6 KB of the screen's room for tiles): fewer parts per row,\n  at most eight rows, spread out over a tall tile.\n- The tile keeps only the tasks it shows, which matters on a screen without PSRAM (the CYD).\n## 0.2.0\n- A new look: every task is a row with a round checkbox, and done tasks are greyed out.\n- When a task has a due date or a description, it shows under the task: \"Today\", \"Tomorrow\", \"Overdue\" in red.\n- The tile shows as many tasks as fit and \"3 more\" when the list is longer; tap there to open the whole list on a\n  card and page through it with the arrows at the bottom.\n- New tile option: Show completed tasks (off by default).\n- Tap a task on the tile or the card to tick it off or untick it.\n## 0.1.1\n- Make it work?\n## 0.1.0\n- First version: a tile that counts the days until a date you choose.\n"
+   },
+   "image": "store.png"
+  },
+  {
+   "id": "hang_tez",
+   "repo": "https://github.com/skullzarmy/hang-tez",
+   "repo_id": 1501422146,
+   "path": ".",
+   "label": "community",
+   "status": "ok",
+   "release": {
+    "version": "0.6.0",
+    "sha": "de23e049e01861ec6d76e2ce833d5490c125ca29",
+    "date": "2026-12-30",
+    "tag": "v0.6.0"
+   },
+   "manifest": {
+    "id": "hang_tez",
+    "version": "0.6.0",
+    "api": "0.31",
+    "icon": "palette",
+    "maintainer": "skullzarmy",
+    "license": "MIT",
+    "stage": "beta",
+    "topics": [
+     "photos",
+     "media"
+    ],
+    "requires": {
+     "esphome": "2026.6.2"
+    },
+    "boards": "any",
+    "flash_kb": 24,
+    "permissions": {
+     "network": [
+      "api.tzkt.io",
+      "assets.objkt.media",
+      "hacktez.com",
+      "aleatory.art"
+     ]
+    },
+    "attributes": [
+     "cloud"
+    ],
+    "privacy": "https://github.com/skullzarmy/hang-tez#privacy",
+    "settings": [
+     {
+      "key": "pause_rotation",
+      "label": "setting_pause",
+      "hint": "setting_pause_hint"
+     },
+     {
+      "key": "next_artwork",
+      "label": "setting_next",
+      "hint": "setting_next_hint"
+     }
+    ],
+    "fetch": [
+     {
+      "id": "wallet_feed",
+      "each": "wallets",
+      "url": "https://api.tzkt.io/v1/tokens/balances?account={wallets}&balance.gt=0&token.metadata.artifactUri.null=false&limit=12&sort.desc=lastTime&select=token.contract%20as%20ct,token.tokenId%20as%20id,token.standard%20as%20std,token.metadata.name%20as%20n,token.metadata.symbol%20as%20sym,token.metadata.creators%20as%20cr,token.metadata.formats%20as%20f,lastTime%20as%20t,transfersCount%20as%20tx",
+      "every": "10m",
+      "map": {
+       "items": "$[*]",
+       "sort": "-t",
+       "limit": 12,
+       "fields": {
+        "c": "ct.address",
+        "ca": "ct.alias",
+        "id": "id",
+        "std": "std",
+        "n": "n",
+        "sym": "sym",
+        "cr": "cr[0]",
+        "m0": "f[0].mimeType",
+        "d0": "f[0].dimensions.value",
+        "s0": "f[0].fileSize",
+        "t": {
+         "path": "t",
+         "as": "epoch"
+        },
+        "tx": {
+         "path": "tx",
+         "as": "number"
+        }
+       }
+      }
+     },
+     {
+      "id": "contract_tokens",
+      "asked": [
+       "contract",
+       "sort_dir",
+       "sort_field"
+      ],
+      "url": "https://api.tzkt.io/v1/tokens?contract={contract}&metadata.artifactUri.null=false&limit=12&sort.{sort_dir}={sort_field}&select=contract%20as%20ct,tokenId%20as%20id,standard%20as%20std,metadata.name%20as%20n,metadata.symbol%20as%20sym,metadata.creators%20as%20cr,metadata.formats%20as%20f,firstTime%20as%20t,transfersCount%20as%20tx",
+      "every": "10m",
+      "map": {
+       "items": "$[*]",
+       "limit": 12,
+       "fields": {
+        "c": "ct.address",
+        "ca": "ct.alias",
+        "id": "id",
+        "std": "std",
+        "n": "n",
+        "sym": "sym",
+        "cr": "cr[0]",
+        "m0": "f[0].mimeType",
+        "d0": "f[0].dimensions.value",
+        "s0": "f[0].fileSize",
+        "t": {
+         "path": "t",
+         "as": "epoch"
+        },
+        "tx": {
+         "path": "tx",
+         "as": "number"
+        }
+       }
+      }
+     },
+     {
+      "id": "wallet_tokens",
+      "asked": [
+       "wallet",
+       "sort_dir",
+       "sort_field"
+      ],
+      "url": "https://api.tzkt.io/v1/tokens/balances?account={wallet}&balance.gt=0&token.metadata.artifactUri.null=false&limit=12&sort.{sort_dir}={sort_field}&select=token.contract%20as%20ct,token.tokenId%20as%20id,token.standard%20as%20std,token.metadata.name%20as%20n,token.metadata.symbol%20as%20sym,token.metadata.creators%20as%20cr,token.metadata.formats%20as%20f,lastTime%20as%20t,transfersCount%20as%20tx",
+      "every": "10m",
+      "map": {
+       "items": "$[*]",
+       "limit": 12,
+       "fields": {
+        "c": "ct.address",
+        "ca": "ct.alias",
+        "id": "id",
+        "std": "std",
+        "n": "n",
+        "sym": "sym",
+        "cr": "cr[0]",
+        "m0": "f[0].mimeType",
+        "d0": "f[0].dimensions.value",
+        "s0": "f[0].fileSize",
+        "t": {
+         "path": "t",
+         "as": "epoch"
+        },
+        "tx": {
+         "path": "tx",
+         "as": "number"
+        }
+       }
+      }
+     },
+     {
+      "id": "resolve_domain",
+      "asked": [
+       "address"
+      ],
+      "url": "https://hacktez.com/api/v1/resolve/{address}",
+      "every": "1h",
+      "map": {
+       "fields": {
+        "a": "address",
+        "p": "primary",
+        "h": "hackTezPrimary"
+       }
+      }
+     },
+     {
+      "id": "account_alias",
+      "asked": [
+       "address"
+      ],
+      "url": "https://api.tzkt.io/v1/accounts/{address}",
+      "every": "1h",
+      "map": {
+       "fields": {
+        "a": "address",
+        "al": "alias"
+       }
+      }
+     }
+    ],
+    "tiles": [
+     {
+      "id": "art",
+      "name": "tile_name",
+      "icon": "palette",
+      "sizes": {
+       "min": "1x1",
+       "max": "4x4",
+       "full": true
+      },
+      "memory": 6400,
+      "pictures": 1,
+      "data": "wallet_feed",
+      "example": "tile_example",
+      "preview": {
+       "title": "{n}"
+      },
+      "options": [
+       {
+        "id": "wallets",
+        "kind": "text",
+        "multiple": 8,
+        "label": "opt_wallets",
+        "hint": "opt_wallets_hint",
+        "default": []
+       },
+       {
+        "id": "contracts",
+        "kind": "text",
+        "multiple": 8,
+        "label": "opt_contracts",
+        "hint": "opt_contracts_hint",
+        "default": []
+       },
+       {
+        "id": "sort",
+        "kind": "choice",
+        "label": "opt_sort",
+        "hint": "opt_sort_hint",
+        "default": "newest",
+        "choices": [
+         {
+          "value": "newest",
+          "label": "sort_newest"
+         },
+         {
+          "value": "oldest",
+          "label": "sort_oldest"
+         },
+         {
+          "value": "random",
+          "label": "sort_random"
+         },
+         {
+          "value": "popular",
+          "label": "sort_popular"
+         },
+         {
+          "value": "title",
+          "label": "sort_title"
+         }
+        ]
+       },
+       {
+        "id": "interval",
+        "kind": "number",
+        "min": 0,
+        "max": 3600,
+        "step": 10,
+        "unit": "s",
+        "default": 60,
+        "label": "opt_interval",
+        "hint": "opt_interval_hint"
+       },
+       {
+        "id": "media",
+        "kind": "choice",
+        "label": "opt_media",
+        "hint": "opt_media_hint",
+        "default": "all",
+        "choices": [
+         {
+          "value": "all",
+          "label": "media_all"
+         },
+         {
+          "value": "stills_gifs",
+          "label": "media_stills_gifs"
+         },
+         {
+          "value": "stills_only",
+          "label": "media_stills_only"
+         }
+        ]
+       },
+       {
+        "id": "fit",
+        "kind": "choice",
+        "group": "group_display",
+        "label": "opt_fit",
+        "hint": "opt_fit_hint",
+        "default": "cover",
+        "choices": [
+         {
+          "value": "cover",
+          "label": "fit_cover"
+         },
+         {
+          "value": "contain",
+          "label": "fit_contain"
+         }
+        ]
+       },
+       {
+        "id": "caption",
+        "kind": "toggle",
+        "group": "group_display",
+        "default": true,
+        "label": "opt_caption",
+        "hint": "opt_caption_hint"
+       },
+       {
+        "id": "transition",
+        "kind": "choice",
+        "group": "group_display",
+        "label": "opt_transition",
+        "hint": "opt_transition_hint",
+        "default": "slide",
+        "choices": [
+         {
+          "value": "slide",
+          "label": "transition_slide"
+         },
+         {
+          "value": "none",
+          "label": "transition_none"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "artwork",
+      "name": "card_name",
+      "wide": true,
+      "pictures": 1
+     }
+    ],
+    "savers": [
+     {
+      "id": "gallery",
+      "name": "saver_name",
+      "icon": "palette",
+      "step": "own",
+      "memory": 6800,
+      "pictures": 1,
+      "taps": true,
+      "data": "wallet_feed",
+      "when": "always",
+      "example": "saver_example",
+      "options": [
+       {
+        "id": "wallets",
+        "kind": "text",
+        "multiple": 8,
+        "label": "opt_wallets",
+        "hint": "opt_wallets_hint",
+        "default": []
+       },
+       {
+        "id": "contracts",
+        "kind": "text",
+        "multiple": 8,
+        "label": "opt_contracts",
+        "hint": "opt_contracts_hint",
+        "default": []
+       },
+       {
+        "id": "sort",
+        "kind": "choice",
+        "label": "opt_sort",
+        "hint": "opt_sort_hint",
+        "default": "random",
+        "choices": [
+         {
+          "value": "newest",
+          "label": "sort_newest"
+         },
+         {
+          "value": "oldest",
+          "label": "sort_oldest"
+         },
+         {
+          "value": "random",
+          "label": "sort_random"
+         },
+         {
+          "value": "popular",
+          "label": "sort_popular"
+         },
+         {
+          "value": "title",
+          "label": "sort_title"
+         }
+        ]
+       },
+       {
+        "id": "interval",
+        "kind": "number",
+        "min": 0,
+        "max": 3600,
+        "step": 10,
+        "unit": "s",
+        "default": 90,
+        "label": "opt_interval",
+        "hint": "opt_interval_hint"
+       },
+       {
+        "id": "media",
+        "kind": "choice",
+        "label": "opt_media",
+        "hint": "opt_media_hint",
+        "default": "all",
+        "choices": [
+         {
+          "value": "all",
+          "label": "media_all"
+         },
+         {
+          "value": "stills_gifs",
+          "label": "media_stills_gifs"
+         },
+         {
+          "value": "stills_only",
+          "label": "media_stills_only"
+         }
+        ]
+       },
+       {
+        "id": "fit",
+        "kind": "choice",
+        "label": "opt_fit",
+        "hint": "opt_fit_hint",
+        "default": "contain",
+        "choices": [
+         {
+          "value": "cover",
+          "label": "fit_cover"
+         },
+         {
+          "value": "contain",
+          "label": "fit_contain"
+         }
+        ]
+       },
+       {
+        "id": "caption",
+        "kind": "toggle",
+        "default": true,
+        "label": "opt_caption",
+        "hint": "opt_caption_hint"
+       },
+       {
+        "id": "clock",
+        "kind": "toggle",
+        "default": true,
+        "label": "opt_clock",
+        "hint": "opt_clock_hint"
+       },
+       {
+        "id": "clock_date",
+        "kind": "toggle",
+        "group": "group_clock",
+        "default": true,
+        "label": "opt_clock_date",
+        "hint": "opt_clock_date_hint"
+       },
+       {
+        "id": "clock_seconds",
+        "kind": "toggle",
+        "group": "group_clock",
+        "default": false,
+        "label": "opt_clock_seconds",
+        "hint": "opt_clock_seconds_hint"
+       },
+       {
+        "id": "clock_scrim",
+        "kind": "choice",
+        "group": "group_clock",
+        "label": "opt_clock_scrim",
+        "hint": "opt_clock_scrim_hint",
+        "default": "medium",
+        "choices": [
+         {
+          "value": "none",
+          "label": "scrim_none"
+         },
+         {
+          "value": "light",
+          "label": "scrim_light"
+         },
+         {
+          "value": "medium",
+          "label": "scrim_medium"
+         },
+         {
+          "value": "dark",
+          "label": "scrim_dark"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "clock",
+      "name": "saver_clock_name",
+      "icon": "clock-outline",
+      "step": "clock",
+      "memory": 7200,
+      "pictures": 1,
+      "taps": true,
+      "example": "saver_clock_example",
+      "options": [
+       {
+        "id": "wallets",
+        "kind": "text",
+        "multiple": 8,
+        "label": "opt_wallets",
+        "hint": "opt_wallets_hint",
+        "default": []
+       },
+       {
+        "id": "contracts",
+        "kind": "text",
+        "multiple": 8,
+        "label": "opt_contracts",
+        "hint": "opt_contracts_hint",
+        "default": []
+       },
+       {
+        "id": "sort",
+        "kind": "choice",
+        "label": "opt_sort",
+        "hint": "opt_sort_hint",
+        "default": "random",
+        "choices": [
+         {
+          "value": "newest",
+          "label": "sort_newest"
+         },
+         {
+          "value": "oldest",
+          "label": "sort_oldest"
+         },
+         {
+          "value": "random",
+          "label": "sort_random"
+         },
+         {
+          "value": "popular",
+          "label": "sort_popular"
+         },
+         {
+          "value": "title",
+          "label": "sort_title"
+         }
+        ]
+       },
+       {
+        "id": "interval",
+        "kind": "number",
+        "min": 0,
+        "max": 3600,
+        "step": 10,
+        "unit": "s",
+        "default": 90,
+        "label": "opt_interval",
+        "hint": "opt_interval_hint"
+       },
+       {
+        "id": "media",
+        "kind": "choice",
+        "label": "opt_media",
+        "hint": "opt_media_hint",
+        "default": "all",
+        "choices": [
+         {
+          "value": "all",
+          "label": "media_all"
+         },
+         {
+          "value": "stills_gifs",
+          "label": "media_stills_gifs"
+         },
+         {
+          "value": "stills_only",
+          "label": "media_stills_only"
+         }
+        ]
+       },
+       {
+        "id": "fit",
+        "kind": "choice",
+        "label": "opt_fit",
+        "hint": "opt_fit_hint",
+        "default": "cover",
+        "choices": [
+         {
+          "value": "cover",
+          "label": "fit_cover"
+         },
+         {
+          "value": "contain",
+          "label": "fit_contain"
+         }
+        ]
+       },
+       {
+        "id": "caption",
+        "kind": "toggle",
+        "default": false,
+        "label": "opt_caption",
+        "hint": "opt_caption_hint"
+       },
+       {
+        "id": "clock",
+        "kind": "toggle",
+        "default": true,
+        "label": "opt_clock",
+        "hint": "opt_clock_hint"
+       },
+       {
+        "id": "clock_date",
+        "kind": "toggle",
+        "group": "group_clock",
+        "default": true,
+        "label": "opt_clock_date",
+        "hint": "opt_clock_date_hint"
+       },
+       {
+        "id": "clock_seconds",
+        "kind": "toggle",
+        "group": "group_clock",
+        "default": false,
+        "label": "opt_clock_seconds",
+        "hint": "opt_clock_seconds_hint"
+       },
+       {
+        "id": "clock_scrim",
+        "kind": "choice",
+        "group": "group_clock",
+        "label": "opt_clock_scrim",
+        "hint": "opt_clock_scrim_hint",
+        "default": "medium",
+        "choices": [
+         {
+          "value": "none",
+          "label": "scrim_none"
+         },
+         {
+          "value": "light",
+          "label": "scrim_light"
+         },
+         {
+          "value": "medium",
+          "label": "scrim_medium"
+         },
+         {
+          "value": "dark",
+          "label": "scrim_dark"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "translations": {
+    "en": {
+     "_meta": {
+      "name": "English"
+     },
+     "screen": {
+      "empty_setup": "Add a wallet or KT1 contract",
+      "invalid_source": "Check tz1/KT1 address",
+      "loading": "Loading Tezos art...",
+      "failed": "Could not load artworks",
+      "no_matches": "No works match filter",
+      "stale": "Cached",
+      "untitled": "Untitled",
+      "media_still": "Still",
+      "media_gif": "GIF (frame 0)",
+      "media_video": "Video preview",
+      "media_interactive": "Interactive preview",
+      "media_aleatory": "Aleatory",
+      "media_artwork": "Artwork",
+      "token_prefix": "#",
+      "by_prefix": "By ",
+      "unknown_artist": "Unknown artist",
+      "no_pictures": "No picture support on this screen",
+      "image_unavailable": "Preview unavailable",
+      "paused": "Paused",
+      "shuffle": "Shuffle",
+      "prev": "Prev",
+      "next": "Next",
+      "setting_pause": "Pause rotation",
+      "setting_next": "Next artwork",
+      "setting_summary_paused": "Rotation paused",
+      "setting_summary_playing": "Rotating",
+      "detail_title": "Tezos Artwork",
+      "transfers": "{n} transfers",
+      "transfers_one": "1 transfer",
+      "source_count": "{n} sources",
+      "ago_now": "just now",
+      "ago_minutes": "{n} min ago",
+      "ago_hours": "{n} h ago",
+      "ago_days": "{n} d ago",
+      "empty_collection": "No artworks found"
+     },
+     "app": {
+      "name": "Hang Tez",
+      "summary": "Hang your Tezos art on the wall, from any wallet or collection, with a standby gallery and clock.",
+      "tile_name": "Tezos Art",
+      "tile_example": "Curated FA2 and FA1.2 art frame",
+      "card_name": "Artwork Details",
+      "saver_name": "Tezos Gallery",
+      "saver_example": "Full-screen Tezos art with optional digital clock overlay",
+      "saver_clock_name": "Tezos Art Clock",
+      "saver_clock_example": "Standard digital clock with temperature and entities over Tezos art",
+      "setting_pause": "Pause rotation",
+      "setting_pause_hint": "Hold every Hang Tez tile and screensaver on its current artwork.",
+      "setting_next": "Next artwork",
+      "setting_next_hint": "Move every Hang Tez tile and screensaver to the next artwork.",
+      "opt_wallets": "Wallet addresses",
+      "opt_wallets_hint": "One or more public Tezos wallets (tz1-tz4). Anyone can send tokens to a public wallet, so spam or adult images may appear; use KT1 collection contracts for curated wall displays.",
+      "opt_contracts": "Contract addresses",
+      "opt_contracts_hint": "One or more curated Tezos FA2 or FA1.2 collection contracts (KT1). Recommended for shared or living-room displays.",
+      "opt_sort": "Sort order",
+      "opt_sort_hint": "Choose how artworks are ordered, including Fisher-Yates random shuffle.",
+      "sort_newest": "Newest",
+      "sort_oldest": "Oldest",
+      "sort_random": "Random",
+      "sort_popular": "Popular",
+      "sort_title": "Title",
+      "opt_interval": "Rotation interval",
+      "opt_interval_hint": "Seconds between artworks (0 pauses auto-rotation for manual browsing).",
+      "opt_media": "Media filter",
+      "opt_media_hint": "Screens render static frames; GIFs show frame 0 and videos/interactive show their still preview.",
+      "media_all": "All (stills, GIFs, video previews)",
+      "media_stills_gifs": "Stills and GIFs",
+      "media_stills_only": "Stills only",
+      "group_display": "Display options",
+      "opt_fit": "Image framing",
+      "opt_fit_hint": "Fill crops to the tile; Fit shows the entire artwork with letterboxing.",
+      "fit_cover": "Fill",
+      "fit_contain": "Fit",
+      "opt_caption": "Show caption",
+      "opt_caption_hint": "Show artwork title, artist, and media badge overlay when space allows.",
+      "opt_transition": "Transition",
+      "opt_transition_hint": "Slide smoothly between artworks or cut instantly.",
+      "transition_slide": "Slide",
+      "transition_none": "None",
+      "opt_clock": "Show digital clock",
+      "opt_clock_hint": "Overlay Tessera's full digital clock (12h/24h, date, and optional seconds) over the artwork. For outside temperature and Home Assistant entities, pick Tezos Art Clock under Clock -> Face.",
+      "group_clock": "Clock overlay options",
+      "opt_clock_date": "Show date",
+      "opt_clock_date_hint": "Show the localized date underneath the digital clock time.",
+      "opt_clock_seconds": "Show seconds",
+      "opt_clock_seconds_hint": "Include live seconds on the digital clock (updates every second on lit screens).",
+      "opt_clock_scrim": "Backdrop dimming",
+      "opt_clock_scrim_hint": "Darken the artwork behind the digital clock for bedside readability.",
+      "scrim_none": "None",
+      "scrim_light": "Light",
+      "scrim_medium": "Medium",
+      "scrim_dark": "Dark"
+     }
+    }
+   },
+   "readme": {
+    "en": "# <img src=\"https://raw.githubusercontent.com/skullzarmy/hang-tez/main/docs/logo.svg\" alt=\"Hang Tez logo\" width=\"40\" height=\"40\" align=\"absmiddle\"> Hang Tez\n\n[![Website](https://img.shields.io/badge/Website-skullzarmy.github.io%2Fhang--tez-0d5bd9)](https://skullzarmy.github.io/hang-tez/)\n[![Add the Tessera repository to your Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FMaxGramser%2Fhomeassistant_espscreen)\n\nDisplay Tezos FA2 and FA1.2 artwork from your wallets or favorite contracts on any Tessera screen, with smart sorting, random shuffle, a full-view detail card, and a standby gallery screensaver.\n\n## What it shows\n\n- **Tezos Art tile** (`1x1` up to `4x4`, or the full page): cycles through artworks from one or more wallet addresses (`tz1`, `tz2`, `tz3`, `tz4`) and/or collection contracts (`KT1`) on the same tile.\n- **Artwork Details card**: tap a tile to inspect the full uncropped artwork alongside its resolved artist name, FA standard, media type, TZIP-21 dimensions, file size, token ID, contract, and transfer count, with **Prev**, **Shuffle**, and **Next** controls.\n- **Tezos Art Clock (native Clock face)**: selectable directly under **Settings > Screensaver > Clock > Face**, inheriting all of Tessera's built-in Clock drawer options (outside temperature and up to 4 Home Assistant entities in the bottom row, 12h/24h format with baseline-aligned AM/PM, and localized date) overlaid on rotating Tezos art.\n- **Tezos Gallery screensaver**: dark full-glass standby frame with the same full digital clock overlay (toggle on/off, **Show date**, **Show seconds**, and **Backdrop dimming**), optional artwork caption, and touch-safe **Prev**/**Next** controls that advance art without waking the screen.\n- **Automatic artist identity resolution**: modeled on `hack.tez`, resolves creator wallet addresses to their `.tez` reverse record, primary `.hack.tez` domain, or TzKT ecosystem alias before falling back to a shortened address.\n- **Native Aleatory (`ALEATORY-001`) support**: detects `ALEA` tokens, classifies canonical captures as stills (included under **Stills only**), derives generator collection names, labels them `Aleatory`, and prefers `https://aleatory.art/api/thumb/{contract}/{tokenId}` with automatic fallback to `assets.objkt.media`.\n- **No-picture boards**: on smaller boards without picture memory (such as the 2.8-inch CYD), tiles cleanly show an editorial metadata placard instead of a blank card and automatically cap cached artworks (6) and artist profiles (8) to fit low-RAM budgets.\n\n## Content notice\n\nAnyone can send a token to a public Tezos wallet address, and Hang Tez's wallet feed shows the newest tokens held by that address. Unsolicited spam or adult/NSFW imagery sent to a public wallet can therefore appear on a shared or living-room screen. The **Media filter** only checks file type (MIME type) — it does **not** moderate image content.\n\nFor curated wall displays where you want full control over what appears, prefer **Collection contracts (`KT1`)** or a dedicated display wallet that you keep clean.\n\n## Set up\n\n> New to Tessera? Follow the [beginner Home Assistant &amp; ~$30 4-inch screen setup guide](https://skullzarmy.github.io/hang-tez/guide/) to flash your first display and install Hang Tez from scratch.\n\n1. Install **Tessera** in Home Assistant if you haven't already:\n   [![Open your Home Assistant instance and show the add add-on repository dialog for Tessera.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FMaxGramser%2Fhomeassistant_espscreen)\n   [![Open your Home Assistant instance and show the Add-on Store.](https://my.home-assistant.io/badges/supervisor.svg)](https://my.home-assistant.io/redirect/supervisor/)\n2. Open the Tessera app in Home Assistant and go to **Plugins**.\n3. Choose **Add with a link** and enter `https://github.com/skullzarmy/hang-tez`.\n4. Add **Hang Tez** to your screen and build the firmware.\n5. Open **Layout**, add the **Tezos Art** tile, and pick any size from `1x1` to **Full page**.\n6. In the tile inspector, add one or more Tezos **Wallet addresses** (`tz1`/`tz2`/`tz3`/`tz4`) and/or **Contract addresses** (`KT1`).\n7. Choose your **Sort order** (`Newest`, `Oldest`, `Random`, `Popular`, or `Title`), **Rotation interval** (`0` to pause for manual browsing), and **Media filter**.\n8. Optional: open your screen's **Settings > Screensaver**. For the full clock experience with your temperature sensor and Home Assistant entities over Tezos art, open **Clock > Face** and choose **Tezos Art Clock**. To run art first with an optional digital clock overlay and captions, add **Tezos Gallery** from plugins.\n9. Optional: open the ESPHome integration in Home Assistant to automate **Pause rotation** and **Next artwork**:\n   [![Open your Home Assistant instance and show the ESPHome integration.](https://my.home-assistant.io/badges/integration.svg)](https://my.home-assistant.io/redirect/integration/?domain=esphome)\n   [![Open your Home Assistant instance and show Automations.](https://my.home-assistant.io/badges/automations.svg)](https://my.home-assistant.io/redirect/automations/)\n\n## Media support and TZIP-21 resolution\n\nTessera delivers static decoded frames to ESP32 displays today (live video and multi-frame GIF animation are not yet supported by Tessera's plugin picture API). Hang Tez handles every Tezos media type honestly:\n\n- **Stills** (JPEG, PNG, WebP): displayed natively.\n- **GIFs**: displayed as frame 0, labeled as `GIF (frame 0)` in captions and details.\n- **Video and interactive tokens** (MP4, WebM, HTML, glTF, SVG): displayed using their still preview image, labeled as `Video preview` or `Interactive preview`.\n\nUse the **Media filter** option (`All`, `Stills and GIFs`, or `Stills only`) per tile or screensaver to match your preference.\n\nHang Tez reads FA1.2/FA2 and TZIP-21 `formats[]` metadata (`mimeType`, `dimensions`, `fileSize`) from TzKT and requests the smallest sufficient HTTP 200 (no-redirect) rendition from `assets.objkt.media` (`thumb288` for compact slots or small natural dimensions, `thumb400` for larger tiles and cards), automatically falling back to the alternate tier if a rendition is unavailable.\n\n## Controls and settings\n\n- **Tile taps**: on compact tiles, tapping anywhere opens **Artwork Details**. On larger tiles, tapping the left or right edge steps to the previous or next artwork, and tapping the center opens **Artwork Details**.\n- **Global settings** (Home Assistant entities and on-screen **Settings > Plugins > Hang Tez**):\n  - **Pause rotation**: hold every Hang Tez tile and screensaver on its current artwork.\n  - **Next artwork**: move every Hang Tez tile and screensaver to the next artwork.\n\n## Tested boards\n\nVerified on physical Tessera hardware and on Tessera's native firmware preview bench across:\n- CYD 2.8-inch (compact, no-picture placard mode)\n- Guition 4-inch square\n- Waveshare 4.3-inch portrait\n- Guition 10.1-inch landscape\n\n## Privacy\n\nHang Tez makes read-only requests through the Tessera app to four public services:\n\n- **`api.tzkt.io`**: queried for the public wallet or contract addresses you enter in tile or screensaver options to retrieve FA token metadata and TZIP-21 format records, and for fallback creator account aliases (`/v1/accounts/{address}`) when no domain name is found.\n- **`hacktez.com`**: queried read-only (`/api/v1/resolve/{address}`) for creator wallet-to-domain reverse resolution (Tezos Domains reverse record or primary `.hack.tez` domain).\n- **`aleatory.art`**: queried read-only (`/api/thumb/{contract}/{tokenId}`) for generated thumbnails of Aleatory (`ALEA`) pieces, falling back automatically to Objkt CDN if unavailable.\n- **`assets.objkt.media`**: queried to fetch the thumbnail rendition of each displayed artwork (and as fallback for Aleatory pieces).\n\nNo API keys, private keys, wallet signatures, or Home Assistant entity states are read or sent.\n"
+   },
+   "changelog": {
+    "en": "# Changelog\n\n## 0.6.0 - 2026-12-30\n- Tezzera is now Hang Tez, with the new plugin id `hang_tez`.\n- The Home Assistant controls are now `hang_tez_pause_rotation` and `hang_tez_next_artwork`.\n- The project moved to github.com/skullzarmy/hang-tez and skullzarmy.github.io/hang-tez.\n- Already running Tezzera? Add Hang Tez to your screen, set up your tiles again and rebuild the firmware.\n\n## 0.5.0 - 2026-12-24\n- Added a clear **Content notice** in the README, plugin option hints, and docs site explaining that anyone can send tokens to a public wallet address (so spam or adult imagery can appear) and recommending curated `KT1` collection contracts for shared or living-room displays.\n- Compacted `Artwork` from 332 bytes to 212 bytes (dropped unused MIME/symbol buffers) and refactored tiles and savers to maintain a single `deck_` list instead of four separate lists.\n- Raised manifest `memory:` budgets honestly (`art: 6400`, `gallery: 6800`, `clock: 7200`) and capped non-PSRAM boards (e.g. CYD) to 6 cached artworks and 8 cached profiles via `hw::caps()`.\n- Moved all on-screen relative age text (`{n} min ago`, `{n} h ago`, `{n} d ago`) and the Aleatory collection fallback into `translations/en.json` (rule 10).\n- Added a 15-second timeout (`on_interval` + `ensure_profile`) to `pending_profiles_` so unanswered domain/alias lookups never block future artist resolution.\n- Added an explicit `empty_collection` (`\"No artworks found\"`) state so empty wallets and contracts stop showing `\"Loading Tezos art...\"` once a response arrives.\n\n## 0.4.0 - 2026-12-21\n- Added **Tezos Art Clock** (`step: clock`), a native Tessera Clock face selectable under **Settings > Screensaver > Clock > Face** that preserves all built-in Clock drawer options (outside temperature and up to 4 Home Assistant entities in the bottom row, 12h/24h format with baseline-aligned AM/PM, and localized date) overlaid on rotating Tezos art.\n- Upgraded **Tezos Gallery** (`step: own`) from the compact top-right corner timestamp to the full standard digital clock overlay with a toggle on/off plus **Show date**, **Show seconds**, and **Backdrop dimming** (`None`, `Light`, `Medium`, `Dark`, with automatic night boost).\n- Updated on-demand `wallet_tokens` fetches to sort by `lastTime` to match `wallet_feed` ordering on `/v1/tokens/balances`.\n- Added pure C++ clock overlay helpers (`ClockScrim`, `split_clock_text`, `format_relative_age`, `tzkt_wallet_sort_params`) and ASan/UBSan unit tests.\n\n## 0.3.0 - 2026-12-20\n- Added native **Aleatory (`ALEATORY-001`)** support: detects `symbol: \"ALEA\"` tokens, classifies their canonical captures as `Still` (so they appear under **Stills only**), defaults dimensions to `1000×1000` when `formats[]` is omitted, derives generator collection names from `[Collection] #[n]` titles, and displays the `Aleatory` badge.\n- Added `aleatory.art` direct thumbnail preference (`https://aleatory.art/api/thumb/{contract}/{tokenId}`) with automatic 3-tier fallback to `assets.objkt.media` (`thumb400` / `thumb288`).\n- Generalized `on_picture` fallback retries across the Art tile, Artwork Details card, and Gallery screensaver.\n- Fixed mobile responsiveness and WCAG 2.2 AA accessibility issues across `/` and `/guide/` (`375×812` and `320×568` reflow, native Popover mobile navbar, skip link, anchor clearance, tap targets).\n\n## 0.2.0 - 2026-12-20\n- Added `hack.tez`-modeled wallet-to-profile normalization: automatically resolves creator wallet addresses via `hacktez.com/api/v1/resolve/{address}` (Tezos Domains reverse record, else `hack.tez` primary domain), falling back to `api.tzkt.io/v1/accounts/{address}` ecosystem aliases, and finally truncated addresses.\n- Shared 32-entry PSRAM-friendly profile cache with 1-hour TTL, in-flight cap (4 concurrent requests), and zero-flicker text-only UI updates across the Art tile, Artwork Details card, and Gallery screensaver.\n- Added full beginner SEO setup guide at `/guide/` for flashing a first ~$30 4-inch ESP32-S3 Tessera screen starting from Home Assistant, plus `sitemap.xml` and `robots.txt`.\n\n## 0.1.1 - 2026-12-20\n- First tagged beta release for Tessera Community installs (switches from Test to Beta).\n- New Tezos-inspired cobalt gallery logo across the store card, website, favicon, and README.\n- Added GitHub Pages documentation site, CI checks, and one-click Home Assistant install links.\n- Verified running on physical Tessera hardware in addition to all four firmware bench screens.\n\n## 0.1.0 - 2026-12-20\n- First release: Tezos Art tile (1x1 to full page), wide Artwork Details card, and dark Tezos Gallery screensaver.\n- Follow up to 8 wallet addresses (tz1/tz2/tz3/tz4) and/or 8 FA2/FA1.2 contract addresses (KT1) per tile or screensaver.\n- Sort by Newest, Oldest, Random (Fisher-Yates shuffle with auto-reshuffle), Popular, or Title, with configurable rotation interval.\n- Media filter for All (stills, GIFs as frame 0, video/interactive previews), Stills and GIFs, or Stills only.\n- TZIP-21 formats[] metadata parsing with automatic thumb288/thumb400 rendition selection and fallback.\n- Global Pause rotation switch and Next artwork button in Home Assistant and on-screen plugin settings.\n"
    },
    "image": "store.png"
   },
@@ -24557,6 +25857,226 @@
    "image": "store.png"
   },
   {
+   "id": "tessera_sensor_pair",
+   "repo": "https://github.com/oplab7482/tessera_sensor_pair",
+   "repo_id": 1500904112,
+   "path": ".",
+   "label": "community",
+   "status": "ok",
+   "release": {
+    "version": "0.5.5",
+    "sha": "b4f7252d36892bf64a4a8cff52316851049f3519",
+    "date": "2026-12-31",
+    "tag": "v0.5.5"
+   },
+   "manifest": {
+    "id": "tessera_sensor_pair",
+    "version": "0.5.5",
+    "api": "0.30",
+    "icon": "thermometer",
+    "maintainer": "oplab7482",
+    "license": "MIT",
+    "stage": "beta",
+    "topics": [
+     "home"
+    ],
+    "requires": {
+     "esphome": "2026.6.2"
+    },
+    "boards": "any",
+    "flash_kb": 12,
+    "tiles": [
+     {
+      "id": "pair",
+      "name": "tile_name",
+      "icon": "thermometer",
+      "sizes": {
+       "min": "1x1",
+       "max": "2x1"
+      },
+      "memory": 800,
+      "example": "tile_example",
+      "options": [
+       {
+        "id": "primary",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "attributes": [
+         "unit_of_measurement",
+         "device_class",
+         "icon"
+        ],
+        "label": "primary_sensor",
+        "hint": "primary_sensor_hint"
+       },
+       {
+        "id": "primary_decimals",
+        "kind": "choice",
+        "default": "1",
+        "label": "primary_decimals",
+        "hint": "primary_decimals_hint",
+        "choices": [
+         {
+          "value": "0",
+          "label": "decimal_places_0"
+         },
+         {
+          "value": "1",
+          "label": "decimal_places_1"
+         },
+         {
+          "value": "2",
+          "label": "decimal_places_2"
+         }
+        ]
+       },
+       {
+        "id": "secondary",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "attributes": [
+         "unit_of_measurement"
+        ],
+        "label": "secondary_sensor",
+        "hint": "secondary_sensor_hint"
+       },
+       {
+        "id": "secondary_decimals",
+        "kind": "choice",
+        "default": "1",
+        "label": "secondary_decimals",
+        "hint": "secondary_decimals_hint",
+        "choices": [
+         {
+          "value": "0",
+          "label": "decimal_places_0"
+         },
+         {
+          "value": "1",
+          "label": "decimal_places_1"
+         },
+         {
+          "value": "2",
+          "label": "decimal_places_2"
+         }
+        ]
+       },
+       {
+        "id": "name_override",
+        "kind": "text",
+        "default": "",
+        "label": "name_override",
+        "hint": "name_override_hint"
+       }
+      ]
+     }
+    ]
+   },
+   "translations": {
+    "en": {
+     "_meta": {
+      "name": "English"
+     },
+     "screen": {
+      "select_primary": "Select primary",
+      "select_secondary": "Select secondary",
+      "unknown": "Unknown",
+      "unavailable": "Unavailable"
+     },
+     "app": {
+      "name": "Sensor Pair",
+      "summary": "Shows two Home Assistant sensors together.",
+      "tile_name": "Sensor Pair",
+      "tile_example": "Two sensor readings",
+      "primary_sensor": "Primary sensor",
+      "primary_sensor_hint": "The sensor shown as the large value and used for the name and icon.",
+      "primary_decimals": "Primary decimal places",
+      "primary_decimals_hint": "Number of decimal places to show for the primary value.",
+      "secondary_sensor": "Secondary sensor",
+      "secondary_sensor_hint": "The second value shown in the tile.",
+      "secondary_decimals": "Secondary decimal places",
+      "secondary_decimals_hint": "Number of decimal places to show for the secondary value.",
+      "decimal_places_0": "0 decimal places",
+      "decimal_places_1": "1 decimal place",
+      "decimal_places_2": "2 decimal places",
+      "name_override": "Name override",
+      "name_override_hint": "Optional. Leave empty to use the primary sensor's name."
+     }
+    },
+    "es": {
+     "_meta": {
+      "name": "Español"
+     },
+     "screen": {
+      "select_primary": "Elige principal",
+      "select_secondary": "Elige secundario",
+      "unknown": "Desconocido",
+      "unavailable": "No disponible"
+     },
+     "app": {
+      "name": "Sensor Pair",
+      "summary": "Muestra juntos dos sensores de Home Assistant.",
+      "tile_name": "Sensor Pair",
+      "tile_example": "Dos valores de sensores",
+      "primary_sensor": "Sensor principal",
+      "primary_sensor_hint": "Sensor del valor grande y del que se toman el nombre y el icono.",
+      "primary_decimals": "Decimales del sensor principal",
+      "primary_decimals_hint": "Cantidad de decimales que se muestran en el valor principal.",
+      "secondary_sensor": "Sensor secundario",
+      "secondary_sensor_hint": "Segundo valor que se muestra en el tile.",
+      "secondary_decimals": "Decimales del sensor secundario",
+      "secondary_decimals_hint": "Cantidad de decimales que se muestran en el valor secundario.",
+      "decimal_places_0": "0 decimales",
+      "decimal_places_1": "1 decimal",
+      "decimal_places_2": "2 decimales",
+      "name_override": "Nombre alternativo",
+      "name_override_hint": "Opcional. Déjalo vacío para usar el nombre del sensor principal."
+     }
+    },
+    "nl": {
+     "_meta": {
+      "name": "Nederlands"
+     },
+     "screen": {
+      "select_primary": "Kies hoofd",
+      "select_secondary": "Kies tweede",
+      "unknown": "Onbekend",
+      "unavailable": "Niet beschikbaar"
+     },
+     "app": {
+      "name": "Sensor Pair",
+      "summary": "Toont twee Home Assistant-sensoren naast elkaar.",
+      "tile_name": "Sensor Pair",
+      "tile_example": "Twee sensorwaarden",
+      "primary_sensor": "Hoofdsensor",
+      "primary_sensor_hint": "De sensor voor de grote waarde, naam en pictogram.",
+      "primary_decimals": "Decimalen hoofdsensor",
+      "primary_decimals_hint": "Aantal decimalen voor de waarde van de hoofdsensor.",
+      "secondary_sensor": "Tweede sensor",
+      "secondary_sensor_hint": "De tweede waarde op de tegel.",
+      "secondary_decimals": "Decimalen tweede sensor",
+      "secondary_decimals_hint": "Aantal decimalen voor de waarde van de tweede sensor.",
+      "decimal_places_0": "0 decimalen",
+      "decimal_places_1": "1 decimaal",
+      "decimal_places_2": "2 decimalen",
+      "name_override": "Aangepaste naam",
+      "name_override_hint": "Optioneel. Laat leeg om de naam van de hoofdsensor te gebruiken."
+     }
+    }
+   },
+   "readme": {
+    "en": "# Sensor Pair\n\n> Show two Home Assistant sensor readings together.\n\nSensor Pair displays a large primary reading with its unit, a secondary reading with its unit, and the primary sensor's\nname and icon. The selected entities can be different for every tile.\n\n## Set up\n\n1. Add **Sensor Pair** to a screen in Tessera and let the screen build.\n2. In Layout, place the **Sensor Pair** tile.\n3. In the tile inspector, select a primary and a secondary Home Assistant sensor.\n4. Optionally enter a name override. Leave it empty to use the primary sensor's entity name.\n\n## What it shows\n\n- The primary value and its `unit_of_measurement`, in the largest suitable screen font.\n- The secondary value and its `unit_of_measurement`.\n- Independently choose 0, 1, or 2 decimal places for each value (1 by default). Numeric values are rounded and always\n  show the selected number of decimal places.\n- The primary sensor's name, or the optional name override.\n- An icon based on the primary sensor's `icon` attribute when Tessera Pair recognizes it, otherwise its `device_class`.\n\nThe tile updates when either selected sensor changes. If a sensor is `unknown` or `unavailable`, the tile shows a\ntranslated status instead of treating that word as a measurement.\n\n## Good to know\n\n- Both selectors offer Home Assistant entities in the `sensor` domain.\n- Tapping the tile currently does nothing. Tap-to-history can return when Tessera's Plugin API supports `open_history`.\n- The icon mapping supports common sensor classes and a set of common Material Design Icons. An arbitrary icon\n  configured only in Home Assistant's entity registry may not be available to a plugin; in that case the tile falls\n  back to the sensor's device class or the generic meter icon.\n- The tile reads Home Assistant entity state through Tessera. It makes no network requests of its own.\n\n## Development and tests\n\nThe plugin follows Tessera's plugin checks and preview bench. See [TESTING.md](TESTING.md) for the commands, generated\nscreenshots and the recommended real-screen checks.\n\n### Real-screen test\n\n- Tested on a Waveshare 4-inch ESP32-P4-86-Panel-ETH-2RO.\n"
+   },
+   "changelog": {
+    "en": "# Changelog\n\n## 0.5.5 - 2026-12-31\n- Temporarily remove tap-to-history; it will return when Tessera's Plugin API supports `open_history`.\n\n## 0.5.4 - 2026-12-16\n- Document the Waveshare 4-inch ESP32-P4-86-Panel-ETH-2RO as tested hardware.\n\n## 0.5.3 - 2026-12-16\n- Update the plugin's identification and copyright details.\n\n## 0.5.2 - 2026-12-16\n- Require only plugin API 0.30 so API 0.32 firmware can install the plugin; native history still requires API 0.35.\n\n## 0.5.1 - 2026-12-16\n- Build on plugin API 0.34; open Tessera's native history only when plugin API 0.35 is available.\n\n## 0.5.0 - 2026-12-13\n- Open Tessera's native history card for the primary sensor when the tile is tapped.\n- Remove the plugin's custom history chart and its Home Assistant history requests.\n\n## 0.4.0 - 2026-12-12\n- Tap the tile to open the primary sensor's history, with 1-hour, 24-hour and 1-week ranges.\n- The history uses Home Assistant statistics when available and falls back to recorded sensor states.\n\n## 0.3.0 - 2026-12-12\n- Align both sensor values to a shared right edge and their units in a shared column.\n\n## 0.2.0\n- Choose independently whether each sensor value shows 0, 1, or 2 decimal places. Numeric values are rounded and always show the selected number of decimals.\n\n## 0.1.0\n- First version: show two Home Assistant sensor readings in one Tessera tile.\n- Choose both sensors per tile and optionally override the primary sensor's name.\n"
+   },
+   "image": "store.png"
+  },
+  {
    "id": "textline",
    "repo": "https://github.com/kuehnhackel/tessera-textline",
    "repo_id": 1480351236,
@@ -25735,6 +27255,320 @@
    },
    "changelog": {
     "en": "# Changelog\n\n## 0.4.0\n- The brush's entities are the tile's options now (plugin API 0.15): choose the toothbrush, and its other entities\n  for the readings you want, in the tile's inspector. Tessera sends them and follows them; another choice needs no\n  build and no restart.\n- Each tile has its own brush, so one screen can show several.\n- Needs a Tessera with plugin API 0.15 (its dev branch until the next release).\n- Update: the toothbrush input and the entity settings are gone; choose the same entities in each tile's options.\n\n## 0.3.0\n- One field when you add the plugin: the toothbrush. Tessera asks for every field it shows, so the other seven are\n  gone from there, and the plugin can be applied with the toothbrush alone.\n- Another entity for a reading is now a setting: the plugin's details on the screen's Plugins tab, On this screen.\n  Leave it empty to find it beside the toothbrush; the screen restarts once when you change one.\n- Update: if you filled in the other fields before, fill the same entity ids into the settings.\n\n## 0.2.1\n- A wide tile on a small screen shows only the lines that fit: the zone first, then the name, a line of detail and the\n  chips.\n- A small ring shows the timer's icon where a word would not fit.\n- The names around the card's ring are the side alone (Left, Front, Right), and go away where even those would crowd\n  the ring.\n- Tried on the preview bench: the CYD, the Guition 4-inch, the Waveshare 4.3-inch standing up and the Guition 10.1-inch,\n  light and dark, on their own grids and the finest ones.\n\n## 0.2.0\n- Choose your toothbrush once: pick its main entity, and the plugin finds the brush's other entities itself (Oral-B,\n  Sonicare, Laifen and Xiaomi, by their English entity names).\n- The other inputs are optional now: fill one in only when your entity has another name (a Home Assistant in another\n  language, a renamed entity, or a Sonicare's brush head).\n- Update: open the plugin's details on the screen's Plugins tab, choose the toothbrush entity, and build once.\n\n## 0.1.0\n- First version: your electric toothbrush live on a tile, with the zones as a ring of 4 or 6 arcs, the time, battery\n  and pressure, and a full-screen card with every reading.\n- Reads the brush's own entities directly: choose them when you add the plugin to a screen. Nothing to set up in Home\n  Assistant.\n"
+   },
+   "image": "store.png"
+  },
+  {
+   "id": "transit_departures",
+   "repo": "https://github.com/helmerj/tessera-transit-departures",
+   "repo_id": 1518351554,
+   "path": ".",
+   "label": "community",
+   "status": "ok",
+   "release": {
+    "version": "1.0.5",
+    "sha": "0b64a0b8992abc046b0a6625f02840d553b7974e",
+    "date": "2027-01-01",
+    "tag": "v1.0.5"
+   },
+   "manifest": {
+    "id": "transit_departures",
+    "version": "1.0.5",
+    "api": "0.39",
+    "icon": "bus",
+    "maintainer": "helmerj",
+    "license": "MIT",
+    "stage": "beta",
+    "topics": [
+     "travel"
+    ],
+    "requires": {
+     "esphome": "2026.6.2"
+    },
+    "boards": "any",
+    "flash_kb": 16,
+    "permissions": {
+     "network": [
+      "api.transitous.org"
+     ]
+    },
+    "attributes": [
+     "cloud"
+    ],
+    "privacy": "https://github.com/helmerj/tessera-transit-departures#privacy",
+    "tiles": [
+     {
+      "id": "next",
+      "name": "tile_name",
+      "icon": "bus",
+      "sizes": {
+       "min": "1x1",
+       "max": "3x3",
+       "full": true
+      },
+      "memory": 1400,
+      "data": "departures",
+      "example": "tile_example",
+      "preview": {
+       "badge": "{line}",
+       "title": "{to}",
+       "countdown": "at"
+      },
+      "options": [
+       {
+        "id": "stop",
+        "kind": "choice",
+        "options_from": "stops",
+        "search": true,
+        "label": "stop",
+        "hint": "stop_hint"
+       },
+       {
+        "id": "lines",
+        "kind": "choice",
+        "multiple": 12,
+        "options_from": "lines",
+        "label": "lines",
+        "hint": "lines_hint"
+       },
+       {
+        "id": "walk",
+        "kind": "number",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "min",
+        "default": 0,
+        "label": "walk",
+        "hint": "walk_hint"
+       },
+       {
+        "id": "stop_2",
+        "kind": "choice",
+        "options_from": "stops",
+        "search": true,
+        "label": "stop_2",
+        "hint": "stop_2_hint"
+       },
+       {
+        "id": "lines_2",
+        "kind": "choice",
+        "multiple": 12,
+        "options_from": "lines_2",
+        "label": "lines_2",
+        "hint": "lines_hint"
+       },
+       {
+        "id": "walk_2",
+        "kind": "number",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "min",
+        "default": 0,
+        "label": "walk_2",
+        "hint": "walk_hint"
+       },
+       {
+        "id": "late",
+        "kind": "toggle",
+        "default": true,
+        "label": "late",
+        "hint": "late_hint"
+       }
+      ]
+     }
+    ],
+    "fetch": [
+     {
+      "id": "departures",
+      "url": "https://api.transitous.org/api/v5/stoptimes?stopId={stop}&n=16&withAlerts=false",
+      "headers": {
+       "User-Agent": "tessera-transit-departures/1.0.5 (+https://github.com/helmerj/tessera-transit-departures)"
+      },
+      "every": "60s",
+      "map": {
+       "items": "$.stopTimes[*]",
+       "fields": {
+        "line": "routeShortName",
+        "color": "routeColor",
+        "dir": "directionId",
+        "to": "headsign",
+        "at": {
+         "path": "place.departure",
+         "as": "epoch"
+        },
+        "plan": {
+         "path": "place.scheduledDeparture",
+         "as": "epoch"
+        },
+        "cancelled": "cancelled"
+       },
+       "sort": "at",
+       "limit": 16
+      }
+     },
+     {
+      "id": "departures_2",
+      "url": "https://api.transitous.org/api/v5/stoptimes?stopId={stop}&n=16&withAlerts=false",
+      "headers": {
+       "User-Agent": "tessera-transit-departures/1.0.5 (+https://github.com/helmerj/tessera-transit-departures)"
+      },
+      "asked": [
+       "stop"
+      ],
+      "every": "60s",
+      "map": {
+       "items": "$.stopTimes[*]",
+       "fields": {
+        "line": "routeShortName",
+        "color": "routeColor",
+        "dir": "directionId",
+        "to": "headsign",
+        "at": {
+         "path": "place.departure",
+         "as": "epoch"
+        },
+        "plan": {
+         "path": "place.scheduledDeparture",
+         "as": "epoch"
+        },
+        "cancelled": "cancelled"
+       },
+       "sort": "at",
+       "limit": 20
+      }
+     },
+     {
+      "id": "stops",
+      "url": "https://api.transitous.org/api/v1/geocode?text={search}&type=STOP",
+      "headers": {
+       "User-Agent": "tessera-transit-departures/1.0.5 (+https://github.com/helmerj/tessera-transit-departures)"
+      },
+      "every": "1d",
+      "map": {
+       "items": "$[*]",
+       "value": "id",
+       "label": "name"
+      }
+     },
+     {
+      "id": "lines",
+      "url": "https://api.transitous.org/api/v5/stoptimes?stopId={stop}&n=16&withAlerts=false",
+      "headers": {
+       "User-Agent": "tessera-transit-departures/1.0.5 (+https://github.com/helmerj/tessera-transit-departures)"
+      },
+      "every": "1h",
+      "map": {
+       "items": "$.stopTimes[*]",
+       "value": [
+        "routeShortName",
+        "directionId"
+       ],
+       "label": [
+        "routeShortName",
+        "headsign"
+       ]
+      }
+     },
+     {
+      "id": "lines_2",
+      "url": "https://api.transitous.org/api/v5/stoptimes?stopId={stop_2}&n=16&withAlerts=false",
+      "headers": {
+       "User-Agent": "tessera-transit-departures/1.0.5 (+https://github.com/helmerj/tessera-transit-departures)"
+      },
+      "every": "1h",
+      "map": {
+       "items": "$.stopTimes[*]",
+       "value": [
+        "routeShortName",
+        "directionId"
+       ],
+       "label": [
+        "routeShortName",
+        "headsign"
+       ]
+      }
+     }
+    ]
+   },
+   "translations": {
+    "de": {
+     "_meta": {
+      "name": "Deutsch"
+     },
+     "screen": {
+      "now": "jetzt",
+      "minutes": "{n} min",
+      "then": "dann {list}",
+      "none": "Keine Abfahrten",
+      "waiting": "Zeiten werden geholt",
+      "choose_stop": "Haltestelle wählen",
+      "failed": "Gerade keine Zeiten",
+      "old": "Zeiten evtl. veraltet",
+      "late": "+{n}",
+      "cancelled": "fällt aus"
+     },
+     "app": {
+      "name": "Abfahrten",
+      "summary": "Die nächsten Busse und Bahnen an ein oder zwei Haltestellen in deiner Nähe, live, nur deine Linien.",
+      "tile_name": "Nächste Abfahrt",
+      "tile_example": "U7 nach Rudow in 4 min",
+      "stop": "Haltestelle",
+      "stop_hint": "Namen eintippen, etwa Hermannplatz, und aus der Liste wählen.",
+      "lines": "Linien und Richtungen",
+      "lines_hint": "Jeder Eintrag ist eine Linie in eine Richtung. Für beide Richtungen wähle beide Einträge der Linie. Leer zeigt jede Linie und Richtung der Haltestelle.",
+      "walk": "Fußweg zur Haltestelle",
+      "walk_hint": "Abfahrten, die du nicht mehr schaffst, werden übersprungen.",
+      "stop_2": "Zweite Haltestelle",
+      "stop_2_hint": "Eine zweite Haltestelle auf derselben Tafel, etwa die Bushaltestelle neben der U-Bahn.",
+      "lines_2": "Linien und Richtungen an der zweiten Haltestelle",
+      "walk_2": "Fußweg zur zweiten Haltestelle",
+      "late": "Verspätung zeigen",
+      "late_hint": "Eine Abfahrt, die eine Minute oder mehr zu spät ist, bekommt \"+2\" hinter dem Ziel."
+     }
+    },
+    "en": {
+     "_meta": {
+      "name": "English"
+     },
+     "screen": {
+      "now": "now",
+      "minutes": "{n} min",
+      "then": "then {list}",
+      "none": "No departures",
+      "waiting": "Asking for times",
+      "choose_stop": "Choose a stop",
+      "failed": "No times right now",
+      "old": "Times may be old",
+      "late": "+{n}",
+      "cancelled": "cancelled"
+     },
+     "app": {
+      "name": "Departures",
+      "summary": "The next buses and trains of one or two stops near you, live, only the lines and directions you take.",
+      "tile_name": "Next departure",
+      "tile_example": "U7 to Rudow in 4 min",
+      "stop": "Stop",
+      "stop_hint": "Type its name, such as Hermannplatz, and pick it from the list.",
+      "lines": "Lines and directions",
+      "lines_hint": "Each entry is one line in one direction. For both directions, pick both entries of the line. Empty shows every line and direction of the stop.",
+      "walk": "Walk to the stop",
+      "walk_hint": "Departures you can no longer make are skipped.",
+      "stop_2": "Second stop",
+      "stop_2_hint": "A second stop on the same board, such as the bus stop beside the U-Bahn.",
+      "lines_2": "Lines and directions at the second stop",
+      "walk_2": "Walk to the second stop",
+      "late": "Show delays",
+      "late_hint": "A departure that runs a minute or more late gets \"+2\" behind where it goes."
+     }
+    }
+   },
+   "readme": {
+    "en": "# Departures\n\nA tile that shows when the next bus, tram, U-Bahn, S-Bahn or train leaves the stops near you, live, with the walk to\neach stop already taken off. One tile holds two stops, such as the U-Bahn station and the bus stop in front of your\nhouse, and shows only the lines and directions you choose: the ones the kids take to school, for instance.\n\nThe times come from [Transitous](https://transitous.org), the free, community-run timetable service that the Home\nAssistant integration [Public Transport Departures](https://github.com/alex-jung/ha-departures) also reads. It covers\nBerlin (BVG and the rest of VBB) and many other regions of the world, and needs no account and no key.\n\nOn a single cell the tile shows the next departure you can make, as big as the cell allows, with its line and\ndestination above it and the two after it below. On a tile of two columns or more it is a departure board: one row per\ndeparture of both stops together, soonest first, as many as fit.\n\n## Set up\n\n1. Add the plugin to a screen in Tessera (Plugins, or the Plugins tab of the screen). The screen builds once.\n2. In Layout, place the **Next departure** tile from the library's Plugins group. Two columns wide gives a departure\n   board; one cell shows the next departure large.\n3. In the inspector, under **Stop**, type the name of your stop (such as *Hermannplatz*) and pick it from the list.\n   Search with the town when the name is common (*Hauptstraße Berlin*).\n4. Under **Lines and directions**, pick the ones you take. Each line is listed once per direction, with where it goes:\n   *U7 · U Rudow (Berlin)* and *U7 · S+U Rathaus Spandau (Berlin)*. For both directions of a line, pick both of its\n   entries; for three lines both ways, pick six (up to 12 per stop). Leave it empty to see every departure of the stop.\n5. Set **Walk to the stop** to the minutes you need. Departures you can no longer make are skipped.\n6. For a second stop, fill in **Second stop** below the first stop's settings in the same way: its stop, its lines and directions, its walk.\n\n## Good to know\n\n- Tessera asks Transitous once a minute per stop, for every screen and tile together. The screen counts down on its own\n  clock in between: the next departure you can make to the second (12:05, then 0:42), the ones after it in minutes.\n- A direction is the line's own, not its last stop: a U7 to Rudow that ends early at Britz-Süd still shows when you\n  chose *U7 · U Rudow*.\n- A time an hour or more away is shown as a time of day; a departure that is due says \"now\".\n- A departure that runs a minute or more late gets \"+2\" behind where it goes. Turn **Show delays** off to leave that\n  out. A cancelled trip says so in place of its time and is never counted as your next departure.\n- When Transitous does not answer, the tile keeps the last times it had and says they may be old.\n- The list of lines and directions shows the lines of the stop's next 16 departures. A line that runs rarely may be\n  missing from it for a while: open the list again later.\n- The tile looks at the next 16 departures of each stop. At a large station where your line leaves rarely, it may\n  show fewer of yours than fit.\n- Each line's badge has the line's colour from the timetable, as near as the screen's own colours come (a U4 yellow, a\n  U7 blue), with its number in black or white, whichever reads better. A line without a colour keeps the accent.\n- Works on every board, the CYD included.\n\n## Privacy\n\nTessera (the app in Home Assistant, not the screen) asks `api.transitous.org` for the stops you search for and the\ndepartures of the stops you chose. Transitous sees the address of your Home Assistant, those stop names and stop codes,\nand a note that the request comes from this plugin (its name, version and this page, as Transitous asks of every\nclient). No key, account or personal data is sent. Transitous' own privacy statement:\n[transitous.org/privacy](https://transitous.org/privacy/).\n\n## Credits\n\n- **Max Gramser**, [tessera-plugins](https://github.com/MaxGramser/tessera-plugins) (MIT): this plugin started as his\n  `ov_departures` example, and its tools, docs and design rules made it. Parts of the tile are his, under his copyright\n  notice in LICENSE.\n- **Alex Jung**, [ha-departures](https://github.com/alex-jung/ha-departures) and\n  [ha-departures-card](https://github.com/alex-jung/ha-departures-card) (MIT): the idea, the choice of Transitous, and\n  what a departure row shows. No code was copied.\n- **Transitous** ([transitous.org](https://transitous.org)): the departures and the stop search. The data comes from\n  [its sources](https://transitous.org/sources/); for Berlin that is VBB Verkehrsverbund Berlin-Brandenburg (CC BY 4.0),\n  and the stop search uses OpenStreetMap (© OpenStreetMap contributors, ODbL).\n\n## How it works\n\n- `tessera-plugin.yaml`: the tile, its options, and the fetches the app carries out: the departures of each stop\n  (Transitous' `stoptimes`), the stop search (`geocode`), and a stop's lines and directions for the inspector's list.\n- `components/transit_departures/`: the ESPHome component that draws the tile, keeps the chosen lines and directions,\n  asks for the second stop's departures, and counts down. What it decides apart from what it draws (which departures,\n  how late, what it says instead, when it asks again) is `departures.h`, plain C++.\n- `translations/`: the words on the screen (`screen`) and in the app (`app`), in English and German.\n\n## Tests\n\n`tests/run.sh` runs both, with the bench of [tessera-plugins](https://github.com/MaxGramser/tessera-plugins) checked out\nbeside this repository:\n\n- `tests/test_departures.cpp`: the tile's logic on a PC (the lines chosen per stop, the walk, delays, cancelled trips,\n  two stops in one list, what it says when it has nothing, when it asks again for the second stop).\n- `tests/test_fetches.py`: every fetch against Transitous' live answers for large Berlin stations, through the Tessera\n  app's own code: each answer under the app's 64 KB, a list of lines that is not empty, stop ids the app takes for the\n  second stop, and enough departures left after the app cuts them to a screen's message.\n\n`preview.yaml` holds the bench's examples: two stops, one stop, a bus stop, the full list of Berlin Hauptbahnhof, the\nsecond stop alone, the second stop failing, no departures and no answer (`python3 tools/preview.py <this folder>\n--strict` in tessera-plugins).\n"
+   },
+   "changelog": {
+    "en": "# Changelog\n\n## 1.0.5\n\n- The picture on the Plugins page shows the lines in their colours: the U4 yellow, the M46 green, the M43 blue.\n  Nothing changes on the screen.\n\n## 1.0.4\n\n- Each line's badge takes the colour of the line, as the timetable gives it: the U4 yellow, the U7 blue, the M41\n  green. The screen shows the nearest of its own colours, and the number in black or white, whichever reads better.\n- A line without a colour in the timetable keeps the screen's accent, as before.\n- Needs a screen with Tessera's plugin API 0.39 or newer.\n- The hint under **Lines and directions** says how to get both directions of a line: pick both of its entries.\n\n## 1.0.3\n- Fixed: at large stations such as Berlin Hauptbahnhof the list of lines and directions could stay empty, and the\n  departures could fail, because Transitous' answer came close to or over the 64 KB the app takes. The plugin now asks\n  for the next 16 departures and leaves out the service's disruption notices, which the tile does not show.\n- Long destinations on narrow boards (\"Sonnenallee/Baumschulenstr.\") take a smaller font, and when that is not\n  enough show their first words, instead of ending in dots.\n- On a board, a delay that does not fit beside the line's badge goes behind the destination; and \"Times may be old\"\n  shows under the departures whenever there is room, also on a board whose rows are not all filled.\n\n## 1.0.2\n- The second stop is always shown in the tile's settings, under the first stop's, no longer in a folded section.\n\n## 1.0.1\n- Fixed: the list of lines and directions stayed empty (\"Nothing found\"). It now lists the lines of the stop's next 20\n  departures; open the list again later if a rare line is missing.\n\n## 1.0.0\n- First version: the next departures of one or two stops on one tile, live from Transitous, for Berlin (BVG, VBB) and\n  every other region Transitous covers.\n- Choose the lines and directions you take at each stop, and the walk to each stop.\n- Started from ov_departures of Max Gramser's tessera-plugins.\n"
    },
    "image": "store.png"
   },
@@ -27731,6 +29565,662 @@
    "image": "store.png"
   },
   {
+   "id": "wasmoment",
+   "repo": "https://github.com/stampertje-w/tessera-plugins",
+   "repo_id": 1517977318,
+   "path": "plugins/wasmoment",
+   "label": "community",
+   "status": "ok",
+   "release": {
+    "version": "0.4.0",
+    "sha": "d8b7a4db2e40b521ab6f7778be87088da1a4d130",
+    "date": "2027-01-01",
+    "tag": "v0.4.0"
+   },
+   "manifest": {
+    "id": "wasmoment",
+    "version": "0.4.0",
+    "api": "0.31",
+    "icon": "washing-machine",
+    "maintainer": "stampertje-w",
+    "license": "AGPL-3.0-or-later",
+    "stage": "beta",
+    "topics": [
+     "home",
+     "energy"
+    ],
+    "requires": {
+     "esphome": "2026.6.2"
+    },
+    "boards": "any",
+    "flash_kb": 40,
+    "permissions": {
+     "home_assistant_actions": [
+      "timer.start",
+      "timer.cancel"
+     ],
+     "ha_commands": [
+      "call_service:tibber.get_prices",
+      "call_service:nordpool.get_prices_for_date"
+     ]
+    },
+    "answers": [
+     {
+      "command": "call_service:tibber.get_prices",
+      "fields": {
+       "prices": {
+        "path": "prices[:1][*].price",
+        "as": "numbers"
+       },
+       "start": {
+        "path": "prices[:1][0].start_time",
+        "as": "epoch"
+       },
+       "next": {
+        "path": "prices[:1][1].start_time",
+        "as": "epoch"
+       }
+      }
+     },
+     {
+      "command": "call_service:nordpool.get_prices_for_date",
+      "fields": {
+       "prices": {
+        "path": "[:1][*].price",
+        "as": "numbers"
+       },
+       "start": {
+        "path": "[:1][0].start",
+        "as": "epoch"
+       },
+       "next": {
+        "path": "[:1][1].start",
+        "as": "epoch"
+       }
+      }
+     }
+    ],
+    "tiles": [
+     {
+      "id": "wash",
+      "name": "tile_name",
+      "icon": "washing-machine",
+      "sizes": {
+       "min": "1x1",
+       "max": "5x5"
+      },
+      "memory": 8000,
+      "example": "tile_example",
+      "options": [
+       {
+        "id": "washer_status",
+        "kind": "entity",
+        "domains": [
+         "input_select",
+         "sensor",
+         "select",
+         "binary_sensor"
+        ],
+        "label": "washer_status"
+       },
+       {
+        "id": "washer_power",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "label": "washer_power"
+       },
+       {
+        "id": "dryer_status",
+        "kind": "entity",
+        "domains": [
+         "input_select",
+         "sensor",
+         "select",
+         "binary_sensor"
+        ],
+        "label": "dryer_status"
+       },
+       {
+        "id": "dryer_power",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "label": "dryer_power"
+       },
+       {
+        "id": "running_w",
+        "kind": "number",
+        "min": 2,
+        "max": 500,
+        "step": 1,
+        "unit": "W",
+        "default": 15,
+        "label": "running_w"
+       },
+       {
+        "id": "prices",
+        "kind": "choice",
+        "default": "none",
+        "label": "prices",
+        "choices": [
+         {
+          "value": "none",
+          "label": "prices_none"
+         },
+         {
+          "value": "tibber",
+          "label": "prices_tibber"
+         },
+         {
+          "value": "nordpool",
+          "label": "prices_nordpool"
+         }
+        ]
+       },
+       {
+        "id": "nordpool_entry",
+        "kind": "text",
+        "label": "nordpool_entry",
+        "hint": "nordpool_entry_hint"
+       },
+       {
+        "id": "markup",
+        "kind": "number",
+        "min": 0,
+        "max": 100,
+        "step": 0.1,
+        "unit": "ct",
+        "default": 0,
+        "label": "markup"
+       },
+       {
+        "id": "vat",
+        "kind": "number",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "%",
+        "default": 0,
+        "label": "vat"
+       },
+       {
+        "id": "wash_hours",
+        "kind": "number",
+        "min": 0.25,
+        "max": 6,
+        "step": 0.25,
+        "unit": "h",
+        "default": 1.5,
+        "label": "wash_hours"
+       },
+       {
+        "id": "wash_kwh",
+        "kind": "number",
+        "min": 0.1,
+        "max": 10,
+        "step": 0.1,
+        "unit": "kWh",
+        "default": 1,
+        "label": "wash_kwh"
+       },
+       {
+        "id": "dry_hours",
+        "kind": "number",
+        "min": 0,
+        "max": 6,
+        "step": 0.25,
+        "unit": "h",
+        "default": 1.5,
+        "label": "dry_hours"
+       },
+       {
+        "id": "dry_kwh",
+        "kind": "number",
+        "min": 0,
+        "max": 10,
+        "step": 0.1,
+        "unit": "kWh",
+        "default": 1.5,
+        "label": "dry_kwh"
+       },
+       {
+        "id": "wash_hours_from",
+        "kind": "entity",
+        "domains": [
+         "input_number",
+         "number",
+         "sensor"
+        ],
+        "label": "wash_hours_from",
+        "hint": "wash_hours_from_hint",
+        "attributes": [
+         "phase",
+         "confidence",
+         "eta_at",
+         "earliest_at",
+         "latest_at"
+        ]
+       },
+       {
+        "id": "dry_hours_from",
+        "kind": "entity",
+        "domains": [
+         "input_number",
+         "number",
+         "sensor"
+        ],
+        "label": "dry_hours_from"
+       },
+       {
+        "id": "wash_kwh_from",
+        "kind": "entity",
+        "domains": [
+         "input_number",
+         "number",
+         "sensor"
+        ],
+        "label": "wash_kwh_from"
+       },
+       {
+        "id": "dry_kwh_from",
+        "kind": "entity",
+        "domains": [
+         "input_number",
+         "number",
+         "sensor"
+        ],
+        "label": "dry_kwh_from"
+       },
+       {
+        "id": "day_from",
+        "kind": "number",
+        "min": 0,
+        "max": 23,
+        "step": 1,
+        "default": 7,
+        "label": "day_from"
+       },
+       {
+        "id": "day_to",
+        "kind": "number",
+        "min": 1,
+        "max": 24,
+        "step": 1,
+        "default": 23,
+        "label": "day_to"
+       },
+       {
+        "id": "night",
+        "kind": "toggle",
+        "default": true,
+        "label": "night"
+       },
+       {
+        "id": "max_wait",
+        "kind": "number",
+        "min": 0,
+        "max": 12,
+        "step": 0.25,
+        "unit": "h",
+        "default": 3,
+        "label": "max_wait"
+       },
+       {
+        "id": "timer_start",
+        "kind": "entity",
+        "domains": [
+         "timer"
+        ],
+        "label": "timer_start"
+       },
+       {
+        "id": "timer_dry",
+        "kind": "entity",
+        "domains": [
+         "timer"
+        ],
+        "label": "timer_dry"
+       },
+       {
+        "id": "done_popup",
+        "kind": "toggle",
+        "default": true,
+        "label": "done_popup"
+       }
+      ]
+     }
+    ],
+    "settings": [
+     {
+      "key": "wasmoment_language",
+      "label": "setting_language",
+      "hint": "setting_language_hint"
+     },
+     {
+      "key": "wasmoment_tile_look",
+      "label": "setting_style",
+      "hint": "setting_style_hint"
+     }
+    ],
+    "cards": [
+     {
+      "id": "moments",
+      "name": "card_name",
+      "wide": true
+     }
+    ]
+   },
+   "translations": {
+    "de": {
+     "screen": {
+      "best": "Beste Zeit",
+      "washer": "Waschmaschine",
+      "dryer": "Trockner",
+      "off": "Aus",
+      "standby": "Standby",
+      "running": "Läuft",
+      "done": "Fertig",
+      "unknown": "Unbekannt",
+      "left": "noch {h}",
+      "hours_min": "{h} Std. {m}",
+      "today": "Heute",
+      "tomorrow": "Morgen",
+      "night": "Nachtwäsche",
+      "set_delay": "Fertig in {n} h einstellen",
+      "start_now": "jetzt starten",
+      "dryer_at": "Trockner {t}",
+      "cheaper": "{p} günstiger als jetzt",
+      "reminding": "Erinnerung {t} · abbrechen",
+      "started": "Läuft jetzt",
+      "decimal": ",",
+      "no_prices": "Keine Preise",
+      "loading": "Preise werden geladen",
+      "choose": "Waschmaschine im Editor wählen",
+      "ok": "OK",
+      "pop_wash": "Zeit zu waschen",
+      "pop_wash_body": "In 10 Minuten beginnt die günstigste Zeit.",
+      "pop_dry": "Zeit für den Trockner",
+      "pop_dry_body": "Jetzt ist die günstigste Zeit.",
+      "pop_done": "Wäsche fertig",
+      "pop_done_body": "Ab in den Trockner.",
+      "remind": "Erinnern",
+      "cancel": "Abbrechen",
+      "wash_span": "Waschen {t}",
+      "price_today": "Preis heute",
+      "price_tomorrow": "Preis morgen",
+      "stats": "Ø {avg} · min {min} · max {max} ct",
+      "now_is": "jetzt {now} ct",
+      "above": "{n}% über dem Schnitt",
+      "below": "{n}% unter dem Schnitt",
+      "cheap": "günstig",
+      "expensive": "teuer",
+      "wash_moment": "Waschzeit",
+      "help": "Wie wird gerechnet?",
+      "help_body": "Kosten = Stromverbrauch der Wäsche × Preis beim Waschen, plus Verbrauch des Trockners × die günstigste Trockenzeit danach. Die beste Zeit ist die günstigste aus den Tagzeiten und der Nachtwäsche. Eine Nachtwäsche ist zwischen 07:00 und 08:00 fertig.",
+      "phase_heating": "Heizen",
+      "phase_washing": "Waschen",
+      "phase_spinning": "Schleudern",
+      "phase_rinsing": "Spülen",
+      "phase_final_spin": "Endschleudern",
+      "phase_probably_done": "Wohl fertig",
+      "done_at": "fertig {t}",
+      "done_about": "fertig ~{t}",
+      "sure_rough": "grobe Schätzung",
+      "sure_fair": "ziemlich sicher",
+      "sure_reliable": "zuverlässig"
+     },
+     "app": {
+      "name": "Wasmoment",
+      "summary": "Waschmaschine und Trockner auf einen Blick, und die günstigste Zeit zum Waschen.",
+      "tile_name": "Waschzeit",
+      "tile_example": "Nachtwäsche 02:30",
+      "card_name": "Waschzeiten",
+      "washer_status": "Waschmaschine: Status-Entität",
+      "washer_power": "Waschmaschine: Leistungssensor",
+      "dryer_status": "Trockner: Status-Entität",
+      "dryer_power": "Trockner: Leistungssensor",
+      "running_w": "Läuft ab",
+      "prices": "Preisquelle",
+      "prices_none": "Keine",
+      "prices_tibber": "Tibber",
+      "prices_nordpool": "Nord Pool",
+      "nordpool_entry": "Nord-Pool-Config-Entry-ID",
+      "nordpool_entry_hint": "Nur für Nord Pool.",
+      "markup": "Aufschlag pro kWh",
+      "vat": "Mehrwertsteuer obendrauf",
+      "wash_hours": "Waschen dauert",
+      "wash_kwh": "Waschen verbraucht",
+      "dry_hours": "Trocknen dauert",
+      "dry_kwh": "Trocknen verbraucht",
+      "wash_hours_from": "Waschdauer aus Entität",
+      "dry_hours_from": "Trockendauer aus Entität",
+      "wash_kwh_from": "Waschverbrauch aus Entität",
+      "dry_kwh_from": "Trockenverbrauch aus Entität",
+      "day_from": "Tagsüber waschen ab (Uhr)",
+      "day_to": "Bis (Uhr)",
+      "night": "Nachtwäsche erlauben",
+      "max_wait": "Wäsche darf auf den Trockner warten",
+      "timer_start": "Timer für die Waschen-Erinnerung",
+      "timer_dry": "Timer für die Trockner-Erinnerung",
+      "done_popup": "Meldung, wenn die Wäsche fertig ist",
+      "setting_language": "Sprache",
+      "setting_language_hint": "Dieses Plugins auf dem Bildschirm.",
+      "setting_style": "Aussehen der Kachel",
+      "setting_style_hint": "Ein Rahmen mit der besten Zeit, oder ein Preisverlauf.",
+      "wash_hours_from_hint": "Ein Sensor in Stunden. Mit den Prognose-Attributen zeigt die Kachel auch Phase und Ende."
+     }
+    },
+    "en": {
+     "screen": {
+      "best": "Best moment",
+      "washer": "Washer",
+      "dryer": "Dryer",
+      "off": "Off",
+      "standby": "Standby",
+      "running": "Running",
+      "done": "Done",
+      "unknown": "Unknown",
+      "left": "{h} left",
+      "hours_min": "{h} h {m}",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "night": "Night wash",
+      "set_delay": "set ready in {n} h",
+      "start_now": "start now",
+      "dryer_at": "dryer {t}",
+      "cheaper": "{p} cheaper than now",
+      "reminding": "Reminder {t} · cancel",
+      "started": "Washing now",
+      "decimal": ".",
+      "no_prices": "No prices",
+      "loading": "Loading prices",
+      "choose": "Choose the washer in the editor",
+      "ok": "OK",
+      "pop_wash": "Time to wash",
+      "pop_wash_body": "The cheapest moment starts in 10 minutes.",
+      "pop_dry": "Time for the dryer",
+      "pop_dry_body": "This is the cheapest moment.",
+      "pop_done": "Washing is done",
+      "pop_done_body": "Move it to the dryer.",
+      "remind": "Remind me",
+      "cancel": "Cancel",
+      "wash_span": "wash {t}",
+      "price_today": "Price today",
+      "price_tomorrow": "Price tomorrow",
+      "stats": "avg {avg} · min {min} · max {max} ct",
+      "now_is": "now {now} ct",
+      "above": "{n}% above average",
+      "below": "{n}% below average",
+      "cheap": "cheap",
+      "expensive": "expensive",
+      "wash_moment": "wash moment",
+      "help": "How is this calculated?",
+      "help_body": "Cost = wash energy × the price while washing, plus dryer energy × the cheapest time to dry after it. The best moment is the cheapest of the day moments and the night wash. A night wash is ready between 07:00 and 08:00.",
+      "phase_heating": "Heating",
+      "phase_washing": "Washing",
+      "phase_spinning": "Spinning",
+      "phase_rinsing": "Rinsing",
+      "phase_final_spin": "Final spin",
+      "phase_probably_done": "Probably done",
+      "done_at": "ready {t}",
+      "done_about": "ready ~{t}",
+      "sure_rough": "rough estimate",
+      "sure_fair": "fairly sure",
+      "sure_reliable": "reliable"
+     },
+     "app": {
+      "name": "Wasmoment",
+      "summary": "Washer and dryer at a glance, and the cheapest moment to wash.",
+      "tile_name": "Wash moment",
+      "tile_example": "Night wash 02:30",
+      "card_name": "Wash moments",
+      "washer_status": "Washer: status entity",
+      "washer_power": "Washer: power sensor",
+      "dryer_status": "Dryer: status entity",
+      "dryer_power": "Dryer: power sensor",
+      "running_w": "Running above",
+      "prices": "Price source",
+      "prices_none": "None",
+      "prices_tibber": "Tibber",
+      "prices_nordpool": "Nord Pool",
+      "nordpool_entry": "Nord Pool config entry id",
+      "nordpool_entry_hint": "Only for Nord Pool.",
+      "markup": "Markup per kWh",
+      "vat": "VAT on top",
+      "wash_hours": "Wash takes",
+      "wash_kwh": "Wash uses",
+      "dry_hours": "Drying takes",
+      "dry_kwh": "Drying uses",
+      "wash_hours_from": "Wash duration from entity",
+      "dry_hours_from": "Drying duration from entity",
+      "wash_kwh_from": "Wash energy from entity",
+      "dry_kwh_from": "Drying energy from entity",
+      "day_from": "Wash by day from (hour)",
+      "day_to": "Until (hour)",
+      "night": "Allow a night wash",
+      "max_wait": "Laundry may wait for the dryer",
+      "timer_start": "Timer for the wash reminder",
+      "timer_dry": "Timer for the dryer reminder",
+      "done_popup": "Message when washing is done",
+      "setting_language": "Language",
+      "setting_language_hint": "Of this plugin on the screen.",
+      "setting_style": "Look of the tile",
+      "setting_style_hint": "A box with the best moment, or a price timeline.",
+      "wash_hours_from_hint": "A sensor in hours. With the forecast attributes the tile also shows the phase and end time."
+     }
+    },
+    "nl": {
+     "screen": {
+      "best": "Beste moment",
+      "washer": "Wasmachine",
+      "dryer": "Droger",
+      "off": "Uit",
+      "standby": "Stand-by",
+      "running": "Draait",
+      "done": "Klaar",
+      "unknown": "Onbekend",
+      "left": "{h} te gaan",
+      "hours_min": "{h} u {m}",
+      "today": "Vandaag",
+      "tomorrow": "Morgen",
+      "night": "Nachtwas",
+      "set_delay": "zet klaar over {n} u",
+      "start_now": "nu starten",
+      "dryer_at": "droger {t}",
+      "cheaper": "{p} goedkoper dan nu",
+      "reminding": "Herinnering {t} · annuleer",
+      "started": "Was nu gestart",
+      "decimal": ",",
+      "no_prices": "Geen prijzen",
+      "loading": "Prijzen laden",
+      "choose": "Kies de wasmachine in de editor",
+      "ok": "OK",
+      "pop_wash": "Zo wassen",
+      "pop_wash_body": "Over 10 minuten begint het goedkoopste moment.",
+      "pop_dry": "Tijd voor de droger",
+      "pop_dry_body": "Nu is het goedkoopste moment.",
+      "pop_done": "Was klaar",
+      "pop_done_body": "Zet de was in de droger.",
+      "remind": "Herinner me",
+      "cancel": "Annuleer",
+      "wash_span": "was {t}",
+      "price_today": "Prijs vandaag",
+      "price_tomorrow": "Prijs morgen",
+      "stats": "gem {avg} · min {min} · max {max} ct",
+      "now_is": "nu {now} ct",
+      "above": "{n}% boven gemiddeld",
+      "below": "{n}% onder gemiddeld",
+      "cheap": "goedkoop",
+      "expensive": "duur",
+      "wash_moment": "wasmoment",
+      "help": "Hoe wordt dit berekend?",
+      "help_body": "Kosten = verbruik van de was × de prijs tijdens het wassen, plus verbruik van de droger × het goedkoopste droogmoment daarna. Het beste moment is het goedkoopste van de dagmomenten en de nachtwas. Een nachtwas is klaar tussen 07:00 en 08:00.",
+      "phase_heating": "Opwarmen",
+      "phase_washing": "Wassen",
+      "phase_spinning": "Centrifugeren",
+      "phase_rinsing": "Spoelen",
+      "phase_final_spin": "Eindcentrifuge",
+      "phase_probably_done": "Waarschijnlijk klaar",
+      "done_at": "klaar om {t}",
+      "done_about": "klaar ~{t}",
+      "sure_rough": "ruwe schatting",
+      "sure_fair": "redelijk zeker",
+      "sure_reliable": "betrouwbaar"
+     },
+     "app": {
+      "name": "Wasmoment",
+      "summary": "Wasmachine en droger in één blik, en het goedkoopste moment om te wassen.",
+      "tile_name": "Wasmoment",
+      "tile_example": "Nachtwas 02:30",
+      "card_name": "Wasmomenten",
+      "washer_status": "Wasmachine: statusentiteit",
+      "washer_power": "Wasmachine: vermogenssensor",
+      "dryer_status": "Droger: statusentiteit",
+      "dryer_power": "Droger: vermogenssensor",
+      "running_w": "Draait boven",
+      "prices": "Prijsbron",
+      "prices_none": "Geen",
+      "prices_tibber": "Tibber",
+      "prices_nordpool": "Nord Pool",
+      "nordpool_entry": "Nord Pool config-entry-id",
+      "nordpool_entry_hint": "Alleen voor Nord Pool.",
+      "markup": "Opslag per kWh",
+      "vat": "Btw erbovenop",
+      "wash_hours": "Was duurt",
+      "wash_kwh": "Was verbruikt",
+      "dry_hours": "Drogen duurt",
+      "dry_kwh": "Drogen verbruikt",
+      "wash_hours_from": "Wasduur uit entiteit",
+      "dry_hours_from": "Droogduur uit entiteit",
+      "wash_kwh_from": "Wasverbruik uit entiteit",
+      "dry_kwh_from": "Droogverbruik uit entiteit",
+      "day_from": "Overdag wassen vanaf (uur)",
+      "day_to": "Tot (uur)",
+      "night": "Nachtwas toestaan",
+      "max_wait": "Was mag wachten op de droger",
+      "timer_start": "Timer voor de was-herinnering",
+      "timer_dry": "Timer voor de droger-herinnering",
+      "done_popup": "Melding als de was klaar is",
+      "setting_language": "Taal",
+      "setting_language_hint": "Van deze plugin op het scherm.",
+      "setting_style": "Uiterlijk van de tile",
+      "setting_style_hint": "Een kader met het beste moment, of een prijstijdlijn.",
+      "wash_hours_from_hint": "Een sensor in uren. Met de voorspel-attributen toont de tegel ook de fase en eindtijd."
+     }
+    }
+   },
+   "readme": {
+    "en": "# Wasmoment\n\n![Wasmoment](store.png)\n\nA [Tessera](https://github.com/MaxGramser/homeassistant_espscreen) plugin: washer and dryer on one tile, the cheapest\nmoment to wash, a reminder, and a message when the washing is done. The screen works out the moments itself.\n\n## Set up\n\n1. In Tessera open **Plugins**, choose **Add with a link** and paste\n   `https://github.com/stampertje-w/tessera-plugins/tree/main/plugins/wasmoment`.\n2. Add the plugin to your screen and build the firmware.\n3. Put the **Wash moment** tile on a page and fill in its options (below). 3x3 or larger shows everything.\n\nNothing has to be made in Home Assistant first: a power sensor per machine is enough, plus a price integration.\n\n## What you need\n\n| Thing | Needed? | What it is for |\n|---|---|---|\n| A power sensor per machine (a smart plug with metering), or a status entity | Yes | Off, standby, running, done |\n| The **Tibber** or **Nord Pool** integration | For prices | The best moments and the price graph |\n| Screen allowed to perform actions (**Settings > Devices & services > ESPHome**, the screen's options; Tessera normally turns this on) | For timers | Starting and cancelling your timers |\n| Two timer helpers | No | A notification on your phone |\n| Four number helpers | No | Your own measured duration and energy |\n\n### Status entity\n\nChoose one only if you already have it (an `input_select`, `sensor`, `select` or `binary_sensor`). These states are\nunderstood, in any case:\n\n- running: `running`, `run`, `on`, `wash`, `washing`, `drying`, `draait`\n- done: `done`, `finished`, `finish`, `complete`, `completed`, `end`, `klaar`\n- off: `off`, `uit`\n- anything else counts as standby\n\nWith only a power sensor, a machine runs above **Running above** (15 W) and is done after 5 minutes below it.\n\n### Price source\n\n- **Tibber**: add the Tibber integration and choose Tibber. Nothing else to fill in.\n- **Nord Pool**: add the Nord Pool integration, choose Nord Pool and paste its config entry id (**Developer tools >\n  Actions**, pick `nordpool.get_prices_for_date`, choose your entry, switch to YAML mode and copy `config_entry`). Fill\n  in **Markup per kWh** (cents) and **VAT**.\n\nAmounts are always shown in euros (€). Prices in another currency are not converted.\n\n### Timer helpers (optional)\n\nUnder **Settings > Devices & services > Helpers > Create helper > Timer** make two timers, for example\n`timer.wash_start` and `timer.wash_dryer`, with **Restore** on. Choose them as **Timer for the wash reminder** and\n**Timer for the dryer reminder**. **Remind me** starts them: the first ends 10 minutes before a day wash, the second when\nthe dryer should start. A night wash starts no first timer, as you set it on the machine right away.\n\nA timer only counts down; this automation sends the message:\n\n```yaml\nalias: Wash reminders\ntriggers:\n  - trigger: event\n    event_type: timer.finished\n    event_data:\n      entity_id: timer.wash_start\n    id: wash\n  - trigger: event\n    event_type: timer.finished\n    event_data:\n      entity_id: timer.wash_dryer\n    id: dryer\nactions:\n  - action: notify.mobile_app_your_phone\n    data:\n      message: >-\n        {{ 'The cheapest wash starts in 10 minutes.' if trigger.id == 'wash' else 'Good moment to start the dryer.' }}\n```\n\nChange `notify.mobile_app_your_phone` to your own phone's action.\n\n### Number helpers (optional)\n\nWithout them the tile uses the fixed values **Wash takes / uses** and **Drying takes / uses**. To use your own\nmeasurements, make **Number** helpers (or choose existing sensors) for wash hours, wash kWh, drying hours and drying kWh,\nand pick them in the four **... from entity** options. Hours are decimal (1.5 is an hour and a half). The plugin only\nreads them: fill them in yourself or with your own automation.\n\n## Phase and learned end time (optional)\n\nWith a forecasting sensor the tile shows, while washing, the phases (heating, washing, rinsing, spinning) with the\nrunning one in blue, and when the whole wash is ready: \"ready ~14:32\", with the margin and how sure underneath. A\nfinished wash shows one green bar. A tile without room for the bar says it in words: \"Spinning · ready ~14:32\".\n\n**Install** [`ha/washer_forecast.yaml`](ha/washer_forecast.yaml). All it needs is a power sensor on the washing machine.\n\n1. Have packages on in `configuration.yaml`: `homeassistant:` with `packages: !include_dir_named packages`.\n2. Copy the file to `config/packages/` and change `sensor.washing_machine_power` in it to your sensor.\n3. Restart Home Assistant. In the tile's options choose **Washer forecast** at **Wash duration from**.\n\nIt learns from your own washes: no forecast for the first one, and \"reliable\" needs at least five alike. Its value is\nyour usual wash duration, which the tile also uses to plan. Programs without a long last spin (delicates, quick wash)\nstay rough. The thresholds under `cfg` were set on one machine, so no accuracy is promised for yours.\n\n**Your own sensor** works too: a state in hours, and the attributes `phase` (`heating`, `washing`, `spinning`,\n`rinsing`, `final_spin`, `probably_done`, `idle`), `confidence` (`rough`, `fair`, `reliable`) and `eta_at`,\n`earliest_at`, `latest_at` (seconds since 1970, or a date and time with its time zone). The Dutch words work as well.\nThe tile ignores an end time from before the wash began, or one more than five minutes past the latest.\n\n## Tile options\n\n| Option | Default | |\n|---|---|---|\n| Washer / Dryer: status entity, power sensor | | Leave the dryer empty if you have none |\n| Price source | None | Without prices the tile shows the machines only |\n| Wash takes / uses | 1.5 h / 1 kWh | |\n| Drying takes / uses | 1.5 h / 1.5 kWh | |\n| Wash by day from / until | 7 / 23 | Hours in which a day wash may start |\n| Allow a night wash | On | Ready between 07:00 and 08:00 |\n| Laundry may wait for the dryer | 3 h | |\n| Message when washing is done | On | Turn off if your own automation already does this |\n\n## Settings on the screen\n\nIn the screen's **Plugins** tab in Tessera, under Settings (no new build needed):\n\n- **Language**: the screen's own, English, Nederlands or Deutsch. It covers the text on the tile, the full screen and the messages; the title bar and\n  the option labels in the editor follow Tessera's language.\n- **Look of the tile**: a box with the best moment, or a price timeline.\n\n## Good to know\n\n- Run on real hardware: the 10.1\" Guition (JC8012P4A1). Only rendered, not tried on a device: CYD 2.8\", Guition 4\", Waveshare 4.3\".\n- An update keeps the options of your tiles and the settings on the screen.\n- A reminder on the screen is lost when the screen restarts; a Home Assistant timer is not.\n- Without a timer or a status that reaches the screen, a message only shows once the tile's page has been drawn.\n- Nord Pool prices are bare market prices: fill in your markup and VAT.\n- Nord Pool support has not been tried against a live account.\n\n## License\n\nCopyright (C) 2026 stampertje-w. [AGPL-3.0-or-later](LICENSE): free to use and change; whoever passes it on, sold or\nnot, gives the source along under the same license.\n"
+   },
+   "changelog": {
+    "en": "## 0.4.0\n\n- While washing, the tile shows the phases side by side with the running one in blue, the expected end time, and\n  the margin and how sure when there is room. A finished wash shows one green bar. A small tile says it in words.\n  It reads them from the sensor chosen at \"Wash duration from\"; any other sensor or number works as before.\n- New optional package `ha/washer_forecast.yaml`: a sensor that learns your machine from its power sensor.\n\n## 0.3.1\n\n- The time left follows the chosen language: \"1 h 25\", \"1 u 25\", \"1 Std. 25\".\n- Prices are also asked for when the clock does not move, as in the preview.\n\n## 0.3.0\n\n- The tile shows the machines and the best moment in a box with a reminder key; the price timeline is a setting.\n- A Language setting: the screen's own, English, Dutch or German.\n- The hours are written under the price graphs.\n- A new full screen: the best moment with its buttons, the other moments, and the day's prices in colour. Drag over the graph to read a price.\n- The delay reads \"set ready in\".\n\n## 0.2.0\n\n- New look: a large start time, the next 24 hours of prices with the wash in green, and a bell for the reminder.\n- The card that opens on a tap has the same style.\n- A reminder without a dryer can be cancelled again.\n\n## 0.1.1\n\n- The energy a wash and a drying run use can come from an entity, such as a measured average.\n\n## 0.1.0\n\n- First version.\n"
+   },
+   "image": "store.png"
+  },
+  {
    "id": "waste_overview",
    "repo": "https://github.com/hflocki/tessera-waste",
    "repo_id": 1424449437,
@@ -28261,6 +30751,232 @@
    },
    "changelog": {
     "en": "# Changelog\n\n## 0.2.2\n- The plugin fits a CYD again. With Tessera's newest firmware it made a CYD's build about half a KB too large, so the\n  build failed. It now takes about 24 KB less: the time it sends with its question for the sensor's history is written\n  without the C library's clock functions, which brought time zones, a second printf and a scanf into the firmware.\n  Nothing changes on the screen.\n- The plugin says honestly how much flash it takes (24 KB), so the Plugins page warns on a screen with little room.\n\n## 0.2.1\n- Nothing changes on the screen. A build no longer warns \"array subscript 16 is outside array bounds\" for the routes\n  card: the warning came from the compiler's own sorting code, never from the plugin, but it read like a fault.\n\n## 0.2.0\n- New: the travel time in the top bar. Add **Travel time** to a page's top bar (Top bar, Add, From plugins): \"23 min\",\n  or \"23 min +8\" when it is slower than usual, with the car in green, amber or red.\n- Adding or updating the plugin now asks for the **Waze sensor for the top bar** once per screen.\n- The top bar's usual time is a setting of the screen: **Waze usual time** in Home Assistant, and on the screen's\n  settings page under Plugins.\n- The card asks Waze in the tile's own region in every case.\n- The Plugins page now says the plugin uses a service outside the home (Waze, through Home Assistant), with a privacy\n  note in the README.\n\n## 0.1.0\n- First version: a tile of a Waze Travel Time sensor with the travel time, the delay against your usual time, the\n  route, when you arrive and a line of the last hours from the sensor's history.\n- A card with every route Waze offers right now, fastest first.\n"
+   },
+   "image": "store.png"
+  },
+  {
+   "id": "weather_pane",
+   "repo": "https://github.com/ukuederli/tessera-plugin-weather-pane",
+   "repo_id": 1512532172,
+   "path": ".",
+   "label": "community",
+   "status": "ok",
+   "release": {
+    "version": "0.9.0",
+    "sha": "abb4676177f140b224465731155cab0f76fc67a9",
+    "date": "2026-12-30",
+    "tag": "v0.9.0"
+   },
+   "manifest": {
+    "id": "weather_pane",
+    "version": "0.9.0",
+    "api": "0.27",
+    "icon": "weather-partly-cloudy",
+    "maintainer": "ukuederli",
+    "license": "MIT",
+    "stage": "beta",
+    "topics": [
+     "weather"
+    ],
+    "requires": {
+     "esphome": "2026.6.2"
+    },
+    "boards": "any",
+    "flash_kb": 370,
+    "tiles": [
+     {
+      "id": "weather",
+      "name": "tile_name",
+      "icon": "weather-partly-cloudy",
+      "sizes": {
+       "min": "1x1",
+       "max": "4x3"
+      },
+      "memory": 1000,
+      "example": "tile_example",
+      "domains": [
+       "weather"
+      ],
+      "attributes": [
+       "temperature",
+       "humidity",
+       "pressure",
+       "pressure_unit",
+       "wind_speed",
+       "wind_speed_unit"
+      ],
+      "from_device": true,
+      "options": [
+       {
+        "id": "temperature",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "attributes": [
+         "unit_of_measurement"
+        ],
+        "device_class": [
+         "temperature"
+        ],
+        "label": "temperature",
+        "hint": "own_hint"
+       },
+       {
+        "id": "humidity",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "attributes": [
+         "unit_of_measurement"
+        ],
+        "device_class": [
+         "humidity"
+        ],
+        "label": "humidity",
+        "hint": "own_hint"
+       },
+       {
+        "id": "pressure",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "attributes": [
+         "unit_of_measurement"
+        ],
+        "device_class": [
+         "atmospheric_pressure",
+         "pressure"
+        ],
+        "label": "pressure",
+        "hint": "own_hint"
+       },
+       {
+        "id": "wind",
+        "kind": "entity",
+        "domains": [
+         "sensor"
+        ],
+        "attributes": [
+         "unit_of_measurement"
+        ],
+        "device_class": [
+         "wind_speed"
+        ],
+        "label": "wind",
+        "hint": "own_hint"
+       },
+       {
+        "id": "wind_unit",
+        "kind": "choice",
+        "default": "auto",
+        "label": "wind_unit",
+        "hint": "wind_unit_hint",
+        "choices": [
+         {
+          "value": "auto",
+          "label": "unit_auto"
+         },
+         {
+          "value": "m/s",
+          "label": "unit_ms"
+         },
+         {
+          "value": "km/h",
+          "label": "unit_kmh"
+         },
+         {
+          "value": "mph",
+          "label": "unit_mph"
+         },
+         {
+          "value": "kn",
+          "label": "unit_kn"
+         }
+        ]
+       },
+       {
+        "id": "sun",
+        "kind": "entity",
+        "domains": [
+         "sun"
+        ],
+        "default": "sun.sun",
+        "group": "more",
+        "label": "sun",
+        "hint": "sun_hint"
+       }
+      ]
+     }
+    ]
+   },
+   "translations": {
+    "de": {
+     "_meta": {
+      "name": "Deutsch"
+     },
+     "screen": {
+      "choose": "Wetter-Entität wählen"
+     },
+     "app": {
+      "name": "Wetterkachel",
+      "summary": "Das Wetter als Bild, mit Temperatur, Feuchte, Druck und Wind.",
+      "tile_name": "Wetterkachel",
+      "tile_example": "Das Wetter jetzt, auf Wunsch mit eigenen Sensoren",
+      "temperature": "Eigener Temperatursensor",
+      "humidity": "Eigener Feuchtesensor",
+      "pressure": "Eigener Drucksensor",
+      "wind": "Eigener Windsensor",
+      "own_hint": "Leer: der Wert der Wetter-Entität.",
+      "wind_unit": "Windgeschwindigkeit in",
+      "wind_unit_hint": "Rechnet die Windgeschwindigkeit um, von der Wetter-Entität oder vom eigenen Sensor.",
+      "unit_auto": "Wie in Home Assistant",
+      "unit_kn": "kn (Knoten)",
+      "more": "Tag und Nacht",
+      "sun": "Sonne",
+      "sun_hint": "Zeigt nach Sonnenuntergang den Mond statt der Sonne.",
+      "unit_ms": "m/s",
+      "unit_kmh": "km/h",
+      "unit_mph": "mph"
+     }
+    },
+    "en": {
+     "_meta": {
+      "name": "English"
+     },
+     "screen": {
+      "choose": "Choose a weather entity"
+     },
+     "app": {
+      "name": "Weather pane",
+      "summary": "The weather as a picture, with temperature, humidity, pressure and wind.",
+      "tile_name": "Weather pane",
+      "tile_example": "The weather now, with your own sensors if you like",
+      "temperature": "Own temperature sensor",
+      "humidity": "Own humidity sensor",
+      "pressure": "Own pressure sensor",
+      "wind": "Own wind sensor",
+      "own_hint": "Empty: the value of the weather entity.",
+      "wind_unit": "Wind speed in",
+      "wind_unit_hint": "Converts the wind speed, from the weather entity or your own sensor.",
+      "unit_auto": "As in Home Assistant",
+      "unit_kn": "kn (knots)",
+      "more": "Day and night",
+      "sun": "Sun",
+      "sun_hint": "Shows the moon instead of the sun after sunset.",
+      "unit_ms": "m/s",
+      "unit_kmh": "km/h",
+      "unit_mph": "mph"
+     }
+    }
+   },
+   "readme": {
+    "en": "# Weather pane\n\nThe weather as a picture, and beside it the temperature, the humidity, the pressure and the wind speed.\n\n## Set up\n\n1. Add the plugin to a screen in Tessera. The screen builds once.\n2. In Layout, place the **Weather pane** tile from the library's Plugins group.\n3. Choose a **weather entity** of Home Assistant. It gives the picture and all four values.\n\nTo show your own sensors, fill in any of these. An empty one keeps the value of the weather entity.\n\n| Setting | What it does |\n|---|---|\n| Own temperature, humidity, pressure and wind sensor | Replaces that one value. **Fill from a device** fills them all from one weather station. |\n| Wind speed in | m/s, km/h, mph or knots. Otherwise the unit Home Assistant gives. |\n| Sun | After sunset the picture shows the moon instead of the sun. |\n\n## Good to know\n\n- A sensor of your own that has no value shows as `-`. The tile does not fall back to the weather entity, so you see\n  that the sensor is away.\n- The pictures take about 370 KB of flash. A screen without memory for pictures (the CYD) leaves them out and shows\n  Tessera's own icons.\n\n## Tested on\n\nUsed on a Guition 4-inch (480 x 480). On the CYD 2.8-inch and the Guition 10.1-inch it was checked in Tessera's preview\nbench, not on a real screen.\n\n## Licence\n\nThe code is under the MIT licence.\n\nThe weather icons were made new for this project by Urs P. Küderli and use no other icon set.\nThey are waived under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): free for any use, no permission and no credit needed.\n\n## Problems\n\nOpen an issue in this repository, with your screen model and the plugin's version.\n"
+   },
+   "changelog": {
+    "en": "# Changelog\n\n## 0.9.0 - 2026-12-30\n- All 15 weather icons are new. They were made for this plugin and are free for any use (CC0 1.0).\n- The icons used up to 0.8.1 are gone.\n\n## 0.8.1 - 2026-12-30\n- Changed readme information, reflecting license models correctly.\n\n## 0.8.0 - 2026-12-29\n- First version for Tessera's community list. \n\n## 0.1.1 - 2026-12-26\n- New pictures for fog and for exceptional weather.\n\n## 0.1.0 - 2026-12-26\n- First version: the weather as a picture with temperature, humidity, pressure and wind speed, each from the weather\n  entity or from a sensor of your own.\n"
    },
    "image": "store.png"
   },
