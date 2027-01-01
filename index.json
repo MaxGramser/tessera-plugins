@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-31T14:42:55Z",
+ "generated": "2027-01-01T12:22:25Z",
  "plugin_api": "0.40",
  "blocked": [],
  "featured": [
@@ -3447,14 +3447,14 @@
    "label": "tessera",
    "status": "ok",
    "release": {
-    "version": "1.2.4",
-    "sha": "d6a93b79c993c7eb908f1d48da41d17147eb31b7",
-    "date": "2026-10-12"
+    "version": "2.0.0",
+    "sha": "f910f2399b7d08200cc67da39cfb669a30b150c2",
+    "date": "2027-01-01"
    },
    "manifest": {
     "id": "ov_departures",
-    "version": "1.2.4",
-    "api": "0.7",
+    "version": "2.0.0",
+    "api": "0.39",
     "icon": "bus",
     "maintainer": "MaxGramser",
     "license": "MIT",
@@ -3466,7 +3466,7 @@
      "esphome": "2026.6.2"
     },
     "boards": "any",
-    "flash_kb": 12,
+    "flash_kb": 45,
     "permissions": {
      "network": [
       "v0.ovapi.nl"
@@ -3483,9 +3483,10 @@
       "icon": "bus",
       "sizes": {
        "min": "1x1",
-       "max": "3x2"
+       "max": "3x2",
+       "full": true
       },
-      "memory": 1200,
+      "memory": 2600,
       "data": "departures",
       "example": "tile_example",
       "preview": {
@@ -3519,13 +3520,54 @@
         "hint": "walk_hint"
        },
        {
-        "id": "late",
-        "kind": "toggle",
-        "default": true,
-        "label": "late",
-        "hint": "late_hint"
+        "id": "show",
+        "kind": "choice",
+        "default": "leave",
+        "label": "show",
+        "hint": "show_hint",
+        "choices": [
+         {
+          "value": "leave",
+          "label": "show_leave"
+         },
+         {
+          "value": "clock",
+          "label": "show_clock"
+         },
+         {
+          "value": "more",
+          "label": "show_more"
+         }
+        ]
+       },
+       {
+        "id": "seconds",
+        "kind": "choice",
+        "default": "near",
+        "label": "seconds",
+        "hint": "seconds_hint",
+        "choices": [
+         {
+          "value": "near",
+          "label": "seconds_near"
+         },
+         {
+          "value": "always",
+          "label": "seconds_always"
+         },
+         {
+          "value": "never",
+          "label": "seconds_never"
+         }
+        ]
        }
       ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "ride",
+      "name": "ride_name"
      }
     ],
     "fetch": [
@@ -3548,19 +3590,62 @@
          "as": "epoch",
          "tz": "Europe/Amsterdam"
         },
-        "state": "TripStopStatus"
+        "state": "TripStopStatus",
+        "kind": "TransportType",
+        "place": "JourneyStopType",
+        "nth": {
+         "path": "UserStopOrderNumber",
+         "as": "number"
+        },
+        "owner": "DataOwnerCode",
+        "day": "OperationDate",
+        "route": "LinePlanningNumber",
+        "trip": "JourneyNumber"
        },
        "where": {
         "line": "{line}"
        },
        "skip": {
         "state": [
-         "PASSED",
-         "CANCEL"
+         "PASSED"
+        ],
+        "place": [
+         "LAST"
         ]
        },
        "sort": "at",
-       "limit": 6
+       "limit": 9
+      }
+     },
+     {
+      "id": "stops",
+      "asked": [
+       "ride"
+      ],
+      "url": "http://v0.ovapi.nl/journey/{ride}",
+      "every": "30s",
+      "map": {
+       "items": "$[*].Stops[*]",
+       "fields": {
+        "n": "TimingPointName",
+        "o": {
+         "path": "UserStopOrderNumber",
+         "as": "number"
+        },
+        "t": {
+         "path": "ExpectedDepartureTime",
+         "as": "epoch",
+         "tz": "Europe/Amsterdam"
+        },
+        "p": {
+         "path": "TargetDepartureTime",
+         "as": "epoch",
+         "tz": "Europe/Amsterdam"
+        },
+        "s": "TripStopStatus"
+       },
+       "sort": "o",
+       "limit": 48
       }
      },
      {
@@ -3584,29 +3669,95 @@
       "name": "English"
      },
      "screen": {
-      "now": "now",
-      "minutes": "{n} min",
-      "then": "then {list}",
-      "none": "No departures",
-      "waiting": "Asking for times",
-      "choose_stop": "Choose a stop",
-      "failed": "No times right now",
+      "leave_in": "Leave home in",
+      "leave_at": "Leave home at",
+      "goes_in": "Departs in",
+      "goes_at": "Departs at",
+      "min": "min",
+      "now": "Now",
+      "on_time": "On time",
+      "later": "{n} min late",
+      "growing": "Delay growing, now {n} min",
+      "early": "{n} min early",
+      "gone": "The {time} is cancelled",
+      "timetable": "By the timetable",
+      "s_on_time": "on time",
+      "s_later": "+{n} min",
+      "s_early": "{n} early",
+      "s_gone": "no {time}",
+      "cancelled": "cancelled",
       "old": "Times may be old",
-      "late": "+{n}"
+      "walk": "Walk now",
+      "run": "Run",
+      "walk_left": "{time} left to make it on foot",
+      "walk_soon": "Go now to make it on foot",
+      "goes_left": "It leaves in {time}",
+      "goes_clock": "It leaves at {time}",
+      "next_at": "The next one leaves at {time}",
+      "no_next": "No times after this yet",
+      "after": "After that",
+      "minutes": "{n} min",
+      "none": "Nothing due",
+      "none_hint": "None in the next 90 minutes.",
+      "waiting": "Asking for times",
+      "waiting_hint": "This takes a few seconds.",
+      "choose_hint": "Find its code at timey.club/tessera",
+      "failed": "No times found",
+      "failed_hint": "Is the stop code right?",
+      "too_large": "Stop too busy",
+      "too_large_hint": "Take the code of one platform.",
+      "here_in": "Here in",
+      "here_at": "Here at",
+      "stops": "Next stop | {n} stops away",
+      "at_stop": "It is here",
+      "your_stop": "Your stop",
+      "now_late": "{now} min late now, {here} by your stop",
+      "now_caught": "{now} min late now, on time by your stop",
+      "now_grows": "{now} min late now, {here} by your stop",
+      "is_late": "{n} min later than planned",
+      "is_early": "{n} min early",
+      "is_on_time": "On time",
+      "not_yet": "Not on its way yet",
+      "starts": "It starts at {time} from {stop}.",
+      "not_live": "This is the time in the timetable. Once it drives, you see here where it is.",
+      "not_going": "{time} is cancelled",
+      "this_next": "This is the first one you can make.",
+      "no_place": "Where it is now is not known.",
+      "s_old": "old",
+      "after_at": "Then at {time}",
+      "s_after": "then {time}",
+      "none_line": "No line {line} now",
+      "none_made": "Too late for the next one.",
+      "none_runs": "All cancelled",
+      "none_runs_hint": "None in the next 90 minutes.",
+      "choose": "Choose your stop",
+      "no_code": "Not a stop code",
+      "no_code_hint": "Eight digits, see timey.club/tessera",
+      "silent": "No times right now",
+      "silent_hint": "OVapi does not answer."
      },
      "app": {
-      "name": "Public transport (NL)",
-      "summary": "When the next bus, tram, metro or ferry leaves your stop, live from OVapi.",
+      "name": "Timey",
+      "summary": "Public transport (NL): when to leave home for your bus, tram or metro, with live delays.",
       "tile_name": "Next departure",
-      "tile_example": "12 min to Centraal Station",
+      "tile_example": "Leave home in 12 min",
+      "ride_name": "The ride",
       "stop": "Stop code",
-      "stop_hint": "The stop's timing point code, eight digits. The README says where to find it.",
+      "stop_hint": "Eight digits, such as 30003025. Find your stop at timey.club/tessera and copy its code.",
       "line": "Line",
       "line_hint": "Empty shows every line that stops here.",
       "walk": "Walk to the stop",
-      "walk_hint": "Departures you can no longer make are skipped.",
-      "late": "Show delays",
-      "late_hint": "A departure that runs a minute or more late gets \"+2\" behind where it goes."
+      "walk_hint": "The tile counts down to when you have to leave. With 0 it counts down to the departure.",
+      "show": "Show",
+      "show_hint": "The countdown clock fills the tile with the number. More departures adds the rides after it.",
+      "show_leave": "When you have to leave",
+      "show_clock": "Large countdown clock",
+      "show_more": "More departures",
+      "seconds": "Seconds",
+      "seconds_hint": "Further ahead the prediction is often a minute off. Only a ride with live times has them.",
+      "seconds_near": "Last 5 minutes",
+      "seconds_always": "Always",
+      "seconds_never": "Never"
      }
     },
     "nl": {
@@ -3614,39 +3765,105 @@
       "name": "Nederlands"
      },
      "screen": {
-      "now": "nu",
-      "minutes": "{n} min",
-      "then": "daarna {list}",
-      "none": "Geen vertrek",
-      "waiting": "Tijden opvragen",
-      "choose_stop": "Kies een halte",
-      "failed": "Nu geen tijden",
+      "leave_in": "De deur uit over",
+      "leave_at": "De deur uit om",
+      "goes_in": "Vertrekt over",
+      "goes_at": "Vertrekt om",
+      "min": "min",
+      "now": "Nu",
+      "on_time": "Rijdt op tijd",
+      "later": "{n} min later",
+      "growing": "Loopt op, nu {n} min later",
+      "early": "{n} min te vroeg",
+      "gone": "Die van {time} vervalt",
+      "timetable": "Volgens dienstregeling",
+      "s_on_time": "op tijd",
+      "s_later": "+{n} min",
+      "s_early": "{n} te vroeg",
+      "s_gone": "{time} vervalt",
+      "cancelled": "vervalt",
       "old": "Tijden mogelijk oud",
-      "late": "+{n}"
+      "walk": "Nu lopen",
+      "run": "Rennen",
+      "walk_left": "Nog {time}, dan red je het lopend",
+      "walk_soon": "Nu weg, dan red je het lopend",
+      "goes_left": "Hij gaat over {time}",
+      "goes_clock": "Hij gaat om {time}",
+      "next_at": "De volgende gaat om {time}",
+      "no_next": "Daarna nog geen tijden",
+      "after": "Daarna",
+      "minutes": "{n} min",
+      "none": "Geen vertrek in zicht",
+      "none_hint": "De komende 90 minuten niets.",
+      "waiting": "Tijden opvragen",
+      "waiting_hint": "Dit duurt een paar tellen.",
+      "choose_hint": "Zoek de code op timey.club/tessera",
+      "failed": "Geen tijden gevonden",
+      "failed_hint": "Klopt de haltecode?",
+      "too_large": "Te drukke halte",
+      "too_large_hint": "Kies de code van één perron.",
+      "here_in": "Hier over",
+      "here_at": "Hier om",
+      "stops": "Volgende halte | Nog {n} haltes",
+      "at_stop": "Hij is er",
+      "your_stop": "Jouw halte",
+      "now_late": "Nu {now} min laat, bij jou nog {here}",
+      "now_caught": "Nu {now} min laat, bij jou weer op tijd",
+      "now_grows": "Nu {now} min laat, bij jou {here}",
+      "is_late": "{n} min later dan gepland",
+      "is_early": "Rijdt {n} min te vroeg",
+      "is_on_time": "Rijdt op tijd",
+      "not_yet": "Nog niet onderweg",
+      "starts": "Hij begint om {time} bij {stop}.",
+      "not_live": "Dit is de tijd uit de dienstregeling. Zodra hij rijdt, zie je hier waar hij is.",
+      "not_going": "{time} rijdt niet",
+      "this_next": "Dit is de eerste die je haalt.",
+      "no_place": "Waar hij nu is, is niet bekend.",
+      "s_old": "oud",
+      "after_at": "Daarna om {time}",
+      "s_after": "dan {time}",
+      "none_line": "Lijn {line} rijdt nu niet",
+      "none_made": "De volgende haal je niet meer.",
+      "none_runs": "Alles vervalt",
+      "none_runs_hint": "De komende 90 minuten niets.",
+      "choose": "Kies je halte",
+      "no_code": "Code klopt niet",
+      "no_code_hint": "Acht cijfers, zie timey.club/tessera",
+      "silent": "Even geen tijden",
+      "silent_hint": "OVapi antwoordt niet."
      },
      "app": {
-      "name": "Openbaar vervoer (NL)",
-      "summary": "Wanneer de volgende bus, tram, metro of veerboot bij jouw halte vertrekt, live via OVapi.",
+      "name": "Timey",
+      "summary": "Openbaar vervoer (NL): wanneer je de deur uit moet voor je bus, tram of metro, met live vertraging.",
       "tile_name": "Eerstvolgende vertrek",
-      "tile_example": "Over 12 min naar Centraal Station",
+      "tile_example": "De deur uit over 12 min",
+      "ride_name": "De rit",
       "stop": "Haltecode",
-      "stop_hint": "De timing point code van de halte, acht cijfers. In de README staat waar je hem vindt.",
+      "stop_hint": "Acht cijfers, zoals 30003025. Zoek je halte op timey.club/tessera en kopieer de code.",
       "line": "Lijn",
       "line_hint": "Leeg toont elke lijn die hier stopt.",
       "walk": "Lopen naar de halte",
-      "walk_hint": "Vertrekken die je niet meer haalt, worden overgeslagen.",
-      "late": "Vertraging tonen",
-      "late_hint": "Een vertrek dat een minuut of meer later is, krijgt \"+2\" achter de bestemming."
+      "walk_hint": "De tegel telt af tot je de deur uit moet. Met 0 telt hij af tot het vertrek.",
+      "show": "Toon",
+      "show_hint": "De aftelklok vult de tegel met het getal. Meer vertrekken zet ook de ritten erna erbij.",
+      "show_leave": "Wanneer je weg moet",
+      "show_clock": "Grote aftelklok",
+      "show_more": "Meer vertrekken",
+      "seconds": "Seconden",
+      "seconds_hint": "Verder vooruit zit de voorspelling er vaak een minuut naast. Ze staan er alleen bij een rit met live tijden.",
+      "seconds_near": "Laatste 5 minuten",
+      "seconds_always": "Altijd",
+      "seconds_never": "Nooit"
      }
     }
    },
    "readme": {
-    "en": "# Public transport (NL)\n\nA tile that shows when the next bus, tram, metro or ferry leaves your stop, with the walk to the stop already taken off.\nThe times are live from [OVapi](http://v0.ovapi.nl), the open service behind many Dutch departure boards. It needs no\naccount and no key.\n\nOn a single cell the tile shows the next departure as big as the cell allows, with its line and destination above it.\nWhere that leaves room, the two after it stand below; on a small screen such as the CYD the time keeps the room. On a\ntile of two columns or more it is a list, one row per departure, as many as fit.\n\n## Set up\n\n1. Find the code of your stop. Open [ovzoeker.nl](https://www.ovzoeker.nl), click your stop on the map, and copy the\n   number after *haltenummer* (eight digits, such as `30003025`). A stop has a code per direction: pick the side of the\n   street you leave from.\n2. Add the plugin to a screen in Tessera (Plugins, or the Plugins tab of the screen). The screen builds once.\n3. In Layout, place the **Next departure** tile from the library's Plugins group.\n4. In the inspector, fill in the stop code. The **Line** list then fills with the lines that stop there; leave it empty\n   for every line.\n5. Set **Walk to the stop** to the minutes you need. Departures you can no longer make are skipped.\n\n## Good to know\n\n- Tessera asks OVapi once a minute per stop, for every screen and tile together. The screen counts down on its own\n  clock in between: the next departure you can make to the second (12:05, then 0:42), the ones after it in minutes.\n  The editor's preview shows whole minutes.\n- A time an hour or more away is shown as a time of day; a departure that is due says \"now\".\n- A departure that runs a minute or more late gets \"+2\" behind where it goes. Turn **Show delays** off in the\n  inspector to leave that out.\n- When OVapi does not answer, the tile keeps the last times it had and says they may be old.\n- Works on every board, the CYD included.\n\n## Privacy\n\nTessera (the app in Home Assistant, not the screen) asks `v0.ovapi.nl` for the departures of the stop codes you fill\nin. OVapi sees the address of your Home Assistant and those stop codes, nothing else. No key, account or personal data\nis sent. The request goes over plain http, because OVapi's https certificate does not match its name; the plugin sends\nnothing secret.\n\n## How it works\n\n- `tessera-plugin.yaml`: the tile, its options, and two fetches the app carries out: the departures of a stop, mapped to\n  line, destination and time, and the lines of a stop for the list in the inspector.\n- `components/ov_departures/`: the ESPHome component that draws the tile and counts down.\n- `translations/`: the words on the screen (`screen`) and in the app (`app`).\n",
-    "nl": "# Openbaar vervoer (NL)\n\nEen tegel die laat zien wanneer de volgende bus, tram, metro of veerboot bij jouw halte vertrekt, met de looptijd naar\nde halte er al af. De tijden komen live van [OVapi](http://v0.ovapi.nl), de open dienst achter veel Nederlandse\nvertrekborden. Er is geen account of sleutel voor nodig.\n\nOp één cel toont de tegel het eerstvolgende vertrek zo groot als de cel toelaat, met lijn en bestemming erboven. Is er\ndan nog ruimte, dan staan de twee daarna eronder; op een klein scherm zoals de CYD houdt de tijd de ruimte. Op een\ntegel van twee kolommen of breder is het een lijst, een regel per vertrek, zoveel als er passen.\n\n## Instellen\n\n1. Zoek de code van je halte. Open [ovzoeker.nl](https://www.ovzoeker.nl), klik je halte op de kaart aan en kopieer het\n   nummer achter *haltenummer* (acht cijfers, zoals `30003025`). Een halte heeft een code per richting: kies de kant\n   van de straat waar je vertrekt.\n2. Voeg de plugin in Tessera toe aan een scherm (Plugins, of de tab Plugins van het scherm). Het scherm wordt één keer\n   gebouwd.\n3. Zet in Indeling de tegel **Eerstvolgende vertrek** uit de groep Plugins van de bibliotheek op een pagina.\n4. Vul in de inspector de haltecode in. De lijst **Lijn** vult zich dan met de lijnen die daar stoppen; laat hem leeg\n   voor alle lijnen.\n5. Stel bij **Lopen naar de halte** in hoeveel minuten je nodig hebt. Vertrekken die je niet meer haalt, worden\n   overgeslagen.\n\n## Goed om te weten\n\n- Een vertrek dat een minuut of meer later is, krijgt \"+2\" achter de bestemming. Zet **Vertraging tonen** uit in de\n  inspector om dat weg te laten.\n- Tessera vraagt OVapi één keer per minuut per halte op, voor alle schermen en tegels samen. Daartussen telt het\n  scherm zelf af: het eerstvolgende vertrek dat je haalt op de seconde (12:05, dan 0:42), de vertrekken erna in\n  minuten. De voorvertoning in de editor toont hele minuten.\n- Een vertrek over een uur of meer staat er als tijdstip.\n- Antwoordt OVapi niet, dan houdt de tegel de laatste tijden en zegt hij dat ze oud kunnen zijn.\n- Werkt op elk bordje, ook op de CYD.\n\n## Privacy\n\nTessera (de app in Home Assistant, niet het scherm) vraagt `v0.ovapi.nl` om de vertrektijden van de haltecodes die je\ninvult. OVapi ziet het adres van je Home Assistant en die haltecodes, verder niets. Er gaat geen sleutel, account of\npersoonlijke informatie mee. De vraag gaat over gewoon http, omdat het https-certificaat van OVapi niet bij zijn naam\npast; de plugin stuurt niets geheims.\n"
+    "en": "# Timey\n\nPublic transport in the Netherlands, the way you want to know it at home: when do I have to leave? The tile counts down to that moment, for\nyour bus, tram, metro or ferry, with the delay as it is now. The times are live from [OVapi](http://v0.ovapi.nl), the open service behind\nmany Dutch departure boards. It needs no account and no key.\n\n## Set up\n\n1. Find your stop at [timey.club/tessera](https://timey.club/tessera) and copy its code (eight digits, such as `30003025`). A stop has a\n   code per direction: pick the side where you get on.\n2. Add the plugin to a screen in Tessera (Plugins, or the Plugins tab of the screen). The screen builds once.\n3. In Layout, place the **Next departure** tile from the library's Plugins group.\n4. Paste the code under **Stop code** in the inspector. The **Line** list then fills with the lines that stop there. Leave it empty for\n   every line: a large tile then becomes a departure board.\n5. Set **Walk to the stop** to the minutes you walk. With 0 the tile counts down to the departure itself.\n\n6. Under **Show**, choose what you like to see: **When you have to leave** (the default), the **Large countdown clock** (only the number, as\n   large as it fits) or **More departures** (the rides after it too; on a small tile the next one).\n7. Under **Seconds**, choose whether they show in the last five minutes, always or never.\n\n## What you see\n\n- **Large: the minutes until you have to go.** That is the departure less the walk, with half a minute in hand, because buses often leave\n  a little before the time predicted.\n- **Seconds in the last five minutes** (or what you choose), and only for a ride with live times. Further ahead the prediction itself is easily a minute off.\n- **The bar** is your time: at home, then hatched the minutes the delay gives you, then the walk.\n- **Orange, Walk now**: a minute and a half or less. **Red, Run**: too late to walk, not to run. After that the tile counts to the next one.\n- A ride that is **cancelled** or runs **early** is in red.\n- **Tap the tile** to see where it is now: the last stops before yours, with the delay at each. That works once it drives.\n\n## Good to know\n\n- Tessera asks OVapi once a minute per stop, for every screen and tile together. While the card of a ride is open it also asks for the\n  stops of that ride every half minute.\n- Rides that end at your stop are left out.\n- A departure an hour or more away is shown as a time of day.\n- OVapi looks about an hour and a half ahead. When nothing runs in that time, the tile says so.\n\n## When there are no times\n\n- **Nothing due**, or **No line 36 now**: OVapi answers as it should, nothing runs in the next hour and a half.\n- **All cancelled**: there were rides, and every one of them was dropped.\n- **Not a stop code**: this is not a code of eight digits.\n- **No times found**: there never was an answer. Most often the code is wrong. It can also be a very busy bus station, with too many times for\n  one question: take the code of one platform then. Or OVapi is down, and it mends itself.\n- **No times right now**: OVapi answered before and does not now. You notice nothing of one missed question: the tile counts on with the last\n  times. After three minutes it says they may be old and leaves the seconds out. Tessera asks again after 1, 2, 5 and then every 15 minutes.\n- NS trains are not in it: OVapi does not have them.\n\n## Privacy\n\nTessera (the app in Home Assistant, not the screen) asks `v0.ovapi.nl` for the departures of the stop codes you fill in, and for the stops\nof a ride when you open it. OVapi sees the address of your Home Assistant, those stop codes and those rides, nothing else. No key, account\nor personal data is sent. The request goes over plain http, because OVapi's https certificate does not match its name; the plugin sends\nnothing secret. timey.club is only there to find your code: the plugin does not talk to it.\n\n## How it works\n\n- `tessera-plugin.yaml`: the tile, its options, the card, and three fetches the app carries out: the departures of a stop, the stops of one\n  ride (asked by the screen while the card is open), and the lines of a stop for the list in the inspector.\n- `components/ov_departures/`: `rides.h` is what the times mean, `tile.cpp` the tile for every shape, `card.cpp` the card.\n- `translations/`: the words on the screen (`screen`) and in the app (`app`).\n",
+    "nl": "# Timey\n\nOpenbaar vervoer in Nederland, zoals je het thuis wilt weten: wanneer moet ik de deur uit? De tegel telt af tot dat moment, voor je\nbus, tram, metro of veerboot, met de vertraging van nu. De tijden komen live van [OVapi](http://v0.ovapi.nl), de open dienst achter veel\nNederlandse vertrekborden. Je hebt geen account of sleutel nodig.\n\n## Instellen\n\n1. Zoek je halte op [timey.club/tessera](https://timey.club/tessera) en kopieer de haltecode (acht cijfers, zoals `30003025`). Een halte\n   heeft een code per richting: kies de kant waar je instapt.\n2. Voeg de plugin in Tessera toe aan een scherm (Plugins, of de tab Plugins van het scherm). Het scherm wordt één keer gebouwd.\n3. Zet in Indeling de tegel **Eerstvolgende vertrek** uit de groep Plugins van de bibliotheek op een pagina.\n4. Plak de code in de inspector bij **Haltecode**. De lijst **Lijn** vult zich dan met de lijnen die daar stoppen. Laat hem leeg voor alle\n   lijnen: een grote tegel wordt dan een vertrekbord.\n5. Stel bij **Lopen naar de halte** in hoeveel minuten je loopt. Met 0 telt de tegel af tot het vertrek zelf.\n\n6. Kies bij **Toon** wat je het liefst ziet: **Wanneer je weg moet** (de standaard), de **Grote aftelklok** (alleen het getal, zo groot als\n   het past) of **Meer vertrekken** (ook de ritten erna, op een kleine tegel de eerstvolgende).\n7. Bij **Seconden** kies je of ze er de laatste vijf minuten staan, altijd of nooit.\n\n## Wat je ziet\n\n- **Groot: de minuten tot je weg moet.** Dat is het vertrek min het lopen, met een halve minuut speling, omdat bussen vaak iets eerder\n  rijden dan voorspeld.\n- **Seconden in de laatste vijf minuten** (of wat je zelf kiest), en alleen bij een rit met live tijden. Verder vooruit zit de voorspelling er zelf al snel een\n  minuut naast.\n- **De balk** is je tijd: thuis, dan gearceerd de minuten die de vertraging je geeft, dan het lopen.\n- **Oranje, Nu lopen**: nog anderhalve minuut of minder. **Rood, Rennen**: lopend haal je hem niet meer, rennend wel. Daarna telt de\n  tegel af naar de volgende.\n- Een rit die **vervalt** of **te vroeg** rijdt, staat in rood.\n- **Tik op de tegel** en je ziet waar hij nu is: de laatste haltes voor de jouwe, met de vertraging bij elk. Dat kan zodra hij rijdt.\n\n## Goed om te weten\n\n- Tessera vraagt OVapi één keer per minuut per halte op, voor alle schermen en tegels samen. Zolang de kaart van een rit open is, vraagt\n  hij ook elke halve minuut de haltes van die rit op.\n- Ritten die op jouw halte eindigen, staan er niet bij.\n- Een vertrek over een uur of meer staat er als tijdstip.\n- OVapi kijkt ongeveer anderhalf uur vooruit. Rijdt er dan niets, dan zegt de tegel dat.\n\n## Als er geen tijden staan\n\n- **Geen vertrek in zicht**, of **Lijn 36 rijdt nu niet**: OVapi antwoordt gewoon, er rijdt het komende anderhalf uur niets.\n- **Alles vervalt**: er stonden wel ritten, maar ze zijn allemaal geschrapt.\n- **Code klopt niet**: dit is geen haltecode van acht cijfers.\n- **Geen tijden gevonden**: er kwam nog nooit een antwoord. Meestal klopt de code niet. Het kan ook een heel druk busstation zijn, met te veel\n  tijden voor één vraag: neem dan de code van één perron. Of OVapi ligt eruit: dan komt het vanzelf goed.\n- **Even geen tijden**: OVapi antwoordde eerst wel en nu niet. Bij één gemiste vraag merk je niets: de tegel telt door met de laatste\n  tijden. Na drie minuten zegt hij dat ze oud kunnen zijn en laat hij de seconden weg. Tessera vraagt het na 1, 2, 5 en dan elke 15\n  minuten opnieuw.\n- Treinen van NS zitten er niet in: die staan niet in OVapi.\n\n## Privacy\n\nTessera (de app in Home Assistant, niet het scherm) vraagt `v0.ovapi.nl` om de vertrektijden van de haltecodes die je invult, en om de\nhaltes van een rit als je die opent. OVapi ziet het adres van je Home Assistant, die haltecodes en die ritten, verder niets. Er gaat geen\nsleutel, account of persoonlijke informatie mee. De vraag gaat over gewoon http, omdat het https-certificaat van OVapi niet bij zijn naam\npast; de plugin stuurt niets geheims. timey.club is alleen om je code te zoeken: de plugin praat er niet mee.\n"
    },
    "changelog": {
-    "en": "# Changelog\n\n## 1.2.4 - 2026-10-11\n- On a narrow tile (a fine grid) the line with the next times stays on the tile, cut with dots, instead of running under it.\n\n## 1.2.3 - 2026-10-09\n- Listed under the topic On the move on the Plugins page.\n- Needs a Tessera with plugin API 0.7: update the app and the screen first.\n\n## 1.2.2 - 2026-10-08\n- Shows as an Example in the app.\n\n## 1.2.1 - 2026-10-08\n- The README says when the countdown says \"now\".\n\n## 1.2.0 - 2026-10-08\n- The next departure you can make counts down to the second (12:05, then 0:42); the ones after it stay in minutes.\n\n## 1.1.0 - 2026-10-07\n- A departure that runs a minute or more late says by how much (\"+2\").\n- New in the inspector: **Show delays**, on by default.\n\n## 1.0.0 - 2026-10-07\n- First version: the next departures from your stop, live from OVapi, with the walk to the stop taken off.\n- On a single cell the time is as large as the cell allows; on a wider tile it is a list.\n- The editor shows a preview of the tile.\n",
-    "nl": "# Wijzigingen\n\n## 1.2.4 - 2026-10-11\n- Op een smalle tegel (een fijn raster) blijft de regel met de volgende tijden op de tegel, afgekapt met puntjes, in plaats van eronder te lopen.\n\n## 1.2.3 - 2026-10-09\n- Staat onder het onderwerp Onderweg op de pagina Plugins.\n- Vraagt een Tessera met plugin-API 0.7: werk eerst de app en het scherm bij.\n\n## 1.2.2 - 2026-10-08\n- Staat in de app als Voorbeeld.\n\n## 1.2.1 - 2026-10-08\n- De README zegt wanneer het aftellen \"nu\" zegt.\n\n## 1.2.0 - 2026-10-08\n- Het eerstvolgende vertrek dat je haalt telt af tot op de seconde (12:05, dan 0:42); de vertrekken erna blijven in\n  minuten.\n\n## 1.1.0 - 2026-10-07\n- Een vertrek dat een minuut of meer te laat is, zegt hoeveel (\"+2\").\n- Nieuw in de inspector: **Vertraging tonen**, standaard aan.\n\n## 1.0.0 - 2026-10-07\n- Eerste versie: de volgende vertrekken vanaf je halte, live van OVapi, met de looptijd naar de halte er al af.\n- Op één cel is de tijd zo groot als de cel toelaat; op een bredere tegel is het een lijst.\n- De editor toont een voorbeeld van de tegel.\n"
+    "en": "# Changelog\n\n## 2.0.0 - 2027-01-01\n- New design, and a new name: Timey. The tile counts down to when you have to leave home, large, with the delay, the walk and the next ride, on every size from one cell to the whole page.\n- The card turns orange when it is time to walk, and red when you have to run.\n- A cancelled ride is named, and the tile counts to the next one you can make. Rides you cannot board here are left out.\n- Seconds show in the last five minutes, and only for a ride with live times.\n- Tap the tile to see where your bus or tram is now: the stops before yours and the delay at each.\n- Choose per tile what it shows: when to leave, a large countdown clock, or more departures. And whether you want seconds.\n- The tile tells \"nothing runs now\", \"this code is not right\" and \"the service does not answer\" apart.\n- Find your stop code at timey.club/tessera. The code you already filled in keeps working.\n- The setting **Show delays** is gone: the delay is part of the design now.\n- Needs a Tessera with plugin API 0.39: update the app and the screen first.\n\n## 1.2.4 - 2026-10-11\n- On a narrow tile (a fine grid) the line with the next times stays on the tile, cut with dots, instead of running under it.\n\n## 1.2.3 - 2026-10-09\n- Listed under the topic On the move on the Plugins page.\n- Needs a Tessera with plugin API 0.7: update the app and the screen first.\n\n## 1.2.2 - 2026-10-08\n- Shows as an Example in the app.\n\n## 1.2.1 - 2026-10-08\n- The README says when the countdown says \"now\".\n\n## 1.2.0 - 2026-10-08\n- The next departure you can make counts down to the second (12:05, then 0:42); the ones after it stay in minutes.\n\n## 1.1.0 - 2026-10-07\n- A departure that runs a minute or more late says by how much (\"+2\").\n- New in the inspector: **Show delays**, on by default.\n\n## 1.0.0 - 2026-10-07\n- First version: the next departures from your stop, live from OVapi, with the walk to the stop taken off.\n- On a single cell the time is as large as the cell allows; on a wider tile it is a list.\n- The editor shows a preview of the tile.\n",
+    "nl": "# Wijzigingen\n\n## 2.0.0 - 2027-01-01\n- Nieuw ontwerp, en een nieuwe naam: Timey. De tegel telt groot af tot je de deur uit moet, met de vertraging, het lopen en de volgende rit, op elk formaat van één cel tot de hele pagina.\n- De kaart wordt oranje als je moet gaan lopen, en rood als je moet rennen.\n- Een rit die vervalt wordt genoemd, en de tegel telt af naar de volgende die je haalt. Ritten waar je hier niet kunt instappen, staan er niet meer bij.\n- Seconden staan er in de laatste vijf minuten, en alleen bij een rit met live tijden.\n- Tik op de tegel om te zien waar je bus of tram nu is: de haltes voor de jouwe, met de vertraging bij elk.\n- Kies per tegel wat hij toont: wanneer je weg moet, een grote aftelklok, of meer vertrekken. En of je seconden wilt.\n- De tegel zegt het verschil tussen \"er rijdt nu niets\", \"deze code klopt niet\" en \"de dienst antwoordt niet\".\n- Zoek je haltecode op timey.club/tessera. De code die je al had ingevuld, blijft werken.\n- De instelling **Vertraging tonen** is weg: de vertraging hoort nu bij het ontwerp.\n- Vraagt een Tessera met plugin-API 0.39: werk eerst de app en het scherm bij.\n\n## 1.2.4 - 2026-10-11\n- Op een smalle tegel (een fijn raster) blijft de regel met de volgende tijden op de tegel, afgekapt met puntjes, in plaats van eronder te lopen.\n\n## 1.2.3 - 2026-10-09\n- Staat onder het onderwerp Onderweg op de pagina Plugins.\n- Vraagt een Tessera met plugin-API 0.7: werk eerst de app en het scherm bij.\n\n## 1.2.2 - 2026-10-08\n- Staat in de app als Voorbeeld.\n\n## 1.2.1 - 2026-10-08\n- De README zegt wanneer het aftellen \"nu\" zegt.\n\n## 1.2.0 - 2026-10-08\n- Het eerstvolgende vertrek dat je haalt telt af tot op de seconde (12:05, dan 0:42); de vertrekken erna blijven in\n  minuten.\n\n## 1.1.0 - 2026-10-07\n- Een vertrek dat een minuut of meer te laat is, zegt hoeveel (\"+2\").\n- Nieuw in de inspector: **Vertraging tonen**, standaard aan.\n\n## 1.0.0 - 2026-10-07\n- Eerste versie: de volgende vertrekken vanaf je halte, live van OVapi, met de looptijd naar de halte er al af.\n- Op één cel is de tijd zo groot als de cel toelaat; op een bredere tegel is het een lijst.\n- De editor toont een voorbeeld van de tegel.\n"
    },
    "image": "store.png"
   },
@@ -9986,14 +10203,14 @@
    "label": "community",
    "status": "ok",
    "release": {
-    "version": "1.3.1",
-    "sha": "2ceb388d2d1431dbd0fbf67bb2e8a6a8c78d84ba",
-    "date": "2026-11-24",
-    "tag": "1.3.1"
+    "version": "1.4.0",
+    "sha": "64219583f8bcca39f8a836c0322bc35cacac4ebf",
+    "date": "2027-01-01",
+    "tag": "1.4.0"
    },
    "manifest": {
     "id": "countdown",
-    "version": "1.3.1",
+    "version": "1.4.0",
     "api": "0.27",
     "icon": "calendar",
     "maintainer": "hflocki",
@@ -10051,6 +10268,10 @@
          {
           "value": "new_years_eve",
           "label": "event_new_years_eve"
+         },
+         {
+          "value": "carnival",
+          "label": "event_carnival"
          },
          {
           "value": "easter",
@@ -10179,6 +10400,10 @@
           "label": "motif_new_year"
          },
          {
+          "value": "carnival",
+          "label": "motif_carnival"
+         },
+         {
           "value": "easter",
           "label": "motif_easter"
          },
@@ -10243,6 +10468,8 @@
       "christmas_today": "Frohe Weihnachten",
       "new_years_eve": "bis Silvester",
       "new_years_eve_today": "Guten Rutsch",
+      "carnival": "bis Rosenmontag",
+      "carnival_today": "Helau!",
       "easter": "bis Ostern",
       "easter_today": "Frohe Ostern",
       "advent": "bis zum 1. Advent",
@@ -10264,13 +10491,14 @@
      },
      "app": {
       "name": "Countdown",
-      "summary": "Tage bis Weihnachten, Silvester, Ostern oder zu deinem Termin, mit einem Bild der Jahreszeit.",
+      "summary": "Tage bis Weihnachten, Silvester, Rosenmontag, Ostern oder zu deinem Termin, mit einem Bild der Jahreszeit.",
       "tile_name": "Countdown",
       "tile_example": "36 Tage bis Weihnachten",
       "event": "Zählen bis (Automatik aus)",
       "event_hint": "Ein Feiertag, ein eigenes Datum oder ein Kalender bzw. eine Entität.",
       "event_christmas": "Heiligabend (24. Dezember)",
       "event_new_years_eve": "Silvester (31. Dezember)",
+      "event_carnival": "Rosenmontag (48 Tage vor Ostern)",
       "event_easter": "Ostersonntag",
       "event_advent": "Erster Advent",
       "event_halloween": "Halloween (31. Oktober)",
@@ -10289,6 +10517,7 @@
       "motif_christmas": "Weihnachtsbaum",
       "motif_advent": "Adventskranz",
       "motif_new_year": "Feuerwerk",
+      "motif_carnival": "Karneval (Maske, Konfetti)",
       "motif_easter": "Ostereier",
       "motif_spring": "Frühlingsblumen",
       "motif_summer": "Strand",
@@ -10304,7 +10533,7 @@
       "layout_side": "Zahl links, Bild rechts",
       "layout_banner": "Bild oben, Zahl darunter",
       "auto": "Automatik",
-      "auto_hint": "An: zählt bis zum nächsten von Weihnachten, Silvester und Ostern und springt danach selbst weiter. Aus: zählt bis zu dem, was du darunter wählst.",
+      "auto_hint": "An: zählt bis zum nächsten von Weihnachten, Silvester, Rosenmontag und Ostern und springt danach selbst weiter. Aus: zählt bis zu dem, was du darunter wählst.",
       "unit": "Zählen in",
       "unit_hint": "Arbeitstage sind Montag bis Freitag, Feiertage mitgezählt. Freitage: die zwischen heute und dem Tag.",
       "unit_days": "Tagen",
@@ -10330,6 +10559,8 @@
       "christmas_today": "Merry Christmas",
       "new_years_eve": "until New Year's Eve",
       "new_years_eve_today": "Happy New Year",
+      "carnival": "until Rose Monday",
+      "carnival_today": "Happy Carnival",
       "easter": "until Easter",
       "easter_today": "Happy Easter",
       "advent": "until the 1st of Advent",
@@ -10351,13 +10582,14 @@
      },
      "app": {
       "name": "Countdown",
-      "summary": "Days until Christmas, New Year's Eve, Easter or your own date, with a picture of the season.",
+      "summary": "Days until Christmas, New Year's Eve, Rose Monday, Easter or your own date, with a picture of the season.",
       "tile_name": "Countdown",
       "tile_example": "36 days until Christmas",
       "event": "Count down to (Automatic off)",
       "event_hint": "A holiday, a date of your own, or a calendar or entity.",
       "event_christmas": "Christmas Eve (24 December)",
       "event_new_years_eve": "New Year's Eve (31 December)",
+      "event_carnival": "Rose Monday (carnival, 48 days before Easter)",
       "event_easter": "Easter Sunday",
       "event_advent": "First Sunday of Advent",
       "event_halloween": "Halloween (31 October)",
@@ -10376,6 +10608,7 @@
       "motif_christmas": "Christmas tree",
       "motif_advent": "Advent wreath",
       "motif_new_year": "Fireworks",
+      "motif_carnival": "Carnival (mask, confetti)",
       "motif_easter": "Easter eggs",
       "motif_spring": "Spring flowers",
       "motif_summer": "Beach",
@@ -10391,7 +10624,7 @@
       "layout_side": "Number left, picture right",
       "layout_banner": "Picture on top, number below",
       "auto": "Automatic",
-      "auto_hint": "On: counts to the nearest of Christmas, New Year's Eve and Easter and moves on by itself. Off: counts to what you choose below.",
+      "auto_hint": "On: counts to the nearest of Christmas, New Year's Eve, Rose Monday and Easter and moves on by itself. Off: counts to what you choose below.",
       "unit": "Count in",
       "unit_hint": "Working days are Monday to Friday, public holidays included. Fridays: those between today and the day.",
       "unit_days": "Days",
@@ -10405,10 +10638,10 @@
     }
    },
    "readme": {
-    "en": "# Countdown\n\nHow many days until Christmas, New Year's Eve or Easter, with a picture of the season beside the number.\n\n**The tile** shows the number of days large and what they count to (\"36 days until Christmas\"), with the date under it\nwhere there is room, and a picture of the season to the tile's edges. Under **Arrangement** you choose how they share the\ntile: the picture as background with the number on a dark veil at the left, the number at the left and the picture to\nits right, or the picture as a band on top with the number under it. The pictures: a Christmas tree, an Advent wreath,\nfireworks, Easter eggs, spring flowers, a beach, autumn leaves, a pumpkin, a snowman, a birthday cake, a suitcase, a hammock or a\ncamper van.\nOn the day itself the tile wishes \"Merry Christmas\" instead of a number; a calendar's event shows its time.\n\n**Automatic**, on by default, counts to the nearest of Christmas Eve, New Year's Eve and Easter Sunday and moves on by\nitself: after Christmas to New Year's Eve, then to Easter, then to Christmas again, each with its own picture.\n\n## Set up\n\n1. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen; the screen builds once.\n2. In **Layout**, place the **Countdown** tile. 2 x 1 suits every layout; on a tile of one column the picture is\n   the background.\n3. In the tile's options, leave **Automatic** on for the holidays one after the other, or switch it off and choose\n   what it counts to under **Count down to (Automatic off)**:\n   - One holiday: Christmas Eve, New Year's Eve, Easter Sunday, the first Sunday of Advent,\n     Halloween or the start of summer.\n   - **A date of my own**, and fill in **Date**: `24.12.` or `12-24` for every year, `2027-05-01` or `1.5.2027` once.\n   - **A calendar or entity**, and choose it under **Calendar or entity**: a calendar counts to its next event (its\n     name under the number), an `input_datetime` or a timestamp sensor to its date.\n4. Optional: **Count in** weeks, working days (Monday to Friday, public holidays counted as workdays) or Fridays\n   instead of days, another **Arrangement**, a **Name** for the words after the number (\"days until Holidays\"), and another\n   **Picture**. Automatic\n   takes the holiday's picture, or the season of the date for a date of your own.\n\nOptions change without a build.\n\n## Until retirement\n\nSwitch **Automatic** off, choose **A date of my own** and fill in the day, such as `2045-03-01`; then **Name**\n`retirement`, **Count in** years and months, and the picture **Hammock**: \"18 years and 3 months until retirement\".\n\nFor holidays the same with their first day, the **Name** `holidays`, and the picture **Hammock** or **Camper van**.\n\n## Good to know\n\n- The tile counts on the screen's own clock and changes at midnight.\n- Boards without pictures (the CYD, the 3.5- and 4-inch Hosyond and Waveshare) show the number and the words alone.\n- The pictures are in `motifs/`, drawn by `motifs/draw.py`.\n\n## Tried on\n\n- A Guition JC8012P4A1 (10.1-inch, ESP32-P4) with Tessera 0.62: all three arrangements with their pictures. It is\n  the only board it ran on.\n- Other boards only on the bench (tools/preview.py): there the CYD shows the number and its words without the picture,\n  and the Guition 4-inch and the Waveshare 4.3-inch upright show it as on the 10.1-inch.\n\n## Privacy\n\nWith a picture shown, the Tessera app in Home Assistant fetches it from this repository's release on GitHub\n(`raw.githubusercontent.com`) and sends it to the screen; GitHub sees the address of your Home Assistant, as any visitor.\nNothing else leaves your home: the dates are counted on the screen, and a calendar or entity is read from Home Assistant.\n\n## A hobby project\n\nThis plugin is a private, non-commercial hobby project. I build and maintain it in my spare time and share it\nfree of charge as open source under the [MIT License](LICENSE). It is free and will stay free: there is no paid\nversion, no paid feature and no paid support.\n\nBug reports and ideas are welcome, but please keep in mind:\n\n- There is no support and no guaranteed response time. I answer when I find the time, which can take days or weeks.\n- Not every request gets built. I add what fits the plugin and what I can keep working over time.\n- Pull requests are welcome; for a larger change, open an issue first so we can agree on the way.\n\n### No warranty, no liability\n\nThe plugin is provided \"as is\", without any warranty and without guaranteed support, updates or fixes. You use it at\nyour own risk. To the extent permitted by law, I accept no liability for any damage or data loss resulting from its\nuse. The full terms are in the [MIT License](LICENSE).\n\n### Buy me a coffee\n\nIf the plugin is useful to you and you would like to say thanks, you are welcome to buy me a coffee. A donation is\nentirely voluntary: it is a thank-you, not a payment. It does not buy support, features, a response time or any other\nservice, and the plugin stays exactly the same for everyone, whether they donate or not.\n\n[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=hflocki&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/hflocki)\n\n☕ [buymeacoffee.com/hflocki](https://www.buymeacoffee.com/hflocki)\n"
+    "en": "# Countdown\n\nHow many days until Christmas, New Year's Eve, Rose Monday or Easter, with a picture of the season beside the number.\n\n**The tile** shows the number of days large and what they count to (\"36 days until Christmas\"), with the date under it\nwhere there is room, and a picture of the season to the tile's edges. Under **Arrangement** you choose how they share the\ntile: the picture as background with the number on a dark veil at the left, the number at the left and the picture to\nits right, or the picture as a band on top with the number under it. The pictures: a Christmas tree, an Advent wreath,\nfireworks, a carnival mask, Easter eggs, spring flowers, a beach, autumn leaves, a pumpkin, a snowman, a birthday cake, a suitcase, a hammock or a\ncamper van.\nOn the day itself the tile wishes \"Merry Christmas\" instead of a number; a calendar's event shows its time.\n\n**Automatic**, on by default, counts to the nearest of Christmas Eve, New Year's Eve, Rose Monday (carnival) and Easter\nSunday and moves on by itself: after Christmas to New Year's Eve, then to Rose Monday, to Easter and to Christmas again,\neach with its own picture.\n\n## Set up\n\n1. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen; the screen builds once.\n2. In **Layout**, place the **Countdown** tile. 2 x 1 suits every layout; on a tile of one column the picture is\n   the background.\n3. In the tile's options, leave **Automatic** on for the holidays one after the other, or switch it off and choose\n   what it counts to under **Count down to (Automatic off)**:\n   - One holiday: Christmas Eve, New Year's Eve, Rose Monday, Easter Sunday, the first Sunday of Advent,\n     Halloween or the start of summer.\n   - **A date of my own**, and fill in **Date**: `24.12.` or `12-24` for every year, `2027-05-01` or `1.5.2027` once.\n   - **A calendar or entity**, and choose it under **Calendar or entity**: a calendar counts to its next event (its\n     name under the number), an `input_datetime` or a timestamp sensor to its date.\n4. Optional: **Count in** weeks, working days (Monday to Friday, public holidays counted as workdays) or Fridays\n   instead of days, another **Arrangement**, a **Name** for the words after the number (\"days until Holidays\"), and another\n   **Picture**. Automatic\n   takes the holiday's picture, or the season of the date for a date of your own.\n\nOptions change without a build.\n\n## Until retirement\n\nSwitch **Automatic** off, choose **A date of my own** and fill in the day, such as `2045-03-01`; then **Name**\n`retirement`, **Count in** years and months, and the picture **Hammock**: \"18 years and 3 months until retirement\".\n\nFor holidays the same with their first day, the **Name** `holidays`, and the picture **Hammock** or **Camper van**.\n\n## Good to know\n\n- The tile counts on the screen's own clock and changes at midnight.\n- Rose Monday has no fixed date: it is 48 days before Easter Sunday, and the screen works it out for every year.\n- Boards without pictures (the CYD, the 3.5- and 4-inch Hosyond and Waveshare) show the number and the words alone.\n- The pictures are in `motifs/`, drawn by `motifs/draw.py`.\n\n## Tried on\n\n- A Guition JC8012P4A1 (10.1-inch, ESP32-P4) with Tessera 0.62: all three arrangements with their pictures. It is\n  the only board it ran on.\n- Other boards only on the bench (tools/preview.py): there the CYD shows the number and its words without the picture,\n  and the Guition 4-inch and the Waveshare 4.3-inch upright show it as on the 10.1-inch.\n\n## Privacy\n\nWith a picture shown, the Tessera app in Home Assistant fetches it from this repository's release on GitHub\n(`raw.githubusercontent.com`) and sends it to the screen; GitHub sees the address of your Home Assistant, as any visitor.\nNothing else leaves your home: the dates are counted on the screen, and a calendar or entity is read from Home Assistant.\n\n## A hobby project\n\nThis plugin is a private, non-commercial hobby project. I build and maintain it in my spare time and share it\nfree of charge as open source under the [MIT License](LICENSE). It is free and will stay free: there is no paid\nversion, no paid feature and no paid support.\n\nBug reports and ideas are welcome, but please keep in mind:\n\n- There is no support and no guaranteed response time. I answer when I find the time, which can take days or weeks.\n- Not every request gets built. I add what fits the plugin and what I can keep working over time.\n- Pull requests are welcome; for a larger change, open an issue first so we can agree on the way.\n\n### No warranty, no liability\n\nThe plugin is provided \"as is\", without any warranty and without guaranteed support, updates or fixes. You use it at\nyour own risk. To the extent permitted by law, I accept no liability for any damage or data loss resulting from its\nuse. The full terms are in the [MIT License](LICENSE).\n\n### Buy me a coffee\n\nIf the plugin is useful to you and you would like to say thanks, you are welcome to buy me a coffee. A donation is\nentirely voluntary: it is a thank-you, not a payment. It does not buy support, features, a response time or any other\nservice, and the plugin stays exactly the same for everyone, whether they donate or not.\n\n[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=hflocki&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/hflocki)\n\n☕ [buymeacoffee.com/hflocki](https://www.buymeacoffee.com/hflocki)\n"
    },
    "changelog": {
-    "en": "# Changelog\n\n## 1.3.1\n- The pictures come from this version's release instead of the main branch, so a screen shows the pictures of the\n  version it runs.\n- An input_datetime with a time of day shows that time on the day itself (\"Today 18:00\").\n- The date's hint says that a yearly 29 February falls on 1 March in other years.\n- README: the boards it was tried on.\n\n## 1.3.0\n- **Count in** years and months (\"18 years and 3 months\"), for a day far ahead such as retirement.\n- Two new pictures: a hammock between palms at sunset, for holidays or retirement, and a camper van on the road.\n\n## 1.2.1\n- Picture as background: the words stand on the dark veil itself, readable in the light look too, and the veil stays\n  dark further to the right.\n- On boards without pictures, an empty date line no longer reaches below the tile.\n\n## 1.2.0\n- New option **Count in**: days (as before), weeks and days (\"5 weeks and 1 day\"), working days (Monday to Friday) or\n  the Fridays until the day.\n\n## 1.1.0\n- New switch **Automatic** (on by default): it counts to the nearest of Christmas, New Year's Eve and Easter and moves\n  on by itself. Switched off, the tile counts to what **Count down to** names: one holiday, a date of your own, or a\n  calendar or entity. A tile of 1.0.0 that counts to one holiday, a date or a calendar: switch Automatic off.\n- New option **Arrangement**: the picture as the tile's background with the number on a dark veil at its left (the new\n  default), the number at the left and the picture to its right, or the picture as a band on top with the number\n  under it.\n- The picture now reaches the tile's edges, and the pictures are wider (600 x 400), their subject right of the middle.\n\n## 1.0.0\n- First version: the days until Christmas, New Year's Eve, Easter, the first Sunday of Advent, Halloween, the start of\n  summer, a date of your own, or the next event of a calendar or the date of an entity.\n- **Next holiday** (the default) counts to the nearest of Christmas, New Year's Eve and Easter and moves on by itself.\n- A picture of the holiday or the season beside the number, from 2 x 1 or 1 x 2 on; on the day, the holiday's wish.\n"
+    "en": "# Changelog\n\n## 1.4.0\n- New under **Count down to**: Rose Monday (Rosenmontag), the height of carnival. Its date moves with Easter, 48 days\n  before Easter Sunday, and the screen works it out for every year.\n- **Automatic** counts to Rose Monday too, between New Year's Eve and Easter. To go straight to Easter, switch\n  Automatic off and choose Easter Sunday.\n- New picture: a carnival mask with feathers, streamers and confetti.\n- On a tile of one column with the picture as background, the date is as bright as the words, readable on any picture.\n\n## 1.3.1\n- The pictures come from this version's release instead of the main branch, so a screen shows the pictures of the\n  version it runs.\n- An input_datetime with a time of day shows that time on the day itself (\"Today 18:00\").\n- The date's hint says that a yearly 29 February falls on 1 March in other years.\n- README: the boards it was tried on.\n\n## 1.3.0\n- **Count in** years and months (\"18 years and 3 months\"), for a day far ahead such as retirement.\n- Two new pictures: a hammock between palms at sunset, for holidays or retirement, and a camper van on the road.\n\n## 1.2.1\n- Picture as background: the words stand on the dark veil itself, readable in the light look too, and the veil stays\n  dark further to the right.\n- On boards without pictures, an empty date line no longer reaches below the tile.\n\n## 1.2.0\n- New option **Count in**: days (as before), weeks and days (\"5 weeks and 1 day\"), working days (Monday to Friday) or\n  the Fridays until the day.\n\n## 1.1.0\n- New switch **Automatic** (on by default): it counts to the nearest of Christmas, New Year's Eve and Easter and moves\n  on by itself. Switched off, the tile counts to what **Count down to** names: one holiday, a date of your own, or a\n  calendar or entity. A tile of 1.0.0 that counts to one holiday, a date or a calendar: switch Automatic off.\n- New option **Arrangement**: the picture as the tile's background with the number on a dark veil at its left (the new\n  default), the number at the left and the picture to its right, or the picture as a band on top with the number\n  under it.\n- The picture now reaches the tile's edges, and the pictures are wider (600 x 400), their subject right of the middle.\n\n## 1.0.0\n- First version: the days until Christmas, New Year's Eve, Easter, the first Sunday of Advent, Halloween, the start of\n  summer, a date of your own, or the next event of a calendar or the date of an entity.\n- **Next holiday** (the default) counts to the nearest of Christmas, New Year's Eve and Easter and moves on by itself.\n- A picture of the holiday or the season beside the number, from 2 x 1 or 1 x 2 on; on the day, the holiday's wish.\n"
    },
    "image": "store.png"
   },
