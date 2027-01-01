@@ -215,7 +215,7 @@
    "likes": 16,
    "rating": 4.3,
    "ratings": 74,
-   "homes": 54
+   "homes": 53
   },
   "pollen": {
    "likes": 4,
@@ -269,7 +269,7 @@
    "likes": 45,
    "rating": 4.7,
    "ratings": 214,
-   "homes": 146
+   "homes": 147
   },
   "sd_photos": {
    "likes": 4,
@@ -287,7 +287,7 @@
    "likes": 20,
    "rating": 4.7,
    "ratings": 101,
-   "homes": 90
+   "homes": 89
   },
   "str_presets": {
    "likes": 0,
@@ -329,13 +329,13 @@
    "likes": 22,
    "rating": 4.6,
    "ratings": 75,
-   "homes": 85
+   "homes": 86
   },
   "timers": {
-   "likes": 19,
+   "likes": 20,
    "rating": 4.6,
-   "ratings": 72,
-   "homes": 72
+   "ratings": 73,
+   "homes": 73
   },
   "toothbrush": {
    "likes": 6,
@@ -362,9 +362,9 @@
    "homes": 29
   },
   "voice_assist": {
-   "likes": 27,
+   "likes": 28,
    "rating": 4.5,
-   "ratings": 92,
+   "ratings": 93,
    "homes": 85
   },
   "waste_collection": {
