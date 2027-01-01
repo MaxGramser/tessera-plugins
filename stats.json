@@ -11,7 +11,7 @@
    "likes": 19,
    "rating": 4.6,
    "ratings": 67,
-   "homes": 57
+   "homes": 58
   },
   "av_wall_panel_controls": {
    "likes": 6,
@@ -23,7 +23,7 @@
    "likes": 3,
    "rating": null,
    "ratings": 0,
-   "homes": 11
+   "homes": 12
   },
   "birthdays": {
    "likes": 3,
@@ -80,16 +80,16 @@
    "homes": 6
   },
   "cronotermostato": {
-   "likes": 1,
+   "likes": 2,
    "rating": null,
-   "ratings": 0,
+   "ratings": 1,
    "homes": 2
   },
   "custom_card": {
    "likes": 47,
    "rating": 4.6,
    "ratings": 184,
-   "homes": 136
+   "homes": 137
   },
   "datetime_input": {
    "likes": 0,
@@ -117,8 +117,8 @@
   },
   "energy_flow_plus": {
    "likes": 5,
-   "rating": 4,
-   "ratings": 3,
+   "rating": 4.3,
+   "ratings": 4,
    "homes": 6
   },
   "film_stasera": {
@@ -161,7 +161,7 @@
    "likes": 4,
    "rating": null,
    "ratings": 2,
-   "homes": 18
+   "homes": 19
   },
   "new_music": {
    "likes": 9,
@@ -178,8 +178,8 @@
   "ora": {
    "likes": 29,
    "rating": 4.8,
-   "ratings": 109,
-   "homes": 116
+   "ratings": 110,
+   "homes": 117
   },
   "ov_departures": {
    "likes": 5,
@@ -196,7 +196,7 @@
   "photo_clock": {
    "likes": 3,
    "rating": 4.6,
-   "ratings": 32,
+   "ratings": 33,
    "homes": 40
   },
   "photo_slideshow": {
@@ -245,7 +245,7 @@
    "likes": 9,
    "rating": 4.7,
    "ratings": 17,
-   "homes": 34
+   "homes": 35
   },
   "radio": {
    "likes": 10,
@@ -275,7 +275,7 @@
    "likes": 46,
    "rating": 4.7,
    "ratings": 217,
-   "homes": 145
+   "homes": 146
   },
   "sd_photos": {
    "likes": 4,
@@ -341,7 +341,7 @@
    "likes": 20,
    "rating": 4.6,
    "ratings": 73,
-   "homes": 74
+   "homes": 76
   },
   "toothbrush": {
    "likes": 6,
@@ -371,12 +371,18 @@
    "likes": 28,
    "rating": 4.5,
    "ratings": 94,
-   "homes": 86
+   "homes": 87
+  },
+  "wasmoment": {
+   "likes": 0,
+   "rating": null,
+   "ratings": 0,
+   "homes": 1
   },
   "waste_collection": {
    "likes": 31,
    "rating": 4.6,
-   "ratings": 123,
+   "ratings": 124,
    "homes": 87
   },
   "waste_overview": {
@@ -404,7 +410,7 @@
    "homes": 40
   },
   "wordclock": {
-   "likes": 0,
+   "likes": 1,
    "rating": null,
    "ratings": 0,
    "homes": 1

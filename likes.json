@@ -11,7 +11,7 @@
   "code_lock": 5,
   "countdown": 1,
   "creality": 2,
-  "cronotermostato": 1,
+  "cronotermostato": 2,
   "custom_card": 47,
   "dwd_rain": 9,
   "electricity_price": 12,
@@ -58,6 +58,7 @@
   "waze_traveltime": 8,
   "weather_warnings": 2,
   "wifi_qr": 19,
+  "wordclock": 1,
   "world_clock": 5
  }
 }
