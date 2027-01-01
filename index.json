@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2027-01-01T17:31:50Z",
+ "generated": "2027-01-01T17:36:30Z",
  "plugin_api": "0.41",
  "blocked": [],
  "featured": [
@@ -132,6 +132,11 @@
    "repo": "https://github.com/maxgramser/tessera-plugins",
    "repo_id": 1408945265,
    "path": "plugins/flip_clock"
+  },
+  "glow_underline": {
+   "repo": "https://github.com/keen4e/tessera-minimalistic-button",
+   "repo_id": 1510212136,
+   "path": "."
   },
   "guition_relays": {
    "repo": "https://github.com/maxgramser/tessera-plugins",
@@ -15247,6 +15252,144 @@
    "image": "store.png"
   },
   {
+   "id": "glow_underline",
+   "repo": "https://github.com/keen4e/tessera-minimalistic-button",
+   "repo_id": 1510212136,
+   "path": ".",
+   "label": "community",
+   "status": "ok",
+   "release": {
+    "version": "0.4.1",
+    "sha": "b1a7e0cadb50d4a8cdd252bbec2744ebdde8af3b",
+    "date": "2026-12-30",
+    "tag": "v0.4.1"
+   },
+   "manifest": {
+    "id": "glow_underline",
+    "version": "0.4.1",
+    "api": "0.31",
+    "icon": "format-underline",
+    "maintainer": "Keen4e",
+    "license": "MIT",
+    "stage": "beta",
+    "topics": [
+     "home"
+    ],
+    "requires": {
+     "esphome": "2026.6.2"
+    },
+    "boards": "any",
+    "flash_kb": 4,
+    "permissions": {
+     "home_assistant_actions": [
+      "switch.turn_on",
+      "switch.turn_off",
+      "light.turn_on",
+      "light.turn_off",
+      "input_boolean.turn_on",
+      "input_boolean.turn_off",
+      "fan.turn_on",
+      "fan.turn_off"
+     ]
+    },
+    "tiles": [
+     {
+      "id": "button",
+      "name": "tile_name",
+      "icon": "format-underline",
+      "sizes": {
+       "min": "1x1",
+       "max": "3x2"
+      },
+      "memory": 512,
+      "example": "tile_example",
+      "options": [
+       {
+        "id": "entity",
+        "kind": "entity",
+        "domains": [
+         "switch",
+         "light",
+         "input_boolean",
+         "fan"
+        ],
+        "label": "label_entity",
+        "hint": "label_entity_hint"
+       },
+       {
+        "id": "text",
+        "kind": "text",
+        "label": "label_text",
+        "hint": "label_text_hint"
+       },
+       {
+        "id": "inset",
+        "kind": "number",
+        "label": "label_inset",
+        "hint": "label_inset_hint",
+        "min": 5,
+        "max": 40,
+        "step": 5,
+        "unit": "%",
+        "default": 20
+       }
+      ]
+     }
+    ]
+   },
+   "translations": {
+    "de": {
+     "_meta": {
+      "name": "Deutsch"
+     },
+     "screen": {
+      "choose": "Entität wählen"
+     },
+     "app": {
+      "name": "Minimalistic Button",
+      "summary": "Minimalistischer Schalter: der Entitätsname über einer dünnen Linie, die bei Aktivierung leuchtet; bei langem Namen zweizeilig oder als Laufschrift.",
+      "tile_name": "Minimalistic Button",
+      "tile_example": "Schreibtischheizung",
+      "label_entity": "Entität",
+      "label_entity_hint": "Namen eintippen zum Suchen und automatisch Auswählen (Schalter, Licht, Input-Boolean, Ventilator).",
+      "label_text": "Text",
+      "label_text_hint": "Optional: ersetzt den Namen der Entität über der Linie.",
+      "label_inset": "Randabstand",
+      "label_inset_hint": "Abstand der Linie zu jeder Seite in Prozent. Standard: 20 %."
+     }
+    },
+    "en": {
+     "_meta": {
+      "name": "English"
+     },
+     "screen": {
+      "choose": "Choose an entity"
+     },
+     "app": {
+      "name": "Minimalistic Button",
+      "summary": "A minimalist toggle: the entity's name above a thin line that glows when active; two lines or a rolling line when the name is long.",
+      "tile_name": "Minimalistic Button",
+      "tile_example": "Desk heating",
+      "label_entity": "Entity",
+      "label_entity_hint": "Type a name to search and pick a switch, light, input boolean or fan.",
+      "label_text": "Text",
+      "label_text_hint": "Optional: replaces the entity's name above the line.",
+      "label_inset": "Side margin",
+      "label_inset_hint": "How far the line stays from each edge, in percent. Default: 20 %."
+     }
+    }
+   },
+   "readme": {
+    "de": "# Minimalistic Button\n\nEin minimalistischer Knopf für Schalter, Lichter, Input-Booleans und Ventilatoren: statt eines großen Icons steht nur der Name der Entität über einer dünnen Linie. Ist die Entität an, leuchtet die Linie gelb/bernstein (`theme::MARK_AMBER`); ist sie aus, ist die Linie grau (`theme::SUBTLE`). Standardmäßig hat die Linie 20 % Abstand zu jeder Seite; ein Tippen schaltet die Entität. Ein Zustandswort (`on`/`off`) wird nirgends angezeigt.\n\n## Einrichtung\n\n1. Das Plugin in Tessera zu einem Bildschirm hinzufügen. Der Bildschirm wird einmal gebaut.\n2. Im Layout die Kachel **Minimalistic Button** aus der Plugins-Gruppe platzieren.\n3. Im Inspektor ins Feld **Entität** tippen, um einen Schalter, ein Licht, einen Input-Boolean oder einen Ventilator zu suchen und automatisch auszuwählen. Optional den angezeigten Text überschreiben oder den Randabstand ändern (Standard 20 %).\n\n## Getestet auf\n\n- Guition ESP32-S3-4848S040, 4,0 Zoll, 480 × 480 px, 3 × 5-Raster (Firmware 0.78.0 / 0.79.0) — fünf Panels im täglichen Betrieb (Bad, Schlafzimmer, Küche, Wohnzimmer, Terrasse), insgesamt 50 Kacheln.\n\n## Gut zu wissen\n\n- Angezeigt wird der Friendly Name der Entität aus Home Assistant; als Fallback dient der Kachelname.\n- Die Schriftgröße passt sich automatisch an; reicht das nicht, wird der Name bei vorhandener Höhe zweizeilig umgebrochen, sonst als Laufschrift gezeigt.\n- Die Farben folgen den Theme-Rollen und funktionieren sowohl im hellen als auch im dunklen Look.\n",
+    "en": "# Minimalistic Button\n\nA minimalist button for switches, lights, input booleans and fans: instead of an icon, only the entity's name is shown above a thin line. When the entity is on, the line glows amber (`theme::MARK_AMBER`); when it is off, the line is grey (`theme::SUBTLE`). The line keeps 20 % margin on each side by default; a tap toggles the entity. No state word (`on`/`off`) is drawn anywhere.\n\n## Set up\n\n1. Add the plugin to a screen in Tessera. The screen builds once.\n2. In Layout, place the **Minimalistic Button** tile from the Plugins group.\n3. In the inspector, type into the **Entity** field to search and auto-select a switch, light, input boolean or fan. Optionally override the displayed text or change the side margin (default 20 %).\n\n## Tested on\n\n- Guition ESP32-S3-4848S040, 4.0 in, 480 × 480 px, 3 × 5 grid (firmware 0.78.0 / 0.79.0) — five panels in daily use (Bad, Schlafzimmer, Küche, Wohnzimmer, Terrasse), 50 tiles in total.\n\n## Good to know\n\n- The name shown is Home Assistant's friendly name of the entity; the tile's own name is used as a fallback.\n- The font steps down automatically so the full name fits without clipping; if it still does not fit, the name wraps to two lines when there is vertical room, otherwise it rolls as a marquee.\n- The colour follows the screen's theme roles, so it works in both light and dark look.\n"
+   },
+   "changelog": {
+    "de": "# Changelog\n\n## 0.4.1\n- Repository-Struktur korrigiert: alle Plugin-Dateien liegen jetzt im Wurzelverzeichnis (passend zu `path: .` im Community-Eintrag); keine verschachtelte Kopie mehr.\n\n## 0.4.0\n- Fix: der Randabstand der Linie beträgt jetzt `inset` % zu **jeder** Seite (Standard 20 % pro Seite) statt der Hälfte.\n- Getestete Boards in der README dokumentiert.\n- store.png mit Tesseras `tools/store_image.py` erzeugt.\n\n## 0.3.0\n- Umbenennung in **Minimalistic Button** (Plugin und Kachel).\n- Lange Entitätsnamen werden jetzt bei vorhandener Höhe zweizeilig umgebrochen; ohne Platz läuft der Text als Laufschrift statt abgeschnitten zu werden.\n- Echtes WASM-Vorschaumodul für den Editor, damit die Kachel wie auf dem Display gezeichnet wird statt nur ein Platzhalter-Symbol zu zeigen.\n\n## 0.2.1\n- Fix: Kacheln, deren Entität über `plugin_entity` gebunden ist, synchronisieren jetzt ebenfalls den Zustand und schalten (Fallback auf `c.entity` / Top-Level-`data`), zusätzlich zur durchsuchbaren `entity`-Option.\n\n## 0.2.0\n- Entität wird jetzt über eine durchsuchbare Entitäts-Option gewählt (tippen, suchen, automatisch auswählen) statt über eine feste Entitätsliste der Kachel.\n- Der Zustandstext (`on` / `off`) ist aus der Editor-Vorschau entfernt; angezeigt werden nur der Entitätsname und die Linie.\n\n## 0.1.0\n- Erste Version: minimalistischer Knopf mit dem Entitätsnamen über einer gelb leuchtenden Unterstreichung (grau bei Aus), 20 % Abstand zu jeder Seite, per Tippen schaltbar.\n",
+    "en": "# Changelog\n\n## 0.4.1\n- Repository layout fix: all plugin files now live at the top level (matching `path: .` in the community listing); no nested copy remains.\n\n## 0.4.0\n- Fix: the underline's side margin is now `inset` % from **each** edge (default 20 % per side) instead of half that.\n- Documented the boards used for testing in the README.\n- store.png generated with Tessera's `tools/store_image.py`.\n\n## 0.3.0\n- Renamed to **Minimalistic Button** (plugin and tile).\n- Long entity names now wrap to two lines when vertical room allows; when there is no room, they roll as a marquee instead of being clipped.\n- Real WASM preview module for the editor, so the tile renders like on the glass instead of showing a placeholder.\n\n## 0.2.1\n- Fix: a tile whose entity was bound through `plugin_entity` now also syncs its state and toggles (fallback to `c.entity` / top-level `data`), alongside the searchable `entity` option.\n\n## 0.2.0\n- The entity is now chosen through a searchable entity option (type to search, auto-select) instead of a fixed entity list on the tile.\n- Removed the state word (`on` / `off`) from the editor's preview; only the entity's name and the line are shown.\n\n## 0.1.0\n- First version: a minimalist button with the entity's name above a glowing amber underline (grey when off), 20 % inset on each side, tap to toggle.\n"
+   },
+   "image": "store.png"
+  },
+  {
    "id": "ha_task_list",
    "repo": "https://github.com/woldhek/tessera-plugin-task-list",
    "repo_id": 1452723640,
@@ -24762,6 +24905,318 @@
    },
    "changelog": {
     "en": "# Changelog\n\n## 0.4.1\n- Fixed: when the screen changed between light and dark, the two lines over the keys kept their old colour, so the title\n  could not be read on a dark screen.\n- New picture for the Plugins page: `store.png` is now rendered by the real firmware on Tessera's plugin bench and is no\n  longer a drawing. The README says which picture is which.\n- `preview.yaml` shows one tile over the whole page, with all twelve presets.\n\n## 0.4.0\n- A key answers at once: it lights under the finger, and a preset or the power key shows what was asked for (\"Starting …\")\n  until Home Assistant says the speaker agrees. The ST Reborn player asks a speaker in standby only once a minute, so\n  the tile used to show \"Off\" for up to a minute after a key on a sleeping speaker.\n- A few seconds after a command Home Assistant is asked to read the speaker again (`homeassistant.update_entity`).\n- Two settings for colour: the number tabs (one colour of the look, or a colour for each preset) and the key that plays.\n- Needs Tessera plugin API 0.31 (the keys that light when pressed).\n- Marked as developed with AI help (`attributes: [ai-developed]`).\n\n## 0.3.0\n- The number of a preset sits in a tab in the top left corner of its key, and the name can take two lines.\n- On a wide, high tile (the 10-inch screens) all twelve presets show at once, and the key that switches the page is left out.\n\n## 0.2.0\n- The presets are found by their number in the player's source list (\"1: Name\"), wherever the list has them.\n- Under the keys: power, quieter, play or pause, louder, and a key that switches between presets 1-6 and 7-12.\n- Over the keys: the preset that plays, what it plays and the volume. The key of the preset that plays is lit.\n\n## 0.1.0\n- First version: the tile Presets with the six preset keys of a SoundTouch running ST Reborn.\n"
+   },
+   "image": "store.png"
+  },
+  {
+   "id": "sweden_public_transport",
+   "repo": "https://github.com/exhalesthlm/tessera-plugin-sweden-public-transport",
+   "repo_id": 1423224231,
+   "path": ".",
+   "label": "community",
+   "status": "ok",
+   "release": {
+    "version": "0.3.0",
+    "sha": "3127544d2680484f23158a1cbb7fe2e59d5cd650",
+    "date": "2026-12-22",
+    "tag": "v0.3.0"
+   },
+   "manifest": {
+    "id": "sweden_public_transport",
+    "version": "0.3.0",
+    "api": "0.31",
+    "icon": "bus",
+    "maintainer": "ExhaleSthlm",
+    "license": "MIT",
+    "stage": "beta",
+    "topics": [
+     "travel"
+    ],
+    "requires": {
+     "esphome": "2026.6.2"
+    },
+    "boards": "any",
+    "flash_kb": 24,
+    "permissions": {
+     "network": [
+      "realtime-api.trafiklab.se"
+     ]
+    },
+    "attributes": [
+     "cloud",
+     "ai-developed"
+    ],
+    "privacy": "https://github.com/ExhaleSthlm/tessera-plugin-sweden-public-transport#privacy",
+    "inputs": [
+     {
+      "id": "api_key",
+      "kind": "secret",
+      "scope": "all",
+      "label": "api_key",
+      "hint": "api_key_hint"
+     }
+    ],
+    "tiles": [
+     {
+      "id": "next",
+      "name": "tile_name",
+      "icon": "bus",
+      "sizes": {
+       "min": "1x1",
+       "max": "3x2"
+      },
+      "memory": 3584,
+      "data": "departures",
+      "example": "tile_example",
+      "preview": {
+       "badge": "{line}",
+       "title": "{to}",
+       "countdown": "at"
+      },
+      "options": [
+       {
+        "id": "stop",
+        "kind": "choice",
+        "label": "stop",
+        "hint": "stop_hint",
+        "options_from": "stops",
+        "search": true
+       },
+       {
+        "id": "selected_lines",
+        "kind": "choice",
+        "label": "selected_lines",
+        "hint": "selected_lines_hint",
+        "options_from": "lines",
+        "multiple": 8
+       },
+       {
+        "id": "mode",
+        "group": "advanced",
+        "kind": "choice",
+        "label": "mode",
+        "default": "",
+        "choices": [
+         {
+          "value": "METRO",
+          "label": "metro"
+         },
+         {
+          "value": "BUS",
+          "label": "bus"
+         },
+         {
+          "value": "TRAIN",
+          "label": "train"
+         },
+         {
+          "value": "TRAM",
+          "label": "tram"
+         },
+         {
+          "value": "BOAT",
+          "label": "ferry"
+         }
+        ]
+       },
+       {
+        "id": "direction",
+        "group": "advanced",
+        "kind": "text",
+        "label": "direction",
+        "hint": "direction_hint"
+       },
+       {
+        "id": "walk",
+        "group": "advanced",
+        "kind": "number",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "min",
+        "default": 0,
+        "label": "walk",
+        "hint": "walk_hint"
+       },
+       {
+        "id": "late",
+        "group": "advanced",
+        "kind": "toggle",
+        "default": true,
+        "label": "late",
+        "hint": "late_hint"
+       }
+      ]
+     }
+    ],
+    "fetch": [
+     {
+      "id": "departures",
+      "each": "selected_lines",
+      "url": "https://realtime-api.trafiklab.se/v1/departures/{stop}?key={api_key}",
+      "every": "60s",
+      "map": {
+       "items": "$.departures[*]",
+       "fields": {
+        "line": "route.designation",
+        "to": "route.direction",
+        "at": {
+         "path": "realtime",
+         "as": "epoch",
+         "tz": "Europe/Stockholm"
+        },
+        "plan": {
+         "path": "scheduled",
+         "as": "epoch",
+         "tz": "Europe/Stockholm"
+        },
+        "rt": {
+         "path": "is_realtime",
+         "as": "number"
+        },
+        "cancel": {
+         "path": "canceled",
+         "as": "number"
+        },
+        "mode": "route.transport_mode"
+       },
+       "where": {
+        "line": "{selected_lines}",
+        "to": "{direction}",
+        "mode": "{mode}"
+       },
+       "skip": {
+        "cancel": [
+         1
+        ]
+       },
+       "sort": "at",
+       "limit": 12
+      }
+     },
+     {
+      "id": "stops",
+      "url": "https://realtime-api.trafiklab.se/v1/stops/name/{search}?key={api_key}",
+      "every": "1d",
+      "map": {
+       "items": "$.stop_groups[*]",
+       "value": "id",
+       "label": [
+        "name",
+        "id"
+       ]
+      }
+     },
+     {
+      "id": "lines",
+      "url": "https://realtime-api.trafiklab.se/v1/departures/{stop}?key={api_key}",
+      "every": "60s",
+      "map": {
+       "items": "$.departures[*]",
+       "value": "route.designation",
+       "label": "route.designation"
+      }
+     }
+    ]
+   },
+   "translations": {
+    "en": {
+     "_meta": {
+      "name": "English"
+     },
+     "screen": {
+      "now": "now",
+      "minutes": "{n} min",
+      "then": "then {list}",
+      "none": "No departures",
+      "waiting": "Loading",
+      "choose_stop": "Set stop",
+      "failed": "Unavailable",
+      "old": "Old data",
+      "late": "+{n}",
+      "attribution": "Trafiklab.se",
+      "scheduled": "TT",
+      "choose_lines": "Choose lines",
+      "more": "Tap for more"
+     },
+     "app": {
+      "name": "Public transport (SE)",
+      "summary": "Swedish departures with destinations, realtime updates and walking time, powered by Trafiklab.",
+      "tile_name": "Departures",
+      "tile_example": "Next departure",
+      "stop": "Stop",
+      "stop_hint": "Type at least two characters and select a stop. Remove the selection with × to change it.",
+      "walk": "Walk to the stop",
+      "walk_hint": "Skip departures leaving before you can walk there. The countdown still shows departure time.",
+      "late": "Show delays",
+      "late_hint": "A departure that runs a minute or more late gets \"+2\" behind where it goes.",
+      "api_key": "Trafiklab API key",
+      "api_key_hint": "A key for Trafiklab Realtime APIs. Kept in Tessera, never on the screen.",
+      "mode": "Transport mode",
+      "metro": "Metro",
+      "bus": "Bus",
+      "train": "Train",
+      "tram": "Tram",
+      "ferry": "Ferry",
+      "direction": "Destination filter",
+      "direction_hint": "Exact destination text; leave empty for both directions.",
+      "selected_lines": "Lines",
+      "selected_lines_hint": "Choose 1–8 lines; remove with ×. Empty selection shows Choose lines. Only lines departing in the next hour are listed. Reselect after changing stops.",
+      "advanced": "Advanced settings"
+     }
+    },
+    "sv": {
+     "_meta": {
+      "name": "Svenska"
+     },
+     "screen": {
+      "now": "nu",
+      "minutes": "{n} min",
+      "then": "sedan {list}",
+      "none": "Inga avgångar",
+      "waiting": "Hämtar",
+      "choose_stop": "Välj hållplats",
+      "failed": "Saknar tider",
+      "old": "Gamla tider",
+      "late": "+{n}",
+      "attribution": "Trafiklab.se",
+      "scheduled": "TT",
+      "choose_lines": "Välj linjer",
+      "more": "Tryck för fler"
+     },
+     "app": {
+      "name": "Public transport (SE)",
+      "summary": "Svenska avgångar med destination, realtid och gångtid, med data från Trafiklab.",
+      "tile_name": "Avgångar",
+      "tile_example": "Nästa avgång",
+      "stop": "Hållplats",
+      "stop_hint": "Sök med minst två tecken och välj hållplats. Ta bort valet med × för att byta.",
+      "mode": "Trafikslag",
+      "metro": "Tunnelbana",
+      "bus": "Buss",
+      "train": "Tåg",
+      "tram": "Spårvagn",
+      "ferry": "Färja",
+      "direction": "Destinationsfilter",
+      "direction_hint": "Exakt destinationstext. Lämna tomt för båda riktningarna.",
+      "walk": "Gångtid till hållplatsen",
+      "walk_hint": "Avgångar som du inte hinner till hoppas över. Nedräkningen visar fortfarande avgångstiden.",
+      "late": "Visa försening",
+      "late_hint": "Försenade avgångar markeras med exempelvis +2 minuter.",
+      "api_key": "Trafiklab API-nyckel",
+      "api_key_hint": "Nyckel för Trafiklab Realtime APIs. Sparas i Tessera, aldrig på skärmen.",
+      "selected_lines": "Linjer",
+      "selected_lines_hint": "Välj 1–8 linjer. Ta bort med ×. Tomt val visar Välj linjer. Endast linjer med avgångar kommande timmen listas. Välj om efter hållplatsbyte.",
+      "advanced": "Avancerade inställningar"
+     }
+    }
+   },
+   "readme": {
+    "en": "# Public transport (SE) for Tessera\n\n![Public transport (SE) showing Swedish departures on Tessera screens](store.png)\n\n[Svenska](README.sv.md) · [Changelog](CHANGELOG.md) · [Validation](VALIDATION.md)\n\nSwedish public transport departures on Tessera ESP32 screens, using Trafiklab Timetables.\nInstall once and add multiple tiles, each with its own stop, one to eight selected lines, transport mode and optional destination.\nThese instructions describe plugin **0.3.0**. Swedish and English translations are included. This beta requires Tessera plugin API 0.31 (Tessera 0.4.113 / firmware 0.72.0 or later compatible versions).\n\n## Set up\n\n1. Register an account at https://trafiklab.se.\n2. Create a key for **Trafiklab Realtime APIs** at https://developer.trafiklab.se/. A ResRobot key is a different product.\n3. In Tessera, open Plugins, choose **Add with a link**, and enter https://github.com/ExhaleSthlm/tessera-plugin-sweden-public-transport.\n4. Add the plugin to the intended screen, then build and install its firmware. Adding the plugin to the list alone does not install its code on the screen.\n5. Enter the API key in the plugin's secret **Trafiklab API key** input. Never put it in YAML or Git.\n6. Add a **Departures** tile in Layout. Open **Stop**, type at least two characters, and select a result. Its name stays visible after searching.\n7. Under **Lines**, add one to eight lines from that stop. Remove a selection with ×. Select the transport mode and, optionally, an exact destination.\n8. Save and send the layout. Wide tiles show a departure list, including the Guition 1×3 grid; narrow tiles emphasize the next departure.\n\nThe stop picker uses [Trafiklab Stop Lookup](https://www.trafiklab.se/api/our-apis/trafiklab-realtime-apis/stop-lookup/). It searches after a short pause while typing; Tessera caches searched choices for ten minutes. At most 48 results are offered, so use a specific name.\nLine choices include each line once across both directions, using departures in the next 60 minutes; a line without departures in that window may be absent. Choices include all modes at the stop; the separate mode filter controls displayed departures. Destination text must be an exact, case-sensitive match.\n\nAt least one line is required. Removing all line selections shows **Choose lines** and stops that tile from requesting scheduled departure updates after saving the layout. Other tiles using the same stop can still keep its shared fetch active. An open editor can still request line choices. After changing stops, remove the old line selections and choose lines for the new stop; Tessera does not reset dependent selections automatically.\n\n| Tile | Stop ID | Mode | Lines | Destination |\n| --- | --- | --- | --- | --- |\n| Blåsut metro | `740021703` | Metro | `18` | empty |\n| Dalens sjukhus buses | `740065542` | Bus | `163`, `816` | empty |\n\nThe IDs above are for reference; the search picker stores them for you. Both examples show both directions. Blåsut's stop group also includes buses, so select Metro explicitly.\n\n## Upgrading to 0.3.0\n\nUpdate Tessera to 0.4.113 or a later compatible version first, then update this plugin to 0.3.0 in Tessera’s Plugins view. When upgrading from 0.1.x, select the stop again in the new searchable picker. When upgrading from either 0.1.x or 0.2.0, select the lines again in the new **Lines** control; the previous two scalar line fields cannot be converted automatically by the plugin. Save/send the layout and rebuild/install the screen firmware. Existing walking time, mode, destination and delay settings keep their option IDs.\n\n## Reading the tile\n\nTap the tile to see the stop, local departure times and time remaining for up to 12 departures. Tap the list to cycle through pages when there are more rows than fit. Close with × or tap outside. The popup follows the same updates and walking time filter without additional API calls.\n\nLong destinations scroll on the first two tile rows and the first detail row where supported. **Advanced settings** groups transport mode, destination, walking time and delay display.\n\n- Destination identifies the direction. The next departure counts down; larger tiles list more departures.\n- `+2` means two minutes late. `TT` means timetable only, without a realtime prediction.\n- Walking time hides departures you cannot reach. The countdown still shows time until departure, not time to leave home.\n- Canceled departures are omitted. Empty results say “No departures”; this covers the API's next 60 minutes only.\n- “Old data” means the last successful response is being shown after a fetch failure. The source credit alternates this warning and the data attribution. Both use the full footer width and are right-aligned.\n- The compact source credit shows Trafiklab.se in the smallest theme text size. It sits below the departures, keeping all departure times aligned. Row spacing tightens where needed to fit three departures plus the credit on Guition 1×3. The editor's simplified preview does not reproduce every screen annotation.\n\n## Requests and limits\n\nTessera fetches every 60 seconds for each distinct stop URL and shares its response between tiles of this plugin.\nTwo stops continuously active use an estimated 89,280 departure requests in 31 days, before editor lookups and retries. Searched stop choices are cached for ten minutes by Tessera. Line choices use the same departure URL and 60-second cache as the tile; opening them can fetch data when that cache is cold. As checked on 2026-10-18, [Realtime Bronze](https://www.trafiklab.se/api/our-apis/trafiklab-realtime-apis/#api-key-levels) allows 100,000 requests/month and 25/minute, which accommodates these two stops with some margin. More stops or other users of the same key need their own budget. This is an estimate, not an enforced account-wide cap.\n\nThe interval is currently a manifest constant. Tessera 0.4.124 has no plugin setting for runtime fetch intervals, polling schedules, or computed editor fields. See [ROADMAP.md](ROADMAP.md) for these requested enhancements.\nEach selected line filters the shared response before the results are merged, sorted and limited. The plugin sends at most the next 12 filtered departures, bounded further by Tessera's message budget; very frequent services or long walking times can exhaust this window before the next refresh.\nThe response must fit Tessera's 64 KiB fetch limit. Busy hubs may exceed it; filtering happens after download and cannot reduce the HTTP response size.\nThe two example stops returned approximately 17 KB and 9 KB during initial verification, not a guarantee for every time of day.\n\nTrafiklab returns local timestamps without UTC offsets. They are interpreted in Europe/Stockholm. During the repeated hour when daylight saving ends, an offset-free time can be ambiguous.\nRealtime availability varies by operator. Missing realtime is labeled TT, not represented as a live prediction.\n\n## Privacy\n\nThe Tessera app in Home Assistant sends stop-name search text, selected stop IDs and the API key over HTTPS to `realtime-api.trafiklab.se`. The key is sent as a query parameter using Tessera’s secret substitution. Line, mode and destination filters are applied in Tessera after the response is downloaded.\nTrafiklab sees those values and your public IP address. The key is a Tessera secret input and is never sent to the display or stored in this repository.\nThe plugin does not read Home Assistant entities or call Home Assistant actions.\n\n## Data and license\n\nData from [Trafiklab.se](https://www.trafiklab.se/api/our-apis/trafiklab-realtime-apis/timetables/), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The plugin filters and reformats the data into countdowns.\nTrafiklab requires source attribution on screens and website widgets displaying this data; see the [Timetables attribution requirement](https://www.trafiklab.se/api/our-apis/trafiklab-realtime-apis/timetables/#license). This is why the tile retains a visible “Trafiklab.se” credit. The exact placement is our layout choice, not a requirement: the compact credit sits below the departure rows. Keep attribution when adapting the display. This README links the data source and license and explains the transformation above.\n\nPlugin code is MIT licensed. The tile adapts Max Gramser's MIT-licensed `ov_departures`; its copyright and license are preserved in NOTICE.\n\n## Development\n\nUse Python 3.13, a C++ compiler and SDL2 (see the upstream preview setup instructions). From this plugin's repository, create fresh sibling checkouts matching CI and follow [AGENTS.md](AGENTS.md):\n\n```sh\ngit clone https://github.com/MaxGramser/tessera-plugins ../tessera-plugins\ngit -C ../tessera-plugins checkout 2f7a54163374aaa8e96e946605e2b3d05d39c774\ngit clone https://github.com/MaxGramser/homeassistant_espscreen ../homeassistant_espscreen\ngit -C ../homeassistant_espscreen checkout f4f30b3d0f4e85e82401521c24e67c83370490bd\n\nexport TESSERA_TREE=\"$(cd ../homeassistant_espscreen && pwd)\"\nexport TESSERA_MANIFEST=\"$TESSERA_TREE/screen_manager/app/plugin_manifest.py\"\nexport TESSERA_BOARDS=\"$TESSERA_TREE/screen_manager/app/boards.json\"\npython3 ../tessera-plugins/tools/preview.py --setup\nexport TESSERA_PYTHON=\"../tessera-plugins/tools/.cache/preview-venv/bin/python\"\n\"$TESSERA_PYTHON\" ../tessera-plugins/tools/check.py .\n\"$TESSERA_PYTHON\" -m unittest discover -s tests -v\npython3 ../tessera-plugins/tools/preview.py . --strict --grid 1x3\n\"$TESSERA_PYTHON\" ../tessera-plugins/tools/store_image.py . --from .preview\n```\n\nIf you already have these checkouts, use separate clean checkouts rather than replacing local work. The preview setup installs the tested ESPHome toolchain and test dependencies in its virtual environment. The simulator uses Tessera 0.4.124 (plugin API 0.32) and ESPHome 2026.11.1. The plugin still requires only API 0.31.\nNo API key is needed for the deterministic tests and previews. Never commit credentials or raw authenticated request URLs.\nPhysical hardware acceptance is separate from simulator checks; see [VALIDATION.md](VALIDATION.md).\n\n## GitHub Actions\n\nThe `Plugin CI` workflow runs on pushes, pull requests and manually from the Actions tab:\n\n- Validates the manifest and runs the mapper tests on both Tessera 0.4.113 and 0.4.124, each with matching plugin tools.\n- Compiles the plugin C++ into the Tessera 0.4.124 Guition host simulator and runs strict layout checks, including the 1×3 grid.\n- Uploads preview images, logs and the report as the `guition-preview` artifact for seven days, including on a failed preview when files are available.\n\nNo Trafiklab API key or Home Assistant credentials are needed; tests use fixtures and make no Trafiklab calls.\nThe workflow has read-only repository permissions and does not publish releases or install firmware.\nTessera and its plugin tools are pinned to the commits recorded in the workflow; update them deliberately when changing the supported API.\nA simulator build runs on Linux and is not an ESP32 firmware cross-build. Continue building the real Guition firmware in Tessera and testing it on the device.\nCheck the result for the relevant commit under [GitHub Actions](https://github.com/ExhaleSthlm/tessera-plugin-sweden-public-transport/actions); local validation is not evidence of a successful hosted run.\n",
+    "sv": "# Public transport (SE) för Tessera\n\n![Public transport (SE) med svenska avgångar på Tessera-skärmar](store.png)\n\n[English](README.md) · [Ändringslogg](CHANGELOG.md) · [Testresultat](VALIDATION.md)\n\nAvgångar från Trafiklab Timetables på din ESP32-skärm. Installera pluginen en gång och lägg till flera rutor med egna hållplatser och filter.\nAnvisningarna gäller pluginversion **0.3.0**. Kräver plugin-API 0.31: Tessera 0.4.113 och skärmfirmware 0.72.0 eller senare kompatibel version.\n\n## Installation\n\n1. Registrera ett konto på https://trafiklab.se.\n2. Skaffa en API-nyckel för **Trafiklab Realtime APIs** på https://developer.trafiklab.se/. En ResRobot-nyckel gäller en annan produkt.\n3. Öppna Plugins i Tessera och lägg till länken https://github.com/ExhaleSthlm/tessera-plugin-sweden-public-transport.\n4. Lägg till pluginen på skärmen, bygg och installera firmware. Att enbart lägga till pluginen i listan installerar inte dess kod på skärmen.\n5. Ange API-nyckeln i pluginens hemliga inställning. Den ska inte ligga i Git eller YAML.\n6. Lägg till två **Avgångar**-rutor. Öppna **Hållplats**, skriv minst två tecken och välj en träff direkt i sökningen. Namnet sparas med valet.\n7. Under **Linjer**, lägg till 1–8 linjer från hållplatsen. Ta bort en vald linje med ×. Välj trafikslag under **Avancerade inställningar** enligt tabellen.\n8. Spara och skicka layouten. Bredare rutor visar en lista, även Guition med 1×3-raster.\n\n| Inställning | Blåsut tunnelbana | Dalens sjukhus buss |\n| --- | --- | --- |\n| Hållplats-ID | `740021703` | `740065542` |\n| Trafikslag | Tunnelbana | Buss |\n| Linjer | `18` | `163`, `816` |\n| Destinationsfilter | Tomt | Tomt |\n\nHållplats-ID:n i tabellen är referenser; sökväljaren sparar dem åt dig.\n\nMinst en linje måste väljas. Tar du bort alla visas **Välj linjer**, och rutan slutar begära schemalagda avgångsuppdateringar när layouten sparats. Andra rutor kan fortfarande hålla hämtningen för samma hållplats aktiv. En öppen editor kan fortfarande hämta linjealternativ. Linjerna delar samma avgångs-URL och 60-sekunderscache som hållplatsens övriga rutor.\n\nVarje linje visas en gång i väljaren, oavsett riktning. Alternativen bygger på kommande 60 minuters avgångar och kan därför sakna linjer som inte går då. Alla trafikslag på hållplatsen ingår i linjevalen; trafikslagsfiltret styr avgångarna på skärmen. Vid byte av hållplats behöver du ta bort gamla linjeval och välja nya själv.\n\nTomt destinationsfilter visar båda riktningarna. Destinationen visas på varje rad. Blåsuts hållplatsområde innehåller även bussar, så välj Tunnelbana där.\n\n## Uppgradering till 0.3.0\n\nUppdatera först Tessera till 0.4.113 eller en senare kompatibel version och uppdatera sedan denna plugin till 0.3.0 i Tesseras pluginvy. Från 0.1.x behöver du välja hållplats igen i den nya sökväljaren. Från både 0.1.x och 0.2.0 behöver du välja linjer igen under **Linjer**; pluginen kan inte automatiskt konvertera de gamla två linjefälten. Spara/skicka layouten och bygg om/installera skärmens firmware. Gångtid, trafikslag, destinationsfilter och förseningsinställning behåller sina fält-ID:n.\n\n## På skärmen\n\nTryck på rutan för att se hållplats, klockslag och återstående tid för upp till 12 avgångar. Om alla inte ryms kan du trycka i listan för att bläddra mellan sidorna. Stäng med × eller tryck utanför. Detaljvyn följer rutans uppdateringar och gångtidsfilter utan extra API-anrop.\n\nLånga destinationer rullar på rutans två första rader och detaljvyns första rad på skärmar med stöd för det. Under **Avancerade inställningar** finns trafikslag, destinationsfilter, gångtid och visning av förseningar.\n\n- `+2` betyder två minuters försening.\n- `TT` betyder tidtabellstid utan realtidsprognos.\n- Gångtiden filtrerar bort avgångar du inte hinner till; nedräkningen visar tiden till avgång, inte tiden tills du behöver gå.\n- Inställda avgångar visas inte. ”Inga avgångar” betyder att inga avgångar matchar valen och gångtiden i API:ets fönster på kommande 60 minuter.\n- Källhänvisningen Trafiklab.se använder temats minsta textstorlek och ligger separat under avgångarna, så att alla tider ligger på samma lodräta linje.\n- Vid hämtningsfel visas tidigare data med varningen ”Gamla tider”, växelvis med källhänvisningen Trafiklab.se. Båda texterna är högerställda och kan använda hela bredden under avgångarna.\n\nVarje hållplats hämtas var 60:e sekund och delar svar mellan rutorna. Två hållplatser dygnet runt motsvarar cirka 89 280 avgångsanrop på 31 dagar, plus sökningar, omstarter och eventuella återförsök. Sökningen startar efter en kort skrivpaus och Tessera cachar sökträffar i tio minuter. [Realtime Brons](https://www.trafiklab.se/api/our-apis/trafiklab-realtime-apis/#api-key-levels) har enligt kontroll 2026-10-18 gränserna 100 000 anrop/månad och 25/minut; standarden ryms inom den kvoten för två hållplatser. Fler hållplatser eller andra appar med samma nyckel behöver räknas med.\n\nIntervallet är tills vidare fast i manifestet. Inställbart intervall, dygnsschema och beräknad förbrukning i editorn kräver stöd utanför pluginens nuvarande manifest. Se [ROADMAP.md](ROADMAP.md).\n\nPluginen är en beta. Se [engelska README](README.md#requests-and-limits) för tekniska begränsningar och [VALIDATION.md](VALIDATION.md) för genomförda tester.\n\n## Integritet\n\nTessera i Home Assistant skickar sökord, hållplats-ID och API-nyckel via HTTPS till Trafiklab. Nyckeln skickas som en query-parameter med Tesseras hantering av hemliga värden. Trafiklab ser även din publika IP-adress. Nyckeln skickas inte till skärmen och sparas inte i detta repo. Linje-, trafikslags- och destinationsfilter tillämpas i Tessera efter hämtning. Pluginen läser inga Home Assistant-entiteter och anropar inga HA-tjänster.\n\n## Varför visas Trafiklab.se?\n\nTrafiklab kräver källhänvisning på skärmar och webbwidgets som visar deras data. Därför behåller pluginen texten **Trafiklab.se** på skärmen. Se [Trafiklabs villkor för Timetables](https://www.trafiklab.se/api/our-apis/trafiklab-realtime-apis/timetables/#license). Data omfattas av [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); pluginen filtrerar och omformaterar uppgifterna till avgångar med nedräkning.\n\nKravet innebär inte att en hel rad måste reserveras för texten. Texten använder temats minsta textstorlek och ligger separat under avgångarna, så att alla tider ligger på samma lodräta linje. Behåll källhänvisningen om du anpassar layouten. Pluginens egen kod har MIT-licens; datans licens är separat.\n\n## Automatiska kontroller med GitHub Actions\n\nArbetsflödet **Plugin CI** körs vid push och pull request och kan startas manuellt under **Actions**:\n\n- Validerar manifestet och kör testerna med exempeldata på både Tessera 0.4.113 och 0.4.124 med matchande pluginverktyg.\n- Kompilerar C++-koden för Guition-simulatorn med Tessera 0.4.124 och ESPHome 2026.11.1 och kontrollerar layouten, inklusive rastret 1×3.\n- Sparar bilder, loggar och rapport i **guition-preview**, som kan laddas ned från körningen i sju dagar.\n\nIngen API-nyckel behövs och inga Trafiklab-anrop görs. Arbetsflödet publicerar eller installerar ingenting. Simulatorbygget ersätter inte ett riktigt ESP32-bygge i Tessera eller test på din skärm. Kontrollera resultatet för aktuell commit under [GitHub Actions](https://github.com/ExhaleSthlm/tessera-plugin-sweden-public-transport/actions); lokala tester bekräftar inte att en GitHub-körning lyckats.\n"
+   },
+   "changelog": {
+    "en": "# Changelog\n\n## 0.3.0\n- Tap a configured tile for departure times and countdowns. Tap the list to cycle through additional pages.\n- Long destinations scroll on the first two tile rows. Advanced settings now group mode, direction, walking time and delays.\n- Update Tessera to 0.4.113 or later (plugin API 0.31), then rebuild and install firmware. Existing 0.2.2 tile settings carry over.\n\n## 0.2.2\n- Give the translated old-data warning the full footer width, keeping it right-aligned below the departures.\n- Rebuild and install screen firmware to apply the fix; existing tile settings are unchanged.\n\n## 0.2.1\n- Replace the two line dropdowns with one removable selection of up to eight lines.\n- At least one line is required; removing all selections shows Choose lines and stops departure polling for that tile.\n- Filter each selected line before merging, sorting and limiting departures; responses share the same stop cache.\n- Upgrade: select lines again (18 for Blåsut, 163 and 816 for Dalens sjukhus), save the layout, and rebuild/install firmware. Reselect the stop too when upgrading from 0.1.x.\n\n## 0.2.0\n- Requires Tessera 0.4.89 and firmware 0.57.0 (plugin API 0.12).\n- Search for and select a stop in one control; the selected name stays visible.\n- Upgrade from 0.1.x: reselect the stop in existing tiles, then rebuild and install firmware. The old scalar stop value cannot be converted automatically by the plugin. The two line fields remain unchanged in 0.2.0; their replacement follows in 0.2.1.\n\n## 0.1.3\n- Keep departure times aligned with a separate source credit below compact rows.\n- Upgrade GitHub Actions to Node.js 24 versions.\n- Rebuild and install the screen firmware for the layout update.\n\n## 0.1.2\n- Rename the plugin to Public transport (SE) in the plugin picker.\n- Tessera 0.4.88 cannot clear a dynamic choice: create a new tile to return to all lines after selecting a filter.\n- Select both line filters from dropdowns populated by the selected stop.\n- Choices include lines in the next hour, deduplicated across directions. Existing saved line numbers are preserved; reselect them when changing stops.\n\n## 0.1.1\n- Compact data attribution shares the last departure row on wide tiles, freeing vertical space.\n- Wide tiles also show departure lists in a one-column grid (including Guition 1x3).\n- Rebuild and install the screen firmware to apply the layout change.\n\n## 0.1.0\n- First beta: Swedish departures from Trafiklab Timetables.\n- Independent stop, two line filters, transport mode and destination per tile.\n- Swedish and English texts, walking time, delays and timetable-only indication.\n- Built-in stop name search and selection, with daily lookup caching.\n- One-minute updates; approximately 89,280 departure calls per 31 days for two stops.\n"
    },
    "image": "store.png"
   },

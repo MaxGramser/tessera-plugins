@@ -275,7 +275,7 @@
    "likes": 46,
    "rating": 4.7,
    "ratings": 217,
-   "homes": 146
+   "homes": 145
   },
   "sd_photos": {
    "likes": 4,
@@ -301,6 +301,12 @@
    "ratings": 0,
    "homes": 1
   },
+  "sweden_public_transport": {
+   "likes": 1,
+   "rating": 4,
+   "ratings": 4,
+   "homes": 1
+  },
   "swiss_departures": {
    "likes": 6,
    "rating": 4.9,
@@ -315,8 +321,8 @@
   },
   "tap_sound": {
    "likes": 4,
-   "rating": 4.2,
-   "ratings": 29,
+   "rating": 4.3,
+   "ratings": 30,
    "homes": 36
   },
   "textline": {
