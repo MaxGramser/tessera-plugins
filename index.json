@@ -1,7 +1,7 @@
 {
  "format": 1,
- "generated": "2027-01-01T13:04:07Z",
- "plugin_api": "0.40",
+ "generated": "2027-01-01T13:25:25Z",
+ "plugin_api": "0.41",
  "blocked": [],
  "featured": [
   "ov_departures",
@@ -1155,14 +1155,14 @@
    "label": "tessera",
    "status": "ok",
    "release": {
-    "version": "0.1.0",
-    "sha": "15857f745a41ab1d977cdc88282f1c05a419d376",
-    "date": "2026-12-30"
+    "version": "0.2.0",
+    "sha": "0ebafc1e5fa0447d5e3be5f2756c09b499c614b3",
+    "date": "2027-01-01"
    },
    "manifest": {
     "id": "bambu_lab",
-    "version": "0.1.0",
-    "api": "0.40",
+    "version": "0.2.0",
+    "api": "0.41",
     "icon": "printer-3d",
     "maintainer": "MaxGramser",
     "license": "MIT",
@@ -1180,9 +1180,13 @@
     "permissions": {
      "home_assistant_actions": [
       "button.press",
+      "input_boolean.turn_on",
+      "input_boolean.turn_off",
       "light.turn_on",
       "light.turn_off",
-      "select.select_option"
+      "select.select_option",
+      "switch.turn_on",
+      "switch.turn_off"
      ],
      "ha_commands": [
       "recorder/statistics_during_period"
@@ -1362,6 +1366,18 @@
         ],
         "label": "camera",
         "hint": "camera_hint",
+        "group": "keys"
+       },
+       {
+        "id": "power",
+        "kind": "entity",
+        "domains": [
+         "switch",
+         "input_boolean",
+         "light"
+        ],
+        "label": "power",
+        "hint": "power_hint",
         "group": "keys"
        },
        {
@@ -1573,6 +1589,11 @@
       "choose": "Choose a printer",
       "choose_where": "In Tessera, on this tile",
       "offline": "Printer is off",
+      "no_link": "Not connected yet",
+      "power_off": "Turn off the printer?",
+      "power_print": "It is still at work. Without power the print stops.",
+      "turn_off": "Turn off",
+      "leave_on": "Leave on",
       "free": "Ready to print",
       "it_readies": "Getting ready",
       "it_heats": "Heating up",
@@ -1679,6 +1700,8 @@
       "keys_hint": "The keys are there only when the printer lets Home Assistant control it",
       "camera": "Camera",
       "camera_hint": "With it a key opens the view inside the printer",
+      "power": "Smart plug",
+      "power_hint": "The plug your printer is on. It gives the window's bar a power key",
       "faults": "When something is wrong",
       "fault": "What stopped the print",
       "fault_hint": "The printer's own words for it, with the code to look it up by",
@@ -1694,6 +1717,11 @@
       "choose": "Kies een printer",
       "choose_where": "In Tessera, bij deze tegel",
       "offline": "Printer staat uit",
+      "no_link": "Nog geen verbinding",
+      "power_off": "Printer uitzetten?",
+      "power_print": "Hij is nog bezig. Zonder stroom stopt de print.",
+      "turn_off": "Uitzetten",
+      "leave_on": "Laat aan",
       "free": "Klaar om te printen",
       "it_readies": "Maakt zich klaar",
       "it_heats": "Warmt op",
@@ -1800,6 +1828,8 @@
       "spool_hint": "Een vak van de AMS",
       "camera": "Camera",
       "camera_hint": "Hiermee opent een knop het beeld in de printer",
+      "power": "Slimme stekker",
+      "power_hint": "De stekker waar je printer op zit. Hiermee komt er een aan/uit-knop in de balk van het venster",
       "faults": "Als er iets mis is",
       "fault": "Waarom de print stopte",
       "fault_hint": "Wat de printer er zelf over zegt, met de code om het op te zoeken",
@@ -1809,10 +1839,10 @@
     }
    },
    "readme": {
-    "en": "# Bambu Lab\n\nYour Bambu Lab printer on the wall: the thing you are printing stands there in 3D, built up to the layer the printer is at. That layer\nglows, and what is still to come is glass.\n\n- **How far and when.** The share that is done, the time it is ready, and how long that still takes.\n- **The figures.** Layer, nozzle and bed with the temperature they go to, and on a page the last hour of both.\n- **The filament.** Every spool in the AMS in its own colour, with what is left when the AMS knows it.\n- **When it stops, it says why**: the filament ran out, the cover is open, the first layer failed, and what helps. A tap brings the printer's\n  own explanation with its code.\n- **A look inside.** A key opens the printer's camera.\n- **The keys**, where Home Assistant may control the printer: pause and resume, the speed, the light, and stop, which asks a second time.\n\nA tap on a small tile opens the window with everything in it. The light, the camera and what is wrong have a key in the bar at its top.\n\n## Which screens\n\nEvery Tessera screen with PSRAM, the extra memory a picture needs. The 4 MB boards have none and no room for the plugin: the CYD, the CYD with an\nILI9342 and the Hosyond 4.0. The Tessera app does not offer it for those.\n\nThe Waveshare 3.5 and the Freenove 4.0 do take it, but Tessera shows no pictures on them yet: there a line fills instead of the model, and the\nkey for the camera stays away.\n\n## Set up\n\n1. Install the [Bambu Lab integration](https://github.com/greghesp/ha-bambulab) in Home Assistant (through HACS) and add your printer.\n2. Add this plugin to a screen in the Tessera app, and let the screen update.\n3. Put the tile on a page and choose the **cover image** of your printer as its entity.\n4. Under **Fill from a device** choose your printer. It fills in every sensor, the light, the camera, the keys and the spools of the AMS.\n\n## The model in 3D\n\nThe model is made from the two pictures your slicer puts in every print: the one you see on the printer, and the plate from above. From\nthose two Tessera works out how high every part stands. It needs no camera and no internet.\n\n- Bambu Studio and OrcaSlicer both make these pictures. A print without the picture from above is filled from the foot up along a level line.\n- It is a drawing from two pictures, not the file itself: a hollow part can look filled at the layer it is at.\n- The model follows the layer and not the percentage, because the printer counts warming up in its percentage too: that can say 25 % while nothing lies on the plate yet.\n- A print without these pictures has a line that fills instead.\n\n## When something is wrong\n\n- **The print waits for you or has failed.** The tile gets an orange or red sign and says in a few words what is wrong. On a page and in the\n  window you read the printer's explanation and its code; elsewhere a tap brings it.\n- **The printer has a remark**, but goes on. When it is a serious one the tile says that it needs a look; a small one waits behind the key in\n  the window's bar.\n- **You stopped or paused it yourself.** That is no fault, so there is no sign.\n\nThe explanation comes from the integration, in the language of Home Assistant. For the code, see\n[Bambu Lab's wiki](https://wiki.bambulab.com/en/hms/home).\n\n## The camera\n\nThe camera key shows on screens that can show cameras, when your printer's camera is on in Home Assistant. Choose it in the tile's settings if\n**Fill from a device** left it empty.\n\n## The keys are missing\n\nSince Bambu Lab's firmware of early 2025 a printer that is connected to the cloud lets Home Assistant read everything but control only the\nlight. Then there are no keys for pause, resume, stop and speed, and the tile shows none. Everything else works.\n\nThe keys come back with LAN Mode and **Developer LAN Mode** on in the printer's settings, and then the Bambu Handy app no longer reaches the\nprinter. The [integration's page](https://github.com/greghesp/ha-bambulab#bambu-lab-firmware-and-authorization) has more about it.\n\nYou can leave **Stop** empty in the tile's settings: then nobody can stop a print from that screen.\n"
+    "en": "# Bambu Lab\n\nYour Bambu Lab printer on the wall: the thing you are printing stands there in 3D, built up to the layer the printer is at. That layer\nglows, and what is still to come is glass.\n\n- **How far and when.** The share that is done, the time it is ready, and how long that still takes.\n- **The figures.** Layer, nozzle and bed with the temperature they go to, and on a page the last hour of both.\n- **The filament.** Every spool in the AMS in its own colour, with what is left when the AMS knows it.\n- **When it stops, it says why**: the filament ran out, the cover is open, the first layer failed, and what helps. A tap brings the printer's\n  own explanation with its code.\n- **A look inside.** A key opens the printer's camera.\n- **The keys**, where Home Assistant may control the printer: pause and resume, the speed, the light, and stop, which asks a second time.\n- **On and off**, when your printer is on a smart plug: a power key in the bar at the top of the window.\n\nA tap on a small tile opens the window with everything in it. The light, the camera and what is wrong have a key in the bar at its top.\n\n## Which screens\n\nEvery Tessera screen with PSRAM, the extra memory a picture needs. The 4 MB boards have none and no room for the plugin: the CYD, the CYD with an\nILI9342 and the Hosyond 4.0. The Tessera app does not offer it for those.\n\nThe Waveshare 3.5 and the Freenove 4.0 do take it, but Tessera shows no pictures on them yet: there a line fills instead of the model, and the\nkey for the camera stays away.\n\n## Set up\n\n1. Install the [Bambu Lab integration](https://github.com/greghesp/ha-bambulab) in Home Assistant (through HACS) and add your printer.\n2. Add this plugin to a screen in the Tessera app, and let the screen update.\n3. Put the tile on a page and choose the **cover image** of your printer as its entity.\n4. Under **Fill from a device** choose your printer. It fills in every sensor, the light, the camera, the keys and the spools of the AMS.\n\n## A smart plug\n\nA Bambu Lab printer cannot switch itself on or off. Is yours on a smart plug, then choose that plug under **Keys** in the tile's settings. The\nwindow then has a power key at the right of its top bar, lit while the plug is on; the key of the light moves into the window. In the middle\nof a print the key asks first, because without power the print stops. Without a plug there is no power key.\n\nAfter you turn it on, the printer needs a minute or so before Home Assistant reaches it. Until then the tile says that it is not connected yet.\n\n## The model in 3D\n\nThe model is made from the two pictures your slicer puts in every print: the one you see on the printer, and the plate from above. From\nthose two Tessera works out how high every part stands. It needs no camera and no internet.\n\n- Bambu Studio and OrcaSlicer both make these pictures. A print without the picture from above is filled from the foot up along a level line.\n- It is a drawing from two pictures, not the file itself: a hollow part can look filled at the layer it is at.\n- The model follows the layer and not the percentage, because the printer counts warming up in its percentage too: that can say 25 % while nothing lies on the plate yet.\n- A print without these pictures has a line that fills instead.\n\n## When something is wrong\n\n- **The print waits for you or has failed.** The tile gets an orange or red sign and says in a few words what is wrong. On a page and in the\n  window you read the printer's explanation and its code; elsewhere a tap brings it.\n- **The printer has a remark**, but goes on. When it is a serious one the tile says that it needs a look; a small one waits behind the key in\n  the window's bar.\n- **You stopped or paused it yourself.** That is no fault, so there is no sign.\n\nThe explanation comes from the integration, in the language of Home Assistant. For the code, see\n[Bambu Lab's wiki](https://wiki.bambulab.com/en/hms/home).\n\n## The camera\n\nThe camera key shows on screens that can show cameras, when your printer's camera is on in Home Assistant. Choose it in the tile's settings if\n**Fill from a device** left it empty.\n\n## The keys are missing\n\nSince Bambu Lab's firmware of early 2025 a printer that is connected to the cloud lets Home Assistant read everything but control only the\nlight. Then there are no keys for pause, resume, stop and speed, and the tile shows none. Everything else works.\n\nThe keys come back with LAN Mode and **Developer LAN Mode** on in the printer's settings, and then the Bambu Handy app no longer reaches the\nprinter. The [integration's page](https://github.com/greghesp/ha-bambulab#bambu-lab-firmware-and-authorization) has more about it.\n\nYou can leave **Stop** empty in the tile's settings: then nobody can stop a print from that screen.\n"
    },
    "changelog": {
-    "en": "# Changelog\n\n## 0.1.0\n- First version: your print in 3D, built up to the layer it is at, with when it is done, the temperatures, the spools of the AMS and, where the\n  printer allows it, its keys.\n- A look inside through the printer's camera, and the printer's own explanation when something is wrong.\n"
+    "en": "# Changelog\n\n## 0.2.0\n- **Turn the printer on and off.** Choose the smart plug your printer is on in the tile's settings, under Keys, and the window gets a power key\n  in its top bar, as a thermostat has. In the middle of a print it asks first. Without a plug nothing changes.\n- With a plug the light's key is in the window itself instead of its bar.\n- A printer whose plug is on and that Home Assistant cannot reach yet says so, instead of that it is off.\n\n## 0.1.0\n- First version: your print in 3D, built up to the layer it is at, with when it is done, the temperatures, the spools of the AMS and, where the\n  printer allows it, its keys.\n- A look inside through the printer's camera, and the printer's own explanation when something is wrong.\n"
    },
    "image": "store.png"
   },

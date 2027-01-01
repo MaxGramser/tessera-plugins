@@ -99,8 +99,8 @@
   },
   "dwd_rain": {
    "likes": 9,
-   "rating": 4.3,
-   "ratings": 61,
+   "rating": 4.4,
+   "ratings": 62,
    "homes": 43
   },
   "electricity_price": {
@@ -245,7 +245,7 @@
    "likes": 9,
    "rating": 4.7,
    "ratings": 17,
-   "homes": 34
+   "homes": 35
   },
   "radio": {
    "likes": 10,
@@ -287,7 +287,7 @@
    "likes": 20,
    "rating": 4.7,
    "ratings": 101,
-   "homes": 90
+   "homes": 89
   },
   "str_presets": {
    "likes": 0,
@@ -371,7 +371,7 @@
    "likes": 30,
    "rating": 4.6,
    "ratings": 123,
-   "homes": 87
+   "homes": 86
   },
   "waste_overview": {
    "likes": 15,
