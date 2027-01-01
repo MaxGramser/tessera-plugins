@@ -1,50 +1,15 @@
-// The tile: when to leave home, and why then. Its shapes:
-//   slit     a cell of a small screen: the line and how it runs at the left, the number at the right
-//   cell     the line and how it runs at the top, the number on the foot
-//   wide     the line, where it goes and its time at the top; the number at the left, how it runs over the way there at the right
-//   tall     the same as one column: the number, how it runs, the way there, the next ride
+// The tile: how long until it goes, to the second, and your own tram or bus that comes in from the edge as that time runs. The colour of
+// the time says whether you make it. Its shapes:
+//   cell     the line and its vehicle at the top, the time on the foot
+//   wide     the line, where it goes and its time at the top; the time to go at the left, the vehicle coming up to it at the right
+//   tall     the same with the vehicle on its road over the whole foot, and when to leave and how it runs beside the time
 //   board    a tall tile of every line, or a low page: the first ride as wide, the others as rows under it
-//   split    a page of a large screen: tall at the left, the rides after it at the right
+//   split    a page of a large screen: as tall, with the rides after it at the right
+//   clock    the time alone, for who chose that
 #include "parts.h"
 
 namespace esphome::ov_departures {
 namespace {
-
-// The time until it goes, as a line from home to the stop: what is left at home, in it the minutes the delay gave you (hatched), and
-// the walk at the end.
-class Way : public Drawing {
- public:
-  int home = 0, extra = 0, walk = 0;  // pixels
-  bool loud = false;                  // on a card in a colour it is ink, as the badge is
-  void lay(int x, int y, int w, int h, int left, int late, int walking) {
-    const int all = std::max(1, left + walking), least = h * 5 / 4;
-    const int feet = std::clamp(w * walking / all, least, w), rest = w - feet;
-    const int won = left > 0 ? rest * std::min(left, std::max(0, late)) / left : 0;
-    const int a = rest - won, b = won;
-    place(x, y, w, h);
-    if (a == home && b == extra && feet == walk) return;
-    home = a, extra = b, walk = feet;
-    again();
-  }
-
- protected:
-  void paint(const Pen &pen) override {
-    const int h = lv_obj_get_height(obj_), gap = std::max(2, h / 8), r = h * 3 / 10;
-    const lv_color_t ink = ui::color(loud ? theme::INK : theme::ACCENT);
-    if (home > gap) pen.rect(0, 0, home - gap, h, r, lv_color_mix(ui::color(theme::INK), ui::card_color(), 28));
-    if (extra > gap + 2) {
-      const int x = home, w = extra - gap;
-      pen.rect(x, 0, w, h, std::min(r, w / 2), lv_color_mix(ink, ui::card_color(), 56));
-      // The strokes fill it evenly, from edge to edge.
-      const int step = std::max(4, std::min(h * 3 / 10, ui::mm(2))), lean = std::min(h * 3 / 10, 2 * step), in = std::max(3, h / 5), n = std::max(0, (w - 2 * in - lean) / step);
-      for (int i = 0; i <= n && w > 2 * in + lean; ++i) {
-        const int at = x + (w - lean - n * step) / 2 + i * step;
-        pen.line(at, h - in, at + lean, in, std::clamp(h / 16, 1, ui::px(2)), lv_color_mix(ink, ui::card_color(), 150));
-      }
-    }
-    pen.rect(home + extra, 0, walk, h, r, ink);
-  }
-};
 
 class NextTile : public tessera::Tile {
  public:
@@ -52,16 +17,17 @@ class NextTile : public tessera::Tile {
 
   void create(const tessera::TileContext &c) override {
     w_ = c.width, h_ = c.height, tile_ = c.tile;
-    walk_ = (c.options["walk"] | 0) * 60;
+    travel_ = std::lround((c.options["walk"] | 0.0f) * 60);  // minutes, by the half
+    smart_ = c.options["smart"] | false;
     stop_ = c.options["stop"] | "";
     line_ = c.options["line"] | "";
-    const std::string show = c.options["show"] | "leave", seconds = c.options["seconds"] | "near";
-    seconds_ = seconds == "always" ? Seconds::ALWAYS : seconds == "never" ? Seconds::NEVER : Seconds::NEAR;
+    const std::string show = c.options["show"] | "leave", seconds = c.options["seconds"] | "always";
+    seconds_ = seconds == "near" ? Seconds::NEAR : seconds == "never" ? Seconds::NEVER : Seconds::ALWAYS;
     more_ = show == "more";
     const bool every = line_.empty();
     form_ = show == "clock"  ? CLOCK
-            : h_ < ui::mm(10)    ? (w_ < ui::mm(34) ? SLIT : WIDE)
-            : h_ < ui::mm(24)  ? (w_ < ui::mm(44) ? CELL : WIDE)
+            : h_ < ui::mm(10)   ? (w_ < ui::mm(34) ? CELL : WIDE)
+            : h_ < ui::mm(24)   ? (w_ < ui::mm(44) ? CELL : WIDE)
             : w_ >= ui::mm(100) ? SPLIT
             : more_ || (w_ >= ui::mm(40) && (every || h_ < ui::mm(30))) ? BOARD : TALL;
     const bool page = h_ >= ui::mm(44) && w_ >= ui::mm(44);
@@ -69,7 +35,7 @@ class NextTile : public tessera::Tile {
     // A whole page about one ride is read from across the room.
     quiet_ = !every && w_ >= ui::mm(100) && h_ >= ui::mm(60) ? Font::HEADLINE
              : page || (h_ >= ui::mm(30) && w_ >= ui::mm(60)) ? Font::BODY_LARGE : Font::BODY;
-    way_.make(c.parent);
+    if (form_ != CLOCK) vehicle_.make(c.parent);
     badge_.make(c.parent, name_);
     to_ = ui::label(c.parent, to_face());
     plan_ = ui::label(c.parent, to_face());
@@ -80,7 +46,7 @@ class NextTile : public tessera::Tile {
     word_.make(c.parent);
     note_ = ui::label(c.parent, quiet_);
     foot_ = ui::label(c.parent, quiet_);
-    feet_ = ui::label(c.parent, Font::ICON_SMALL);
+    leave_ = ui::label(c.parent, quiet_);
     if (form_ == BOARD || form_ == SPLIT) {
       rows_.resize(MOST);
       for (Row &r : rows_) {
@@ -109,20 +75,20 @@ class NextTile : public tessera::Tile {
 
   void on_theme() override {
     count_.paint();
-    way_.again();
     word_.again();
+    if (form_ != CLOCK) vehicle_.again();
     paint(now_);
   }
   void on_tick(uint32_t now) override { paint(now); }
 
   void on_tap() override {
     if (shown_ < 0) return;
-    plugin_->walk = walk_;
+    plugin_->travel = travel_, plugin_->smart = smart_;
     tessera::open_card(plugin_->plugin_id(), "ride", "", tile_, rides_.all[shown_].to.c_str());
   }
 
  private:
-  enum Form : uint8_t { SLIT, CELL, WIDE, TALL, BOARD, SPLIT, CLOCK };
+  enum Form : uint8_t { CELL, WIDE, TALL, BOARD, SPLIT, CLOCK };
   static constexpr int MOST = 8;
   struct Row {
     Badge badge;
@@ -130,29 +96,27 @@ class NextTile : public tessera::Tile {
   };
   Font to_face() const { return name_ == Font::HEADLINE ? quiet_ : Font::BODY; }
   const char *say(const char *key) const { return plugin_->text(key); }
-  theme::Role quiet() const { return haste_ == Haste::CALM ? theme::MUTED : theme::SLATE; }
+  // The one minute in which something is asked of you has the whole card; the rest is said by the number alone.
+  bool loud() const { return reach_ == Reach::NOW; }
+  theme::Role quiet() const { return loud() ? theme::SLATE : theme::MUTED; }
 
   void paint(uint32_t now) {
     now_ = now;
     int gone = -1;
-    shown_ = now ? rides_.first(now, walk_, &gone) : -1;
+    shown_ = now ? rides_.first(now, travel_, smart_, &gone) : -1;
     if (shown_ < 0) return nothing();
     ride_ = &rides_.all[shown_];
     if (key_ != ride_->key) steady_.forget(), key_ = ride_->key;
     goes_ = steady_.follow(ride_->at, now);
-    const Chance c = chance(goes_, now, walk_);
-    left_ = c.left, haste_ = c.haste;
+    left_ = std::max(0, int(goes_) - int(now)), reach_ = reach(int(ride_->at) - int(now), travel_);
     gone_ = gone >= 0 ? rides_.all[gone].plan : 0;
-    ui::set_card_color(haste_ == Haste::RUN ? CardColor::RED : haste_ == Haste::WALK ? CardColor::ORANGE : CardColor::NONE);
+    ui::set_card_color(loud() ? CardColor::ORANGE : CardColor::NONE);
     old_ = plugin_->silent(stop_.c_str(), rides_.stale, now) >= OLD_AFTER;
-    // A clock counts on while you walk or run: then to the moment it leaves.
-    const int to = form_ == CLOCK && haste_ == Haste::RUN ? int(goes_) - int(now) : left_;
-    count_.set(plugin_, to, in_seconds(haste_ == Haste::CALM ? seconds_ : Seconds::NEAR, ride_->live && !old_, to), goes_ - walk_, form_ == CLOCK);
+    count_.set(plugin_, left_, !old_ && in_seconds(seconds_, left_), goes_);
+    count_.tone(reach_ == Reach::EASY ? Tone::GOOD : reach_ == Reach::LATE ? Tone::ALERT : Tone::NORMAL);
     badge_.show(true);
-    for (auto *l : {to_, caption_, foot_, feet_, plan_, at_, note_}) ui::show(l, false);
-    way_.show(false);
+    for (auto *l : {to_, caption_, foot_, leave_, plan_, at_, note_}) ui::show(l, false);
     switch (form_) {
-      case SLIT: return slit();
       case CELL: return cell(h_);
       case CLOCK: return clock();
       case WIDE: return wide(h_);
@@ -168,16 +132,16 @@ class NextTile : public tessera::Tile {
         const int pitch = n < 1 ? 0 : std::max(row_height(), std::min(ui::mm(9), (2 * room + cap) / (2 * n + 1)));
         const int top = n < 1 ? h_ + gap : h_ - (pitch + cap) / 2 - (n - 1) * pitch;
         if (narrow) cell(top - gap);
-        else if (top - gap >= ui::mm(34)) tall(w_, top - gap, n < 1);
+        else if (top - gap >= ui::mm(30)) tall(w_, top - gap, false);
         else wide(top - gap);
-        return rows(0, n < 1 ? 0 : w_, top);
+        return rows(0, n < 1 ? 0 : w_, top, h_);
       }
       case SPLIT: {
         // One or two rides after it are no list: then the ride has the whole width, and the next one its line at the foot.
         const bool list = int(rides_.all.size()) - shown_ > (more_ ? 1 : 3);
-        const int left = list ? w_ * 56 / 100 : w_;
+        const int left = list ? w_ * 56 / 100 : w_, road = band(w_, h_);
         tall(left, h_, !list);
-        return rows(left + ui::mm(9), list ? w_ - left - ui::mm(9) : 0, 0);
+        return rows(left + ui::mm(9), list ? w_ - left - ui::mm(9) : 0, 0, h_ - road - ui::mm(5));
       }
     }
   }
@@ -196,7 +160,7 @@ class NextTile : public tessera::Tile {
     return tessera::format(say(brief ? "s_later" : grows_ == ride_->key ? "growing" : "later"), late);
   }
   // Red is for what makes you miss it.
-  bool bad() const { return !old_ && (gone_ || ride_->late() < 0) && haste_ == Haste::CALM; }
+  bool bad() const { return !old_ && (gone_ || ride_->late() < 0) && !loud(); }
   void put_note(int x, int y, int w, bool brief, bool right = false) {
     // The long sentence where it fits, else the short one.
     std::string words = note(brief);
@@ -207,17 +171,25 @@ class NextTile : public tessera::Tile {
     ui::set_text(note_, words);
     ui::put(note_, right ? x + w - wide : x, y, wide + 1);
   }
-  std::string hurry() const {
-    const int goes = int(goes_) - int(now_);
-    if (haste_ == Haste::RUN) return ride_->live ? tessera::fill(say("goes_left"), "time", count_text(goes)) : tessera::fill(say("goes_clock"), "time", tessera::clock_text(goes_));
-    return ride_->live ? tessera::fill(say("walk_left"), "time", count_text(goes - walk_)) : say("walk_soon");
+  // What the colour says, in words, for who set a travel time. Returns false when there is nothing to say or no room for it.
+  std::string leave_words() const {
+    return reach_ == Reach::NOW ? say("go_now") : reach_ == Reach::LATE ? say("too_late") : tessera::fill(say("leave_by"), "time", tessera::clock_text(goes_ - travel_));
+  }
+  bool put_leave(int x, int y, int w) {
+    const std::string words = leave_words();
+    const int wide = ui::text_width(words, quiet_);
+    if (reach_ == Reach::UNASKED || wide > w) return false;
+    ui::show(leave_, true);
+    ui::set_color(leave_, theme::INK);
+    ui::set_text(leave_, words);
+    ui::put(leave_, x, y, wide + 1);
+    return true;
   }
 
   // ---- the pieces ----
   // The line, where it goes, and its time at the right edge; the time it had is struck through before it. Returns its foot.
   int head(int w, bool with_to) {
-    const bool loud = haste_ != Haste::CALM;
-    const int badge = badge_.put(ride_->line.c_str(), 0, 0, loud), h = badge_.height();
+    const int badge = badge_.put(ride_->line.c_str(), 0, 0, loud()), h = badge_.height();
     const Font f = to_face();
     const int y = (h - ui::cap_height(f)) / 2, gap = ui::mm(2);
     const std::string at = tessera::clock_text(ride_->at), plan = tessera::clock_text(ride_->plan);
@@ -246,78 +218,36 @@ class NextTile : public tessera::Tile {
     ui::set_text(to_, shorter(ride_->to.c_str(), to_face(), w));
     ui::put(to_, x, y, w);
   }
-  void put_way(int x, int y, int w, int h) {
-    way_.show(true);
-    if (way_.loud != (haste_ != Haste::CALM)) way_.loud = !way_.loud, way_.again();
-    way_.lay(x, y, w, h, left_ > 0 ? left_ : 0, ride_->live ? int(ride_->at) - int(ride_->plan) : 0, std::min(walk_, std::max(1, int(goes_) - int(now_))));
-    const int icon = ui::line_height(Font::ICON_SMALL);
-    const bool there = walk_ && way_.walk >= icon && h >= icon * 9 / 10;
-    ui::show(feet_, there);
-    if (!there) return;
-    lv_obj_set_style_text_color(feet_, way_.loud ? ui::card_color() : ui::color(theme::ON_ACCENT), 0);
-    ui::set_text(feet_, ui::icon(0xF070E));
-    lv_obj_set_pos(feet_, x + way_.home + way_.extra + (way_.walk - ui::text_width(ui::icon(0xF070E), Font::ICON_SMALL)) / 2, y + (h - icon) / 2);
-  }
-  // The number, or in a hurry the word, in this room, on its foot. Returns its width.
+  // The number in this room, on its foot. Returns its width.
   int hero(int x, int top, int w, int foot) {
-    if (haste_ == Haste::CALM || form_ == CLOCK) {
-      word_.away();
-      count_.show(true);
-      count_.fit(w, foot - top);
-      count_.put(x, foot - count_.cap());
-      return count_.width();
-    }
-    count_.show(false);
-    word_.fit(say(haste_ == Haste::RUN ? "run" : "walk"), w, std::min(foot - top, w * 9 / 10), foot - top > std::max(ui::mm(12), w / 2) ? 2 : 1);
-    word_.put(x, foot - word_.height());
-    return word_.width();
+    word_.away();
+    count_.show(true);
+    count_.fit(w, foot - top);
+    count_.put(x, foot - count_.cap());
+    return count_.width();
   }
   void put_caption(int y, int w) {
     ui::show(caption_, true);
     ui::set_color(caption_, quiet());
-    ui::set_text(caption_, say(left_ >= 3600 ? (walk_ ? "leave_at" : "goes_at") : walk_ ? "leave_in" : "goes_in"));
+    ui::set_text(caption_, say(left_ >= 3600 ? "goes_at" : "goes_in"));
     ui::put(caption_, 0, y, w);
   }
 
   // ---- the shapes ----
-  void slit() {
-    const int badge = badge_.put(ride_->line.c_str(), 0, 0, haste_ != Haste::CALM);
-    const int small = ui::cap_height(quiet_), gap = ui::mm(1);
-    const int words = std::max(badge, ui::text_width(note(true), quiet_));
-    const int used = hero_right(words + gap, 0, w_ - words - gap, h_);
-    put_note(0, h_ - small, w_ - used - gap, true);
-  }
-  // As hero(), against the right edge and in the middle of the height.
-  int hero_right(int x, int top, int w, int foot) {
-    const int wide = hero(x, top, w, foot);
-    const int cap = haste_ == Haste::CALM ? count_.cap() : word_.height(), y = top + (foot - top - cap) / 2;
-    if (haste_ == Haste::CALM) count_.put(x + w - wide, y);
-    else word_.put(x + w - wide, y);
-    return wide;
-  }
-  // Above the number that counts on: from running on it counts to the departure and no longer to your own door, so it says so.
-  std::string urge(int w) const {
-    if (haste_ != Haste::RUN) return say("walk");
-    const std::string whole = say("run_goes");
-    return ui::text_width(whole, to_face()) <= w ? whole : say("run");
-  }
   // The number and little else, as large as the tile takes it. Beside its badge stands what you must know, or else where it goes.
   void clock() {
-    const bool loud = haste_ != Haste::CALM, low = h_ < ui::mm(10);
-    const int badge = badge_.put(ride_->line.c_str(), 0, 0, loud), h = badge_.height(), gap = ui::mm(2);
-    if (low) {
-      badge_.put(ride_->line.c_str(), w_ - badge, 0, loud);
+    const int badge = badge_.put(ride_->line.c_str(), 0, 0, loud()), h = badge_.height(), gap = ui::mm(2);
+    if (h_ < ui::mm(10)) {
+      badge_.put(ride_->line.c_str(), w_ - badge, 0, loud());
       const int used = hero(0, 0, w_ - badge - gap, h_), left = w_ - used - ui::mm(4);
       count_.put(0, (h_ - count_.cap()) / 2);
-      const std::string to = loud ? say(haste_ == Haste::RUN ? "run" : "walk") : shorter(ride_->to.c_str(), to_face(), left);
+      const std::string to = shorter(ride_->to.c_str(), to_face(), left);
       const int wide = ui::text_width(to, to_face());
-      if (wide > left) return;
-      ui::show(to_, true), ui::set_color(to_, theme::INK), ui::set_text(to_, to);
-      return ui::put(to_, w_ - wide, h_ - ui::cap_height(to_face()), wide + 1), void();
+      if (wide <= left) put_to(w_ - wide, h_ - ui::cap_height(to_face()), wide + 1);
+      return;
     }
     const int x = badge + gap, y = (h - ui::cap_height(to_face())) / 2;
-    if (!loud && (bad() || old_)) put_note(x, (h - ui::cap_height(quiet_)) / 2, w_ - x, false);
-    else if (loud) ui::show(to_, true), ui::set_color(to_, theme::INK), ui::set_text(to_, urge(w_ - x)), ui::put(to_, x, y, w_ - x);
+    if (bad() || old_) put_note(x, (h - ui::cap_height(quiet_)) / 2, w_ - x, false);
     else if (shorter_fits(w_ - x)) put_to(x, y, w_ - x);
     hero(0, h + ui::mm(2), w_, h_);
     // On a glass much higher than the number is, it stands in the middle of what is left, and says what it counts to.
@@ -325,71 +255,79 @@ class NextTile : public tessera::Tile {
     if (spare < ui::mm(8) + small) return;
     const int at = h + (spare + small) / 2;
     count_.put(0, at);
-    if (!loud) put_caption(at - small, w_);
+    put_caption(at - small, w_);
   }
   bool shorter_fits(int w) const { return ui::text_width(shorter(ride_->to.c_str(), to_face(), w), to_face()) <= w; }
+  void drive(int x, int top, int foot, bool ground) {
+    vehicle_.show(true);
+    vehicle_.lay(x, top, foot, ground);
+    const std::string now = tessera::clock_text(now_);  // the platform's clock takes its hands from the screen's own way to tell it
+    const size_t colon = now.find(':');
+    vehicle_.drive(ride_->kind, ride_->livery, left_, std::atoi(now.c_str()) * 60 + (colon == std::string::npos ? 0 : std::atoi(now.c_str() + colon + 1)));
+  }
+  // How much of a tall tile the road takes, with the vehicle on it.
+  static int band(int w, int h) { return std::min(h * 36 / 100, Vehicle::height_for(w)); }
+
   void cell(int foot) {
-    const int badge = badge_.put(ride_->line.c_str(), 0, 0, haste_ != Haste::CALM), h = badge_.height(), gap = ui::mm(2);
-    put_note(badge + gap, (h - ui::cap_height(quiet_)) / 2, w_ - badge - gap, true);
-    hero(0, h + ui::mm(2), w_, foot);
+    const int badge = badge_.put(ride_->line.c_str(), 0, 0, loud()), gap = foot < ui::mm(10) ? ui::mm(1) : ui::mm(2);
+    const int road = std::max(badge_.height(), foot * 40 / 100);
+    hero(0, road + gap, w_, foot);
+    // In a cell higher than its time the vehicle takes the rest.
+    const int top = foot - count_.cap() - gap;
+    drive(badge + gap, 0, top, false);
   }
   void wide(int h) {
-    const int small = ui::cap_height(quiet_);
-    if (h < ui::mm(10)) {  // two lines: the number over the whole height, the ride beside it
+    if (h < ui::mm(10)) {  // two lines: the time over the whole height, the ride beside it
       const int used = hero(0, 0, w_ * 40 / 100, h), x = std::max(used + ui::mm(4), w_ * 40 / 100);
-      if (haste_ == Haste::CALM) count_.put(0, (h - count_.cap()) / 2);
-      else word_.put(0, (h - word_.height()) / 2);
-      const int badge = badge_.put(ride_->line.c_str(), x, 0, haste_ != Haste::CALM);
+      count_.put(0, (h - count_.cap()) / 2);
+      const int badge = badge_.put(ride_->line.c_str(), x, 0, loud());
       put_to(x + badge + ui::mm(2), (badge_.height() - ui::cap_height(to_face())) / 2, w_ - x - badge - ui::mm(2));
-      return put_note(x, h - small, w_ - x, false);
+      return drive(x, badge_.height() + ui::px(3), h - 1, false);
     }
-    const int top = head(w_, true) + ui::mm(2) + ui::px(2);
-    const int used = hero(0, top, w_ * (haste_ == Haste::CALM ? 50 : 56) / 100, h);
-    const int x = std::max(used + ui::mm(5), w_ * 46 / 100), room = w_ - x, bar = std::min(ui::mm(4), (h - top) * 54 / 100);
-    if (walk_) {
-      put_way(x, h - bar, room, bar);
-      put_note(x, h - bar - ui::mm(2) - small, room, false, true);
-    } else {
-      put_note(x, h - small, room, false, true);
-    }
+    const int top = head(w_, true) + ui::mm(2), x = hero(0, top + ui::px(2), w_ * 52 / 100, h) + ui::mm(4);
+    drive(x, top, h - ui::px(3), false);
   }
-  void tall(int w, int height, bool next) {
-    const int small = ui::cap_height(quiet_), gap = ui::mm(1) + ui::px(3);
-    const bool narrow = w < ui::mm(40), loud = haste_ != Haste::CALM;
-    int top = head(w, !narrow), foot = height;
-    if (narrow) put_to(0, top + ui::mm(2), w), top += ui::mm(2) + ui::cap_height(to_face());
-    // From the foot up: the next ride, the way there, how it runs. What there is no height for stays away.
-    const int least = top + ui::mm(3) + small + gap + ui::mm(8);
-    if (next && !narrow && foot - small - ui::mm(10) - small > least + ui::mm(4)) {
-      const int after = following();
+  // `w` is the words' room; the road at `foot` has the card's whole width.
+  void tall(int w, int foot, bool next) {
+    const int small = ui::cap_height(quiet_), line = small + ui::mm(3);
+    const bool narrow = w < ui::mm(40);
+    int top = head(w, !narrow) + ui::mm(4);
+    if (narrow) put_to(0, top - ui::mm(2), w), top += ui::cap_height(to_face());
+    const int road = band(w_, foot);
+    drive(0, foot - road, foot, foot == h_);
+    int end = foot - road - ui::mm(narrow ? 3 : 4);
+    // Beside the time, unless that is the tile's width: then under it.
+    hero(0, top, w * 60 / 100, end);
+    const bool under = narrow || count_.cap() * 100 < (end - top) * 72;
+    if (under) {
+      // On a narrow tile the words give way until the time has the width; only bad news stays.
+      int lines = narrow ? 2 : 1;
+      hero(0, top, w, end - line * lines);
+      while (narrow && lines > (bad() ? 1 : 0) && count_.width() * 10 < w * 7) hero(0, top, w, end - line * --lines);
+      end = top + count_.cap() + (end - top - count_.cap() - line * lines) / 2;
+      count_.put(0, end - count_.cap());
+      if (narrow) {
+        int y = end + ui::mm(3);
+        if (lines > (bad() ? 1 : 0) && put_leave(0, y, w)) y += line, --lines;
+        if (lines) put_note(0, y, w, false);
+        return;
+      }
+      const int used = put_leave(0, end + ui::mm(3), w / 2) ? ui::text_width(leave_words(), quiet_) + ui::mm(6) : 0;
+      return put_note(used, end + ui::mm(3), w - used, false);
+    }
+    const int x = count_.width() + ui::mm(5), room = w - x;
+    int y = end - small;
+    const int after = following();
+    const std::string then = after < 0 ? "" : tessera::fill(say("after_at"), "time", tessera::clock_text(rides_.all[after].at));
+    if (next && after >= 0 && y - 2 * line >= top && ui::text_width(then, quiet_) <= room) {
       ui::show(foot_, true);
       ui::set_color(foot_, quiet());
-      ui::set_text(foot_, after < 0 ? say("no_next") : tessera::fill(say("next_at"), "time", tessera::clock_text(rides_.all[after].at)));
-      ui::put(foot_, 0, foot - small, w);
-      foot -= small + ui::mm(3);
+      ui::set_text(foot_, then);
+      ui::put(foot_, x, y, room);
+      y -= line;
     }
-    if (walk_ && !narrow && foot - ui::mm(8) - small > least) {
-      const int bar = std::clamp((foot - top) * 15 / 100, ui::mm(4), ui::mm(9));
-      put_way(0, foot - bar, w, bar);
-      foot -= bar + ui::mm(2) + ui::px(2);
-    }
-    put_note(0, foot - small, w, false);
-    foot -= small + ui::mm(3);
-    if (loud) {  // the word, and under it how long it still goes well
-      const std::string words = hurry();
-      if (ui::text_width(words, quiet_) <= w) {
-        ui::show(caption_, true);
-        ui::set_color(caption_, theme::INK);
-        ui::set_text(caption_, words);
-        ui::put(caption_, 0, foot - small, w);
-        foot -= small + ui::mm(3);
-      }
-      hero(0, top + ui::mm(4), w, foot - ui::mm(1));
-      return;
-    }
-    const int y = top + std::clamp((foot - top) / 9, ui::mm(3), ui::mm(8));
-    put_caption(y, w);
-    hero(0, y + small + ui::mm(2), w, foot);
+    put_note(x, y, room, false);
+    if (y - line >= top) put_leave(x, y - line, room);
   }
 
   int following() const {
@@ -400,8 +338,8 @@ class NextTile : public tessera::Tile {
 
   int row_height() const { return std::max(ui::mm(7), Badge::height(quiet_) + ui::mm(2)); }
   // The rides after the one the tile is about, as many as fit whole, sharing the room: the first at its top, the last on the foot.
-  void rows(int x, int w, int top) {
-    const int cap = Badge::height(quiet_), least = row_height(), room = h_ - top;
+  void rows(int x, int w, int top, int foot) {
+    const int cap = Badge::height(quiet_), least = row_height(), room = foot - top;
     const int there = int(rides_.all.size()) - shown_ - 1;
     // Under something a row has half its air over it, with the hairline at `top`; beside it the first one starts at the top.
     const int over = form_ == BOARD ? (least - cap) / 2 : 0, fit = room < cap || w <= 0 ? 0 : std::max(0, room - over - cap) / least + 1;
@@ -417,14 +355,14 @@ class NextTile : public tessera::Tile {
       ui::show(r.line, on && (i || form_ == BOARD));
       if (!on) continue;
       const Ride &ride = rides_.all[shown_ + 1 + i];
-      const int y = form_ == BOARD ? h_ - cap - (n - 1 - i) * pitch : top + i * pitch, text = y + (cap - ui::cap_height(quiet_)) / 2;
-      const int left = x + std::max(r.badge.put(ride.line.c_str(), x, y, haste_ != Haste::CALM), widest + cap * 7 / 10) + ui::mm(2);
+      const int y = form_ == BOARD ? foot - cap - (n - 1 - i) * pitch : top + i * pitch, text = y + (cap - ui::cap_height(quiet_)) / 2;
+      const int left = x + std::max(r.badge.put(ride.line.c_str(), x, y, loud()), widest + cap * 7 / 10) + ui::mm(2);
       lv_obj_set_size(r.line, w, 1);
       lv_obj_set_pos(r.line, x, y - (pitch - cap) / 2);
       const int minutes = (int(ride.at) - int(now_)) / 60;
       const std::string when = ride.cancelled ? std::string(say("cancelled")) : minutes >= 60 ? tessera::clock_text(ride.at) : tessera::format(say("minutes"), minutes);
       const int wide = ui::text_width(when, quiet_);
-      ui::set_tone(r.when, ride.cancelled && haste_ == Haste::CALM ? Tone::ALERT : Tone::NORMAL, theme::INK);
+      ui::set_tone(r.when, ride.cancelled && !loud() ? Tone::ALERT : Tone::NORMAL, reach(int(ride.at) - int(now_), travel_) == Reach::LATE ? quiet() : theme::INK);
       ui::set_text(r.when, when);
       ui::put(r.when, x + w - wide, text, wide + 1);
       const int late = ride.late();
@@ -457,22 +395,20 @@ class NextTile : public tessera::Tile {
     if (rides_.dead(now_)) return is("silent");   // it did answer before
     is("none");
     if (!line_.empty()) word = tessera::fill(say("none_line"), "line", line_.c_str());
-    bool runs = false, goes = false;
-    for (const Ride &r : rides_.all) goes |= r.at > now_, runs |= r.at > now_ && !r.cancelled;
-    if (runs) hint = say("none_made");
-    else if (goes) is("none_runs");
+    for (const Ride &r : rides_.all)
+      if (r.at > now_) return is("none_runs");
   }
 
   // No ride to speak of: why, as large as the answer would be, and what comes.
   void nothing() {
     std::string word, hint;
     why(word, hint);
-    haste_ = Haste::CALM;
+    reach_ = Reach::UNASKED;
     ui::set_card_color(CardColor::NONE);
     badge_.show(false);
     count_.show(false);
-    way_.show(false);
-    for (auto *l : {to_, plan_, at_, foot_, feet_, note_}) ui::show(l, false);
+    if (form_ != CLOCK) vehicle_.show(false);
+    for (auto *l : {to_, plan_, at_, foot_, leave_, note_}) ui::show(l, false);
     for (Row &r : rows_) {
       r.badge.show(false);
       for (auto *l : {r.line, r.to, r.note, r.when}) ui::show(l, false);
@@ -496,18 +432,18 @@ class NextTile : public tessera::Tile {
   Steady steady_;
   tessera::Text key_, grows_;
   Form form_ = CELL;
-  Haste haste_ = Haste::CALM;
+  Reach reach_ = Reach::UNASKED;
   Font name_ = Font::TITLE, quiet_ = Font::BODY;
-  int w_ = 0, h_ = 0, tile_ = -1, walk_ = 0, shown_ = -1, left_ = 0;
+  int w_ = 0, h_ = 0, tile_ = -1, travel_ = 0, shown_ = -1, left_ = 0;
   uint32_t now_ = 0, goes_ = 0, gone_ = 0;
   tessera::Text stop_, line_;
-  Seconds seconds_ = Seconds::NEAR;
-  bool more_ = false, old_ = false;
+  Seconds seconds_ = Seconds::ALWAYS;
+  bool smart_ = false, more_ = false, old_ = false;
   Badge badge_;
   Count count_;
   Headline word_;
-  Way way_;
-  lv_obj_t *to_{}, *plan_{}, *at_{}, *caption_{}, *note_{}, *foot_{}, *feet_{};
+  Vehicle vehicle_;
+  lv_obj_t *to_{}, *plan_{}, *at_{}, *caption_{}, *note_{}, *foot_{}, *leave_{};
   tessera::List<Row> rows_;
 };
 

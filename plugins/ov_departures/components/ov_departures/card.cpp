@@ -66,7 +66,7 @@ class RideCard : public tessera::Card {
   void paint(uint32_t now) {
     now_ = now;
     int gone = -1;
-    const int i = now ? rides_.first(now, plugin_->walk, &gone) : -1;
+    const int i = now ? rides_.first(now, plugin_->travel, plugin_->smart, &gone) : -1;
     if (i < 0) return nothing();
     const Ride &r = rides_.all[i];
     if (key_ != r.key) steady_.forget(), key_ = r.key;
@@ -141,7 +141,7 @@ class RideCard : public tessera::Card {
     if (away_h) foot -= away_h + ui::mm(2);
 
     const int seconds = int(goes) - int(now_);
-    count_.set(plugin_, seconds, in_seconds(Seconds::NEAR, r.live && !rides_.stale, seconds), goes);
+    count_.set(plugin_, seconds, !rides_.stale, goes);
     ui::show(caption_, true);
     ui::set_text(caption_, say(r.starts ? (seconds >= 3600 ? "goes_at" : "goes_in") : seconds >= 3600 ? "here_at" : "here_in"));
     int y = h + std::max(ui::mm(2), (foot - h) / 12);
@@ -204,7 +204,7 @@ class RideCard : public tessera::Card {
     lv_obj_set_size(vehicle_, sign, sign);
     lv_obj_set_style_radius(vehicle_, sign * 3 / 10, 0);
     lv_obj_set_pos(vehicle_, x, from_y + y - half);
-    const std::string icon = ui::icon(r.rails ? 0xF052C : 0xF00E7);
+    const std::string icon = ui::icon(r.kind == Kind::FERRY ? 0xF0213 : r.kind == Kind::BUS ? 0xF00E7 : 0xF052C);
     ui::set_text(sign_, icon);
     lv_obj_set_pos(sign_, (sign - ui::text_width(icon, Font::ICON_SMALL)) / 2, (sign - ui::line_height(Font::ICON_SMALL)) / 2);
   }

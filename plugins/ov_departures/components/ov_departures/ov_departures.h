@@ -24,8 +24,9 @@ class OvDepartures : public Component, public tessera::Plugin {
   const tessera::List<Stop> &stops() const { return stops_; }
   // For how long the service has not answered for this stop, in seconds. Kept here and not in the tile, which is made anew with its page.
   int silent(const char *stop, bool stale, uint32_t now);
-  // The walk of the tile that was tapped: its card counts with the same ride.
-  int walk = 0;
+  // The travel time and the smart mode of the tile that was tapped: its card is about the same ride.
+  int travel = 0;
+  bool smart = false;
 
  private:
   struct Silence {

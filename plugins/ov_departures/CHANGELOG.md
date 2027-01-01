@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.1.0 - 2027-01-01
+- **Your bus, tram, metro, train or ferry is on the tile.** It drives in from the edge in the last ten minutes and stands at the stop when it leaves, so you see at a glance how close it is. They are drawn after the real ones, in the colours of the company that runs your line: GVB, RET, HTM, EBS, Qbuzz, Connexxion, Arriva, Keolis and the trams of Utrecht.
+- A bus and a tram stop at the blue sign with the H, a metro at the station's clock, which tells the time.
+- The tile now works as a Timey does: it always counts to the departure, to the second. That time stays there when you have to go; no words take its place.
+- The colour says whether you still make it: green is plenty of time, orange is go now (one minute), red is too late.
+- **Travel time to the stop** is set to the half minute, and is to the second as you set it. Before, the tile quietly added half a minute. It can be on foot or by bicycle, and the tile says "Go now" and "Leave by 14:32" instead of walk and run.
+- New: **Smart mode** only shows departures you can still catch. Off, the tile shows the very next one, also when you miss it. Your tile starts with it off.
+- The bar with the walking figure is gone.
+- **Seconds** now show always, unless you chose otherwise, also for a ride that goes by the timetable.
+- **On a 4 MB screen (a CYD) there is little room.** Timey takes 70 KB there, and 34 KB more as the first plugin. Alone it fits, with 1 % to spare; beside other plugins it may not. An update that does not fit leaves the screen on the version it runs.
+
 ## 2.0.1 - 2027-01-01
 - The large countdown clock says what it counts to once you have to run: the departure, and no longer the moment to leave home.
 - The large countdown clock says "Times may be old" in full where there is room for it.

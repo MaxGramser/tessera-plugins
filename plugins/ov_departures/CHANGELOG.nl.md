@@ -1,5 +1,16 @@
 # Wijzigingen
 
+## 2.1.0 - 2027-01-01
+- **Je bus, tram, metro, trein of pont staat op de tegel.** Hij komt de laatste tien minuten van de rand aanrijden en staat bij de halte als hij vertrekt, dus je ziet in één blik hoe dichtbij hij is. Ze zijn getekend naar de echte, in de kleuren van het bedrijf dat je lijn rijdt: GVB, RET, HTM, EBS, Qbuzz, Connexxion, Arriva, Keolis en de Utrechtse trams.
+- Een bus en een tram stoppen bij het blauwe bord met de H, een metro bij de stationsklok, die de tijd aanwijst.
+- De tegel werkt nu zoals een Timey: hij telt altijd af tot het vertrek, op de seconde. Die tijd blijft staan als je weg moet; er komen geen woorden voor in de plaats.
+- De kleur zegt of je hem nog haalt: groen is ruim op tijd, oranje is nu gaan (één minuut), rood is te laat.
+- **Reistijd naar de halte** stel je in op de halve minuut, en geldt precies zoals je hem instelt. Eerder telde de tegel er stilletjes een halve minuut bij. Lopend of op de fiets: de tegel zegt "Nu gaan" en "Weg om 14:32" in plaats van lopen en rennen.
+- Nieuw: de **Smart-modus** toont alleen vertrekken die je nog haalt. Uit toont de tegel het eerstvolgende vertrek, ook als je dat mist. Op je tegel staat hij eerst uit.
+- De balk met het lopende figuurtje is weg.
+- **Seconden** staan er nu altijd, tenzij je anders koos, ook bij een rit volgens de dienstregeling.
+- **Op een scherm van 4 MB (een CYD) is weinig ruimte.** Timey neemt daar 70 KB, en als eerste plugin nog 34 KB extra. Alleen past hij, met 1 % over; naast andere plugins misschien niet. Een update die niet past, laat het scherm op de versie die het draait.
+
 ## 2.0.1 - 2027-01-01
 - De grote aftelklok zegt waar hij naartoe telt zodra je moet rennen: het vertrek, en niet langer het moment om de deur uit te gaan.
 - De grote aftelklok zegt voluit "Tijden mogelijk oud" als daar ruimte voor is.

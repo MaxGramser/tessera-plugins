@@ -22,6 +22,7 @@ namespace esphome::ov_departures {
 
 using tessera::Font;
 using tessera::Hue;
+using tessera::Tone;
 namespace ui = tessera::ui;
 
 // How a tile lies in its room; each is a layout of its own.
@@ -361,6 +362,13 @@ class BigWord : public Drawing {
   }
   // Colours from the top of the word to its foot, instead of the role.
   void tint(Hue top, Hue foot) { tinted_ = true, top_ = top, foot_ = foot; }
+  // The colour of what it says (good, busy, alert), readable in both looks; NORMAL is the role again.
+  void tone(Tone tone) {
+    if (tone == tone_) return;
+    tone_ = tone;
+    if (label_) ui::set_tone(label_, tone_, drawn_);
+    again();
+  }
   // Another cut of the same letters, before fit(): narrower ones (under 0.75 they are a poster's and no longer the screen's) or wide ones, and
   // a word that stands on its side and reads upwards, along an edge. From the outlines, so a board without PSRAM and a letter
   // they do not have keep the plain word: look at the CYD too.
@@ -434,7 +442,7 @@ class BigWord : public Drawing {
   void paint(const Pen &pen) override {
     if (is_label_) return;
     if (tinted_) mask_.draw(pen, -PAST, -PAST, ui::hue(top_), ui::hue(foot_));
-    else mask_.draw(pen, -PAST, -PAST, ui::color(drawn_));
+    else mask_.draw(pen, -PAST, -PAST, tone_ == Tone::NORMAL ? ui::color(drawn_) : ui::tone_color(tone_, drawn_));
   }
   int past() const override { return PAST; }
 
@@ -480,6 +488,7 @@ class BigWord : public Drawing {
       if (ui::covers(line, f) && ui::text_width(line, f) <= w && ui::cap_height(f) <= std::min(h, most_) && !(among_words_ && digits(f))) { face = f; break; }
     ui::set_font(label_, face);
     if (tinted_) ui::set_color(label_, foot_);
+    else ui::set_tone(label_, tone_, drawn_);
     ui::set_text(label_, line);
     h_ = cap_ = ui::cap_height(face);
     face_ = face;
@@ -752,6 +761,7 @@ class BigWord : public Drawing {
   struct Taps { int first; float weight[4]; };
   lv_obj_t *parent_{}, *label_{};
   theme::Role role_ = theme::INK, drawn_ = theme::INK;
+  Tone tone_ = Tone::NORMAL;
   bool tinted_ = false, is_label_ = false, whole_ = true, upwards_ = false, among_words_ = false;
   float narrow_ = 1;
   Hue top_ = Hue::INK, foot_ = Hue::INK;

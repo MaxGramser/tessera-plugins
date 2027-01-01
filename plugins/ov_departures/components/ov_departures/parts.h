@@ -3,17 +3,19 @@
 #include "ov_departures.h"
 #include "pen.h"
 #include "rides.h"
+#include "vehicle.h"
 
 namespace esphome::ov_departures {
 
 using tessera::CardColor;
-using tessera::Tone;
 
 struct Ride {
   tessera::Text line, to, key;
   uint32_t at = 0, plan = 0;
   int nth = 0;
-  bool live = false, cancelled = false, rails = false, starts = false;
+  Kind kind = Kind::BUS;
+  Livery livery{};
+  bool live = false, cancelled = false, starts = false;
   int late() const { return live ? minutes_late(at, plan) : 0; }
 };
 
@@ -32,7 +34,8 @@ struct Rides {
       r.nth = item["nth"] | 0;
       const std::string state = item["state"] | "", kind = item["kind"] | "";
       r.live = state == "DRIVING" || state == "ARRIVED", r.cancelled = state == "CANCEL";
-      r.rails = kind == "TRAM" || kind == "METRO" || kind == "TRAIN";
+      r.kind = kind == "TRAM" ? Kind::TRAM : kind == "METRO" ? Kind::METRO : kind == "TRAIN" ? Kind::TRAIN : kind == "BOAT" ? Kind::FERRY : Kind::BUS;
+      r.livery = livery(item["owner"] | "", r.kind);
       // Where a ride starts, the vehicle lies waiting, and the service gives the moment of now as its departure until it goes: it
       // leaves by the timetable, or later.
       r.starts = std::string(item["place"] | "") == "FIRST";
@@ -50,15 +53,22 @@ struct Rides {
   }
   // Nothing new came while every ride it has is gone: the service is silent, which is not the same as nothing due.
   bool dead(uint32_t now) const { return stale || (!all.empty() && all.back().at + OLD_AFTER < now); }
-  // The first ride you can still make, -1 for none, and the cancelled one you would have taken instead, if any.
-  int first(uint32_t now, int walk, int *gone = nullptr) const {
-    if (gone) *gone = -1;
+  // The ride to count to, -1 for none: the first that runs, or for `smart` the first you still make in `travel` seconds. When you make
+  // none of them it is the first all the same: late is an answer, an empty tile is not. `gone`: the cancelled one before it, if any.
+  int first(uint32_t now, int travel, bool smart, int *gone = nullptr) const {
+    int found = -1, dropped = -1;
     for (size_t i = 0; i < all.size(); ++i) {
-      if (!chance(all[i].at, now, walk).makeable) continue;
-      if (!all[i].cancelled) return i;
-      if (gone && *gone < 0) *gone = i;
+      if (all[i].at < now) continue;
+      const bool made = reach(int(all[i].at - now), travel) != Reach::LATE;
+      if (all[i].cancelled) {
+        if (dropped < 0 && (made || !smart)) dropped = i;
+        continue;
+      }
+      if (found < 0 || made) found = i;
+      if (made || !smart) break;
     }
-    return -1;
+    if (gone) *gone = found >= 0 && dropped >= 0 && all[dropped].at <= all[found].at ? dropped : -1;
+    return found;
   }
 };
 
@@ -100,8 +110,8 @@ class Badge {
   lv_obj_t *block_{}, *number_{};
 };
 
-// "6" large with ":12" small and quiet behind it, "12 min", or "13:05". Its size goes by its shape and not by its digits, so it stands
-// still while it counts, and only what changes is drawn again.
+// "12:05", "12 min", or the time of day from an hour away. Its size goes by its shape and not by its digits, so it stands still while it
+// counts, and only what changes is drawn again.
 class Count {
  public:
   void make(lv_obj_t *parent) {
@@ -112,31 +122,27 @@ class Count {
     if (!there) large_.away(), drawn_.clear();
     ui::show(small_, there && !unit_.empty());
   }
-  // `seconds` to go, said to the second when `exact`. `clock`: the moment itself, which stands there from an hour away. `one`: the
-  // seconds as large as the minutes, as on a kitchen clock.
-  void set(const tessera::Plugin *plugin, int seconds, bool exact, uint32_t clock, bool one = false) {
+  // `seconds` to go, said to the second when `exact`. `clock`: the moment itself, which stands there from an hour away.
+  void set(const tessera::Plugin *plugin, int seconds, bool exact, uint32_t clock) {
     seconds = std::max(0, seconds);
     char text[12];
-    whole_ = seconds >= 3600;
-    exact_ = exact && !whole_ && !one, one_ = exact && !whole_ && one;
-    snprintf(text, sizeof text, "%d", seconds / 60);
+    whole_ = seconds >= 3600, exact_ = exact && !whole_;
+    snprintf(text, sizeof text, exact_ ? "%d:%02d" : "%d", seconds / 60, seconds % 60);
     number_ = whole_ ? tessera::clock_text(clock).c_str() : text;
-    snprintf(text, sizeof text, ":%02d", seconds % 60);
-    unit_ = whole_ || one_ ? "" : exact_ ? text : plugin->text("min");
-    if (one_) number_ = (std::string(number_.c_str()) + text).c_str();
+    unit_ = whole_ || exact_ ? "" : plugin->text("min");
   }
-  // As large as this room takes, by the widest it gets: two digits, or one with the seconds.
+  // As large as this room takes, by the widest it gets.
   void fit(int w, int h) {
-    const std::string shape = whole_ ? std::string(number_.c_str()) : one_ ? (number_.size() < 5 ? "8:88" : "88:88") : exact_ && number_.size() < 2 ? "8" : "88";
-    const std::string key = shape + (exact_ ? ":" : unit_.c_str()) + std::to_string(w) + "/" + std::to_string(h);
+    const std::string shape = whole_ ? std::string(number_.c_str()) : !exact_ ? "88" : number_.size() < 5 ? "8:88" : "88:88";
+    const std::string key = shape + unit_.c_str() + std::to_string(w) + "/" + std::to_string(h);
     if (drawn_ == key.c_str() && had_ == number_) return;
     if (drawn_ != key.c_str()) {
       cap_ = h;
       for (int i = 0; i < 3; ++i) {
         large_.fit(shape, 10000, cap_ + 1, cap_);
         cap_ = large_.cap();
-        tail_ = exact_ ? fitting(":88", cap_ * 56 / 100) : fitting(unit_.c_str(), std::min(ui::cap_height(Font::HEADLINE), cap_ * 36 / 100));
-        const int wide = large_.width() + behind(exact_ ? ":88" : unit_.c_str());
+        tail_ = fitting(unit_.c_str(), std::min(ui::cap_height(Font::HEADLINE), cap_ * 36 / 100));
+        const int wide = width();
         if (wide <= w) break;
         cap_ = cap_ * (w - 1) / wide;
       }
@@ -145,7 +151,7 @@ class Count {
     drawn_ = key.c_str(), had_ = number_;
   }
   int cap() const { return large_.cap(); }
-  int width() const { return large_.width() + behind(unit_.c_str()); }
+  int width() const { return large_.width() + (unit_.empty() ? 0 : gap() + ui::text_width(unit_.c_str(), tail_)); }
   // Its top left corner. Returns its foot.
   int put(int x, int y) {
     const int foot = y + cap();
@@ -160,28 +166,22 @@ class Count {
     ui::set_color(small_, quiet);
     large_.again();
   }
+  void tone(Tone tone) { large_.tone(tone); }
 
  private:
-  int gap() const { return exact_ ? std::max(2, cap_ * 7 / 100) : std::max(ui::px(4), cap_ * 14 / 100); }
-  int behind(const char *unit) const { return *unit ? gap() + ui::text_width(unit, tail_) : 0; }
+  int gap() const { return std::max(ui::px(4), cap_ * 14 / 100); }
   BigWord large_;
   lv_obj_t *small_{};
   tessera::Text number_, unit_, had_, drawn_;
   Font tail_ = Font::BODY;
   int cap_ = 0;
-  bool exact_ = false, whole_ = false, one_ = false;
+  bool exact_ = false, whole_ = false;
 };
 
 // Where it goes, whole: "De Meern Oost via Leidsche Rijn" leaves the way there out where there is no room for it.
 inline std::string shorter(const std::string &to, Font font, int width) {
   const size_t via = to.find(" via ");
   return via == std::string::npos || ui::text_width(to, font) <= width ? to : to.substr(0, via);
-}
-
-inline std::string count_text(int seconds) {
-  char text[12];
-  snprintf(text, sizeof text, "%d:%02d", std::max(0, seconds) / 60, std::max(0, seconds) % 60);
-  return text;
 }
 
 }  // namespace esphome::ov_departures

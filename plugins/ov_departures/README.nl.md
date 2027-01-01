@@ -1,7 +1,7 @@
 # Timey
 
-Openbaar vervoer in Nederland, zoals je het thuis wilt weten: wanneer moet ik de deur uit? De tegel telt af tot dat moment, voor je
-bus, tram, metro of veerboot, met de vertraging van nu. De tijden komen live van [OVapi](http://v0.ovapi.nl), de open dienst achter veel
+Openbaar vervoer in Nederland aan je muur, zoals een [Timey](https://timey.club) het toont: de tijd tot je bus, tram, metro of pont vertrekt,
+op de seconde, in de kleur die zegt of je hem nog haalt. De tijden komen live van [OVapi](http://v0.ovapi.nl), de open dienst achter veel
 Nederlandse vertrekborden. Je hebt geen account of sleutel nodig.
 
 ## Instellen
@@ -12,22 +12,24 @@ Nederlandse vertrekborden. Je hebt geen account of sleutel nodig.
 3. Zet in Indeling de tegel **Eerstvolgende vertrek** uit de groep Plugins van de bibliotheek op een pagina.
 4. Plak de code in de inspector bij **Haltecode**. De lijst **Lijn** vult zich dan met de lijnen die daar stoppen. Laat hem leeg voor alle
    lijnen: een grote tegel wordt dan een vertrekbord.
-5. Stel bij **Lopen naar de halte** in hoeveel minuten je loopt. Met 0 telt de tegel af tot het vertrek zelf.
-
-6. Kies bij **Toon** wat je het liefst ziet: **Wanneer je weg moet** (de standaard), de **Grote aftelklok** (alleen het getal, zo groot als
-   het past) of **Meer vertrekken** (ook de ritten erna, op een kleine tegel de eerstvolgende).
-7. Bij **Seconden** kies je of ze er de laatste vijf minuten staan, altijd of nooit.
+5. Stel bij **Reistijd naar de halte** in hoe lang je erover doet van deur tot halte, lopend of op de fiets, op de halve minuut. Met 0 heeft
+   de tijd geen kleur.
+6. Zet de **Smart-modus** aan om alleen vertrekken te zien die je met die reistijd nog haalt.
+7. Kies bij **Toon** wat je het liefst ziet: het **Eerstvolgende vertrek** (de standaard), de **Grote aftelklok** (alleen de tijd, zo groot
+   als het past) of **Meer vertrekken** (ook de ritten erna, op een kleine tegel de eerstvolgende).
+8. Bij **Seconden** kies je of ze er altijd staan, de laatste vijf minuten of nooit.
 
 ## Wat je ziet
 
-- **Groot: de minuten tot je weg moet.** Dat is het vertrek min het lopen, met een halve minuut speling, omdat bussen vaak iets eerder
-  rijden dan voorspeld.
-- **Seconden in de laatste vijf minuten** (of wat je zelf kiest), en alleen bij een rit met live tijden. Verder vooruit zit de voorspelling er zelf al snel een
-  minuut naast.
-- **De balk** is je tijd: thuis, dan gearceerd de minuten die de vertraging je geeft, dan het lopen.
-- **Oranje, Nu lopen**: nog anderhalve minuut of minder. **Rood, Rennen**: lopend haal je hem niet meer, rennend wel. Daarna telt de
-  tegel af naar de volgende.
-- Een rit die **vervalt** of **te vroeg** rijdt, staat in rood.
+- **Groot: de tijd tot hij vertrekt**, op de seconde. Dat is altijd het vertrek zelf, nooit het moment dat je de deur uit moet.
+- **De kleur hoort bij je reistijd.** Groen: ruim op tijd. Oranje, de hele kaart: nu gaan, dat duurt altijd één minuut. Rood: met die reistijd
+  haal je hem niet meer.
+- **Weg om 14:32** staat er klein bij waar daar ruimte voor is.
+- **Je voertuig**: een bus, tram, metro of pont, in de kleuren van het bedrijf dat de lijn rijdt. Hij komt de laatste tien minuten van de rand
+  aanrijden en staat bij de halte als hij vertrekt. De grote aftelklok doet het zonder.
+- **Smart-modus uit**: de tegel toont het eerstvolgende vertrek, ook als je dat mist. **Aan**: het eerste dat je nog haalt. Haal je geen van
+  de bekende vertrekken, dan staat het eerstvolgende er in rood.
+- Een rit die **vervalt** of **te vroeg** rijdt, wordt in rood genoemd.
 - **Tik op de tegel** en je ziet waar hij nu is: de laatste haltes voor de jouwe, met de vertraging bij elk. Dat kan zodra hij rijdt.
 
 ## Goed om te weten

@@ -1,5 +1,5 @@
-// When do I have to leave for the bus? The minutes left at home are as large as the tile allows, with how the bus runs under them, and a
-// tap shows where that bus is now.
+// How long until the bus goes, and do I still make it? The time to the departure stands there to the second, as large as the tile allows,
+// and its colour says whether to leave, as on a Timey. A tap shows where that bus is now.
 //
 //   rides.h    what the times mean; no glass, no words
 //   parts.h    the rides of a stop, a line's badge, the large number

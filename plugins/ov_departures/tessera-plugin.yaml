@@ -1,7 +1,7 @@
 # The plugin's manifest: who made it, what it may do, and what the app shows. No code and no words: every name, label
 # and hint is a key into translations/<language>.json, part "app". docs/MANIFEST.md has every field.
 id: ov_departures
-version: 2.0.1
+version: 2.1.0
 api: "0.39"
 icon: bus
 maintainer: MaxGramser
@@ -11,7 +11,7 @@ topics: [travel]
 requires:
   esphome: 2026.6.2
 boards: any
-flash_kb: 90
+flash_kb: 70
 
 permissions:
   network: [v0.ovapi.nl]
@@ -32,11 +32,12 @@ tiles:
     options:
       - { id: stop, kind: text, label: stop, hint: stop_hint }
       - { id: line, kind: choice, options_from: lines, label: line, hint: line_hint }
-      - { id: walk, kind: number, min: 0, max: 30, step: 1, unit: min, default: 0, label: walk, hint: walk_hint }
+      - { id: walk, kind: number, min: 0, max: 30, step: 0.5, unit: min, default: 0, label: walk, hint: walk_hint }
+      - { id: smart, kind: toggle, default: false, label: smart, hint: smart_hint }
       - { id: show, kind: choice, default: leave, label: show, hint: show_hint,
           choices: [{ value: leave, label: show_leave }, { value: clock, label: show_clock }, { value: more, label: show_more }] }
-      - { id: seconds, kind: choice, default: near, label: seconds, hint: seconds_hint,
-          choices: [{ value: near, label: seconds_near }, { value: always, label: seconds_always }, { value: never, label: seconds_never }] }
+      - { id: seconds, kind: choice, default: always, label: seconds, hint: seconds_hint,
+          choices: [{ value: always, label: seconds_always }, { value: near, label: seconds_near }, { value: never, label: seconds_never }] }
 
 cards:
   - { id: ride, name: ride_name }

@@ -1,8 +1,8 @@
 # Timey
 
-Public transport in the Netherlands, the way you want to know it at home: when do I have to leave? The tile counts down to that moment, for
-your bus, tram, metro or ferry, with the delay as it is now. The times are live from [OVapi](http://v0.ovapi.nl), the open service behind
-many Dutch departure boards. It needs no account and no key.
+Public transport in the Netherlands on your wall, as a [Timey](https://timey.club) shows it: the time until your bus, tram, metro or ferry
+leaves, to the second, in the colour that says whether you still make it. The times are live from [OVapi](http://v0.ovapi.nl), the open
+service behind many Dutch departure boards. It needs no account and no key.
 
 ## Set up
 
@@ -12,20 +12,24 @@ many Dutch departure boards. It needs no account and no key.
 3. In Layout, place the **Next departure** tile from the library's Plugins group.
 4. Paste the code under **Stop code** in the inspector. The **Line** list then fills with the lines that stop there. Leave it empty for
    every line: a large tile then becomes a departure board.
-5. Set **Walk to the stop** to the minutes you walk. With 0 the tile counts down to the departure itself.
-
-6. Under **Show**, choose what you like to see: **When you have to leave** (the default), the **Large countdown clock** (only the number, as
-   large as it fits) or **More departures** (the rides after it too; on a small tile the next one).
-7. Under **Seconds**, choose whether they show in the last five minutes, always or never.
+5. Set **Travel time to the stop** to how long you take from door to stop, on foot or by bicycle, to the half minute. With 0 the time has no
+   colour.
+6. Turn on **Smart mode** to see only departures you can still catch with that travel time.
+7. Under **Show**, choose what you like to see: the **Next departure** (the default), the **Large countdown clock** (only the time, as large
+   as it fits) or **More departures** (the rides after it too; on a small tile the next one).
+8. Under **Seconds**, choose whether they show always, in the last five minutes, or never.
 
 ## What you see
 
-- **Large: the minutes until you have to go.** That is the departure less the walk, with half a minute in hand, because buses often leave
-  a little before the time predicted.
-- **Seconds in the last five minutes** (or what you choose), and only for a ride with live times. Further ahead the prediction itself is easily a minute off.
-- **The bar** is your time: at home, then hatched the minutes the delay gives you, then the walk.
-- **Orange, Walk now**: a minute and a half or less. **Red, Run**: too late to walk, not to run. After that the tile counts to the next one.
-- A ride that is **cancelled** or runs **early** is in red.
+- **Large: the time until it leaves**, to the second. It is always the departure itself, never the moment to leave home.
+- **The colour is for your travel time.** Green: plenty of time. Orange, the whole card: go now, which always lasts one minute. Red: with that
+  travel time you no longer make it.
+- **Leave by 14:32** stands beside it in small where there is room.
+- **Your vehicle**: a bus, a tram, a metro or a ferry, in the colours of the company that runs the line. It comes in from the edge in the last ten
+  minutes and stands at the stop when it leaves. The large countdown clock does without it.
+- **Smart mode off**: the tile shows the very next departure, also when you miss it. **On**: the first one you still make. When you make none
+  of the departures that are known, it shows the next one, in red.
+- A ride that is **cancelled** or runs **early** is named in red.
 - **Tap the tile** to see where it is now: the last stops before yours, with the delay at each. That works once it drives.
 
 ## Good to know
@@ -58,5 +62,6 @@ nothing secret. timey.club is only there to find your code: the plugin does not 
 
 - `tessera-plugin.yaml`: the tile, its options, the card, and three fetches the app carries out: the departures of a stop, the stops of one
   ride (asked by the screen while the card is open), and the lines of a stop for the list in the inspector.
-- `components/ov_departures/`: `rides.h` is what the times mean, `tile.cpp` the tile for every shape, `card.cpp` the card.
+- `components/ov_departures/`: `rides.h` is what the times mean, `tile.cpp` the tile for every shape, `card.cpp` the card, `vehicle.cpp`
+  the vehicles and the colours of each company.
 - `translations/`: the words on the screen (`screen`) and in the app (`app`).
