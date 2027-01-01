@@ -131,27 +131,29 @@ class Count {
     number_ = whole_ ? tessera::clock_text(clock).c_str() : text;
     unit_ = whole_ || exact_ ? "" : plugin->text("min");
   }
-  // As large as this room takes, by the widest it gets.
-  void fit(int w, int h) {
-    const std::string shape = whole_ ? std::string(number_.c_str()) : !exact_ ? "88" : number_.size() < 5 ? "8:88" : "88:88";
+  // As large as this room takes. `beside`: something stands beside it, which may not move while it counts: then it has the
+  // size and the width of the longest it gets, from an hour away to the last second.
+  void fit(int w, int h, bool beside) {
+    std::string shape = number_.c_str();
+    for (char &c : shape)
+      if (c >= '0' && c <= '9') c = '8';
     const std::string key = shape + unit_.c_str() + std::to_string(w) + "/" + std::to_string(h);
-    if (drawn_ == key.c_str() && had_ == number_) return;
     if (drawn_ != key.c_str()) {
-      cap_ = h;
-      for (int i = 0; i < 3; ++i) {
-        large_.fit(shape, 10000, cap_ + 1, cap_);
-        cap_ = large_.cap();
-        tail_ = fitting(unit_.c_str(), std::min(ui::cap_height(Font::HEADLINE), cap_ * 36 / 100));
-        const int wide = width();
-        if (wide <= w) break;
-        cap_ = cap_ * (w - 1) / wide;
-      }
+      const bool minutes = !whole_ && !exact_;
+      cap_ = h, room_ = w;
+      // Twice: once for the room's height, and then by the whole pixels that came of it, so each shape after it has the same size.
+      const auto longest = [&](const char *most, const char *unit) { return largest(most, unit, h + 1), largest(most, unit, 10000); };
+      if (beside) room_ = longest("88:88", "");
+      else if (minutes) room_ = longest("88", unit_.c_str());
+      const int wide = largest(shape, unit_.c_str(), beside || minutes ? 10000 : h + 1);
+      if (!beside) room_ = wide;
+      drawn_ = key.c_str();
     }
-    large_.fit(number_.c_str(), 10000, cap_ + 1, cap_);
-    drawn_ = key.c_str(), had_ = number_;
+    if (!large_.say(number_.c_str())) drawn_.clear();
   }
-  int cap() const { return large_.cap(); }
-  int width() const { return large_.width() + (unit_.empty() ? 0 : gap() + ui::text_width(unit_.c_str(), tail_)); }
+  int cap() const { return cap_; }
+  // The room it has: what it says now may be narrower.
+  int width() const { return room_; }
   // Its top left corner. Returns its foot.
   int put(int x, int y) {
     const int foot = y + cap();
@@ -170,11 +172,23 @@ class Count {
 
  private:
   int gap() const { return std::max(ui::px(4), cap_ * 14 / 100); }
+  // This shape with its unit in the room there is, no higher than it is already. Returns how wide it came out.
+  int largest(const std::string &shape, const std::string &unit, int high) {
+    large_.cells(shape);
+    for (int i = 0;; ++i) {
+      large_.fit(shape, 10000, high, cap_);
+      cap_ = large_.cap();
+      tail_ = fitting(unit, std::min(ui::cap_height(Font::HEADLINE), cap_ * 36 / 100));
+      const int wide = large_.width() + (unit.empty() ? 0 : gap() + ui::text_width(unit, tail_));
+      if (wide <= room_ || i == 2) return wide;
+      cap_ = cap_ * (room_ - 1) / wide;
+    }
+  }
   BigWord large_;
   lv_obj_t *small_{};
-  tessera::Text number_, unit_, had_, drawn_;
+  tessera::Text number_, unit_, drawn_;
   Font tail_ = Font::BODY;
-  int cap_ = 0;
+  int cap_ = 0, room_ = 0;
   bool exact_ = false, whole_ = false;
 };
 

@@ -149,7 +149,7 @@ class RideCard : public tessera::Card {
     ui::show(caption_, roomy);
     if (roomy) y = ui::put(caption_, 0, y, w) + ui::mm(2);
     count_.show(true);
-    count_.fit(w, std::min(foot - y, height * (height < h_ ? 46 : 38) / 100));
+    count_.fit(w, std::min(foot - y, height * (height < h_ ? 46 : 38) / 100), false);
     count_.put(0, y);
   }
   // How many lines LVGL makes of it: a word goes to the next line when it does not fit.

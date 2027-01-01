@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 2.1.1 - 2027-01-01
+- De tekening verspringt niet meer terwijl de tijd aftelt. Elk cijfer is nu even breed, en het voertuig, de halte en de woorden naast de tijd blijven op hun plek van de eerste minuut tot de laatste seconde.
+- De straat en het spoor zijn donkerder, zodat de kaart onderaan een duidelijke rand houdt.
+
 ## 2.1.0 - 2027-01-01
 - **Je bus, tram, metro, trein of pont staat op de tegel.** Hij komt de laatste tien minuten van de rand aanrijden en staat bij de halte als hij vertrekt, dus je ziet in één blik hoe dichtbij hij is. Ze zijn getekend naar de echte, in de kleuren van het bedrijf dat je lijn rijdt: GVB, RET, HTM, EBS, Qbuzz, Connexxion, Arriva, Keolis en de Utrechtse trams.
 - Een bus en een tram stoppen bij het blauwe bord met de H, een metro bij de stationsklok, die de tijd aanwijst.
