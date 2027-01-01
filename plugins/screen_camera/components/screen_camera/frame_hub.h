@@ -48,6 +48,12 @@ class FrameHub : public esp_video_camera::RawVideoFrameConsumer {
   // How many frames a second a consumer needs now (frame_rate::NONE, SENSE or FULL), from the main loop: full at once,
   // slower once nobody has needed full speed for a while.
   void ask(Consumer *consumer, uint8_t fps);
+  // An update of the firmware begins: the camera stops, whoever has it on, and nobody gets a frame. Said here, where
+  // every frame passes, and not to each consumer: the update holds the main loop, so none of them could switch itself
+  // off, and the video went on sending 250 KB a second beside the new firmware (a Guition 4.3, 2027-01-01). Who is on
+  // stays on, so resume() goes on where it was. Both from the main loop.
+  void pause();
+  void resume();
   // Once a second from the main loop: the sensor's rate as the asks and Home Assistant's want it now, and ten seconds
   // after each change the frames a second that really came, in the log (what took, on whichever sensor).
   void tick(uint32_t now_ms);
@@ -78,6 +84,7 @@ class FrameHub : public esp_video_camera::RawVideoFrameConsumer {
 
   esp_video_camera::ESPVideoCamera *camera_{nullptr};
   Entry entries_[MAX_CONSUMERS];
+  bool paused_{false};  // main loop
   std::atomic<int> count_{0};  // entries added; the camera's task reads up to it
   bool registered_{false};
   int turn_{0};

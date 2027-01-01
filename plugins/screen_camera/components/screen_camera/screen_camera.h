@@ -46,6 +46,9 @@ class ScreenCamera : public Component,
   void loop() override;
   float get_setup_priority() const override { return setup_priority::LATE; }
   void on_interval(uint32_t now_ms) override;
+  // The camera and its video rest while new firmware comes in. An update holds the main loop until it restarts the
+  // screen, so the next on_interval says it failed, and there they go on.
+  void before_update() override { frames_.pause(); }
 
   void set_camera(esp_video_camera::ESPVideoCamera *c) {
     camera_ = c;

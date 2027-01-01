@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.9.2 - 2027-01-01
+- **De camera rust terwijl er nieuwe firmware binnenkomt.** Keek er iemand, dan ging de video over wifi door naast de
+  nieuwe firmware en duurde de update langer. Nu stopt hij zodra de update begint, en gaat hij vanzelf verder als de
+  update mislukt.
+
 ## 0.9.1 - 2026-12-31
 - **Het stipje gaat uit als er niemand meer kijkt.** Op een scherm met weinig geheugen over, zoals de reTerminal D1001
   met de spraakassistent naast de camera, kon de video voorgoed stoppen terwijl het geluid doorging. Home Assistant

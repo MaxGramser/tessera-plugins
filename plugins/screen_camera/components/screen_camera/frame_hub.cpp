@@ -50,14 +50,26 @@ bool FrameHub::set_on(Consumer *consumer, bool on) {
   if (on) {
     const bool running = any_on_();
     entry->on.store(true, std::memory_order_release);
-    // The camera runs already for another consumer: nothing to ask of it.
-    if (running || camera_->start_raw_frame_consumer(this)) return true;
+    // The camera runs already for another consumer, or rests until resume(): nothing to ask of it.
+    if (running || paused_ || camera_->start_raw_frame_consumer(this)) return true;
     entry->on.store(false, std::memory_order_release);
     return false;
   }
   entry->on.store(false, std::memory_order_release);
   if (!any_on_()) camera_->stop_raw_frame_consumer(this);
   return true;
+}
+
+void FrameHub::pause() {
+  if (camera_ == nullptr || paused_) return;
+  paused_ = true;
+  if (any_on_()) camera_->stop_raw_frame_consumer(this);
+}
+
+void FrameHub::resume() {
+  if (!paused_) return;
+  paused_ = false;
+  if (any_on_()) camera_->start_raw_frame_consumer(this);
 }
 
 void FrameHub::ask(Consumer *consumer, uint8_t fps) {

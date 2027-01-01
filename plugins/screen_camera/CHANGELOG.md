@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.2 - 2027-01-01
+- **The camera rests while new firmware comes in.** With someone watching, the video went on over Wi-Fi beside the new
+  firmware and made the update slower. Now it stops as the update starts, and goes on by itself should the update fail.
+
 ## 0.9.1 - 2026-12-31
 - **The dot goes out when nobody watches any more.** On a screen with little memory to spare, such as the reTerminal
   D1001 with the voice assistant beside the camera, the video could stop for good while its sound went on. Home

@@ -257,6 +257,7 @@ void ScreenCamera::publish_sensing_() {
 }
 
 void ScreenCamera::on_interval(uint32_t now_ms) {
+  frames_.resume();  // after an update that failed (before_update)
   // A tile of the camera came onto the glass or went: its frames at full speed while it shows, none after.
   const bool own = own_added_ && tessera::own_tile_wants();
   if (own != own_shown_) {
