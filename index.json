@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-31T14:42:55Z",
+ "generated": "2027-01-01T11:25:10Z",
  "plugin_api": "0.40",
  "blocked": [],
  "featured": [
@@ -9986,14 +9986,14 @@
    "label": "community",
    "status": "ok",
    "release": {
-    "version": "1.3.1",
-    "sha": "2ceb388d2d1431dbd0fbf67bb2e8a6a8c78d84ba",
-    "date": "2026-11-24",
-    "tag": "1.3.1"
+    "version": "1.4.0",
+    "sha": "64219583f8bcca39f8a836c0322bc35cacac4ebf",
+    "date": "2027-01-01",
+    "tag": "1.4.0"
    },
    "manifest": {
     "id": "countdown",
-    "version": "1.3.1",
+    "version": "1.4.0",
     "api": "0.27",
     "icon": "calendar",
     "maintainer": "hflocki",
@@ -10051,6 +10051,10 @@
          {
           "value": "new_years_eve",
           "label": "event_new_years_eve"
+         },
+         {
+          "value": "carnival",
+          "label": "event_carnival"
          },
          {
           "value": "easter",
@@ -10179,6 +10183,10 @@
           "label": "motif_new_year"
          },
          {
+          "value": "carnival",
+          "label": "motif_carnival"
+         },
+         {
           "value": "easter",
           "label": "motif_easter"
          },
@@ -10243,6 +10251,8 @@
       "christmas_today": "Frohe Weihnachten",
       "new_years_eve": "bis Silvester",
       "new_years_eve_today": "Guten Rutsch",
+      "carnival": "bis Rosenmontag",
+      "carnival_today": "Helau!",
       "easter": "bis Ostern",
       "easter_today": "Frohe Ostern",
       "advent": "bis zum 1. Advent",
@@ -10264,13 +10274,14 @@
      },
      "app": {
       "name": "Countdown",
-      "summary": "Tage bis Weihnachten, Silvester, Ostern oder zu deinem Termin, mit einem Bild der Jahreszeit.",
+      "summary": "Tage bis Weihnachten, Silvester, Rosenmontag, Ostern oder zu deinem Termin, mit einem Bild der Jahreszeit.",
       "tile_name": "Countdown",
       "tile_example": "36 Tage bis Weihnachten",
       "event": "Zählen bis (Automatik aus)",
       "event_hint": "Ein Feiertag, ein eigenes Datum oder ein Kalender bzw. eine Entität.",
       "event_christmas": "Heiligabend (24. Dezember)",
       "event_new_years_eve": "Silvester (31. Dezember)",
+      "event_carnival": "Rosenmontag (48 Tage vor Ostern)",
       "event_easter": "Ostersonntag",
       "event_advent": "Erster Advent",
       "event_halloween": "Halloween (31. Oktober)",
@@ -10289,6 +10300,7 @@
       "motif_christmas": "Weihnachtsbaum",
       "motif_advent": "Adventskranz",
       "motif_new_year": "Feuerwerk",
+      "motif_carnival": "Karneval (Maske, Konfetti)",
       "motif_easter": "Ostereier",
       "motif_spring": "Frühlingsblumen",
       "motif_summer": "Strand",
@@ -10304,7 +10316,7 @@
       "layout_side": "Zahl links, Bild rechts",
       "layout_banner": "Bild oben, Zahl darunter",
       "auto": "Automatik",
-      "auto_hint": "An: zählt bis zum nächsten von Weihnachten, Silvester und Ostern und springt danach selbst weiter. Aus: zählt bis zu dem, was du darunter wählst.",
+      "auto_hint": "An: zählt bis zum nächsten von Weihnachten, Silvester, Rosenmontag und Ostern und springt danach selbst weiter. Aus: zählt bis zu dem, was du darunter wählst.",
       "unit": "Zählen in",
       "unit_hint": "Arbeitstage sind Montag bis Freitag, Feiertage mitgezählt. Freitage: die zwischen heute und dem Tag.",
       "unit_days": "Tagen",
@@ -10330,6 +10342,8 @@
       "christmas_today": "Merry Christmas",
       "new_years_eve": "until New Year's Eve",
       "new_years_eve_today": "Happy New Year",
+      "carnival": "until Rose Monday",
+      "carnival_today": "Happy Carnival",
       "easter": "until Easter",
       "easter_today": "Happy Easter",
       "advent": "until the 1st of Advent",
@@ -10351,13 +10365,14 @@
      },
      "app": {
       "name": "Countdown",
-      "summary": "Days until Christmas, New Year's Eve, Easter or your own date, with a picture of the season.",
+      "summary": "Days until Christmas, New Year's Eve, Rose Monday, Easter or your own date, with a picture of the season.",
       "tile_name": "Countdown",
       "tile_example": "36 days until Christmas",
       "event": "Count down to (Automatic off)",
       "event_hint": "A holiday, a date of your own, or a calendar or entity.",
       "event_christmas": "Christmas Eve (24 December)",
       "event_new_years_eve": "New Year's Eve (31 December)",
+      "event_carnival": "Rose Monday (carnival, 48 days before Easter)",
       "event_easter": "Easter Sunday",
       "event_advent": "First Sunday of Advent",
       "event_halloween": "Halloween (31 October)",
@@ -10376,6 +10391,7 @@
       "motif_christmas": "Christmas tree",
       "motif_advent": "Advent wreath",
       "motif_new_year": "Fireworks",
+      "motif_carnival": "Carnival (mask, confetti)",
       "motif_easter": "Easter eggs",
       "motif_spring": "Spring flowers",
       "motif_summer": "Beach",
@@ -10391,7 +10407,7 @@
       "layout_side": "Number left, picture right",
       "layout_banner": "Picture on top, number below",
       "auto": "Automatic",
-      "auto_hint": "On: counts to the nearest of Christmas, New Year's Eve and Easter and moves on by itself. Off: counts to what you choose below.",
+      "auto_hint": "On: counts to the nearest of Christmas, New Year's Eve, Rose Monday and Easter and moves on by itself. Off: counts to what you choose below.",
       "unit": "Count in",
       "unit_hint": "Working days are Monday to Friday, public holidays included. Fridays: those between today and the day.",
       "unit_days": "Days",
@@ -10405,10 +10421,10 @@
     }
    },
    "readme": {
-    "en": "# Countdown\n\nHow many days until Christmas, New Year's Eve or Easter, with a picture of the season beside the number.\n\n**The tile** shows the number of days large and what they count to (\"36 days until Christmas\"), with the date under it\nwhere there is room, and a picture of the season to the tile's edges. Under **Arrangement** you choose how they share the\ntile: the picture as background with the number on a dark veil at the left, the number at the left and the picture to\nits right, or the picture as a band on top with the number under it. The pictures: a Christmas tree, an Advent wreath,\nfireworks, Easter eggs, spring flowers, a beach, autumn leaves, a pumpkin, a snowman, a birthday cake, a suitcase, a hammock or a\ncamper van.\nOn the day itself the tile wishes \"Merry Christmas\" instead of a number; a calendar's event shows its time.\n\n**Automatic**, on by default, counts to the nearest of Christmas Eve, New Year's Eve and Easter Sunday and moves on by\nitself: after Christmas to New Year's Eve, then to Easter, then to Christmas again, each with its own picture.\n\n## Set up\n\n1. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen; the screen builds once.\n2. In **Layout**, place the **Countdown** tile. 2 x 1 suits every layout; on a tile of one column the picture is\n   the background.\n3. In the tile's options, leave **Automatic** on for the holidays one after the other, or switch it off and choose\n   what it counts to under **Count down to (Automatic off)**:\n   - One holiday: Christmas Eve, New Year's Eve, Easter Sunday, the first Sunday of Advent,\n     Halloween or the start of summer.\n   - **A date of my own**, and fill in **Date**: `24.12.` or `12-24` for every year, `2027-05-01` or `1.5.2027` once.\n   - **A calendar or entity**, and choose it under **Calendar or entity**: a calendar counts to its next event (its\n     name under the number), an `input_datetime` or a timestamp sensor to its date.\n4. Optional: **Count in** weeks, working days (Monday to Friday, public holidays counted as workdays) or Fridays\n   instead of days, another **Arrangement**, a **Name** for the words after the number (\"days until Holidays\"), and another\n   **Picture**. Automatic\n   takes the holiday's picture, or the season of the date for a date of your own.\n\nOptions change without a build.\n\n## Until retirement\n\nSwitch **Automatic** off, choose **A date of my own** and fill in the day, such as `2045-03-01`; then **Name**\n`retirement`, **Count in** years and months, and the picture **Hammock**: \"18 years and 3 months until retirement\".\n\nFor holidays the same with their first day, the **Name** `holidays`, and the picture **Hammock** or **Camper van**.\n\n## Good to know\n\n- The tile counts on the screen's own clock and changes at midnight.\n- Boards without pictures (the CYD, the 3.5- and 4-inch Hosyond and Waveshare) show the number and the words alone.\n- The pictures are in `motifs/`, drawn by `motifs/draw.py`.\n\n## Tried on\n\n- A Guition JC8012P4A1 (10.1-inch, ESP32-P4) with Tessera 0.62: all three arrangements with their pictures. It is\n  the only board it ran on.\n- Other boards only on the bench (tools/preview.py): there the CYD shows the number and its words without the picture,\n  and the Guition 4-inch and the Waveshare 4.3-inch upright show it as on the 10.1-inch.\n\n## Privacy\n\nWith a picture shown, the Tessera app in Home Assistant fetches it from this repository's release on GitHub\n(`raw.githubusercontent.com`) and sends it to the screen; GitHub sees the address of your Home Assistant, as any visitor.\nNothing else leaves your home: the dates are counted on the screen, and a calendar or entity is read from Home Assistant.\n\n## A hobby project\n\nThis plugin is a private, non-commercial hobby project. I build and maintain it in my spare time and share it\nfree of charge as open source under the [MIT License](LICENSE). It is free and will stay free: there is no paid\nversion, no paid feature and no paid support.\n\nBug reports and ideas are welcome, but please keep in mind:\n\n- There is no support and no guaranteed response time. I answer when I find the time, which can take days or weeks.\n- Not every request gets built. I add what fits the plugin and what I can keep working over time.\n- Pull requests are welcome; for a larger change, open an issue first so we can agree on the way.\n\n### No warranty, no liability\n\nThe plugin is provided \"as is\", without any warranty and without guaranteed support, updates or fixes. You use it at\nyour own risk. To the extent permitted by law, I accept no liability for any damage or data loss resulting from its\nuse. The full terms are in the [MIT License](LICENSE).\n\n### Buy me a coffee\n\nIf the plugin is useful to you and you would like to say thanks, you are welcome to buy me a coffee. A donation is\nentirely voluntary: it is a thank-you, not a payment. It does not buy support, features, a response time or any other\nservice, and the plugin stays exactly the same for everyone, whether they donate or not.\n\n[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=hflocki&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/hflocki)\n\n☕ [buymeacoffee.com/hflocki](https://www.buymeacoffee.com/hflocki)\n"
+    "en": "# Countdown\n\nHow many days until Christmas, New Year's Eve, Rose Monday or Easter, with a picture of the season beside the number.\n\n**The tile** shows the number of days large and what they count to (\"36 days until Christmas\"), with the date under it\nwhere there is room, and a picture of the season to the tile's edges. Under **Arrangement** you choose how they share the\ntile: the picture as background with the number on a dark veil at the left, the number at the left and the picture to\nits right, or the picture as a band on top with the number under it. The pictures: a Christmas tree, an Advent wreath,\nfireworks, a carnival mask, Easter eggs, spring flowers, a beach, autumn leaves, a pumpkin, a snowman, a birthday cake, a suitcase, a hammock or a\ncamper van.\nOn the day itself the tile wishes \"Merry Christmas\" instead of a number; a calendar's event shows its time.\n\n**Automatic**, on by default, counts to the nearest of Christmas Eve, New Year's Eve, Rose Monday (carnival) and Easter\nSunday and moves on by itself: after Christmas to New Year's Eve, then to Rose Monday, to Easter and to Christmas again,\neach with its own picture.\n\n## Set up\n\n1. In Tessera, open **Plugins**, **Add with a link**, and paste the link of this repository. Add the plugin to a\n   screen; the screen builds once.\n2. In **Layout**, place the **Countdown** tile. 2 x 1 suits every layout; on a tile of one column the picture is\n   the background.\n3. In the tile's options, leave **Automatic** on for the holidays one after the other, or switch it off and choose\n   what it counts to under **Count down to (Automatic off)**:\n   - One holiday: Christmas Eve, New Year's Eve, Rose Monday, Easter Sunday, the first Sunday of Advent,\n     Halloween or the start of summer.\n   - **A date of my own**, and fill in **Date**: `24.12.` or `12-24` for every year, `2027-05-01` or `1.5.2027` once.\n   - **A calendar or entity**, and choose it under **Calendar or entity**: a calendar counts to its next event (its\n     name under the number), an `input_datetime` or a timestamp sensor to its date.\n4. Optional: **Count in** weeks, working days (Monday to Friday, public holidays counted as workdays) or Fridays\n   instead of days, another **Arrangement**, a **Name** for the words after the number (\"days until Holidays\"), and another\n   **Picture**. Automatic\n   takes the holiday's picture, or the season of the date for a date of your own.\n\nOptions change without a build.\n\n## Until retirement\n\nSwitch **Automatic** off, choose **A date of my own** and fill in the day, such as `2045-03-01`; then **Name**\n`retirement`, **Count in** years and months, and the picture **Hammock**: \"18 years and 3 months until retirement\".\n\nFor holidays the same with their first day, the **Name** `holidays`, and the picture **Hammock** or **Camper van**.\n\n## Good to know\n\n- The tile counts on the screen's own clock and changes at midnight.\n- Rose Monday has no fixed date: it is 48 days before Easter Sunday, and the screen works it out for every year.\n- Boards without pictures (the CYD, the 3.5- and 4-inch Hosyond and Waveshare) show the number and the words alone.\n- The pictures are in `motifs/`, drawn by `motifs/draw.py`.\n\n## Tried on\n\n- A Guition JC8012P4A1 (10.1-inch, ESP32-P4) with Tessera 0.62: all three arrangements with their pictures. It is\n  the only board it ran on.\n- Other boards only on the bench (tools/preview.py): there the CYD shows the number and its words without the picture,\n  and the Guition 4-inch and the Waveshare 4.3-inch upright show it as on the 10.1-inch.\n\n## Privacy\n\nWith a picture shown, the Tessera app in Home Assistant fetches it from this repository's release on GitHub\n(`raw.githubusercontent.com`) and sends it to the screen; GitHub sees the address of your Home Assistant, as any visitor.\nNothing else leaves your home: the dates are counted on the screen, and a calendar or entity is read from Home Assistant.\n\n## A hobby project\n\nThis plugin is a private, non-commercial hobby project. I build and maintain it in my spare time and share it\nfree of charge as open source under the [MIT License](LICENSE). It is free and will stay free: there is no paid\nversion, no paid feature and no paid support.\n\nBug reports and ideas are welcome, but please keep in mind:\n\n- There is no support and no guaranteed response time. I answer when I find the time, which can take days or weeks.\n- Not every request gets built. I add what fits the plugin and what I can keep working over time.\n- Pull requests are welcome; for a larger change, open an issue first so we can agree on the way.\n\n### No warranty, no liability\n\nThe plugin is provided \"as is\", without any warranty and without guaranteed support, updates or fixes. You use it at\nyour own risk. To the extent permitted by law, I accept no liability for any damage or data loss resulting from its\nuse. The full terms are in the [MIT License](LICENSE).\n\n### Buy me a coffee\n\nIf the plugin is useful to you and you would like to say thanks, you are welcome to buy me a coffee. A donation is\nentirely voluntary: it is a thank-you, not a payment. It does not buy support, features, a response time or any other\nservice, and the plugin stays exactly the same for everyone, whether they donate or not.\n\n[![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=hflocki&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/hflocki)\n\n☕ [buymeacoffee.com/hflocki](https://www.buymeacoffee.com/hflocki)\n"
    },
    "changelog": {
-    "en": "# Changelog\n\n## 1.3.1\n- The pictures come from this version's release instead of the main branch, so a screen shows the pictures of the\n  version it runs.\n- An input_datetime with a time of day shows that time on the day itself (\"Today 18:00\").\n- The date's hint says that a yearly 29 February falls on 1 March in other years.\n- README: the boards it was tried on.\n\n## 1.3.0\n- **Count in** years and months (\"18 years and 3 months\"), for a day far ahead such as retirement.\n- Two new pictures: a hammock between palms at sunset, for holidays or retirement, and a camper van on the road.\n\n## 1.2.1\n- Picture as background: the words stand on the dark veil itself, readable in the light look too, and the veil stays\n  dark further to the right.\n- On boards without pictures, an empty date line no longer reaches below the tile.\n\n## 1.2.0\n- New option **Count in**: days (as before), weeks and days (\"5 weeks and 1 day\"), working days (Monday to Friday) or\n  the Fridays until the day.\n\n## 1.1.0\n- New switch **Automatic** (on by default): it counts to the nearest of Christmas, New Year's Eve and Easter and moves\n  on by itself. Switched off, the tile counts to what **Count down to** names: one holiday, a date of your own, or a\n  calendar or entity. A tile of 1.0.0 that counts to one holiday, a date or a calendar: switch Automatic off.\n- New option **Arrangement**: the picture as the tile's background with the number on a dark veil at its left (the new\n  default), the number at the left and the picture to its right, or the picture as a band on top with the number\n  under it.\n- The picture now reaches the tile's edges, and the pictures are wider (600 x 400), their subject right of the middle.\n\n## 1.0.0\n- First version: the days until Christmas, New Year's Eve, Easter, the first Sunday of Advent, Halloween, the start of\n  summer, a date of your own, or the next event of a calendar or the date of an entity.\n- **Next holiday** (the default) counts to the nearest of Christmas, New Year's Eve and Easter and moves on by itself.\n- A picture of the holiday or the season beside the number, from 2 x 1 or 1 x 2 on; on the day, the holiday's wish.\n"
+    "en": "# Changelog\n\n## 1.4.0\n- New under **Count down to**: Rose Monday (Rosenmontag), the height of carnival. Its date moves with Easter, 48 days\n  before Easter Sunday, and the screen works it out for every year.\n- **Automatic** counts to Rose Monday too, between New Year's Eve and Easter. To go straight to Easter, switch\n  Automatic off and choose Easter Sunday.\n- New picture: a carnival mask with feathers, streamers and confetti.\n- On a tile of one column with the picture as background, the date is as bright as the words, readable on any picture.\n\n## 1.3.1\n- The pictures come from this version's release instead of the main branch, so a screen shows the pictures of the\n  version it runs.\n- An input_datetime with a time of day shows that time on the day itself (\"Today 18:00\").\n- The date's hint says that a yearly 29 February falls on 1 March in other years.\n- README: the boards it was tried on.\n\n## 1.3.0\n- **Count in** years and months (\"18 years and 3 months\"), for a day far ahead such as retirement.\n- Two new pictures: a hammock between palms at sunset, for holidays or retirement, and a camper van on the road.\n\n## 1.2.1\n- Picture as background: the words stand on the dark veil itself, readable in the light look too, and the veil stays\n  dark further to the right.\n- On boards without pictures, an empty date line no longer reaches below the tile.\n\n## 1.2.0\n- New option **Count in**: days (as before), weeks and days (\"5 weeks and 1 day\"), working days (Monday to Friday) or\n  the Fridays until the day.\n\n## 1.1.0\n- New switch **Automatic** (on by default): it counts to the nearest of Christmas, New Year's Eve and Easter and moves\n  on by itself. Switched off, the tile counts to what **Count down to** names: one holiday, a date of your own, or a\n  calendar or entity. A tile of 1.0.0 that counts to one holiday, a date or a calendar: switch Automatic off.\n- New option **Arrangement**: the picture as the tile's background with the number on a dark veil at its left (the new\n  default), the number at the left and the picture to its right, or the picture as a band on top with the number\n  under it.\n- The picture now reaches the tile's edges, and the pictures are wider (600 x 400), their subject right of the middle.\n\n## 1.0.0\n- First version: the days until Christmas, New Year's Eve, Easter, the first Sunday of Advent, Halloween, the start of\n  summer, a date of your own, or the next event of a calendar or the date of an entity.\n- **Next holiday** (the default) counts to the nearest of Christmas, New Year's Eve and Easter and moves on by itself.\n- A picture of the holiday or the season beside the number, from 2 x 1 or 1 x 2 on; on the day, the holiday's wish.\n"
    },
    "image": "store.png"
   },
