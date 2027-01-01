@@ -134,9 +134,11 @@ def main():
         # A repository of its own: whoever opens it, or their assistant, learns where the rules and the tools are.
         (target / 'AGENTS.md').write_text(OWN_REPOSITORY.format(id=plugin), encoding='utf-8')
         (target / 'CLAUDE.md').write_text('@AGENTS.md\n', encoding='utf-8')
-    print(f'{target}: made from {args.source or "the template"}. Next: edit tessera-plugin.yaml (your GitHub name as maintainer), '
-          f'translations/, components/{plugin}/, README.md (what your plugin does) and LICENSE (the year and your name; '
-          f'a plugin in plugins/ of this repository may delete it), then python3 tools/check.py {target}')
+    print(f'{target}: made from {args.source or "the template"}.\n'
+          f'See it first: python3 tools/preview.py {target} (python3 tools/preview.py --setup once before that)\n'
+          f'Make it yours: components/{plugin}/, translations/, preview.yaml, and look again after every change.\n'
+          f'Before you share it: tessera-plugin.yaml (your GitHub name as maintainer), README.md (what your plugin does) and LICENSE '
+          f'(the year and your name; a plugin in plugins/ of this repository may delete it), then python3 tools/check.py {target}')
 
 
 if __name__ == '__main__':

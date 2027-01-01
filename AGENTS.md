@@ -303,7 +303,7 @@ cannot build (audio, a camera, Bluetooth) gets its icon, large, which is right f
 plugin in a repository of its own publishes it with its next release.
 
 The check also fails while the folder still has the template's placeholders: `maintainer: your-github-name`, the
-LICENSE's `<year> <your name>`, and the README's line that it is the template.
+LICENSE's `<year> <your name>`, and the README's line that it is the template. The bench draws it all the same, so look first.
 
 Then build it on a real screen ([docs/TESTING.md](docs/TESTING.md)): push it to GitHub and add the repository's link
 in the app (without a release that is a test of the default branch, and a newer push shows as an update), or copy the

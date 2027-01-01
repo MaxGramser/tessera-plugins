@@ -302,6 +302,16 @@ def fail(folder, message):
     raise SystemExit(f'{folder}: {message}')
 
 
+DRAFT = '--draft' in sys.argv      # the bench's: a plugin just started may be looked at before its papers are filled in
+
+
+def unfinished(folder, message):
+    """What a new plugin still has from the template or its example: refused, and said by the bench."""
+    if not DRAFT:
+        fail(folder, message)
+    print(f'{folder}: before you share it: {message}')
+
+
 # ---- The README and the changelog: texts the app shows, per language ----
 
 # The app reads at most this much of each (screen_manager/app/plugins.py), so a longer one fails here instead.
@@ -683,7 +693,7 @@ def check_folder(folder):
         fail(name, f'tessera-plugin.yaml: {problem} (docs/FIRMWARE_API.md, "Versions")')
     template = folder.resolve() == (ROOT / 'template').resolve()
     if not template and manifest['maintainer'] == TEMPLATE_MAINTAINER:
-        fail(name, f'tessera-plugin.yaml: maintainer is still the template\'s {TEMPLATE_MAINTAINER}; write your GitHub name')
+        unfinished(name, f'tessera-plugin.yaml: maintainer is still the template\'s {TEMPLATE_MAINTAINER}; write your GitHub name')
     english = set(translations['en'].get('screen') or {})
     for lang, data in translations.items():
         extra = set(data.get('screen') or {}) - english
@@ -705,10 +715,10 @@ def check_folder(folder):
     if not re.search(r'(?m)^##\s+(Set ?up|Setup)\b', readme['en']):
         fail(name, 'README.md needs a "## Set up" section')
     if not template and TEMPLATE_README.search(readme['en']):
-        fail(name, 'README.md still says it is the template or a copy of an example; say what your plugin does')
+        unfinished(name, 'README.md still says it is the template or a copy of an example; say what your plugin does')
     if not template and (folder / 'LICENSE').is_file() \
             and TEMPLATE_LICENSE in (folder / 'LICENSE').read_text(encoding='utf-8', errors='replace'):
-        fail(name, f'LICENSE still has the template\'s "{TEMPLATE_LICENSE}": fill in the year and your name')
+        unfinished(name, f'LICENSE still has the template\'s "{TEMPLATE_LICENSE}": fill in the year and your name')
     changelog = texts(folder, name, 'CHANGELOG')
     check_changelog(name, manifest['version'], changelog)
     check_store_image(folder, name)
@@ -951,7 +961,8 @@ def first_line(folder, pattern):
 
 
 def main():
-    folders = [Path(arg) for arg in sys.argv[1:]] or [
+    given = [arg for arg in sys.argv[1:] if arg != '--draft']
+    folders = [Path(arg) for arg in given] or [
         *(f for f in sorted((ROOT / 'plugins').iterdir()) if (f / 'tessera-plugin.yaml').is_file()), ROOT / 'template',
         *(f.parent for f in sorted((ROOT / 'design').glob('**/tessera-plugin.yaml')))]
     checked = {}
@@ -981,9 +992,9 @@ def main():
     # What the plugins need, against the index as it would be: the community plugins of the committed index.json, this
     # repository's own plugins, and the folders checked (the template needs nothing and brings nothing).
     known = {**index_manifests(), **own_manifests()}
-    check_needs(checked if sys.argv[1:] else known, known)
+    check_needs(checked if given else known, known)
     print('needs: ok')
-    if not sys.argv[1:]:
+    if not given:
         for entry in sorted((ROOT / 'community').glob('*.yaml')):
             check_entry(entry)
             print(f'community/{entry.name}: ok')
