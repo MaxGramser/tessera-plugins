@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.0.0 - 2027-01-01
+- New design, and a new name: Timey. The tile counts down to when you have to leave home, large, with the delay, the walk and the next ride, on every size from one cell to the whole page.
+- The card turns orange when it is time to walk, and red when you have to run.
+- A cancelled ride is named, and the tile counts to the next one you can make. Rides you cannot board here are left out.
+- Seconds show in the last five minutes, and only for a ride with live times.
+- Tap the tile to see where your bus or tram is now: the stops before yours and the delay at each.
+- Choose per tile what it shows: when to leave, a large countdown clock, or more departures. And whether you want seconds.
+- The tile tells "nothing runs now", "this code is not right" and "the service does not answer" apart.
+- Find your stop code at timey.club/tessera. The code you already filled in keeps working.
+- The setting **Show delays** is gone: the delay is part of the design now.
+- Needs a Tessera with plugin API 0.39: update the app and the screen first.
+
 ## 1.2.4 - 2026-10-11
 - On a narrow tile (a fine grid) the line with the next times stays on the tile, cut with dots, instead of running under it.
 

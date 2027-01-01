@@ -1,5 +1,17 @@
 # Wijzigingen
 
+## 2.0.0 - 2027-01-01
+- Nieuw ontwerp, en een nieuwe naam: Timey. De tegel telt groot af tot je de deur uit moet, met de vertraging, het lopen en de volgende rit, op elk formaat van één cel tot de hele pagina.
+- De kaart wordt oranje als je moet gaan lopen, en rood als je moet rennen.
+- Een rit die vervalt wordt genoemd, en de tegel telt af naar de volgende die je haalt. Ritten waar je hier niet kunt instappen, staan er niet meer bij.
+- Seconden staan er in de laatste vijf minuten, en alleen bij een rit met live tijden.
+- Tik op de tegel om te zien waar je bus of tram nu is: de haltes voor de jouwe, met de vertraging bij elk.
+- Kies per tegel wat hij toont: wanneer je weg moet, een grote aftelklok, of meer vertrekken. En of je seconden wilt.
+- De tegel zegt het verschil tussen "er rijdt nu niets", "deze code klopt niet" en "de dienst antwoordt niet".
+- Zoek je haltecode op timey.club/tessera. De code die je al had ingevuld, blijft werken.
+- De instelling **Vertraging tonen** is weg: de vertraging hoort nu bij het ontwerp.
+- Vraagt een Tessera met plugin-API 0.39: werk eerst de app en het scherm bij.
+
 ## 1.2.4 - 2026-10-11
 - Op een smalle tegel (een fijn raster) blijft de regel met de volgende tijden op de tegel, afgekapt met puntjes, in plaats van eronder te lopen.
 

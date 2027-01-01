@@ -1,8 +1,8 @@
 # The plugin's manifest: who made it, what it may do, and what the app shows. No code and no words: every name, label
 # and hint is a key into translations/<language>.json, part "app". docs/MANIFEST.md has every field.
 id: ov_departures
-version: 1.2.4
-api: "0.7"
+version: 2.0.0
+api: "0.39"
 icon: bus
 maintainer: MaxGramser
 license: MIT
@@ -11,7 +11,7 @@ topics: [travel]
 requires:
   esphome: 2026.6.2
 boards: any
-flash_kb: 12
+flash_kb: 45
 
 permissions:
   network: [v0.ovapi.nl]
@@ -22,8 +22,8 @@ tiles:
   - id: next
     name: tile_name
     icon: bus
-    sizes: { min: 1x1, max: 3x2 }
-    memory: 1200
+    sizes: { min: 1x1, max: 3x2, full: true }
+    memory: 2600
     data: departures
     example: tile_example
     # How the editor draws the tile from its data (it cannot run the C++): the first departure's line in a badge,
@@ -33,12 +33,19 @@ tiles:
       - { id: stop, kind: text, label: stop, hint: stop_hint }
       - { id: line, kind: choice, options_from: lines, label: line, hint: line_hint }
       - { id: walk, kind: number, min: 0, max: 30, step: 1, unit: min, default: 0, label: walk, hint: walk_hint }
-      - { id: late, kind: toggle, default: true, label: late, hint: late_hint }
+      - { id: show, kind: choice, default: leave, label: show, hint: show_hint,
+          choices: [{ value: leave, label: show_leave }, { value: clock, label: show_clock }, { value: more, label: show_more }] }
+      - { id: seconds, kind: choice, default: near, label: seconds, hint: seconds_hint,
+          choices: [{ value: near, label: seconds_near }, { value: always, label: seconds_always }, { value: never, label: seconds_never }] }
+
+cards:
+  - { id: ride, name: ride_name }
 
 fetch:
   # The departures of one stop, every minute. OVapi answers with every vehicle that passes the stop in the next hour
-  # or so, keyed by journey; the add-on keeps the ones still to come, of the chosen line (all lines when none is
-  # chosen), soonest first, and sends six of them to the screen. The screen counts down on its own clock.
+  # or so, keyed by journey; the app keeps the ones still to come, of the chosen line (all lines when none is chosen),
+  # soonest first. A ride that was cancelled stays: that is news. A ride that ends here (LAST) takes nobody along.
+  # owner, day, route and trip together are the journey's key, which the card asks the stops with.
   - id: departures
     url: http://v0.ovapi.nl/tpc/{stop}
     every: 60s
@@ -50,10 +57,32 @@ fetch:
         at: { path: ExpectedDepartureTime, as: epoch, tz: Europe/Amsterdam }
         plan: { path: TargetDepartureTime, as: epoch, tz: Europe/Amsterdam }
         state: TripStopStatus
+        kind: TransportType
+        place: JourneyStopType
+        nth: { path: UserStopOrderNumber, as: number }
+        owner: DataOwnerCode
+        day: OperationDate
+        route: LinePlanningNumber
+        trip: JourneyNumber
       where: { line: "{line}" }
-      skip: { state: [PASSED, CANCEL] }
+      skip: { state: [PASSED], place: [LAST] }
       sort: at
-      limit: 6
+      limit: 9
+  # The stops of one ride, with the time at each: where it is now. The screen asks it while the card is open.
+  - id: stops
+    asked: [ride]
+    url: http://v0.ovapi.nl/journey/{ride}
+    every: 30s
+    map:
+      items: "$[*].Stops[*]"  # under the name of the ride
+      fields:
+        n: TimingPointName
+        o: { path: UserStopOrderNumber, as: number }
+        t: { path: ExpectedDepartureTime, as: epoch, tz: Europe/Amsterdam }
+        p: { path: TargetDepartureTime, as: epoch, tz: Europe/Amsterdam }
+        s: TripStopStatus
+      sort: o
+      limit: 48
   # The lines that stop there, for the choice in the editor's inspector.
   - id: lines
     url: http://v0.ovapi.nl/tpc/{stop}
