@@ -88,6 +88,7 @@ into what is behind them. Mend the design, never the check.
 | News of a site (RSS or Atom), and a whole article a page at a time | A `fetch` with `format: feed` (0.36) | docs/FETCH.md, "A news feed" |
 | Data Home Assistant already has (a sensor, a calendar, prices in attributes) | A tile of an entity: `domains`, `attributes`, `fields`, `has_attributes` | docs/MANIFEST.md, "Tiles" |
 | A drawing over the whole screen, behind the top bar and the page buttons (a radar, a sky, a photo) | `sizes: { full: true, takeover: true }` and `TileContext::backdrop` (0.38) | docs/FIRMWARE_API.md, "Taking the page over" |
+| Words or an icon on a colour, a gradient or a photo | A deep tint of that ground, measured behind the words; help only where it does not read | design/ground.md |
 | Pictures on a tile (posters, a photo, a logo) | `ui::picture` and `ui::set_picture` with the tile's `pictures` in the manifest; the app fetches them from a host of `permissions.network` or from Home Assistant | docs/FIRMWARE_API.md, "Pictures on a tile" |
 | Photos or files on the SD card in the screen | `tessera::sd` (0.33) with `requires.features: [sd_card]`, and `sd:/...` for `ui::set_picture` | docs/FIRMWARE_API.md, "The SD card" |
 | A key that changes a value of an entity and shows it at once (on and off, play, a setpoint, an option, a volume) | `tessera::wish` (0.31 on tiles, cards and popups), painted from `on_state` | docs/FIRMWARE_API.md, "Values a finger changes" |

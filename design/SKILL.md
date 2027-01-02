@@ -19,6 +19,7 @@ Read this file whole before you write C++. Then, when you get there:
 - [data.md](data.md): which drawing fits which data, and how to use it.
 - [icons.md](icons.md): shapes that mean something, when an icon helps and when it is noise, sizes and alignment, and
   hierarchy in one page. Every icon there is, with its code: [icon-set.md](icon-set.md).
+- [ground.md](ground.md): words and icons on a colour, a gradient or a photo: how the ground and what stands on it are made for each other.
 - [touch.md](touch.md): a tile somebody works: what is dragged, tapped or set, what it says meanwhile, a timer or an alarm of the plugin's own.
 - [windows.md](windows.md): the window a tap opens, a popup, a whole page, a screensaver.
 - [lvgl.md](lvgl.md): what makes LVGL look home-made and what to do instead, the margin, pixels, changing without a flicker.

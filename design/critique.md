@@ -57,6 +57,8 @@ anything drawn that is not so?
 8. Count the sizes of type (three) and the inks (two and a hue).
 9. Is anything cut with dots, with the longest real name? Shorten the words, take a smaller font, or give it a second line.
 10. Read it aloud. Would you say it so? "Next departure: 25 min" is "in 25 min".
+    And on a colour, a gradient or a photo: is the ink a tint of it, or hard black? Is there a patch or a shadow behind the words?
+    ([ground.md](ground.md))
 
 **The drawing**
 11. Is it a drawing of the data, or a decoration (a pattern, a flag, a shape in the corner)? Decoration goes, however pretty.
