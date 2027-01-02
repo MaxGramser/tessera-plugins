@@ -17,13 +17,13 @@
    "likes": 6,
    "rating": 4.8,
    "ratings": 12,
-   "homes": 30
+   "homes": 29
   },
   "bambu_lab": {
    "likes": 3,
    "rating": null,
    "ratings": 0,
-   "homes": 12
+   "homes": 13
   },
   "birthdays": {
    "likes": 3,
@@ -145,6 +145,12 @@
    "ratings": 5,
    "homes": 18
   },
+  "hang_tez": {
+   "likes": 1,
+   "rating": null,
+   "ratings": 1,
+   "homes": 1
+  },
   "jellyfin": {
    "likes": 0,
    "rating": 4,
@@ -161,7 +167,7 @@
    "likes": 5,
    "rating": null,
    "ratings": 2,
-   "homes": 19
+   "homes": 20
   },
   "new_music": {
    "likes": 9,
@@ -178,14 +184,14 @@
   "ora": {
    "likes": 29,
    "rating": 4.8,
-   "ratings": 110,
-   "homes": 117
+   "ratings": 111,
+   "homes": 116
   },
   "ov_departures": {
    "likes": 5,
    "rating": 4,
    "ratings": 6,
-   "homes": 5
+   "homes": 6
   },
   "pentair_pool": {
    "likes": 1,
@@ -209,12 +215,12 @@
    "likes": 7,
    "rating": 4.4,
    "ratings": 32,
-   "homes": 37
+   "homes": 38
   },
   "plane_radar": {
    "likes": 16,
    "rating": 4.3,
-   "ratings": 75,
+   "ratings": 76,
    "homes": 56
   },
   "pollen": {
@@ -230,27 +236,27 @@
    "homes": 2
   },
   "power_origin": {
-   "likes": 4,
+   "likes": 5,
    "rating": 4.4,
    "ratings": 14,
-   "homes": 19
+   "homes": 20
   },
   "printer_monitor": {
    "likes": 4,
    "rating": 4.8,
-   "ratings": 5,
+   "ratings": 6,
    "homes": 21
   },
   "pv_overview": {
    "likes": 9,
    "rating": 4.7,
-   "ratings": 17,
-   "homes": 35
+   "ratings": 19,
+   "homes": 36
   },
   "radio": {
    "likes": 10,
    "rating": 4.5,
-   "ratings": 21,
+   "ratings": 22,
    "homes": 34
   },
   "recover_screensaver": {
@@ -272,10 +278,10 @@
    "homes": 16
   },
   "screen_camera": {
-   "likes": 46,
+   "likes": 47,
    "rating": 4.7,
-   "ratings": 217,
-   "homes": 146
+   "ratings": 220,
+   "homes": 147
   },
   "sd_photos": {
    "likes": 4,
@@ -322,8 +328,8 @@
   "tap_sound": {
    "likes": 4,
    "rating": 4.3,
-   "ratings": 30,
-   "homes": 36
+   "ratings": 31,
+   "homes": 37
   },
   "textline": {
    "likes": 0,
@@ -349,6 +355,12 @@
    "ratings": 18,
    "homes": 11
   },
+  "transit_departures": {
+   "likes": 0,
+   "rating": null,
+   "ratings": 0,
+   "homes": 1
+  },
   "upcoming_events": {
    "likes": 0,
    "rating": null,
@@ -371,13 +383,13 @@
    "likes": 28,
    "rating": 4.5,
    "ratings": 94,
-   "homes": 87
+   "homes": 88
   },
   "wasmoment": {
    "likes": 0,
    "rating": null,
    "ratings": 0,
-   "homes": 1
+   "homes": 2
   },
   "waste_collection": {
    "likes": 31,
