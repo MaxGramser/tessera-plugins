@@ -38,7 +38,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 LOOK = 1               # raised by hand when the pictures should all be made again
 MOST = 6               # pages per plugin
 LARGE, SMALL, TINY = 'jc8012p4a1', 'guition', 'cyd'
-KINDS = ('tiles', 'page', 'card', 'saver', 'column', 'bar', 'settings')
+KINDS = ('tiles', 'page', 'column', 'saver', 'card', 'bar', 'settings')      # the most telling first
 BENCH_SECONDS = 40 * 60        # one plugin on its screens; the first one of a run builds the firmware itself
 PART_SECONDS = 4.5 * 3600      # no new plugin is started after this, the next run goes on
 AGAIN_DAYS = 14                # a plugin without pictures is tried again after so long
@@ -81,6 +81,14 @@ def missing(have, wanted):
 
 # ---- The pages of one plugin ----
 
+def empty(image):
+    """Whether there is next to nothing on a page: one shade over all of it but a few words, such as a photo clock that
+    has no photos here. Nobody learns anything from it in a store."""
+    small = image.convert('L').resize((160, 100))
+    counts = small.histogram()
+    return max(sum(counts[max(0, shade - 3):shade + 4]) for shade in range(256)) > 0.99 * small.width * small.height
+
+
 def screens_for(manifest, sizes):
     """The screens to show a plugin on: a large, a small and a tiny one, or the largest and smallest of its own boards."""
     boards = manifest.get('boards', 'any')
@@ -98,7 +106,7 @@ def pages(source, summary, keys):
     out = []
 
     def add(kind, theme, key, image):
-        if image is not None:
+        if image is not None and not empty(image):
             out.append((kind, theme, key, image.convert('RGB')))
 
     screens = [(key, si.screen_of(summary, key)) for key in keys]
@@ -196,7 +204,7 @@ def make(folder, out):
             shots = []
         if not shots:
             why = next((line for line in said if 'hardware of a screen' in line or 'FAILED' in line or 'no screen' in line),
-                       said[-1] if said else 'the bench said nothing')
+                       'its pages are empty here' if (source / 'summary.json').is_file() else said[-1] if said else 'the bench said nothing')
             say('\n'.join(said[-25:]))
             return {'look': LOOK, 'none': why[:300], 'tried': date.today().isoformat()}
         out.mkdir(parents=True, exist_ok=True)
