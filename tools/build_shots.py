@@ -170,14 +170,19 @@ def cover(shots):
 
 
 def write(image, path, quality=86):
-    """A WebP under FILE_MAX; a page keeps its own pixels, so the words on it stay sharp."""
+    """A WebP under FILE_MAX. A page keeps its own pixels, so the words on it stay sharp; only one that is too much even at
+    a low quality (a screensaver of grain and smoke) is made smaller."""
+    from PIL import Image
     while True:
         image.save(path, 'WEBP', quality=quality, method=6)
         body = path.read_bytes()
-        if len(body) <= FILE_MAX or quality <= 50:
+        if len(body) <= FILE_MAX:
             return {'file': path.name, 'width': image.width, 'height': image.height, 'bytes': len(body),
                     'sha256': hashlib.sha256(body).hexdigest()}
-        quality -= 12
+        if quality > 50:
+            quality -= 12
+        else:
+            image = image.resize((image.width * 4 // 5, image.height * 4 // 5), Image.LANCZOS)
 
 
 def make(folder, out):
