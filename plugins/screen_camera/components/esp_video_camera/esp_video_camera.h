@@ -43,6 +43,9 @@ struct RawVideoFrame {
   uint16_t stride_bytes{0};
   uint32_t timestamp_90khz{0};
   uint16_t rotation_degrees{0};
+  /// The sensor halved its columns and not its rows (camera_sensor.h, field_halves_columns): the picture is half as
+  /// tall as the frame.
+  bool rows_to_halve{false};
 };
 
 /// Optional hardware-media tap for the native camera pipeline.
@@ -161,6 +164,10 @@ class ESPVideoCamera : public camera::Camera {
     this->rt_hflip_.store(v ? 1 : 0);
     this->ctrls_dirty_.store(true);
   }
+  // The pictures of the JPEG device turned a quarter clockwise on top of `rotation`, for a sensor that sits a quarter
+  // turned against the glass: a sensor's flip and mirror make only half turns. Any thread; the capture task starts its
+  // pipeline afresh, since the pictures get another size. The raw frames stay as the sensor makes them.
+  void set_runtime_quarter(bool quarter) { this->quarter_wanted_.store(quarter, std::memory_order_release); }
   void set_runtime_jpeg_quality(int q) {
     this->rt_quality_.store(q);
     this->ctrls_dirty_.store(true);
@@ -272,6 +279,10 @@ class ESPVideoCamera : public camera::Camera {
   std::string resolution_{"auto"};
   int jpeg_quality_{80};
   uint16_t rotation_degrees_{0};
+  // The quarter turn (set_runtime_quarter): wanted, and on the capture task the one the pipeline was made with.
+  std::atomic<bool> quarter_wanted_{false};
+  bool quarter_active_{false};
+  uint16_t jpeg_rotation_() const { return (this->rotation_degrees_ + (this->quarter_active_ ? 90 : 0)) % 360; }
   std::atomic<float> max_framerate_{10.0f};
   std::atomic<uint32_t> min_interval_ms_{100};
   uint32_t native_capture_fps_{0};
@@ -434,6 +445,11 @@ class ESPVideoCamera : public camera::Camera {
   bool field_pending_() const {
     return this->is_raw_csi_ && this->field_wanted_.load(std::memory_order_acquire) != this->field_active_;
   }
+  bool quarter_pending_() const {
+    return this->is_hw_jpeg_ && this->quarter_wanted_.load(std::memory_order_acquire) != this->quarter_active_;
+  }
+  // Something the prepared capture was not made for: it starts afresh.
+  bool remake_pending_() const { return this->field_pending_() || this->quarter_pending_(); }
   void apply_field_();
   void field_failed_(const char *why);
 };

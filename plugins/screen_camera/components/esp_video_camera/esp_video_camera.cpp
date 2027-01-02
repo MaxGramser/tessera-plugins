@@ -54,8 +54,10 @@ static const char *const FIELD_NAMES[] = {"Sharp", "Full"};
 static const tessera_camera_sensor_t *field_sensor();
 // What that sensor says it does (the OV02C10: binning, window and output), into `report`; false when it says nothing.
 static bool field_report(char *report, size_t size);
+// Whether that sensor's mode halves its columns and not its rows.
+static bool field_halves_columns();
 // Tells every sensor that the camera has handed it its controls (camera_sensor.h, controls_set).
-static void sensors_controls_set();
+static void sensors_controls_set(bool upside_down, bool mirrored);
 
 #if CONFIG_IDF_TARGET_ESP32P4
 // What the P4's MIPI receiver, CSI bridge and ISP saw when a field of view stalls (from a Guition tester's test
@@ -652,7 +654,7 @@ void ESPVideoCamera::apply_runtime_ctrls_() {
     v = this->rt_hflip_.load();
     if (v >= 0)
       gate_set_ext_ctrl(this->capture_fd_, V4L2_CID_HFLIP, v, "hflip");
-    sensors_controls_set();
+    sensors_controls_set(this->rt_vflip_.load() > 0, this->rt_hflip_.load() > 0);
   }
   if (this->jpeg_fd_ >= 0) {
     v = this->rt_quality_.load();
@@ -706,7 +708,7 @@ void ESPVideoCamera::capture_task_run_() {
     }
     while (this->capture_task_running_.load(std::memory_order_acquire) &&
            this->capture_wanted_.load(std::memory_order_acquire) &&
-           !this->capture_faulted_.load(std::memory_order_acquire) && !this->field_pending_()) {
+           !this->capture_faulted_.load(std::memory_order_acquire) && !this->remake_pending_()) {
       // VIDIOC_DQBUF sleeps on esp_video's frame queue. Its driver timeout is
       // only a dead-sensor/teardown watchdog; a healthy source wakes this task
       // exactly when a frame becomes ready.
@@ -734,7 +736,7 @@ void ESPVideoCamera::capture_task_run_() {
       if (this->stop_capture_())
         this->capture_faulted_.store(false, std::memory_order_release);
       this->schedule_capture_retry_();
-    } else if (this->field_pending_() && this->capture_wanted_.load(std::memory_order_acquire)) {
+    } else if (this->remake_pending_() && this->capture_wanted_.load(std::memory_order_acquire)) {
       // A new field of view while streaming: a fresh start hands the sensor its format and sizes the capture anew.
       this->stop_capture_();
       xTaskNotifyGive(xTaskGetCurrentTaskHandle());
@@ -960,7 +962,7 @@ void ESPVideoCamera::loop_jpeg_pipeline_() {
     operation.out.pic_h = this->jpeg_height_;
     operation.out.srm_cm = PPA_SRM_COLOR_MODE_RGB565;
     operation.rotation_angle =
-        ppa_rotation_for_clockwise(this->rotation_degrees_);
+        ppa_rotation_for_clockwise(this->jpeg_rotation_());
     operation.scale_x = this->ppa_scale_x_;
     operation.scale_y = this->ppa_scale_y_;
     operation.rgb_swap = false;
@@ -1103,7 +1105,8 @@ void ESPVideoCamera::deliver_raw_frame_(
   }
   consumer->consume_raw_video_frame(
       RawVideoFrame{data, size, pixel_format, width, height, stride_bytes,
-                    timestamp_90khz, rotation_degrees});
+                    timestamp_90khz, rotation_degrees,
+                    this->field_active_ != 0 && field_halves_columns()});
 }
 
 void ESPVideoCamera::deliver_jpeg_frame_(const uint8_t *data, size_t size,
@@ -1231,10 +1234,15 @@ static const tessera_camera_sensor_t *field_sensor() {
   return nullptr;
 }
 
-static void sensors_controls_set() {
+static void sensors_controls_set(bool upside_down, bool mirrored) {
   const int n = s_sensor_count.load(std::memory_order_acquire);
   for (int i = 0; i < n; ++i)
-    if (s_sensors[i]->controls_set != nullptr) s_sensors[i]->controls_set();
+    if (s_sensors[i]->controls_set != nullptr) s_sensors[i]->controls_set(upside_down, mirrored);
+}
+
+static bool field_halves_columns() {
+  const tessera_camera_sensor_t *sensor = field_sensor();
+  return sensor != nullptr && sensor->field_halves_columns;
 }
 
 static bool field_report(char *report, size_t size) {
@@ -1287,6 +1295,17 @@ void ESPVideoCamera::apply_frame_rate_() {
 bool ESPVideoCamera::read_sensor_exposure(float *exposure_us, float *gain) {
   if (this->capture_fd_ < 0)
     return false;
+  esp_cam_sensor_format_t format {};
+  if (ioctl(this->capture_fd_, VIDIOC_G_SENSOR_FMT, &format) != 0 || format.isp_info == nullptr)
+    return false;
+  // A sensor that sets its exposure by itself says it here (camera_sensor.h).
+  const int n = s_sensor_count.load(std::memory_order_acquire);
+  for (int i = 0; i < n; ++i)
+    if (s_sensors[i]->exposure != nullptr)
+      return s_sensors[i]->exposure(&format, exposure_us, gain);
+  if (format.isp_info->isp_v1_info.tline_ns == 0)
+    return false;
+
   struct v4l2_ext_control control {};
   struct v4l2_ext_controls controls {};
   controls.count = 1;
@@ -1297,10 +1316,6 @@ bool ESPVideoCamera::read_sensor_exposure(float *exposure_us, float *gain) {
   if (ioctl(this->capture_fd_, VIDIOC_G_EXT_CTRLS, &controls) != 0)
     return false;
   const int32_t lines = control.value;
-  esp_cam_sensor_format_t format {};
-  if (ioctl(this->capture_fd_, VIDIOC_G_SENSOR_FMT, &format) != 0 || format.isp_info == nullptr ||
-      format.isp_info->isp_v1_info.tline_ns == 0)
-    return false;
   *exposure_us = lines * (format.isp_info->isp_v1_info.tline_ns / 1000.0f);
 
   struct v4l2_query_ext_ctrl query {};
@@ -1545,6 +1560,8 @@ bool ESPVideoCamera::configure_capture_framerate_() {
 }
 
 bool ESPVideoCamera::setup_rotation_() {
+  this->quarter_active_ = this->quarter_wanted_.load(std::memory_order_acquire);
+  const uint16_t rotation = this->jpeg_rotation_();
   this->ppa_transform_required_ = false;
   this->ppa_scale_x_ = 1.0f;
   this->ppa_scale_y_ = 1.0f;
@@ -1595,12 +1612,12 @@ bool ESPVideoCamera::setup_rotation_() {
 
   this->jpeg_width_ = transform_width;
   this->jpeg_height_ = transform_height;
-  if (this->rotation_degrees_ == 90 || this->rotation_degrees_ == 270) {
+  if (rotation == 90 || rotation == 270) {
     this->jpeg_width_ = transform_height;
     this->jpeg_height_ = transform_width;
   }
   this->ppa_transform_required_ =
-      this->rotation_degrees_ != 0 ||
+      rotation != 0 ||
       transform_width != this->capture_width_ ||
       transform_height != this->capture_height_;
   if (!this->ppa_transform_required_)
@@ -1666,6 +1683,8 @@ bool ESPVideoCamera::setup_rotation_() {
   ppa_client_config_t client {};
   client.oper_type = PPA_OPERATION_SRM;
   client.max_pending_trans_num = 1;
+  // As every PPA client on a screen: the panel keeps its share of the memory bus.
+  client.data_burst_length = PPA_DATA_BURST_LENGTH_64;
   const esp_err_t error = ppa_register_client(&client, &this->ppa_srm_);
   if (error != ESP_OK || this->ppa_srm_ == nullptr) {
     ESP_LOGE(TAG, "PPA SRM client registration failed: %s",
@@ -1677,7 +1696,7 @@ bool ESPVideoCamera::setup_rotation_() {
 
   ESP_LOGI(TAG,
            "PPA camera transform: rotation=%u, scale=%.3fx%.3f, JPEG=%ux%u",
-           (unsigned) this->rotation_degrees_, this->ppa_scale_x_,
+           (unsigned) rotation, this->ppa_scale_x_,
            this->ppa_scale_y_, (unsigned) this->jpeg_width_,
            (unsigned) this->jpeg_height_);
   return true;
@@ -1763,7 +1782,7 @@ bool ESPVideoCamera::start_capture_() {
   if (this->is_failed())
     return false;
   // A new field of view: the buffers are another size, so the capture starts afresh (start_jpeg_pipeline_).
-  if (this->capture_prepared_ && this->field_pending_() && !this->stop_capture_())
+  if (this->capture_prepared_ && this->remake_pending_() && !this->stop_capture_())
     return false;
   if (this->capture_prepared_) {
     if (!this->resume_capture_())

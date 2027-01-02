@@ -10,8 +10,9 @@ Tessera shows a dot in the top right corner of the screen, so whoever stands in 
 ## What you need
 
 - A screen whose board has a camera that Tessera knows how to power and reach: the reTerminal D1001, the M5Stack Tab5,
-  or a Guition ESP32-P4 screen in its camera version ("C" in the model name): the JC8012P4A1 (also its V2 and V3),
-  the JC1060P470 V2 and the JC4880P443. The Guition ones are new and tried on the JC8012P4A1 V3 only.
+  the Waveshare 10.1 (ESP32-P4-WIFI6-Touch-LCD-10.1), or a Guition ESP32-P4 screen in its camera version ("C" in the
+  model name): the JC8012P4A1 (also its V2 and V3), the JC1060P470 V2 and the JC4880P443. The Guition ones are new and
+  tried on the JC8012P4A1 V3 only.
 - Nothing else in Home Assistant: the camera comes with the screen's device in the ESPHome integration.
 
 ## Set up
@@ -19,8 +20,9 @@ Tessera shows a dot in the top right corner of the screen, so whoever stands in 
 1. In Tessera, open **Plugins**, choose **Screen camera** and tick your screens. Each screen builds once with it.
 2. In Home Assistant, open the screen's device (Settings, Devices): its camera is there as **Camera**. Put it on a
    dashboard with a Picture entity or a Picture glance card.
-3. The camera stands upright by itself, also on a screen turned half way round. On a screen mounted the other way
-   round, switch on **Camera upside down** in the plugin's settings.
+3. The camera stands upright by itself, whichever way the screen is turned. Its picture can be taller than wide: on a
+   screen that hangs upright, and on the Waveshare 10.1 lying down. On a screen mounted the other way round, switch on
+   **Camera upside down** in the plugin's settings.
 4. Optional: switch on **Light level and motion** in the plugin's settings (the screen's Plugins tab in Tessera, or
    **Camera light level and motion** on the device in Home Assistant). Then **Light level** and **Motion** follow the
    room.
@@ -92,24 +94,31 @@ camera driver is `esp_video_camera` (github.com/n-IA-hane/esphome-esp-video-came
 esphome/esphome#16944), copied into `components/esp_video_camera` under the ESPHome License, with its NOTICE; Tessera's few changes are marked
 "Tessera" in it. Its empty esp_h264 for a JPEG-only build is a component of its own, `components/esp_h264_placeholder`,
 which the part Video removes, so that the app starts the video's build from an empty build folder (here, and on a build server) and it finds the real encoder.
-The camera's raw frames go to one consumer of the camera, Screen camera's frame hub (`components/screen_camera/frame_hub.h`),
-which hands each to the light level and motion and to the video while they are on; a consumer reads a frame through
-`frame_reader.h` (`tests/test_frame_reader.cpp` checks it on a PC). The sensors the camera finds by itself, and the
-SC202CS's colour tuning, are the table in `components/screen_camera/sensors.py`: a sensor Espressif's camera library
-drives is a row there. What a sensor's driver can do beyond its format, a slower frame rate while the camera only senses
-and a mode over its whole field of view, it tells the camera through `components/esp_video_camera/camera_sensor.h`,
-whichever board it is on. The video is `components/screen_video`: the frame path and Espressif's esp_h264 in
-`video_encoder.cpp`, the RTSP server in `rtsp_server.cpp`, the microphone as Opus in `opus_sound.cpp`. The server has
-three places; who takes one and when one comes free (a viewer not heard from for the session's time-out, or one that
-stopped reading) is `viewer_room.h`, which `tests/test_viewer_room.cpp` checks on a PC. When the video skips pictures
-because internal RAM runs low, and lets its viewers go if that lasts, is `memory_room.h` (`tests/test_memory_room.cpp`).
+The camera's raw frames go to one consumer of the camera, Screen camera's frame hub
+(`components/screen_camera/frame_hub.h`), which hands each to the light level and motion and to the video while they
+are on; a consumer reads a frame through `frame_reader.h` (`tests/test_frame_reader.cpp` checks it on a PC). The
+sensors the camera finds by itself, and the SC202CS's colour tuning, are the table in
+`components/screen_camera/sensors.py`: a sensor Espressif's camera library drives is a row there, with the mode it
+starts in where Espressif's default shows only a part of what it sees (the OV5647: 1280 x 960 of its whole field
+instead of the 800 x 800 along one edge). How a frame becomes a picture, turned a quarter, its lines halved or made
+smaller in one pass of the P4's pixel engine, is `components/screen_camera/picture_shape.h`
+(`tests/test_picture_shape.cpp`). What a sensor's driver can do beyond its format, a slower frame rate while the
+camera only senses and a mode over its whole field of view, it tells the camera through
+`components/esp_video_camera/camera_sensor.h`, whichever board it is on. The video is `components/screen_video`: the
+frame path and Espressif's esp_h264 in `video_encoder.cpp`, the RTSP server in `rtsp_server.cpp`, the microphone as
+Opus in `opus_sound.cpp`. The server has three places; who takes one and when one comes free (a viewer not heard from
+for the session's time-out, or one that stopped reading) is `viewer_room.h`, which `tests/test_viewer_room.cpp` checks
+on a PC. When the video skips pictures because internal RAM runs low, and lets its viewers go if that lasts, is
+`memory_room.h` (`tests/test_memory_room.cpp`).
 The OmniVision OV02C10 of the Guition screens, which Espressif's camera library has no driver for, is a component of its
 own beside it, `components/ov02c10`: the sensor driver and its image tuning (one for rev3 chips, one for older ones),
 with a NOTICE that says where they come from. The SmartSens SC202CS (SC2356) of the Tab5 and the reTerminal has a small
 component of its own too, `components/sc202cs`: Espressif's driver starts it with a black level of 16 of 255 for the ISP
 to take off, which an ESP32-P4 before rev3 cannot, so the component lowers the sensor's own black level target after the
-camera has started it. The OmniVision OV5647 (the Waveshare ESP32-P4 7B's camera kit, the Raspberry Pi cameras of that
-sensor) has one as well, `components/ov5647`: Espressif's formats set one of its two mirror bits and its flips move its
-colours, so the component sets the other bit and moves the sensor's window by a pixel for each flip, every time the
-camera has handed the sensor its controls; without it the picture was purple, with orange as green, and turned half way
-round red and blue swapped.
+camera has started it. The OmniVision OV5647 (the Waveshare ESP32-P4 10.1, the Waveshare ESP32-P4 7B's camera kit, the
+Raspberry Pi cameras of that sensor) has one as well, `components/ov5647`: Espressif's formats set one of its two
+mirror bits, its driver takes the other way round what that bit does, and its flips move its colours, so the component
+sets both bits as the picture has to come out and moves the sensor's window to keep the colours, every time the camera
+has handed the sensor its controls; without it the picture was purple, with orange as green, and turned half way round
+red and blue swapped. It also reads how long the sensor exposes, which that driver does not say and the light level
+needs.

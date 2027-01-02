@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0 - 2027-01-02
+- **The picture stands upright on a screen that hangs upright too.** It lay on its side there. It is now taller than
+  wide, in the stills and in the video. It needs Tessera's next update on the screen; until then it stays as it was.
+- **The Waveshare 10.1's camera.** It works with Tessera's next update, upright and with all it sees.
+- **An OV5647 shows its whole picture.** On a Waveshare 7B with this camera you saw about half of it, from one side, and
+  the video squeezed it. Now you see everything the camera sees, sharper as well.
+- **An OV5647's picture is no longer mirrored.** Left and right were swapped.
+- **Light level with an OV5647.** It stayed unknown with this camera, and so Auto brightness did nothing. Now it measures.
+
 ## 0.9.2 - 2027-01-01
 - **The camera rests while new firmware comes in.** With someone watching, the video went on over Wi-Fi beside the new
   firmware and made the update slower. Now it stops as the update starts, and goes on by itself should the update fail.

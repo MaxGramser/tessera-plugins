@@ -173,7 +173,7 @@ void ScreenVideo::consume_raw_video_frame(const esp_video_camera::RawVideoFrame 
     cut.out.srm_cm = PPA_SRM_COLOR_MODE_YUV420;
     cut.out.yuv_range = PPA_COLOR_RANGE_LIMIT;
     cut.out.yuv_std = PPA_COLOR_CONV_STD_RGB_YUV_BT601;
-    // No turn here: the sensor turns the picture (FrameHub::turn), for every consumer at once and at no cost.
+    // No turn here: the picture comes upright from the frame hub (FrameHub::turn), for every consumer at once.
     cut.rotation_angle = PPA_SRM_ROTATION_ANGLE_0;
     cut.scale_x = cut.scale_y = 1.0f;
     cut.mode = PPA_TRANS_MODE_BLOCKING;

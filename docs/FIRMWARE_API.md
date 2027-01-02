@@ -1094,7 +1094,7 @@ The screen's look is the same on every tile, so a plugin draws with the core's s
 | `tessera::backlight(plugin, awake, standby)` (0.37) | How much of the brightness the person set the glass gives, in percent, for a lit screen and for standby: for a plugin that measures the light in the room. The settings stay the most and are never written, the glass never goes under 5 %, a standby at 0 stays dark, the night brightness stays as set, and standby is never brighter than the lit screen. Call it from the plugin's own calls when the light really changed, and with `(100, 100)` once you stop measuring; one plugin does this on a screen, the last word counts. Give it a setting, off by default. |
 | `tessera::squeeze(Work)` (0.21) | How much of its work a busy screen asks the plugin to give up now: 0 none, 1 half, 2 three quarters, for `Work::OWN_CAMERA` (the screen's own camera's video), `Work::SENSING` (a light level, motion) and `Work::BACKGROUND` (work done ahead). Any task may ask; the screen sets it while a finger is on the glass and from what it measures, and it goes back by itself. |
 | `tessera::offer_own_frames()`, `own_tile_wants()`, `own_frame(OwnFrame)` (0.22) | The screen's own camera on a live tile of its own: a plugin with the camera offers its frames once in its setup (the hello then says `own_camera`, and the app answers such a tile `own:` instead of a link); while a tile of it is on the glass, `own_tile_wants()` is true and the plugin hands each frame, RGB565 or the P4's YUV420 as the camera gave it, to `own_frame()` on its camera's task. The core copies what it shows into the tile's card at its pace and returns at once; a frame it cannot take goes by. |
-| `tessera::camera_turn()` (0.19) | How far the screen's own camera turns its picture to stand upright, 0 or 180 ("The screen's own camera", below). |
+| `tessera::camera_turn()` (0.19) | How far the screen's own camera turns its picture to stand upright, clockwise: 0 or 180, and since 0.41 also 90 or 270 ("The screen's own camera", below). |
 | `ui::takes_taps(part)` (0.14) | On a tile, a card and a popup (0.31) a key: pressed, the key lights and the tile around it does not ("Keys on a tile", above). On a screensaver a part a finger may tap without waking the screen ("A screensaver", above). |
 | `ui::rotate(part, degrees)` (0.27) | A part turned clockwise around its middle: an icon along a course, a needle, a wind arrow ("A part turned along a course", below). |
 | `ui::animate(part, Motion, period_ms, delay_ms)`, `ui::still(part)` (0.18) | A part of a popup that pulses, spins or ripples while something goes on, and stops ("A popup", above). Only in a popup. |
@@ -1386,12 +1386,12 @@ tessera::capturing(this, tessera::Capture::SENSING, true);   // light level and 
 tessera::capturing(this, tessera::Capture::CAMERA, watched); // and whether someone watches as well
 ```
 
-A plugin that drives the camera turns its picture upright (0.19): `tessera::camera_turn()` says how far, 0 or 180,
-from how the board mounts its sensor against the glass (the board file's `CAMERA_ORIENTATION`) and the screen turned
-half way round from lying down; a quarter turn (a screen stood up) changes nothing, and the picture stays lying down.
-Read it now and then from the plugin's own calls, since the app turns a screen without a build, and turn the sensor's
-readout by it, so the pictures, a video and whatever reads the frames all stand the same way (Screen camera's
-`FrameHub::turn`).
+A plugin that drives the camera turns its picture upright (0.19): `tessera::camera_turn()` says how far, clockwise,
+from how the board mounts its sensor against the glass (the board file's `CAMERA_ORIENTATION`) and how far the screen is
+turned from lying down. A core before 0.41 answers 0 or 180 alone, and keeps the picture lying down on a screen stood up.
+Read it now and then from the plugin's own calls, since the app turns a screen without a build. Half a turn is the
+sensor's readout, at no cost; a quarter takes a pass of the P4's pixel engine and makes the picture taller than wide. Do
+it in one place, so the pictures and a video stand the same way (Screen camera's `FrameHub::turn`).
 
 ## Versions
 
@@ -1469,7 +1469,7 @@ brought:
 | 0.38 | A tile over the whole page that takes the page over: `TileContext::backdrop`, the scenery behind the bars ("Taking the page over"). |
 | 0.39 | The parts that draw data: `ui::graph`, `ui::bars`, `ui::ring`, `ui::level`, `ui::tape`, `ui::badge`, `ui::value`, colours by `Hue`, and `ui::put`, `ui::show`, `ui::fit` to lay them out ("Drawing data"). A part a finger drags: `ui::takes_drag`, `on_drag`, `ui::detent`. The room of a tile has the same margin on all four sides, also on the compact look. |
 | 0.40 | A 3D print as it is being built: the address `model:<image entity>` of a picture place, drawn by the app from the slicer's picture ("Pictures on a tile"). Keys in a card's top bar: `tessera::set_bar_key`, `Card::on_bar_key`. `tessera::open_camera`, Tessera's own full view of a camera. In the manifest `texts` of an entity option, attributes that are sentences. In the editor a device picked with **Fill from a device** brings the devices that hang under it. |
-| 0.41 | Nothing in the C++. In the manifest up to 32 options for a tile, together 1600 bytes ([MANIFEST.md](MANIFEST.md)). |
+| 0.41 | `tessera::camera_turn()` answers a quarter turn as well, 90 or 270. In the manifest up to 32 options for a tile, together 1600 bytes ([MANIFEST.md](MANIFEST.md)). |
 
 A minor of the app's or the manifest's side only still counts: a plugin that uses what it brought needs an app that
 knows it ([MANIFEST.md](MANIFEST.md), "Which minor brought a field").

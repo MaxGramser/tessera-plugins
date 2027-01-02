@@ -50,9 +50,9 @@ class ScreenVideo : public Component, public esp_video_camera::RawVideoFrameCons
   // frame, and keeps it (a viewer never chooses another). Its reference frame lives in internal RAM and grows with the
   // size, three rows of macroblocks across (92 KB at 1280 wide). It stays there: in PSRAM its traffic shares the memory
   // bus with the panel's frame buffer, and the panel ran dry dozens of times a minute (blue frames over the live tiles
-  // of a reTerminal D1001, 2026-10-25). The video takes no camera above MAX_PIXELS: that sensor's smaller mode goes in
-  // the part's YAML (esp_video_camera `resolution`), never in a board file.
-  static constexpr uint32_t MAX_PIXELS = 1280UL * 800UL;
+  // of a reTerminal D1001, 2026-10-25). The video takes no picture above MAX_PIXELS: the frame hub makes a
+  // larger mode smaller (picture_shape.h).
+  static constexpr uint32_t MAX_PIXELS = screen_camera::PICTURE_PIXELS;
   static constexpr uint8_t FRAMERATE = 15, GOP = 15;
   static constexpr uint32_t BITRATE = 1000000;
   // One access unit at most. A key frame of a dark, noisy room is over 200 KB, and an encoder whose output did not fit

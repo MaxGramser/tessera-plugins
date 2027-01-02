@@ -14,16 +14,19 @@
 // the sensor runs as fast as the most any asks, slow while none needs more than sensing. Which sensors can change their
 // rate is the camera's business (esp_video_camera's camera_sensor.h), never a board's.
 //
-// A Full field of view on a sensor that halves only its columns (the OV02C10, Tessera's docs/CAMERA.md "The whole
-// field of view") comes as a frame as tall as it is wide or taller: the hub halves its rows once, on the PPA, for every
-// consumer, so each gets the whole field at its true shape; but only while a consumer takes the picture itself (the
-// video while someone watches). Light level and motion take any frame, halved or not, so while only they read, the
-// frame goes to them as the sensor made it and the PPA does nothing: the video is on from boot, and halving each frame
-// for an encoder that throws it away cost the PPA and PSRAM about 11 MB a second on the Guition (2026-10-28).
+// A consumer of the picture itself (the video while someone watches, the screen's own tile) gets it upright, at its true
+// shape and no larger than the video takes. What a sensor cannot do for that, the hub does once for all of them, in one
+// pass on the PPA (picture_shape.h says what): a quarter turn, for a sensor that sits a quarter turned against the
+// glass or a screen stood up; the rows halved of a Full field of view whose sensor halves only its columns (the
+// OV02C10, Tessera's docs/CAMERA.md "The whole field of view"); a larger mode made smaller. Light level and motion take
+// any frame, so while only they read, the frame goes to them as the sensor made it and the PPA does nothing: the video
+// is on from boot, and halving each frame for an encoder that throws it away cost the PPA and PSRAM about 11 MB a
+// second on the Guition (2026-10-28).
 #include <atomic>
 
 #include "esphome/components/esp_video_camera/esp_video_camera.h"
 #include "frame_rate.h"
+#include "picture_shape.h"
 
 namespace esphome::screen_camera {
 
@@ -35,8 +38,8 @@ class FrameHub : public esp_video_camera::RawVideoFrameConsumer {
 
   void set_camera(esp_video_camera::ESPVideoCamera *camera) { camera_ = camera; }
   // From a consumer's setup(), on the main loop. `either`: the consumer reads RGB565 and the video's YUV420 alike.
-  // `any_size`: it reads any frame, a Full field of view halved or not (light level and motion); else it takes the
-  // picture at its true shape, and gets frames only while it wants them (wants). False when the camera hands its frames
+  // `any_size`: it reads any frame, upright and at its true shape or not (light level and motion); else it takes the
+  // picture itself, and gets frames only while it wants them (wants). False when the camera hands its frames
   // to another consumer already, or in a layout this one does not read.
   bool add(Consumer *consumer, Format format, bool either = false, bool any_size = false);
   // Whether a consumer of the picture takes frames now (from the main loop; true until it says otherwise): the video
@@ -60,9 +63,10 @@ class FrameHub : public esp_video_camera::RawVideoFrameConsumer {
 
   // On the camera's task.
   void consume_raw_video_frame(const esp_video_camera::RawVideoFrame &frame) override;
-  // The picture turned 0 or 180 degrees (picture_turn.h), from the main loop: the sensor flips and mirrors its readout,
-  // which the camera applies between frames on its task and again whenever it starts. The rotation lives in the sensor
-  // on purpose: it costs nothing, and every consumer gets it, the stills too, without a turn in each one's PPA step.
+  // The picture turned 0, 90, 180 or 270 degrees clockwise (picture_turn.h), from the main loop. The half turn lives in
+  // the sensor on purpose, which flips and mirrors its readout (the camera applies it between frames on its task and
+  // again whenever it starts): it costs nothing, and every consumer gets it, the stills too. The quarter is the PPA's:
+  // here for the consumers of the picture, in the camera's own pass for the stills.
   void turn(int degrees);
   // How often the picture turned since boot, for a consumer on the camera's task: the video asks for a key frame, sensing
   // starts its motion grid again.
@@ -79,8 +83,9 @@ class FrameHub : public esp_video_camera::RawVideoFrameConsumer {
   Entry *find_(Consumer *consumer);
   bool any_on_() const;
   void pick_rate_(uint32_t now_ms);
-  // A Full field of view's frame, its rows halved into half_ (camera's task); false when there is no room or no PPA.
-  bool halve_(const esp_video_camera::RawVideoFrame &frame, esp_video_camera::RawVideoFrame &half);
+  // The picture of a frame as `shape` says, into picture_ (camera's task); false when there is no room or no PPA.
+  bool make_(const PictureShape &shape, const esp_video_camera::RawVideoFrame &frame,
+             esp_video_camera::RawVideoFrame &picture);
 
   esp_video_camera::ESPVideoCamera *camera_{nullptr};
   Entry entries_[MAX_CONSUMERS];
@@ -88,6 +93,7 @@ class FrameHub : public esp_video_camera::RawVideoFrameConsumer {
   std::atomic<int> count_{0};  // entries added; the camera's task reads up to it
   bool registered_{false};
   int turn_{0};
+  std::atomic<bool> quarter_{false};  // the PPA's part of the turn
   std::atomic<uint32_t> turns_{0};
   Format format_{Format::RGB565_LE};
   // The sensor's rate (main loop): the one asked of the camera, and when full speed was last needed.
@@ -95,21 +101,21 @@ class FrameHub : public esp_video_camera::RawVideoFrameConsumer {
   uint32_t full_at_ms_{0};
   // The frames that came since boot (camera's task), and the count after a change (main loop): from when, and how many
   // had come by then; 0 for no count running. It starts a second after the change, once the sensor took it.
-  std::atomic<uint32_t> frames_{0}, halved_{0};
-  uint32_t count_from_ms_{0}, counted_{0}, halved_counted_{0};
+  std::atomic<uint32_t> frames_{0}, made_{0};
+  uint32_t count_from_ms_{0}, counted_{0}, made_counted_{0};
   bool counting_{false};
-  // The halved frame (camera's task): its PPA client with bursts of 64 bytes, as every PPA client on a screen, and its
-  // buffer in PSRAM, made at a tall frame for a consumer of the picture and given back REST_MS after the last such
-  // consumer went (rest_, on the main loop: no consumer of the picture is on then, and only the main loop turns one
-  // on, so the camera's task halves nothing meanwhile; in_frame_ covers the frame it may still be in).
+  // The picture the PPA made (camera's task): its client with bursts of 64 bytes, as every PPA client on a screen, and
+  // its buffer in PSRAM, made at the first frame that needs it and given back REST_MS after the last consumer of the
+  // picture went (rest_, on the main loop: none is on then, and only the main loop turns one on, so the camera's task
+  // makes nothing meanwhile; in_frame_ covers the frame it may still be in).
   void rest_(uint32_t now_ms);
   static constexpr uint32_t REST_MS = 60000;
   std::atomic<bool> in_frame_{false};
   uint32_t rested_ms_{0};
   ppa_client_handle_t ppa_{nullptr};
-  uint8_t *half_{nullptr};
-  size_t half_bytes_{0};
-  bool half_told_{false};
+  uint8_t *picture_{nullptr};
+  size_t picture_bytes_{0};
+  PictureShape told_;  // the shape the log said last
 };
 
 }  // namespace esphome::screen_camera

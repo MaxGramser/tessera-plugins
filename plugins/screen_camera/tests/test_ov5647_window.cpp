@@ -16,18 +16,20 @@ static void expect(bool ok, const char *what) {
 }
 
 int main() {
-  // The formats' 0x03 gets the ISP's mirror; the sensor's own bits stay as they are.
-  expect(mirror_register(0x03) == 0x07, "0x03 becomes 0x07");
-  expect(mirror_register(0x01) == 0x05, "0x01 becomes 0x05");
-  expect(mirror_register(0x07) == 0x07, "0x07 stays");
+  // The formats' 0x03 gets the ISP's mirror, and its own mirror bit is cleared for a mirrored picture; binning stays.
+  expect(mirror_register(0x03, false) == 0x07, "as the eye sees it: 0x03 becomes 0x07");
+  expect(mirror_register(0x07, true) == 0x05, "mirrored: the bit goes");
+  expect(mirror_register(0x05, false) == 0x07, "and back");
+  expect(flip_register(0x41, true) == 0x43 && flip_register(0x43, false) == 0x41, "upside down and back");
 
-  // As measured: upright at the format's 8, 0; turned half way round (both flips) at 9, 1.
+  // As measured in the 1280x960 mode: the picture as it comes at 5, 2, turned half way round at 4, 3.
+  const Window whole{4, 2};
+  expect(window_for(whole, false, false) == Window{5, 2}, "as it comes: a column on");
+  expect(window_for(whole, true, true) == Window{4, 3}, "turned half way round: a row on");
+  expect(window_for(whole, true, false) == Window{5, 3}, "upside down only: both");
+  expect(window_for(whole, false, true) == whole, "mirrored only: the format's own");
+
   const Window own{8, 0};
-  expect(window_for(own, false, false) == Window{8, 0}, "upright: the format's own");
-  expect(window_for(own, true, true) == Window{9, 1}, "turned half way round: a pixel on each way");
-  expect(window_for(own, true, false) == Window{8, 1}, "upside down only: a row on");
-  expect(window_for(own, false, true) == Window{9, 0}, "mirrored only: a column on");
-
   // A start hands the sensor its format: what it holds is the format's own window.
   expect(own_window(Window{8, 0}, false, Window{0, 0}, Window{0, 0}) == own, "the first start");
   // A turn without a start: it still holds the window written last, so the own one is the one known.

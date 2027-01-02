@@ -1,5 +1,16 @@
 # Wijzigingen
 
+## 0.10.0 - 2027-01-02
+- **Het beeld staat ook rechtop op een scherm dat staand hangt.** Het lag daar op zijn kant. Het is nu hoger dan breed,
+  in de foto's en in de video. Het scherm heeft er de volgende update van Tessera voor nodig; tot dan blijft het zoals
+  het was.
+- **De camera van de Waveshare 10.1.** Hij werkt met de volgende update van Tessera, rechtop en met alles wat hij ziet.
+- **Een OV5647 toont zijn hele beeld.** Op een Waveshare 7B met deze camera zag je er ongeveer de helft van, vanaf één
+  kant, en de video drukte het in elkaar. Nu zie je alles wat de camera ziet, en ook scherper.
+- **Het beeld van een OV5647 staat niet meer in spiegelbeeld.** Links en rechts waren verwisseld.
+- **Lichtniveau met een OV5647.** Dat bleef bij deze camera onbekend, en Auto brightness deed daardoor niets. Nu meet
+  hij het.
+
 ## 0.9.2 - 2027-01-01
 - **De camera rust terwijl er nieuwe firmware binnenkomt.** Keek er iemand, dan ging de video over wifi door naast de
   nieuwe firmware en duurde de update langer. Nu stopt hij zodra de update begint, en gaat hij vanzelf verder als de

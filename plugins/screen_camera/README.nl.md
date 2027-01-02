@@ -11,7 +11,7 @@ instelling haalt hem weg.
 ## Wat je nodig hebt
 
 - Een scherm waarvan het bord een camera heeft die Tessera kan aanzetten en bereiken: de reTerminal D1001, de M5Stack
-  Tab5, of een Guition ESP32-P4-scherm in de cameraversie ("C" in de modelnaam): de JC8012P4A1 (ook de V2 en V3), de
+  Tab5, de Waveshare 10.1 (ESP32-P4-WIFI6-Touch-LCD-10.1), of een Guition ESP32-P4-scherm in de cameraversie ("C" in de modelnaam): de JC8012P4A1 (ook de V2 en V3), de
   JC1060P470 V2 en de JC4880P443. De Guition-schermen zijn nieuw en alleen op de JC8012P4A1 V3 geprobeerd.
 - Verder niets in Home Assistant: de camera hoort bij het apparaat van het scherm in de ESPHome-integratie.
 
@@ -20,8 +20,9 @@ instelling haalt hem weg.
 1. Open in Tessera **Plugins**, kies **Schermcamera** en vink je schermen aan. Elk scherm wordt een keer gebouwd.
 2. Open in Home Assistant het apparaat van het scherm (Instellingen, Apparaten): de camera staat er als **Camera**.
    Zet hem op een dashboard met een kaart die camerabeeld toont (Picture entity of Picture glance).
-3. De camera staat vanzelf rechtop, ook op een scherm dat een halve slag gedraaid is. Hangt het scherm andersom, zet
-   dan **Camera omgekeerd** aan bij de instellingen van de plugin.
+3. De camera staat vanzelf rechtop, hoe het scherm ook gedraaid is. Het beeld kan hoger dan breed zijn: op een scherm
+   dat staand hangt, en op de Waveshare 10.1 als hij ligt. Hangt het scherm andersom, zet dan **Camera omgekeerd** aan
+   bij de instellingen van de plugin.
 4. Optioneel: zet **Lichtniveau en beweging** aan bij de instellingen van de plugin (het tabblad Plugins van het scherm
    in Tessera, of **Camera light level and motion** bij het apparaat in Home Assistant). Dan volgen **Light level** en
    **Motion** de kamer.

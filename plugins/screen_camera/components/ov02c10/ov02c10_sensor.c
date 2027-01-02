@@ -904,6 +904,7 @@ static const tessera_camera_sensor_t s_camera_sensor = {
     .frame_report = ov02c10_frame_report,
     .field_format = ov02c10_field_format,
     .field_report = ov02c10_field_report,
+    .field_halves_columns = true,
 };
 
 esp_cam_sensor_device_t *ov02c10_detect(esp_cam_sensor_config_t *config)

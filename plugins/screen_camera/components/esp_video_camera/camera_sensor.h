@@ -4,6 +4,7 @@
 // names no sensor (it is found at boot); a driver that finds its sensor adds itself here (tessera_camera_add_sensor):
 // the OV02C10 in its detect (ov02c10_sensor.c), the SC202CS from Screen camera's small component once it read its id
 // (sc202cs.cpp). Plain C, for a driver in C. A field a driver leaves NULL is a thing it cannot do.
+#include <stdbool.h>
 #include <stddef.h>
 
 #include "esp_cam_sensor_types.h"
@@ -31,9 +32,18 @@ typedef struct tessera_camera_sensor {
   int (*field_report)(char *out, size_t size);
   // The camera has handed the sensor its controls (its flips): after every start, which hands the sensor its format and
   // so its format's own registers again, and after a turn. Called on the camera's task, before the next frame. A sensor
-  // whose registers the format or a flip leaves wrong for the picture puts them right here: the OV5647, whose flips
-  // move its colour order and whose format sets one of its two mirror bits (components/ov5647).
-  void (*controls_set)(void);
+  // whose registers the format or a flip leaves wrong for the picture puts them right here: the OV5647, whose mirror
+  // bit works the other way round and whose flips move its colour order (components/ov5647).
+  // `upside_down` and `mirrored` say how the picture has to come out; what a driver made of them in its registers can
+  // be something else.
+  void (*controls_set)(bool upside_down, bool mirrored);
+  // field_format's mode halves the sensor's columns and not its rows, so its frame is twice as tall as the picture: who
+  // takes the picture itself halves the rows (Screen camera's frame hub). The OV02C10's.
+  bool field_halves_columns;
+  // How long the sensor exposes now (microseconds) and how far it amplifies (1 for not at all), in `format`, the one it
+  // runs in; false when it does not answer. For a sensor whose driver cannot say it through esp_cam_sensor's own
+  // controls, because it sets both by itself: the OV5647. Called on the camera's task.
+  bool (*exposure)(const esp_cam_sensor_format_t *format, float *exposure_us, float *gain);
 } tessera_camera_sensor_t;
 
 // A driver that found its sensor adds it (once; the table outlives the call).
