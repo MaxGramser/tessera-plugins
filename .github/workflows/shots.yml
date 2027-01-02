@@ -1,0 +1,97 @@
+# The pictures in the store of the Tessera app (tools/build_shots.py): a cover without words and up to six real screens
+# of every release the index lists, made on the bench and published on the branch `shots`, where the app finds them
+# (shots/index.json and shots/<id>-<version>/). It runs when the index of main or dev was built again, when the tool
+# itself changes, and by hand. A release that has its pictures is left alone, so most runs make nothing.
+#   plan     reads both indexes and what is published; says which releases have no pictures
+#   build    runs the makers' plugins on the bench, a part of them each; can write nothing and has no secret
+#   publish  runs no maker's code: it checks that each file is a picture, and writes the branch
+name: shots
+on:
+  workflow_run:
+    workflows: [index]
+    types: [completed]
+  push:
+    branches: [main, dev, store-shots]
+    paths: ["tools/build_shots.py", "tools/store_image.py", "tools/bench.py", ".github/workflows/shots.yml"]
+  workflow_dispatch:
+concurrency:
+  group: shots
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      parts: ${{ steps.plan.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tools, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: main, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { ref: dev, path: dev, persist-credentials: false }
+      - name: What is published already
+        run: git clone -q --depth 1 --branch shots "https://github.com/${{ github.repository }}" out || mkdir out
+      - id: plan
+        run: >-
+          python3 tools/tools/build_shots.py plan --have out --index main/index.json --index dev/index.json
+          --out plan.json --github "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: plan, path: plan.json, retention-days: 3 }
+  build:
+    needs: plan
+    if: needs.plan.outputs.parts != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends libsdl2-dev
+      - run: pip install -q uv && python3 tools/preview.py --setup
+      - uses: actions/download-artifact@v4
+        with: { name: plan }
+      - run: tools/.cache/preview-venv/bin/python tools/build_shots.py build --plan plan.json --part "${{ matrix.part }}" --out new
+      - id: name
+        run: echo "part=$(echo '${{ matrix.part }}' | tr / -)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "new-${{ steps.name.outputs.part }}", path: new, retention-days: 3 }
+  publish:
+    needs: [plan, build]
+    if: ${{ !cancelled() && needs.plan.outputs.parts != '[]' }}   # what was made is published, also when one part failed
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tools, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: main, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { ref: dev, path: dev, persist-credentials: false }
+      - run: git clone -q --depth 1 --branch shots "https://github.com/${{ github.repository }}" out || mkdir out
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -q pillow
+      - uses: actions/download-artifact@v4
+        with: { pattern: "new-*", path: new, merge-multiple: true }
+      - run: >-
+          python3 tools/tools/build_shots.py publish --new new --out out
+          --index main/index.json --index dev/index.json
+      - name: The branch the pictures are published on, one commit without a past (the pictures of old releases go)
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          rm -rf out/.git && cd out && git init -q -b shots && git add -A shots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Shots: the pictures of every release in the store"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" shots
