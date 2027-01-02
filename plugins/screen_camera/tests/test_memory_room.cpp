@@ -32,33 +32,34 @@ int main() {
   uint32_t at = 0;
   {
     MemoryRoom room;
-    expect(until(room, 92, 0, 60000) == Turn::NONE && !room.holding(), "room: the video runs");
-    // The D1001 of 2026-12-31: 92 KB free with nothing going on, one dip, and the video never came back.
-    expect(room.read(70 * 1024, 60000) == Turn::HOLD && room.holding(), "a dip: the video waits");
-    expect(until(room, 92, 60010, 70000, &at) == Turn::GO_ON && !room.holding(), "92 KB again: the video goes on");
+    // The D1001 of 2027-01-02: 76 KB free beside the running encoder, and no video at all.
+    expect(until(room, 76, 0, 60000) == Turn::NONE && !room.holding(), "76 KB beside the encoder: the video runs");
+    // One dip, and room a little above the limit: the video comes back (2026-12-31 it did not).
+    expect(room.read(30 * 1024, 60000) == Turn::HOLD && room.holding(), "a dip: the video waits");
+    expect(until(room, 52, 60010, 70000, &at) == Turn::GO_ON && !room.holding(), "52 KB again: the video goes on");
     expect(at - 60000 < 1000, "within a second");
-    expect(until(room, 92, 70000, 130000) == Turn::NONE, "and it stays on");
+    expect(until(room, 52, 70000, 130000) == Turn::NONE, "and it stays on");
   }
   {
     MemoryRoom room;
-    room.read(70 * 1024, 0);
-    expect(room.read(95 * 1024, 100) == Turn::NONE && room.read(70 * 1024, 300) == Turn::NONE, "room for a moment");
-    expect(room.read(95 * 1024, 700) == Turn::NONE && room.holding(), "is counted from its start");
-    expect(room.read(95 * 1024, 1200) == Turn::GO_ON, "half a second of room");
+    room.read(30 * 1024, 0);
+    expect(room.read(55 * 1024, 100) == Turn::NONE && room.read(30 * 1024, 300) == Turn::NONE, "room for a moment");
+    expect(room.read(55 * 1024, 700) == Turn::NONE && room.holding(), "is counted from its start");
+    expect(room.read(55 * 1024, 1200) == Turn::GO_ON, "half a second of room");
   }
   {
     MemoryRoom room;
-    room.read(70 * 1024, 5000);
-    expect(until(room, 84, 5010, 60000, &at) == Turn::GIVE_UP && !room.holding(), "no room: the viewers are let go");
+    room.read(30 * 1024, 5000);
+    expect(until(room, 44, 5010, 60000, &at) == Turn::GIVE_UP && !room.holding(), "no room: the viewers are let go");
     expect(at == 5000 + MemoryRoom::GIVE_UP_MS, "after ten seconds");
-    expect(room.read(70 * 1024, at + 10) == Turn::HOLD, "the next viewer has ten seconds of its own");
+    expect(room.read(30 * 1024, at + 10) == Turn::HOLD, "the next viewer has ten seconds of its own");
     room.rest();
-    expect(!room.holding() && until(room, 92, 90000, 95000) == Turn::NONE, "nobody watched: it starts afresh");
+    expect(!room.holding() && until(room, 52, 90000, 95000) == Turn::NONE, "nobody watched: it starts afresh");
   }
   {
     MemoryRoom room;  // across the wrap of millis()
-    room.read(70 * 1024, 0xFFFFFF00u);
-    expect(until(room, 84, 0xFFFFFF0Au, 20000 + 0x0Au - 0x100u, &at) == Turn::GIVE_UP, "the clock wraps");
+    room.read(30 * 1024, 0xFFFFFF00u);
+    expect(until(room, 44, 0xFFFFFF0Au, 20000 + 0x0Au - 0x100u, &at) == Turn::GIVE_UP, "the clock wraps");
     expect(at - 0xFFFFFF00u >= MemoryRoom::GIVE_UP_MS && at - 0xFFFFFF00u < MemoryRoom::GIVE_UP_MS + 20, "in time");
   }
   if (failures == 0) printf("memory room: OK\n");

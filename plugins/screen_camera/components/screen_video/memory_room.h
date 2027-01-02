@@ -2,10 +2,14 @@
 // Whether the video sends its pictures, by the internal RAM that is free (rtsp_server.cpp serve_). Internal RAM is the
 // Wi-Fi's, and without any the chip stops: below LOW the video skips pictures, and it goes on once there is room again.
 //
-// "Again" lies just above LOW, and for a moment, not one reading. It lay at 110 KB, and a screen with the voice
-// assistant beside the camera has some 92 KB free with nothing going on: one dip below LOW and the video never came
-// back. The sound went on meanwhile, so the viewer looked alive and kept its place, Home Assistant waited for a picture
-// for good, and the dot on the glass stayed lit for nobody (a reTerminal D1001, 2026-12-31).
+// The video itself holds the encoder's reference frame (92 KB at 1280 wide, screen_video.h), so LOW counts what is left
+// beside it. It lay at 80 KB, and a reTerminal D1001 with the voice assistant and nine pages has 205 KB free at rest and
+// 76 KB while it sends: the video never started, and every viewer was let go after ten seconds (2027-01-02). At 40 KB
+// that screen has room for a dip, and the Wi-Fi has its share still.
+//
+// "Again" lies just above LOW, and for a moment, not one reading: once it lay 30 KB higher, and one dip ended the video
+// for good on a screen that never had that much. The sound went on meanwhile, so the viewer looked alive and kept its
+// place, Home Assistant waited for a picture, and the dot on the glass stayed lit for nobody (2026-12-31).
 //
 // So the video never waits for long either: without room for GIVE_UP_MS its viewers are let go. That gives back what
 // their connections held, the dot goes out, and whoever still wants to watch asks again.
@@ -17,7 +21,7 @@ namespace esphome::screen_video {
 
 class MemoryRoom {
  public:
-  static constexpr size_t LOW = 80 * 1024, AGAIN = 88 * 1024;
+  static constexpr size_t LOW = 40 * 1024, AGAIN = 48 * 1024;
   static constexpr uint32_t AGAIN_MS = 500, GIVE_UP_MS = 10000;
 
   // What changed with this reading.

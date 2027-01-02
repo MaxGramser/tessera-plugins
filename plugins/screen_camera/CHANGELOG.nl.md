@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.10.1 - 2027-01-02
+- **De video laadt weer op een vol scherm.** Met de spraakassistent en veel pagina's vond een reTerminal D1001 dat er
+  te weinig geheugen vrij was voor de video, en hij stuurde de kijker steeds na tien seconden weg. De video neemt nu
+  genoegen met minder.
+
 ## 0.10.0 - 2027-01-02
 - **Het beeld staat ook rechtop op een scherm dat staand hangt.** Het lag daar op zijn kant. Het is nu hoger dan breed,
   in de foto's en in de video. Het scherm heeft er de volgende update van Tessera voor nodig; tot dan blijft het zoals

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.1 - 2027-01-02
+- **The video loads again on a full screen.** With the voice assistant and many pages, a reTerminal D1001 found too
+  little memory free for the video and sent the viewer away after ten seconds, each time anew. The video now makes do
+  with less.
+
 ## 0.10.0 - 2027-01-02
 - **The picture stands upright on a screen that hangs upright too.** It lay on its side there. It is now taller than
   wide, in the stills and in the video. It needs Tessera's next update on the screen; until then it stays as it was.
