@@ -226,6 +226,26 @@ the plugin's card and large above its details; without one the card shows the pl
   plugin the tool has nothing to show for brings its own: show what the plugin does, keep words few and large, and leave
   out what is not true of the plugin: the name of a product it does not support, a feature it does not have.
 
+### The pictures GitHub makes
+
+You do nothing for these. After the index is built, the workflow `shots` runs `tools/build_shots.py` for every release
+that has no pictures yet: it puts the plugin in the firmware of a 10-inch screen, a 4-inch square one and the CYD, fed
+from your `preview.yaml`, and keeps what they show.
+
+- A **cover** without words, for the card. The app writes the plugin's name there itself, in the person's language.
+- Up to six **real screens** for the details: a page with the tiles, the card a tap opens, the screensaver, the side
+  column, the settings.
+
+They stand on the branch `shots`, which the workflow writes anew each time. A store picture of a new release can take an
+hour; until then, and for a plugin the bench has nothing to show for, the app shows `store.png`. To see yours first:
+
+```sh
+tools/.cache/preview-venv/bin/python tools/build_shots.py one plugins/my_idea --out /tmp/my_idea
+```
+
+They are as good as your examples: put the one that shows the plugin best at the top of `preview.yaml`, with values
+that look like a real home.
+
 ## Likes, ratings and homes
 
 What people share about a plugin from the Tessera app, so others find the good ones and a maker sees that the work is

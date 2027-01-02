@@ -242,7 +242,9 @@ pictures, every board), [`plugins/vinyl_deck/`](plugins/vinyl_deck) (a face of t
   the name and the `summary` of `translations/en.json` (part `app`) large on the left, the plugin on three screens on
   the right. So keep the summary to one sentence of what a person gets (about 110 characters at most), and put the
   example that shows the plugin best first in `preview.yaml`: the picture lays its pages out with the first examples
-  first. Look at the picture before you commit it (docs/PUBLISHING.md, "The picture on the Plugins page").
+  first. Look at the picture before you commit it (docs/PUBLISHING.md, "The picture on the Plugins page"). The store's
+  other pictures, a cover without words and up to six screens, GitHub makes from the same `preview.yaml` after the
+  release (docs/PUBLISHING.md, "The pictures GitHub makes"); never commit those.
 - **A changelog line for every version.** Raise `version` and add its `## <version>` heading at the top of
   `CHANGELOG.md`, with a few bullet lines of what a person notices and what they must do. The app shows them when it
   offers the update (docs/MAKING_A_PLUGIN.md, "The changelog").
