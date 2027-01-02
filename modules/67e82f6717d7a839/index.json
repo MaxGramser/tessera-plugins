@@ -1,7 +1,7 @@
 {
  "abi": "67e82f6717d7a839",
- "builder": "4dfa29d9d6dad9c6",
- "built": "2027-01-02T08:01:27Z",
+ "builder": "f4e536238c5c22df",
+ "built": "2027-01-02T15:05:38Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -407,19 +407,19 @@
    "0.2.0": "bt_proxy needs or brings hardware (bluetooth): it shows on a screen only."
   },
   "charades": {
-   "0.5.1": "it does not compile for the browser: /tmp/tmpogf1wpld/a01e663b70d9142d/components/charades/charades.cpp:688:3: error: use of undeclared identifier 'disable_loop'"
+   "0.5.1": "it does not compile for the browser: /tmp/tmp3d5y73cd/a01e663b70d9142d/components/charades/charades.cpp:688:3: error: use of undeclared identifier 'disable_loop'"
   },
   "guition_relays": {
    "0.1.0": "guition_relays draws nothing: no tile, card, top bar item or screensaver."
   },
   "hang_tez": {
-   "0.6.0": "it does not compile for the browser: /tmp/tmp19l7bier/boot.cpp:109:11: error: no member named 'set_pause_switch' in 'esphome::hang_tez::HangTezPlugin'"
+   "0.6.0": "it does not compile for the browser: /tmp/tmprtp_aks6/boot.cpp:109:11: error: no member named 'set_pause_switch' in 'esphome::hang_tez::HangTezPlugin'"
   },
   "recover_screensaver": {
    "0.2.0": "recover_screensaver: __init__.py line 27: plugin.yaml has no entity 'gpio_backlight_pwm' the preview knows."
   },
   "screen_camera": {
-   "0.10.0": "screen_camera needs or brings hardware (camera, camera_sensor): it shows on a screen only."
+   "0.10.1": "screen_camera needs or brings hardware (camera, camera_sensor): it shows on a screen only."
   },
   "sd_photos": {
    "0.2.1": "sd_photos needs or brings hardware (sd_card): it shows on a screen only."
@@ -437,5 +437,5 @@
    "0.1.1": "wifi_qr: plugin.yaml: lvgl has no stand-in in the preview."
   }
  },
- "tessera": "16b6f6aef919277d23323604c09387cddac60d6e"
+ "tessera": "134c3c97ae36f2ce578bdbfecc906797ccfc4c1c"
 }
