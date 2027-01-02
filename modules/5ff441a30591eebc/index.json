@@ -1,7 +1,7 @@
 {
  "abi": "5ff441a30591eebc",
- "builder": "a22800521fb0c900",
- "built": "2027-01-01T20:00:50Z",
+ "builder": "4dfa29d9d6dad9c6",
+ "built": "2027-01-02T01:18:33Z",
  "emscripten": "6.0.10",
  "format": 1,
  "modules": {
@@ -411,13 +411,13 @@
    "0.2.0": "bt_proxy needs or brings hardware (bluetooth): it shows on a screen only."
   },
   "charades": {
-   "0.5.1": "it does not compile for the browser: /tmp/tmpu26bcyyq/a01e663b70d9142d/components/charades/charades.cpp:688:3: error: use of undeclared identifier 'disable_loop'"
+   "0.5.1": "it does not compile for the browser: /tmp/tmptn6zjyaw/a01e663b70d9142d/components/charades/charades.cpp:688:3: error: use of undeclared identifier 'disable_loop'"
   },
   "guition_relays": {
    "0.1.0": "guition_relays draws nothing: no tile, card, top bar item or screensaver."
   },
   "hang_tez": {
-   "0.6.0": "it does not compile for the browser: /tmp/tmpymi0fq2u/boot.cpp:109:11: error: no member named 'set_pause_switch' in 'esphome::hang_tez::HangTezPlugin'"
+   "0.6.0": "it does not compile for the browser: /tmp/tmpjt5au8n2/boot.cpp:109:11: error: no member named 'set_pause_switch' in 'esphome::hang_tez::HangTezPlugin'"
   },
   "recover_screensaver": {
    "0.2.0": "recover_screensaver: __init__.py line 27: plugin.yaml has no entity 'gpio_backlight_pwm' the preview knows."
@@ -441,5 +441,5 @@
    "0.1.1": "wifi_qr: plugin.yaml: lvgl has no stand-in in the preview."
   }
  },
- "tessera": "732e10d589f49ef45ea5d96e85b336889620aabf"
+ "tessera": "092834e169950d121c02ec2b1c7591e26eb67c60"
 }
